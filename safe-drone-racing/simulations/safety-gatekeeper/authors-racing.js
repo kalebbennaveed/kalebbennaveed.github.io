@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createGate,createDrone} from './models.js';
+import {createGate,createDrone} from './models.js?v=frame-only-gallery';
 
 const $=id=>document.getElementById(id), root='./data/authors-racing/';
+const fetchCaseFile = (file) => fetch(`${root}${file}?v=compute-20261128`, {cache: 'no-cache'});
 const scene=new THREE.Scene();scene.background=new THREE.Color('#292d37');
 const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
@@ -79,10 +80,34 @@ function redraw(){
   $('show-startup').textContent=data.geometry_recheck_of?'Inspect zero-switch candidate':'Inspect zero-switch startup';
   const mc=c.containment;$('containment').textContent=data.case.scale===0?`${mc.samples} simulations coincide in one distinct trajectory because the start and dynamics are exact. ${mc.endpoint_violations} endpoint and ${mc.slab_violations} between-sample containment violations. Repeating this path does not add independent evidence.`:`${mc.samples} independently integrated trajectories: one specified ground-truth residual and ${mc.bounded_error_stress_paths} permitted error signals. ${mc.endpoint_violations} endpoint and ${mc.slab_violations} between-sample containment violations within the checked prefix. RK4 simulation step: 0.5 ms.`;
   $('validity').textContent=`Included prefix: ${c.included_until.toFixed(2)} / ${data.horizon.toFixed(2)} s. All ${c.slab_count} slabs were calculated. Simulation comparison tolerance: ${mc.tolerance} in each state's units. The displayed tube is not enlarged by that tolerance.`;
-  $('timing-scope').textContent=data.geometry_recheck_of?'Only the gate-opening check is repeated. Planning, propagation and simulation are reused from the original case.':'One update, including all six candidates. Warm CPU calls; initial compilation is reported separately in the saved report.';
-  $('timing').replaceChildren();for(const [key,label] of [['mppi','MPPI search'],['candidate_generation','Six candidate rollouts'],['reachable_tubes','Six complete tubes'],['geometry_checks','Gate and altitude checks'],['total','Complete update']]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=`${data.timing[key].mean_ms.toFixed(1)} ms`;$('timing').append(dt,dd);}
-  if(data.geometry_recheck_of){$('timing').replaceChildren();for(const [label,value] of [['Planner and complete tubes','Reused from 0.55 m case'],['Narrower-gate check',`${data.geometry_recheck_ms.toFixed(2)} ms`]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;$('timing').append(dt,dd);}}
+  showComputation();
   updateTime();
+}
+function showComputation() {
+  const info = data.compute_profile;
+  const recheck = Boolean(data.geometry_recheck_of);
+  const device = info?.cpu && info.recorded_utc ? ` on ${info.cpu} · ${info.recorded_utc.slice(0, 10)} UTC` : "";
+  const samples = recheck ? info?.warm_repetitions : data.timing.total.samples_ms.length;
+  $('timing-scope').textContent = recheck
+    ? `Only the gate opening changes. Mean of ${samples ? samples + " " : ""}synchronized geometry checks${device}.`
+    : `Mean of ${samples} synchronized repeats${device}. The timer runs from MPPI through the gate and altitude checks. Selection, Monte Carlo and export follow.`;
+  const rows = recheck ? [
+    ["Trajectory and tube", "Reused from 0.55 m case"],
+    ["Narrower-gate check", `${data.geometry_recheck_ms.toFixed(2)} ms`],
+  ] : [
+    ["MPPI search", "mppi"], ["Six candidate rollouts", "candidate_generation"],
+    ["Six complete tubes", "reachable_tubes"], ["Gate and altitude checks", "geometry_checks"],
+    ["Complete update", "total"],
+  ].map(([label, key]) => [label, `${data.timing[key].mean_ms.toFixed(2)} ms`]);
+  $('timing').replaceChildren(...rows.flatMap(([label, text]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = text;
+    return [dt, dd];
+  }));
+  const comparison = $('timing-comparison');
+  comparison.hidden = recheck || !Number.isFinite(info?.original_mean_ms);
+  comparison.textContent = comparison.hidden ? "" :
+    `On the same host, this update took ${info.original_mean_ms.toFixed(2)} ms with the original solver and ${data.timing.total.mean_ms.toFixed(2)} ms with Picard image reuse.`;
 }
 function updateTime(){
   if(!data)return;const c=candidate(),t=Number($('time').value),k=Math.min(c.lower.length-1,Math.round(t/data.dt));
@@ -125,8 +150,8 @@ async function load(file){
   const current=++request;playing=false;$('error').hidden=true;
   document.querySelector('main').inert=true;document.querySelector('main').setAttribute('aria-busy','true');
   $('scene-caption').textContent='Loading benchmark…';$('switch').disabled=true;
-  try{const response=await fetch(root+file);if(!response.ok)throw new Error('Benchmark recording unavailable');const next=await response.json();if(current!==request)return;data=next;index=0;clear(courseGroup);
-    data.track.gates.forEach((g,i)=>courseGroup.add(createGate(g,i,true)));line(courseGroup,data.track.centerline,0x788396,.25);
+  try{const response=await fetchCaseFile(file);if(!response.ok)throw new Error('Benchmark recording unavailable');const next=await response.json();if(current!==request)return;data=next;index=0;clear(courseGroup);
+    data.track.gates.forEach((g,i)=>courseGroup.add(createGate(g,i,true,false)));line(courseGroup,data.track.centerline,0x788396,.25);
     $('switch').replaceChildren(...data.candidates.map((c,i)=>new Option(`${c.switch_seconds.toFixed(1)} s · ${c.passes?'passes':'rejected'}`,i)));
     $('time').max=data.horizon;$('time').value=0;$('switch').disabled=false;redraw();showTube();
     document.querySelector('main').inert=false;document.querySelector('main').setAttribute('aria-busy','false');
@@ -151,10 +176,10 @@ async function chooseCourse(next,preferred){
   $('case').value=chosen.file;
   document.querySelectorAll('[data-course]').forEach(button=>{button.setAttribute('aria-selected',String(button.dataset.course===course));button.tabIndex=button.dataset.course===course?0:-1;});
   $('course-note').textContent=course==='oval'?'An oval course for controlled candidate tests. The chicane flight environment is in the main replay.':'Seven stacked and crossing gates. Each scenario below uses this layout; narrow-opening tests change the gate width explicitly.';
-  $('replays').href=`index.html?scenario=4&environment=${course==='oval'?'environment-1':'environment-2'}`;
+  $('replays').href=`index.html?scenario=3&environment=${course==='oval'?'environment-1':'environment-2'}`;
   await load(chosen.file);
 }
 $('case').addEventListener('change',()=>load($('case').value));
 document.querySelectorAll('[data-course]').forEach(button=>button.addEventListener('click',()=>chooseCourse(button.dataset.course)));
 $('courses').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?'oval':event.key==='End'?'stacked':course==='oval'?'stacked':'oval';$(next+'-tab').focus();chooseCourse(next);}});
-try{const response=await fetch(root+'index.json');if(!response.ok)throw new Error('Candidate recordings unavailable.');cases=await response.json();const params=new URLSearchParams(location.search),requested=cases.find(c=>c.id===params.get('case'));await chooseCourse(requested?caseCourse(requested):params.get('environment')==='environment-2'?'stacked':'oval',requested?.id);$('case').disabled=false;}catch(e){$('error').textContent=e.message;$('error').hidden=false;}
+try{const response=await fetchCaseFile('index.json');if(!response.ok)throw new Error('Candidate recordings unavailable.');cases=await response.json();const params=new URLSearchParams(location.search),requested=cases.find(c=>c.id===params.get('case'));await chooseCourse(requested?caseCourse(requested):params.get('environment')==='environment-2'?'stacked':'oval',requested?.id);$('case').disabled=false;}catch(e){$('error').textContent=e.message;$('error').hidden=false;}

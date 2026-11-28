@@ -1,0 +1,38 @@
+{
+  "environment-1": {
+    "course": 1,
+    "generated_at": "2026-11-28T19:52:29.669014+00:00",
+    "layout": "batched",
+    "original_median_ms": 903.4762089995638,
+    "published_median_ms": 686.060042000463,
+    "original_tube_median_ms": 799.3927090010402,
+    "published_tube_median_ms": 583.2055419996323
+  },
+  "environment-2": {
+    "course": 2,
+    "generated_at": "2026-11-28T19:59:56.897817+00:00",
+    "layout": "batched",
+    "original_median_ms": 940.541124999072,
+    "published_median_ms": 718.4827919991221,
+    "original_tube_median_ms": 824.1688750003959,
+    "published_tube_median_ms": 601.8982920013514
+  },
+  "environment-3": {
+    "course": 3,
+    "generated_at": "2026-11-28T20:06:40.125175+00:00",
+    "layout": "batched",
+    "original_median_ms": 782.048750001195,
+    "published_median_ms": 570.8990830007679,
+    "original_tube_median_ms": 666.7717500004073,
+    "published_tube_median_ms": 462.7917090001574
+  },
+  "environment-4": {
+    "course": 4,
+    "generated_at": "2026-11-28T20:13:08.655284+00:00",
+    "layout": "batched",
+    "original_median_ms": 757.8358330010815,
+    "published_median_ms": 595.7490829987364,
+    "original_tube_median_ms": 647.3759169984987,
+    "published_tube_median_ms": 484.67300000083924
+  }
+}

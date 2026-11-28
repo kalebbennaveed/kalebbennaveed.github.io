@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Safely racing at the limits of handling</title>
-    <link rel="stylesheet" href="styles.css?v=comparison-1" />
+    <link rel="stylesheet" href="styles.css?v=flight-profile-1" />
     <script type="importmap">
       {
         "imports": {
@@ -18,7 +18,8 @@
   <body>
     <header>
       <a class="brand" href="./">DRONE RACING <span>Gatekeeper</span></a
-      ><a href="../../update-slides/">Research slides ↗</a
+      ><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/">Research slides ↗</a
+      ><a href="authors-racing.html">Single-update cases</a
       ><span class="recorded">Recorded simulation</span>
     </header>
     <section class="selection">
@@ -170,6 +171,7 @@
             <p class="muted">
               Measured elapsed time, including synchronization. The simulation
               does not advance while planning runs.
+              <a href="#compute-profile">See the whole flight ↓</a>
             </p>
           </details>
         </aside>
@@ -177,11 +179,56 @@
       <section class="comparison">
         <h2>Same controller, three comparisons</h2>
         <p>
-          All three comparisons run for 45 seconds in every environment.
-          These are continuous simulated flights, with a new planning update
-          throughout each recording.
+          Each simulation requests 45 seconds of flight. Contact, a missed gate,
+          a containment failure, or an expired reference can end a run early.
         </p>
         <div id="comparison-results"></div>
+      </section>
+      <section class="method" id="compute-profile" aria-labelledby="compute-heading">
+        <h2 id="compute-heading">Planning time across the flight</h2>
+        <p id="profile-source"></p>
+        <div id="profile-paired" hidden>
+          <h3>Original and published solver</h3>
+          <p id="profile-layout"></p>
+          <div class="profile-scroll" role="region" aria-label="Paired compute comparison" tabindex="0">
+            <table class="profile-table">
+              <caption>Median wall-clock time on the same host, excluding each flight’s first update</caption>
+              <thead><tr>
+                <th scope="col">Work per update</th><th scope="col">Original</th>
+                <th scope="col">Published</th><th scope="col">Speedup</th>
+              </tr></thead>
+              <tbody id="profile-paired-stages"></tbody>
+            </table>
+          </div>
+        </div>
+        <p id="profile-deadlines"></p>
+        <div class="profile-scroll" role="region" aria-label="Planning latency by stage" tabindex="0">
+          <table class="profile-table">
+            <caption>Wall-clock milliseconds per planning update</caption>
+            <thead><tr>
+              <th scope="col">Stage</th><th scope="col">First update</th>
+              <th scope="col">Mean</th><th scope="col">Median</th>
+              <th scope="col">P95</th><th scope="col">Maximum</th>
+              <th scope="col">Share of time</th>
+            </tr></thead>
+            <tbody id="profile-stages"></tbody>
+          </table>
+        </div>
+        <p class="muted">The first update can include JAX compilation. All other columns use the remaining updates.
+          Stage share is the sum of that stage’s elapsed time divided by total planning time over the same updates.</p>
+        <h3>Execution schedule</h3>
+        <p id="profile-schedule"></p>
+        <p id="profile-refinement" hidden></p>
+        <p>Stage timers include JAX device synchronization. Selection and dispatch include time between the timed calls.
+          Plant integration, flight logging, replay export and browser rendering fall outside the planning timer.
+          Simulated time pauses during planning.</p>
+        <div id="profile-runtime" hidden>
+          <h3>Time spent recording the flight</h3>
+          <p id="profile-runtime-description"></p>
+          <dl id="profile-runtime-stages"></dl>
+        </div>
+        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/computing-time">Timing slides ↗</a> ·
+        <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/presentation/docs/safety-compute-profile.md">Full compute profile ↗</a>
       </section>
       <section class="method">
         <h2>What is shared, and what changes</h2>
@@ -239,6 +286,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=devquad-full-45"></script>
+    <script type="module" src="app.js?v=flight-profile-1"></script>
   </body>
 </html>

@@ -390,6 +390,46 @@ dd {
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
+.profile-scroll {
+  overflow-x: auto;
+}
+.profile-table {
+  width: 100%;
+  max-width: 1050px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.profile-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+.profile-table th, .profile-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--edge);
+  text-align: right;
+  white-space: nowrap;
+}
+.profile-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.profile-table thead {
+  color: var(--muted);
+  font-size: 13px;
+}
+#profile-stages tr:last-child {
+  color: var(--cyan);
+  font-weight: 700;
+}
+#compute-profile p {
+  max-width: 90ch;
+}
+#profile-runtime-stages {
+  max-width: 550px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
 .method-grid p {
   color: #b9c5d8;
   font-size: 14px;

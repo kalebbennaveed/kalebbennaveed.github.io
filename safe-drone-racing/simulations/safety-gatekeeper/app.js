@@ -13,7 +13,10 @@ import { candidateDecision, activeCommitment } from "./decision-state.js";
 import { drawTubeProfile } from "./tube-profile.js";
 import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=devquad-flight-2";
 import { scenarios, scenarioFor } from "./scenarios.js?v=devquad-full-45";
+import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js";
 
+const recordingVersion = "compute-20261128";
+let comparisonIndex;
 const $ = (id) => document.getElementById(id),
   num = (x, n = 2) => (Number.isFinite(x) ? x.toFixed(n) : "—");
 const colors = {
@@ -212,20 +215,12 @@ function charts() {
   }
 }
 function timing(e) {
-  const rows = [
-    ["MPPI", e.computation.planner_ms],
-    ["Candidate generation", e.computation.candidate_generation_ms],
-    ["Reachable sets", e.computation.reachable_tubes_ms],
-    ["Tube clearance checks", e.computation.geometry_checks_ms],
-    ["Selection and dispatch", e.computation.selection_and_dispatch_ms],
-    ["Total", e.computation.total_ms],
-  ];
   $("timing").replaceChildren(
-    ...rows.flatMap(([name, value]) => {
+    ...timedStages(record.gatekeeper_enabled).flatMap(([name, key]) => {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
       dt.textContent = name;
-      dd.textContent = `${num(value, 1)} ms`;
+      dd.textContent = `${num(e.computation[key], 2)} ms`;
       return [dt, dd];
     }),
   );
@@ -439,7 +434,7 @@ function showSummary() {
     ...[
       `${num(m.duration, 1)} s recorded · ${m.gates_passed} gates`,
       `${num(m.mean_speed)} m/s mean · ${num(m.max_speed)} m/s peak`,
-      `${num(mean, 1)} ms per update after compilation`,
+      `${num(mean, 1)} ms per update, excluding the first`,
       record.tracking
         ? `Course distance: ${num(record.tracking.course_position_rmse)} m RMS · ${num(record.tracking.course_position_p95)} m at the 95th percentile`
         : "",
@@ -486,7 +481,7 @@ async function loadVariant(variant) {
   $("content").inert = true;
   $("error").hidden = true;
   const response = await fetch(
-    `./data/${environment.directory}${variant}.json?v=devquad-full-45`,
+    `./data/${environment.directory}${variant}.json?v=${recordingVersion}`,
     { cache: "no-cache" },
   );
   if (!response.ok) throw Error(`Recording not available (${response.status})`);
@@ -514,6 +509,17 @@ async function loadVariant(variant) {
   $("focus-tube").disabled = !record.gatekeeper_enabled;
   $("timeline").max = record.metrics.duration;
   showSummary();
+  renderComputeProfile(record, environment.name, scenarioFor(record).label);
+  $("profile-paired").hidden = true;
+  if (record.variant === "method-1") {
+    const environmentId = environment.id;
+    comparisonIndex ??= fetch(`./data/compute-comparison.json?v=${recordingVersion}`, {cache: "no-cache"})
+      .then((res) => res.ok ? res.json() : {})
+      .catch(() => ({}));
+    comparisonIndex.then((index) => {
+      if (token === request) renderPairedProfile(data, index[environmentId]);
+    });
+  }
   $("content").hidden = false;
   $("content").inert = false;
   $("loading").hidden = true;
@@ -533,7 +539,7 @@ async function loadVariant(variant) {
 async function loadEnvironment(env, variant) {
   environment = env;
   const response = await fetch(
-    `./data/${env.directory}index.json?v=devquad-full-45`,
+    `./data/${env.directory}index.json?v=${recordingVersion}`,
     { cache: "no-cache" },
   );
   if (!response.ok) throw Error("Environment recordings unavailable");
@@ -687,7 +693,7 @@ function frame(now) {
 }
 async function start() {
   await drone.userData.ready;
-  const response = await fetch("./data/environments.json?v=devquad-full-45", {
+  const response = await fetch(`./data/environments.json?v=${recordingVersion}`, {
     cache: "no-cache",
   });
   const envs = await response.json();

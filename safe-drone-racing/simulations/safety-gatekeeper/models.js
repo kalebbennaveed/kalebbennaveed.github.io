@@ -73,7 +73,7 @@ function gateTexture(kind) {
   texture.anisotropy = 4;
   return texture;
 }
-export function createGate(g, index, showLabel = false) {
+export function createGate(g, index, showLabel = false, showSupports = g.mount !== "suspended") {
   const group = new THREE.Group();
   group.position.set(...g.center);
   group.rotation.z = Math.atan2(g.lateral[1], g.lateral[0]);
@@ -92,7 +92,7 @@ export function createGate(g, index, showLabel = false) {
     part(group, [bar, depth, h], maize, [x, 0, 0]);
     panel(group, bar, h, side, -depth / 2 - 0.001, 0, x);
     panel(group, bar, h, side, depth / 2 + 0.001, 0, x);
-    if (g.mount !== "suspended") {
+    if (showSupports) {
       const length = Math.max(0.1, g.center[2] - h / 2 - bar);
       cylinder(group, 0.022, length, 0xe2dfd4, [
         x,

@@ -1,0 +1,139 @@
+const stages = [
+  ["MPPI", "planner_ms"],
+  ["Candidate generation", "candidate_generation_ms"],
+  ["Reachable-set propagation", "reachable_tubes_ms"],
+  ["Tube clearance checks", "geometry_checks_ms"],
+  ["Selection and dispatch", "selection_and_dispatch_ms"],
+  ["Total", "total_ms"],
+];
+
+export function timedStages(verified) {
+  return verified ? stages : [stages[0], stages[4], stages[5]];
+}
+
+export function renderPairedProfile(record, pair) {
+  const panel = document.getElementById("profile-paired");
+  panel.hidden = true;
+  if (record.variant !== "method-1" || !pair?.generated_at ||
+      pair.generated_at !== record.recording_info?.generated_at) return;
+  const layouts = {
+    mapped: "in a compiled loop",
+    batched: "in one dense batch",
+    dense: "in one dense batch",
+  };
+  const layout = layouts[pair.layout];
+  if (record.recording_info.tube_layout && layouts[record.recording_info.tube_layout] !== layout) return;
+  const stages = [
+    ["Complete planning update", pair.original_median_ms, pair.published_median_ms],
+    ["Reachable-set propagation", pair.original_tube_median_ms, pair.published_tube_median_ms],
+  ];
+  if (!layout || !stages.every(([, before, after]) =>
+      Number.isFinite(before) && before > 0 && Number.isFinite(after) && after > 0)) return;
+  document.getElementById("profile-layout").textContent =
+    `The published solver propagates all six candidates ${layout}.`;
+  document.getElementById("profile-paired-stages").replaceChildren(...stages.map(([label, before, after]) => {
+    const row = document.createElement("tr");
+    const stage = document.createElement("th");
+    stage.scope = "row";
+    stage.textContent = label;
+    row.append(stage);
+    for (const text of [`${before.toFixed(1)} ms`, `${after.toFixed(1)} ms`, `${(before / after).toFixed(2)}×`]) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.append(cell);
+    }
+    return row;
+  }));
+  panel.hidden = false;
+}
+
+function quantile(sorted, fraction) {
+  const index = (sorted.length - 1) * fraction;
+  const lower = Math.floor(index);
+  return sorted[lower] + (index - lower) * (sorted[Math.ceil(index)] - sorted[lower]);
+}
+
+export function renderComputeProfile(record, course, variant) {
+  const { epochs, recording_info: info } = record;
+  const first = epochs[0];
+  const rest = epochs.slice(1);
+  const total = rest.reduce((sum, epoch) => sum + epoch.computation.total_ms, 0);
+  // Older DevQuad exports omit schedule metadata. The three settings below
+  // are shared by the twelve archived course configurations.
+  const settings = info?.schedule ?? (record.profile === "devquad"
+    ? { iterations: 3, samples: 256, integration_step: 0.001 }
+    : {});
+  const period = settings.update_period ?? (rest.length ? rest[0].time - first.time : null);
+  const periodMs = period * 1000;
+  const date = info?.generated_at?.slice(0, 10);
+  const provenance = [date && `${date} UTC`, info?.devices?.join(", ") || info?.backend].filter(Boolean);
+  const get = (id) => document.getElementById(id);
+
+  get("profile-source").textContent = `${course} · ${variant} · ${epochs.length} planning updates` +
+    (provenance.length ? ` · recorded ${provenance.join(" on ")}` : "");
+  if (period > 0 && rest.length) {
+    const misses = rest.filter((epoch) => epoch.computation.total_ms > periodMs).length;
+    get("profile-deadlines").textContent =
+      `${misses} of ${rest.length} updates after the first exceeded the ${periodMs.toFixed(0)} ms planning period.`;
+  } else {
+    get("profile-deadlines").textContent = "This recording contains only the initial update.";
+  }
+
+  const rows = timedStages(record.gatekeeper_enabled).map(([label, key]) => {
+    const times = rest.map((epoch) => epoch.computation[key]).sort((a, b) => a - b);
+    const sum = times.reduce((a, b) => a + b, 0);
+    const values = times.length
+      ? [sum / times.length, quantile(times, 0.5), quantile(times, 0.95), times.at(-1)]
+      : [null, null, null, null];
+    const row = document.createElement("tr");
+    const stage = document.createElement("th");
+    stage.scope = "row";
+    stage.textContent = label;
+    row.append(stage);
+    for (const ms of [first.computation[key], ...values]) {
+      const cell = document.createElement("td");
+      cell.textContent = Number.isFinite(ms) ? ms.toFixed(2) : "—";
+      row.append(cell);
+    }
+    const share = document.createElement("td");
+    share.textContent = total > 0 ? `${(100 * sum / total).toFixed(1)}%` : "—";
+    row.append(share);
+    return row;
+  });
+  get("profile-stages").replaceChildren(...rows);
+
+  const schedule = [];
+  if (period > 0) schedule.push(`The planner runs at ${1 / period} Hz in simulated time.`);
+  if (settings.iterations && settings.samples) {
+    schedule.push(`Each update uses ${settings.iterations} MPPI sampling iterations of ${settings.samples} velocity sequences each.`);
+  }
+  if (record.gatekeeper_enabled) {
+    const count = epochs.reduce((sum, e) => sum + e.candidates.length, 0);
+    schedule.push(`Gatekeeper propagates and checks ${count.toLocaleString("en-US")} candidate tubes across this recording.`);
+  }
+  schedule.push(`The neural controller runs at ${1 / record.control_period} Hz. The prediction step is ${record.dt * 1000} ms.`);
+  if (settings.integration_step) schedule.push(`Ground truth is integrated every ${settings.integration_step * 1000} ms.`);
+  get("profile-schedule").textContent = schedule.join(" ");
+
+  const runtime = info?.runtime;
+  const refinement = get("profile-refinement");
+  refinement.hidden = !(runtime && record.gatekeeper_enabled);
+  refinement.textContent = refinement.hidden ? "" :
+    "The optimized solver uses the Picard image from the enclosure check for the first remainder refinement. Reuse saves one dynamics evaluation per reachable-set step.";
+  get("profile-runtime").hidden = !runtime;
+  if (!runtime) return;
+  get("profile-runtime-description").textContent =
+    `The flight loop took ${runtime.flight_s.toFixed(1)} s of wall time for ${record.metrics.duration.toFixed(2)} s of simulated flight and ${runtime.executed_control_periods} executed control periods. Replay export follows the flight loop.`;
+  get("profile-runtime-stages").replaceChildren(...[
+    ["Planning, including the first update", runtime.planning_s],
+    ["Ground-truth integration and transfer", runtime.truth_integration_s],
+    ["Writing per-update archives", runtime.epoch_archive_s],
+    ["Evaluating residual diagnostics", runtime.residual_diagnostics_s],
+    ["Setup and other bookkeeping", runtime.setup_and_other_bookkeeping_s],
+  ].flatMap(([label, seconds]) => {
+    const term = document.createElement("dt"), value = document.createElement("dd");
+    term.textContent = label;
+    value.textContent = `${seconds.toFixed(2)} s`;
+    return [term, value];
+  }));
+}
