@@ -1,0 +1,110 @@
+{
+  "change": "The release returns the already computed result directly when exactly one Picard refinement is requested. This supports eager execution with JIT disabled. The timed suite uses three refinements.",
+  "method": "Full six-candidate DevQuad chicane reach functions lowered with Lowered.as_text(dialect=\"stablehlo\", debug_info=False), using the same JAX CPU float64 environment and frozen inputs.",
+  "source": {
+    "timed": {
+      "jax": "0.8.1",
+      "backend": "cpu",
+      "dtype": "float64",
+      "refinements": 3,
+      "window": 250,
+      "input_shape": [
+        6,
+        50,
+        3
+      ],
+      "source_sha256": "2e75145303423559477cedc9b9a983ef841a96fefac6bca55ed0beebbda8208c",
+      "graphs": {
+        "mapped": {
+          "bytes": 5201219,
+          "sha256": "fb0efb1ef1762bedc34bf919817bebb6de567a3b3166e40a04fe0f720e9527e5"
+        },
+        "batched": {
+          "bytes": 5238477,
+          "sha256": "92ddcf69bc3ca4c7c07ab683f268174f1b5402ac0ed2e5bb06b93ec7a002b79c"
+        }
+      }
+    },
+    "release": {
+      "jax": "0.8.1",
+      "backend": "cpu",
+      "dtype": "float64",
+      "refinements": 3,
+      "window": 250,
+      "input_shape": [
+        6,
+        50,
+        3
+      ],
+      "source_sha256": "620fab4b7987e5811c88eaa0e97c29296cd24a70be5ab5413e71c3113e25dda0",
+      "graphs": {
+        "mapped": {
+          "bytes": 5201219,
+          "sha256": "fb0efb1ef1762bedc34bf919817bebb6de567a3b3166e40a04fe0f720e9527e5"
+        },
+        "batched": {
+          "bytes": 5238477,
+          "sha256": "92ddcf69bc3ca4c7c07ab683f268174f1b5402ac0ed2e5bb06b93ec7a002b79c"
+        }
+      }
+    }
+  },
+  "byte_identical_stablehlo": true,
+  "tests": "........                                                                 [100%]\n8 passed in 3.94s",
+  "release_flights": [
+    {
+      "environment": 1,
+      "source_recording_sha256": "d3cf5feb088feec36b7309ccbe64b2a1b698690a9a6340cc81e986a15442c128",
+      "export_embeds_same_recording_hash": true,
+      "layout": "batched",
+      "tracked_source_files": 14,
+      "different_source_files": [
+        "src/drone_racing/controlled_tube_engine.py"
+      ]
+    },
+    {
+      "environment": 2,
+      "source_recording_sha256": "bd5a8024616dc568b9ce28ed1e22ecd825fa436da62137bdc4b44ec5e59620c2",
+      "export_embeds_same_recording_hash": true,
+      "layout": "batched",
+      "tracked_source_files": 14,
+      "different_source_files": [
+        "src/drone_racing/controlled_tube_engine.py"
+      ]
+    },
+    {
+      "environment": 3,
+      "source_recording_sha256": "e220280255cb0381970984e089b3047f146b93566117cc1bd8a486433f143dfa",
+      "export_embeds_same_recording_hash": true,
+      "layout": "batched",
+      "tracked_source_files": 14,
+      "different_source_files": [
+        "src/drone_racing/controlled_tube_engine.py"
+      ]
+    },
+    {
+      "environment": 4,
+      "source_recording_sha256": "7600d501509e0e1ddbb9411751b2b17854b8be7d40339c6e25453b2c3e40de0a",
+      "export_embeds_same_recording_hash": true,
+      "layout": "batched",
+      "tracked_source_files": 14,
+      "different_source_files": [
+        "src/drone_racing/controlled_tube_engine.py"
+      ]
+    }
+  ],
+  "final_tests": {
+    "command": "PYTHONPATH=src JAX_PLATFORMS=cpu python -m pytest -q",
+    "tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_s": 76.907,
+    "warnings": 642
+  },
+  "viewer_decision_tests": {
+    "command": "node --test tests/test_decision_state.mjs",
+    "passed": 4,
+    "failed": 0
+  }
+}

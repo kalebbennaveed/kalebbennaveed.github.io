@@ -1,0 +1,1125 @@
+{
+  "courses": [
+    {
+      "environment": 1,
+      "course": "Chicane course",
+      "simulation": {
+        "duration_s": 45.0,
+        "updates": 180,
+        "states": 4500,
+        "gates": 17,
+        "min_clearance_m": 0.374165302231301
+      },
+      "status": {
+        "completed": true,
+        "numerical_parity": true,
+        "independent_audit": "passed"
+      },
+      "timing": {
+        "original_mapped": {
+          "first_ms": {
+            "total_ms": 19611.426416999166,
+            "planner_ms": 2367.746874999284,
+            "candidate_generation_ms": 371.22925000039686,
+            "reachable_tubes_ms": 16710.50508299959,
+            "geometry_checks_ms": 90.99062499990396,
+            "selection_and_dispatch_ms": 70.95458399999188
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 904.8173640502628,
+              "median_ms": 903.4762089995638,
+              "p95_ms": 965.307437199408,
+              "max_ms": 1234.5212079999328,
+              "sum_ms": 161962.30816499703
+            },
+            "planner_ms": {
+              "mean_ms": 101.4042772793643,
+              "median_ms": 100.9152090009593,
+              "p95_ms": 109.26772089860606,
+              "max_ms": 125.95429099928879,
+              "sum_ms": 18151.365633006208
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 1.8191200893882997,
+              "median_ms": 1.821458001359133,
+              "p95_ms": 1.8823543990947655,
+              "max_ms": 1.9570000004023314,
+              "sum_ms": 325.62249600050563
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 800.8347304469847,
+              "median_ms": 799.3927090010402,
+              "p95_ms": 861.3485378014957,
+              "max_ms": 1115.3315830015345,
+              "sum_ms": 143349.41675001028
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.2855416759856724,
+              "median_ms": 0.27274999956716783,
+              "p95_ms": 0.3611747008108068,
+              "max_ms": 0.9169999993901001,
+              "sum_ms": 51.111960001435364
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4736945585395839,
+              "median_ms": 0.47229199844878167,
+              "p95_ms": 0.5651405017488287,
+              "max_ms": 0.6442920002882602,
+              "sum_ms": 84.79132597858552
+            }
+          },
+          "warm_updates": 179,
+          "over_period": 179,
+          "period_ms": 250.0
+        },
+        "optimized_mapped": {
+          "first_ms": {
+            "total_ms": 19114.934916000493,
+            "planner_ms": 2365.954791999684,
+            "candidate_generation_ms": 316.88333400052215,
+            "reachable_tubes_ms": 16277.271000000837,
+            "geometry_checks_ms": 92.80929099986679,
+            "selection_and_dispatch_ms": 62.016498999582836
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 841.320680391034,
+              "median_ms": 842.1160409998265,
+              "p95_ms": 898.6601877995781,
+              "max_ms": 947.0447080002486,
+              "sum_ms": 150596.40178999508
+            },
+            "planner_ms": {
+              "mean_ms": 102.02129445256283,
+              "median_ms": 101.79729199990106,
+              "p95_ms": 108.98465030004445,
+              "max_ms": 125.31612500060874,
+              "sum_ms": 18261.811707008746
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 1.8548000502274418,
+              "median_ms": 1.8402499990770593,
+              "p95_ms": 1.915520899638068,
+              "max_ms": 3.097749999142252,
+              "sum_ms": 332.00920899071207
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 736.6411771620748,
+              "median_ms": 739.6727499999542,
+              "p95_ms": 791.9594210990908,
+              "max_ms": 821.7033330001868,
+              "sum_ms": 131858.77071201138
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.2927984189847452,
+              "median_ms": 0.2850839991879184,
+              "p95_ms": 0.36666640135081247,
+              "max_ms": 0.420000000303844,
+              "sum_ms": 52.410916998269386
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.5106103071840818,
+              "median_ms": 0.4994999981136061,
+              "p95_ms": 0.6292615022175596,
+              "max_ms": 0.9400830003869487,
+              "sum_ms": 91.39924498595065
+            }
+          },
+          "warm_updates": 179,
+          "over_period": 179,
+          "period_ms": 250.0
+        },
+        "optimized_batched": {
+          "first_ms": {
+            "total_ms": 18997.368833999644,
+            "planner_ms": 2406.377541999973,
+            "candidate_generation_ms": 320.0222079995001,
+            "reachable_tubes_ms": 16117.986541999926,
+            "geometry_checks_ms": 90.99662500011618,
+            "selection_and_dispatch_ms": 61.98591700012912
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 688.3482441956317,
+              "median_ms": 686.060042000463,
+              "p95_ms": 716.9893954991494,
+              "max_ms": 745.1198340004339,
+              "sum_ms": 123214.33571101807
+            },
+            "planner_ms": {
+              "mean_ms": 101.64256094970231,
+              "median_ms": 101.2750000008964,
+              "p95_ms": 109.38610829962272,
+              "max_ms": 119.18404099924373,
+              "sum_ms": 18194.018409996715
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 1.83128817876199,
+              "median_ms": 1.8323339991184184,
+              "p95_ms": 1.8827331003194558,
+              "max_ms": 1.9063749987253686,
+              "sum_ms": 327.8005839983962
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 584.0899534356323,
+              "median_ms": 583.2055419996323,
+              "p95_ms": 607.8840922986274,
+              "max_ms": 638.504999998986,
+              "sum_ms": 104552.10166497818
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.28585081567367354,
+              "median_ms": 0.27820899958896916,
+              "p95_ms": 0.37544620099652093,
+              "max_ms": 0.550540999029181,
+              "sum_ms": 51.16729600558756
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.49859081586137055,
+              "median_ms": 0.48995900033332873,
+              "p95_ms": 0.5916088015510468,
+              "max_ms": 0.7042509969323874,
+              "sum_ms": 89.24775603918533
+            }
+          },
+          "warm_updates": 179,
+          "over_period": 179,
+          "period_ms": 250.0
+        }
+      },
+      "wall_clock": {
+        "mapped_wrapper_s": {
+          "original_mapped": 203.13968058299906,
+          "optimized_mapped": 184.89612741699966
+        },
+        "batched_record_s": 149.66055983299884,
+        "batched_export_s": 6.54642212500039,
+        "batched_record_plus_export_s": 156.20698195799923,
+        "batched_flight_loop_s": {
+          "flight_s": 146.08047683299992,
+          "planning_s": 142.2117045450177,
+          "truth_integration_s": 0.3012033929971949,
+          "epoch_archive_s": 1.6464684589809622,
+          "residual_diagnostics_s": 0.11770957699263818,
+          "setup_and_other_bookkeeping_s": 1.8033908590114152,
+          "executed_control_periods": 900
+        }
+      },
+      "validation": {
+        "original_to_batched": {
+          "equivalent": true,
+          "details": "original-vs-dense-environment-1.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 2.8705926524708048e-12,
+          "valid_clearance_max_abs": 1.2878587085651816e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 566,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        },
+        "optimized_mapped_to_batched": {
+          "equivalent": true,
+          "details": "layout-environment-1.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 2.8705926524708048e-12,
+          "valid_clearance_max_abs": 1.2878587085651816e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 566,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        }
+      },
+      "audit": {
+        "status": "passed",
+        "checked_candidates": 1080,
+        "executed_states": 4500,
+        "tolerance": 1e-08,
+        "independent_epochs": [
+          0,
+          36,
+          72,
+          107,
+          143,
+          179
+        ],
+        "paths_per_candidate": 32,
+        "candidate_paths": 1152,
+        "max_mc_endpoint_excess": 2.5673907444456745e-15,
+        "max_mc_slab_excess": 2.0539125955565396e-15,
+        "scope": "Numerical regression and Monte Carlo evidence, not a containment proof or floating-point certificate."
+      }
+    },
+    {
+      "environment": 2,
+      "course": "Stacked gates and crossing routes",
+      "simulation": {
+        "duration_s": 45.0,
+        "updates": 90,
+        "states": 4500,
+        "gates": 5,
+        "min_clearance_m": 0.3543973056284759
+      },
+      "status": {
+        "completed": true,
+        "numerical_parity": true,
+        "independent_audit": "passed"
+      },
+      "timing": {
+        "original_mapped": {
+          "first_ms": {
+            "total_ms": 21529.885292000472,
+            "planner_ms": 4103.465416999825,
+            "candidate_generation_ms": 472.16841599947657,
+            "reachable_tubes_ms": 16792.019583001093,
+            "geometry_checks_ms": 99.41674999936367,
+            "selection_and_dispatch_ms": 62.81512600071437
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 937.8977377641553,
+              "median_ms": 940.541124999072,
+              "p95_ms": 992.3959168001602,
+              "max_ms": 1017.4114580004243,
+              "sum_ms": 83472.89866100982
+            },
+            "planner_ms": {
+              "mean_ms": 112.68315168531393,
+              "median_ms": 112.88266600058705,
+              "p95_ms": 119.40760820034484,
+              "max_ms": 124.0786250000383,
+              "sum_ms": 10028.80049999294
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.2065308651516706,
+              "median_ms": 2.2009169988450594,
+              "p95_ms": 2.2741328004485695,
+              "max_ms": 2.9939579999336274,
+              "sum_ms": 196.38124699849868
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 822.2811184943484,
+              "median_ms": 824.1688750003959,
+              "p95_ms": 871.0467169999902,
+              "max_ms": 903.8076249998994,
+              "sum_ms": 73183.01954599701
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.26367221342686176,
+              "median_ms": 0.252875001024222,
+              "p95_ms": 0.31845000048633665,
+              "max_ms": 1.0459160002938006,
+              "sum_ms": 23.466826994990697
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.46326450591437973,
+              "median_ms": 0.43858299795829225,
+              "p95_ms": 0.5890005984838352,
+              "max_ms": 0.6842929997219471,
+              "sum_ms": 41.2305410263798
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_mapped": {
+          "first_ms": {
+            "total_ms": 21285.339042000487,
+            "planner_ms": 4098.3596250007395,
+            "candidate_generation_ms": 523.3044590004283,
+            "reachable_tubes_ms": 16502.053541998976,
+            "geometry_checks_ms": 97.09649999967951,
+            "selection_and_dispatch_ms": 64.52491600066423
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 857.3471638201329,
+              "median_ms": 861.6581250007584,
+              "p95_ms": 903.4455251996405,
+              "max_ms": 923.4169999999722,
+              "sum_ms": 76303.89757999183
+            },
+            "planner_ms": {
+              "mean_ms": 113.34349816852512,
+              "median_ms": 113.17641700043168,
+              "p95_ms": 118.70126680005342,
+              "max_ms": 134.40079199972388,
+              "sum_ms": 10087.571336998735
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.1885702023068454,
+              "median_ms": 2.1954170006210916,
+              "p95_ms": 2.279808600724209,
+              "max_ms": 2.29645800027356,
+              "sum_ms": 194.78274800530926
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 741.0951634718392,
+              "median_ms": 744.9203750002198,
+              "p95_ms": 784.210166799312,
+              "max_ms": 810.9326670000883,
+              "sum_ms": 65957.46954899369
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.25591560674758024,
+              "median_ms": 0.2513330000510905,
+              "p95_ms": 0.3227328008506447,
+              "max_ms": 0.3525830015860265,
+              "sum_ms": 22.77648900053464
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4640163707141725,
+              "median_ms": 0.4372490002424456,
+              "p95_ms": 0.5768915998487499,
+              "max_ms": 1.3014989999646787,
+              "sum_ms": 41.297456993561354
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_batched": {
+          "first_ms": {
+            "total_ms": 21463.735165998514,
+            "planner_ms": 4126.143499999671,
+            "candidate_generation_ms": 512.6865000001999,
+            "reachable_tubes_ms": 16664.135791999797,
+            "geometry_checks_ms": 97.38312500121538,
+            "selection_and_dispatch_ms": 63.3862489976309
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 719.9090074943516,
+              "median_ms": 718.4827919991221,
+              "p95_ms": 767.464574999758,
+              "max_ms": 786.2038330003998,
+              "sum_ms": 64071.90166699729
+            },
+            "planner_ms": {
+              "mean_ms": 113.15352342692708,
+              "median_ms": 112.61112499960291,
+              "p95_ms": 121.76674160036782,
+              "max_ms": 131.64570799926878,
+              "sum_ms": 10070.66358499651
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.1828600673554033,
+              "median_ms": 2.200541999627603,
+              "p95_ms": 2.2611917989706853,
+              "max_ms": 2.2877079991303617,
+              "sum_ms": 194.2745459946309
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 603.8415360897775,
+              "median_ms": 601.8982920013514,
+              "p95_ms": 641.8211251995671,
+              "max_ms": 660.1630000004661,
+              "sum_ms": 53741.89671199019
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.267103460532014,
+              "median_ms": 0.25891599943861365,
+              "p95_ms": 0.36122499986959156,
+              "max_ms": 0.42379200021969154,
+              "sum_ms": 23.772207987349248
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4639844497596437,
+              "median_ms": 0.4367910005385056,
+              "p95_ms": 0.5689264002285199,
+              "max_ms": 0.8445420007774374,
+              "sum_ms": 41.29461602860829
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        }
+      },
+      "wall_clock": {
+        "mapped_wrapper_s": {
+          "original_mapped": 124.31893929199941,
+          "optimized_mapped": 111.13223499999913
+        },
+        "batched_record_s": 94.90707975000078,
+        "batched_export_s": 3.4545624160000443,
+        "batched_record_plus_export_s": 98.36164216600082,
+        "batched_flight_loop_s": {
+          "flight_s": 91.44093299999986,
+          "planning_s": 85.5356368329958,
+          "truth_integration_s": 0.299356389003151,
+          "epoch_archive_s": 0.7891048740038968,
+          "residual_diagnostics_s": 0.11753432902150962,
+          "setup_and_other_bookkeeping_s": 4.699300574975496,
+          "executed_control_periods": 900
+        }
+      },
+      "validation": {
+        "original_to_batched": {
+          "equivalent": true,
+          "details": "original-vs-dense-environment-2.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 1.637801005927031e-12,
+          "valid_clearance_max_abs": 9.769962616701378e-15,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 138,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        },
+        "optimized_mapped_to_batched": {
+          "equivalent": true,
+          "details": "layout-environment-2.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 1.637801005927031e-12,
+          "valid_clearance_max_abs": 9.769962616701378e-15,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 138,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        }
+      },
+      "audit": {
+        "status": "passed",
+        "checked_candidates": 540,
+        "executed_states": 4500,
+        "tolerance": 1e-08,
+        "independent_epochs": [
+          0,
+          18,
+          36,
+          53,
+          71,
+          89
+        ],
+        "paths_per_candidate": 32,
+        "candidate_paths": 1152,
+        "max_mc_endpoint_excess": 6.706224117691839e-15,
+        "max_mc_slab_excess": 6.016021014687567e-15,
+        "scope": "Numerical regression and Monte Carlo evidence, not a containment proof or floating-point certificate."
+      }
+    },
+    {
+      "environment": 3,
+      "course": "Fly Lab \u00b7 three-gate climb and hairpins",
+      "simulation": {
+        "duration_s": 45.0,
+        "updates": 90,
+        "states": 4500,
+        "gates": 7,
+        "min_clearance_m": 0.04192641693533947
+      },
+      "status": {
+        "completed": true,
+        "numerical_parity": true,
+        "independent_audit": "passed"
+      },
+      "timing": {
+        "original_mapped": {
+          "first_ms": {
+            "total_ms": 11708.982833000846,
+            "planner_ms": 4729.871874998935,
+            "candidate_generation_ms": 533.0226669993863,
+            "reachable_tubes_ms": 6212.077790998592,
+            "geometry_checks_ms": 170.59679200065148,
+            "selection_and_dispatch_ms": 63.4137080032815
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 802.8913230562139,
+              "median_ms": 782.048750001195,
+              "p95_ms": 946.7670329991961,
+              "max_ms": 999.9105839997355,
+              "sum_ms": 71457.32775200304
+            },
+            "planner_ms": {
+              "mean_ms": 112.18230061794192,
+              "median_ms": 110.80487500112213,
+              "p95_ms": 117.22808400008944,
+              "max_ms": 196.67358299921034,
+              "sum_ms": 9984.22475499683
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.347616584281721,
+              "median_ms": 2.3444590005965438,
+              "p95_ms": 2.463175000229967,
+              "max_ms": 2.5281250000261934,
+              "sum_ms": 208.93787600107316
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 687.5583020000194,
+              "median_ms": 666.7717500004073,
+              "p95_ms": 812.7113171991368,
+              "max_ms": 868.5733750007785,
+              "sum_ms": 61192.68887800172
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.2947645281299915,
+              "median_ms": 0.2757499987637857,
+              "p95_ms": 0.40933300078904716,
+              "max_ms": 0.7861249996494735,
+              "sum_ms": 26.23404300356924
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.5083393258409865,
+              "median_ms": 0.48029100071289577,
+              "p95_ms": 0.7384510008705544,
+              "max_ms": 0.9264159998565447,
+              "sum_ms": 45.2421999998478
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_mapped": {
+          "first_ms": {
+            "total_ms": 11486.438083999019,
+            "planner_ms": 4809.751667000455,
+            "candidate_generation_ms": 545.8188749998953,
+            "reachable_tubes_ms": 5893.016042000454,
+            "geometry_checks_ms": 172.33745799967437,
+            "selection_and_dispatch_ms": 65.51404199854005
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 704.0315191348536,
+              "median_ms": 708.8282499989873,
+              "p95_ms": 808.0984250002075,
+              "max_ms": 864.5144580004853,
+              "sum_ms": 62658.805203001975
+            },
+            "planner_ms": {
+              "mean_ms": 112.67660432586739,
+              "median_ms": 111.25554099999135,
+              "p95_ms": 120.29295799948157,
+              "max_ms": 195.23225000011735,
+              "sum_ms": 10028.217785002198
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.3841961797954987,
+              "median_ms": 2.395499999693129,
+              "p95_ms": 2.538558400192414,
+              "max_ms": 2.7647500010061776,
+              "sum_ms": 212.1934600017994
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 588.2474952696622,
+              "median_ms": 587.0081250013754,
+              "p95_ms": 691.5657835994352,
+              "max_ms": 750.593624999965,
+              "sum_ms": 52354.027078999934
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.24341480890511316,
+              "median_ms": 0.2331670002604369,
+              "p95_ms": 0.32540019965381356,
+              "max_ms": 0.4673749990615761,
+              "sum_ms": 21.66391799255507
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4798085506234692,
+              "median_ms": 0.4531660015345551,
+              "p95_ms": 0.6351752006594323,
+              "max_ms": 0.7952100022521336,
+              "sum_ms": 42.70296100548876
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_batched": {
+          "first_ms": {
+            "total_ms": 11062.729875000514,
+            "planner_ms": 4503.35858300059,
+            "candidate_generation_ms": 507.20416699914495,
+            "reachable_tubes_ms": 5845.3517079997255,
+            "geometry_checks_ms": 148.18887500041455,
+            "selection_and_dispatch_ms": 58.62654200063844
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 569.02053980904,
+              "median_ms": 570.8990830007679,
+              "p95_ms": 647.0848497996485,
+              "max_ms": 665.4001669994614,
+              "sum_ms": 50642.828043004556
+            },
+            "planner_ms": {
+              "mean_ms": 106.74910534838632,
+              "median_ms": 105.7164579997334,
+              "p95_ms": 110.75905039979261,
+              "max_ms": 142.31516600011673,
+              "sum_ms": 9500.670376006383
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.389885719147448,
+              "median_ms": 2.3970420006662607,
+              "p95_ms": 2.4661997995281126,
+              "max_ms": 2.5012499991134973,
+              "sum_ms": 212.69982900412288
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 459.20781285377836,
+              "median_ms": 462.7917090001574,
+              "p95_ms": 536.2797087997023,
+              "max_ms": 552.5207919999957,
+              "sum_ms": 40869.49534398627
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.2527706178676617,
+              "median_ms": 0.2549580003687879,
+              "p95_ms": 0.3004415997565957,
+              "max_ms": 0.47883399929560255,
+              "sum_ms": 22.49658499022189
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4209652698601745,
+              "median_ms": 0.4113319992029574,
+              "p95_ms": 0.4752913999254815,
+              "max_ms": 0.6188760016812012,
+              "sum_ms": 37.46590901755553
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 85,
+          "period_ms": 500.0
+        }
+      },
+      "wall_clock": {
+        "mapped_wrapper_s": {
+          "original_mapped": 104.70866391699928,
+          "optimized_mapped": 89.574586834
+        },
+        "batched_record_s": 71.40493441699982,
+        "batched_export_s": 4.597892542000409,
+        "batched_record_plus_export_s": 76.00282695900023,
+        "batched_flight_loop_s": {
+          "flight_s": 67.6879428329994,
+          "planning_s": 61.70555791800507,
+          "truth_integration_s": 0.28354963501988095,
+          "epoch_archive_s": 1.222205666008449,
+          "residual_diagnostics_s": 0.11483016597412643,
+          "setup_and_other_bookkeeping_s": 4.361799447991871,
+          "executed_control_periods": 900
+        }
+      },
+      "validation": {
+        "original_to_batched": {
+          "equivalent": true,
+          "details": "original-vs-dense-environment-3.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 1.7603696278456482e-11,
+          "valid_clearance_max_abs": 3.863576125695545e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 302,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        },
+        "optimized_mapped_to_batched": {
+          "equivalent": true,
+          "details": "layout-environment-3.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 1.7603696278456482e-11,
+          "valid_clearance_max_abs": 3.863576125695545e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 302,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        }
+      },
+      "audit": {
+        "status": "passed",
+        "checked_candidates": 540,
+        "executed_states": 4500,
+        "tolerance": 1e-08,
+        "independent_epochs": [
+          0,
+          18,
+          36,
+          53,
+          71,
+          89
+        ],
+        "paths_per_candidate": 32,
+        "candidate_paths": 1152,
+        "max_mc_endpoint_excess": 5.828670879282072e-15,
+        "max_mc_slab_excess": 4.6629367034256575e-15,
+        "scope": "Numerical regression and Monte Carlo evidence, not a containment proof or floating-point certificate."
+      }
+    },
+    {
+      "environment": 4,
+      "course": "Fly Lab \u00b7 widely spaced gates",
+      "simulation": {
+        "duration_s": 45.0,
+        "updates": 90,
+        "states": 4500,
+        "gates": 5,
+        "min_clearance_m": 0.050462344053643804
+      },
+      "status": {
+        "completed": true,
+        "numerical_parity": true,
+        "independent_audit": "passed"
+      },
+      "timing": {
+        "original_mapped": {
+          "first_ms": {
+            "total_ms": 11563.880249999784,
+            "planner_ms": 4668.184624999412,
+            "candidate_generation_ms": 514.0338330002123,
+            "reachable_tubes_ms": 6152.646874999846,
+            "geometry_checks_ms": 165.73266600062198,
+            "selection_and_dispatch_ms": 63.282250999691314
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 760.5576057867233,
+              "median_ms": 757.8358330010815,
+              "p95_ms": 851.6805581999506,
+              "max_ms": 900.7798340007866,
+              "sum_ms": 67689.62691501838
+            },
+            "planner_ms": {
+              "mean_ms": 108.17022237078868,
+              "median_ms": 107.76216600061161,
+              "p95_ms": 112.38035860005766,
+              "max_ms": 125.54724999972677,
+              "sum_ms": 9627.149791000193
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.3550023483795903,
+              "median_ms": 2.357999999730964,
+              "p95_ms": 2.404533600565628,
+              "max_ms": 2.4609169995528646,
+              "sum_ms": 209.59520900578354
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 649.362541685385,
+              "median_ms": 647.3759169984987,
+              "p95_ms": 741.8840500005899,
+              "max_ms": 784.8834579999675,
+              "sum_ms": 57793.266209999274
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.25075977529841215,
+              "median_ms": 0.23516600049333647,
+              "p95_ms": 0.3587577994039748,
+              "max_ms": 0.45645899990631733,
+              "sum_ms": 22.31762000155868
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4190796068715837,
+              "median_ms": 0.40587500188848935,
+              "p95_ms": 0.48665780013834586,
+              "max_ms": 0.5903339988435619,
+              "sum_ms": 37.29808501157095
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_mapped": {
+          "first_ms": {
+            "total_ms": 11506.439499999033,
+            "planner_ms": 4582.666542000879,
+            "candidate_generation_ms": 512.2721250008908,
+            "reachable_tubes_ms": 6186.702749999313,
+            "geometry_checks_ms": 165.43275000003632,
+            "selection_and_dispatch_ms": 59.365332997913356
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 694.4611459999333,
+              "median_ms": 687.1395839989418,
+              "p95_ms": 785.5930413996248,
+              "max_ms": 821.00249999894,
+              "sum_ms": 61807.04199399406
+            },
+            "planner_ms": {
+              "mean_ms": 110.0751127190695,
+              "median_ms": 109.31433299992932,
+              "p95_ms": 114.21936660117353,
+              "max_ms": 147.17075000044133,
+              "sum_ms": 9796.685031997185
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.3313407751691027,
+              "median_ms": 2.3428749991580844,
+              "p95_ms": 2.4022168003284605,
+              "max_ms": 2.5587079999240814,
+              "sum_ms": 207.48932899005013
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 581.3867059663444,
+              "median_ms": 574.5843749991764,
+              "p95_ms": 666.8121834005433,
+              "max_ms": 704.094000000623,
+              "sum_ms": 51743.41683100465
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.24902112352392985,
+              "median_ms": 0.2348750003875466,
+              "p95_ms": 0.34029139969788946,
+              "max_ms": 0.4067089994350681,
+              "sum_ms": 22.16287999362976
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.4189654158263499,
+              "median_ms": 0.4066679994139122,
+              "p95_ms": 0.49046700114558917,
+              "max_ms": 0.614999997196719,
+              "sum_ms": 37.28792200854514
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 89,
+          "period_ms": 500.0
+        },
+        "optimized_batched": {
+          "first_ms": {
+            "total_ms": 11180.307208998784,
+            "planner_ms": 4531.992459000321,
+            "candidate_generation_ms": 515.0647080008639,
+            "reachable_tubes_ms": 5908.149082999444,
+            "geometry_checks_ms": 165.64820799976587,
+            "selection_and_dispatch_ms": 59.45275099838909
+          },
+          "stages": {
+            "total_ms": {
+              "mean_ms": 579.868435820296,
+              "median_ms": 595.7490829987364,
+              "p95_ms": 641.13250860064,
+              "max_ms": 663.0537500004721,
+              "sum_ms": 51608.29078800634
+            },
+            "planner_ms": {
+              "mean_ms": 108.08637551687416,
+              "median_ms": 107.54074999931618,
+              "p95_ms": 112.7424249993055,
+              "max_ms": 124.87750000036613,
+              "sum_ms": 9619.6874210018
+            },
+            "candidate_generation_ms": {
+              "mean_ms": 2.3663619325857272,
+              "median_ms": 2.3553749997518025,
+              "p95_ms": 2.4013250003918074,
+              "max_ms": 4.3013340000470635,
+              "sum_ms": 210.60621200012974
+            },
+            "reachable_tubes_ms": {
+              "mean_ms": 468.7550458202372,
+              "median_ms": 484.67300000083924,
+              "p95_ms": 531.9084416005353,
+              "max_ms": 546.8591669996385,
+              "sum_ms": 41719.19907800111
+            },
+            "geometry_checks_ms": {
+              "mean_ms": 0.2472752810186403,
+              "median_ms": 0.24858399956428912,
+              "p95_ms": 0.30348340042110067,
+              "max_ms": 0.3404159997444367,
+              "sum_ms": 22.007500010658987
+            },
+            "selection_and_dispatch_ms": {
+              "mean_ms": 0.413377269580267,
+              "median_ms": 0.40495700159226544,
+              "p95_ms": 0.46468280088447494,
+              "max_ms": 0.5531259994313587,
+              "sum_ms": 36.790576992643764
+            }
+          },
+          "warm_updates": 89,
+          "over_period": 88,
+          "period_ms": 500.0
+        }
+      },
+      "wall_clock": {
+        "mapped_wrapper_s": {
+          "original_mapped": 100.57779137500074,
+          "optimized_mapped": 88.45654987499984
+        },
+        "batched_record_s": 72.47854895800083,
+        "batched_export_s": 4.309764542000266,
+        "batched_record_plus_export_s": 76.7883135000011,
+        "batched_flight_loop_s": {
+          "flight_s": 68.75049479200061,
+          "planning_s": 62.78859799700513,
+          "truth_integration_s": 0.2849822870120988,
+          "epoch_archive_s": 1.2091425020025781,
+          "residual_diagnostics_s": 0.11669048799012671,
+          "setup_and_other_bookkeeping_s": 4.3510815179906785,
+          "executed_control_periods": 900
+        }
+      },
+      "validation": {
+        "original_to_batched": {
+          "equivalent": true,
+          "details": "original-vs-dense-environment-4.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 4.909850304102292e-12,
+          "valid_clearance_max_abs": 2.3314683517128287e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 550,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        },
+        "optimized_mapped_to_batched": {
+          "equivalent": true,
+          "details": "layout-environment-4.json",
+          "decisions_with_differences": [],
+          "all_component_inclusion_flags_identical": true,
+          "all_geometry_separation_flags_identical": true,
+          "all_first_failures_identical": true,
+          "all_committed_schedules_identical": true,
+          "all_executed_states_identical": true,
+          "valid_bound_max_abs": 4.909850304102292e-12,
+          "valid_clearance_max_abs": 2.3314683517128287e-14,
+          "valid_values_outside_tolerance": 0,
+          "invalid_bound_and_geometry_values_outside_tolerance": 550,
+          "invalid_nonfinite_class_mismatches": 0,
+          "tolerance": {
+            "absolute": 1e-10,
+            "relative": 1e-10
+          }
+        }
+      },
+      "audit": {
+        "status": "passed",
+        "checked_candidates": 540,
+        "executed_states": 4500,
+        "tolerance": 1e-08,
+        "independent_epochs": [
+          0,
+          18,
+          36,
+          53,
+          71,
+          89
+        ],
+        "paths_per_candidate": 32,
+        "candidate_paths": 1152,
+        "max_mc_endpoint_excess": 4.163336342344337e-15,
+        "max_mc_slab_excess": 4.163336342344337e-15,
+        "scope": "Numerical regression and Monte Carlo evidence, not a containment proof or floating-point certificate."
+      }
+    }
+  ],
+  "completed_courses": 4,
+  "expected_courses": 4,
+  "host": "Apple M3, 8-core CPU, 16 GB",
+  "timing_scope": "Each phase measures synchronized JAX work. Warm summaries exclude the first update and include the complete six-candidate calculation. Over-period counts compare the total decision time to the scheduled replanning period.",
+  "process_scope": "Mapped wall time spans record_comparisons.py, including recorder startup, simulation, archive writes, viewer export and index creation when all variants are present. Batched wall time sums the recorder process and viewer export process. Validation and optional viewer index creation are excluded from the batched measurement.",
+  "order": "One process at a time on the same host. The batched flight follows the two mapped runs on the same course.",
+  "source_hashes": {
+    "original_mapped": {
+      "src/drone_racing/matched_flight.py": "3419a2ee7f90cc0722852ba8aefb64e74d296fcaaffbe964af0006dc0e57efaf",
+      "src/drone_racing/authors_racing.py": "143e68f88aa31b36514b9dd8aaaa96c47843eeb52a7e3cc526887d3acf84e474",
+      "src/drone_racing/gate_geometry.py": "e289d4846f9e342b6e569353666eeb7c68f1d044c042e7985c814eae9190b316",
+      "src/drone_racing/track.py": "2ba10b92b43ab33b88113b510f8574211d77ab6da7358ee4f8592b392a06eed7",
+      "src/drone_racing/flylab.py": "1cece41e77a07c0f465ae60b2dd593fa0e31aa373584895cae5fe0a104d1fc91",
+      "src/drone_racing/room_geometry.py": "b3f24dba9059efe4c90124b82d7cf83d45bc91312fa8136a989d9fd633dac193",
+      "src/drone_racing/assets/flylab-room.json": "bd12e73ca243e60a05ac331cd1aeed87a89b70c5ddba87a7256161c4c4b9e13c",
+      "src/drone_racing/authors_quad.py": "1b7c8e8802478ac22914bd45b9947e7890ee255d17d29e0124fd8f78a331fd4c",
+      "src/drone_racing/devquad.py": "30943c1aa0c673d40a74fdb7b1e2daf34403a47424a08da8190e06cbb97e600b",
+      "src/drone_racing/racing_residual.py": "f6cae8d9f31af479679385420f46d822dc402e708aa9819aab614bdbd7148d82",
+      "src/drone_racing/controlled_tube_engine.py": "935362e1f83a3b260fe1b7aba96b8b19e9fa729cbedde77c5ef712f4a00d6aff",
+      "src/drone_racing/_vendor/diffreach/symbolic_remainder.py": "ab072c0a43139ad223adc8f585ba836f4a86340ecb8e5ab453dc487c2540bee7",
+      "src/drone_racing/_vendor/diffreach/PROVENANCE.json": "7448e3eee248f5e4719edc6e42054828867353b6bc514e104d9f44ffde98ea33",
+      "tools/record_matched_flight.py": "6a41c7f273218c6f046143e7e0ea47b95f25a737d1d8ae0d39ef0fc0afa9236f"
+    },
+    "optimized_mapped": {
+      "src/drone_racing/matched_flight.py": "0e9e3635ea4cf9b90eb4ddee520b95594ac4dffbdff4d7625aeddca7ab81a90a",
+      "src/drone_racing/authors_racing.py": "143e68f88aa31b36514b9dd8aaaa96c47843eeb52a7e3cc526887d3acf84e474",
+      "src/drone_racing/gate_geometry.py": "e289d4846f9e342b6e569353666eeb7c68f1d044c042e7985c814eae9190b316",
+      "src/drone_racing/track.py": "2ba10b92b43ab33b88113b510f8574211d77ab6da7358ee4f8592b392a06eed7",
+      "src/drone_racing/flylab.py": "1cece41e77a07c0f465ae60b2dd593fa0e31aa373584895cae5fe0a104d1fc91",
+      "src/drone_racing/room_geometry.py": "b3f24dba9059efe4c90124b82d7cf83d45bc91312fa8136a989d9fd633dac193",
+      "src/drone_racing/assets/flylab-room.json": "bd12e73ca243e60a05ac331cd1aeed87a89b70c5ddba87a7256161c4c4b9e13c",
+      "src/drone_racing/authors_quad.py": "1b7c8e8802478ac22914bd45b9947e7890ee255d17d29e0124fd8f78a331fd4c",
+      "src/drone_racing/devquad.py": "30943c1aa0c673d40a74fdb7b1e2daf34403a47424a08da8190e06cbb97e600b",
+      "src/drone_racing/racing_residual.py": "f6cae8d9f31af479679385420f46d822dc402e708aa9819aab614bdbd7148d82",
+      "src/drone_racing/controlled_tube_engine.py": "2e75145303423559477cedc9b9a983ef841a96fefac6bca55ed0beebbda8208c",
+      "src/drone_racing/_vendor/diffreach/symbolic_remainder.py": "ab072c0a43139ad223adc8f585ba836f4a86340ecb8e5ab453dc487c2540bee7",
+      "src/drone_racing/_vendor/diffreach/PROVENANCE.json": "7448e3eee248f5e4719edc6e42054828867353b6bc514e104d9f44ffde98ea33",
+      "tools/record_matched_flight.py": "724d57758d6c8c4366f0879097c5197dac6f715d4b9a228c9bed835fefaa2ea2"
+    },
+    "optimized_batched": {
+      "src/drone_racing/matched_flight.py": "855fda836dcc53d08e6f3ffa8f70bc032a32559f63454b45d9879756eaafaf52",
+      "src/drone_racing/authors_racing.py": "143e68f88aa31b36514b9dd8aaaa96c47843eeb52a7e3cc526887d3acf84e474",
+      "src/drone_racing/gate_geometry.py": "e289d4846f9e342b6e569353666eeb7c68f1d044c042e7985c814eae9190b316",
+      "src/drone_racing/track.py": "2ba10b92b43ab33b88113b510f8574211d77ab6da7358ee4f8592b392a06eed7",
+      "src/drone_racing/flylab.py": "1cece41e77a07c0f465ae60b2dd593fa0e31aa373584895cae5fe0a104d1fc91",
+      "src/drone_racing/room_geometry.py": "b3f24dba9059efe4c90124b82d7cf83d45bc91312fa8136a989d9fd633dac193",
+      "src/drone_racing/assets/flylab-room.json": "bd12e73ca243e60a05ac331cd1aeed87a89b70c5ddba87a7256161c4c4b9e13c",
+      "src/drone_racing/authors_quad.py": "1b7c8e8802478ac22914bd45b9947e7890ee255d17d29e0124fd8f78a331fd4c",
+      "src/drone_racing/devquad.py": "30943c1aa0c673d40a74fdb7b1e2daf34403a47424a08da8190e06cbb97e600b",
+      "src/drone_racing/racing_residual.py": "f6cae8d9f31af479679385420f46d822dc402e708aa9819aab614bdbd7148d82",
+      "src/drone_racing/controlled_tube_engine.py": "2e75145303423559477cedc9b9a983ef841a96fefac6bca55ed0beebbda8208c",
+      "src/drone_racing/_vendor/diffreach/symbolic_remainder.py": "ab072c0a43139ad223adc8f585ba836f4a86340ecb8e5ab453dc487c2540bee7",
+      "src/drone_racing/_vendor/diffreach/PROVENANCE.json": "7448e3eee248f5e4719edc6e42054828867353b6bc514e104d9f44ffde98ea33",
+      "tools/record_matched_flight.py": "538f776f06e577e68eae8668684cbc03e21ea764fe368eb69183b5c72a57a0b1"
+    }
+  },
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0"
+}

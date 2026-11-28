@@ -1,0 +1,1203 @@
+{
+  "source_revision": "486ac3e329d6ad45b8fb86c3a492b224ceca6bb8",
+  "optimization": "Reuse the final Picard seed image when applying the first remainder refinement.",
+  "python": "3.12.13",
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "cpu": "Apple M3",
+  "jax": "0.8.1",
+  "checkpoint_sha256": "3ae30cde9c8aa3e9eb8a0167bf17e0924b0ae1e5d50d9ed44451e22e4be75b8c",
+  "engine_sha256": {
+    "before": "2d6d11b0572e669eb8a42b7775d1719eec817ca80c246a156604a527360142c8",
+    "after": "53896a526aef12f465bc86b6e32881773c4c80872e5a7d6f52ad51a20e1b02c5"
+  },
+  "manifest": {
+    "before": {
+      "benchmark": {
+        "command": [
+          "tools/benchmark_authors_racing.py",
+          "--samples",
+          "256",
+          "--iterations",
+          "3",
+          "--mc-samples",
+          "128",
+          "--repeats",
+          "5",
+          "--tube-layout",
+          "mapped",
+          "--compare-layouts"
+        ],
+        "started_utc": "2026-11-28T20:15:27.926711+00:00",
+        "wall_seconds": 169.77390533300058,
+        "exit_code": 0
+      },
+      "clearance": {
+        "command": [
+          "tools/check_authors_gate_clearance.py"
+        ],
+        "started_utc": "2026-11-28T20:18:17.671869+00:00",
+        "wall_seconds": 2.4852017079992947,
+        "exit_code": 0
+      },
+      "audit": {
+        "command": [
+          "tools/audit_candidate_viewer.py"
+        ],
+        "started_utc": "2026-11-28T20:18:20.157366+00:00",
+        "wall_seconds": 7.581223332999798,
+        "exit_code": 0
+      }
+    },
+    "after": {
+      "benchmark": {
+        "command": [
+          "tools/benchmark_authors_racing.py",
+          "--samples",
+          "256",
+          "--iterations",
+          "3",
+          "--mc-samples",
+          "128",
+          "--repeats",
+          "5",
+          "--tube-layout",
+          "mapped",
+          "--compare-layouts"
+        ],
+        "started_utc": "2026-11-28T20:18:27.738809+00:00",
+        "wall_seconds": 155.74631720899924,
+        "exit_code": 0
+      },
+      "clearance": {
+        "command": [
+          "tools/check_authors_gate_clearance.py"
+        ],
+        "started_utc": "2026-11-28T20:21:03.484681+00:00",
+        "wall_seconds": 2.4943637500000477,
+        "exit_code": 0
+      },
+      "audit": {
+        "command": [
+          "tools/audit_candidate_viewer.py"
+        ],
+        "started_utc": "2026-11-28T20:21:05.979694+00:00",
+        "wall_seconds": 8.063735333000295,
+        "exit_code": 0
+      }
+    }
+  },
+  "schedule": {
+    "mppi_samples_per_iteration": 256,
+    "mppi_iterations": 3,
+    "candidates": 6,
+    "horizon_s": 2.5,
+    "control_period_s": 0.05,
+    "prediction_step_s": 0.01,
+    "monte_carlo_samples_per_candidate": 128,
+    "monte_carlo_rk4_step_s": [
+      0.001,
+      0.0005
+    ],
+    "warm_repetitions": 5,
+    "mapped_tube_layout": true,
+    "oval_learned_crosscheck": "batched"
+  },
+  "cases": [
+    {
+      "case": "oval-matching",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            70.47525000052701,
+            71.52900000073714,
+            71.1500409997825,
+            70.8838749997085,
+            70.63316700077849
+          ],
+          "candidate_generation": [
+            1.8478749989299104,
+            1.6640830017422559,
+            2.5064589990506647,
+            1.8387090003670892,
+            1.8227079999633133
+          ],
+          "reachable_tubes": [
+            507.41820800067217,
+            495.08529100057785,
+            476.1324160008371,
+            461.38458300083585,
+            464.23637499901815
+          ],
+          "geometry_checks": [
+            0.32145800105354283,
+            0.2430829990771599,
+            0.2653339997777948,
+            0.23750000036670826,
+            0.19879200044670142
+          ],
+          "total": [
+            580.1658750006027,
+            568.6143749990151,
+            550.1757920010277,
+            534.4186249985796,
+            536.9747090007877
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1085.6245000013587,
+          "candidate_generation": 239.5043340002303,
+          "reachable_tubes": 12708.202750000055,
+          "geometry_checks": 99.35225000117498
+        },
+        "monte_carlo_with_compile_ms": 3034.613208999872
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            70.76841700109071,
+            73.41104099941731,
+            70.69420799962245,
+            71.30950000100711,
+            70.70254099926387
+          ],
+          "candidate_generation": [
+            1.8519590012147091,
+            1.8384159993729554,
+            1.8057500001305016,
+            1.8462499992892845,
+            1.8018330010818318
+          ],
+          "reachable_tubes": [
+            396.12066600057005,
+            387.9363750002085,
+            397.84933400005684,
+            393.0620419996558,
+            401.4435830013099
+          ],
+          "geometry_checks": [
+            0.22820800040790346,
+            0.22816700038674753,
+            0.22295800044958014,
+            0.2067500008706702,
+            0.23012500059849117
+          ],
+          "total": [
+            469.04491600071196,
+            463.51933400001144,
+            470.67662500012375,
+            466.4883329987788,
+            474.2588750013965
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1000.0390419991163,
+          "candidate_generation": 243.18070899971644,
+          "reachable_tubes": 12215.871000000334,
+          "geometry_checks": 78.95791600094526
+        },
+        "monte_carlo_with_compile_ms": 3021.781124998597
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "oval-learned",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            71.26025000070513,
+            70.19366600070498,
+            71.37254199915333,
+            70.75150000127906,
+            70.80524999946647
+          ],
+          "candidate_generation": [
+            1.8995829996129032,
+            1.8722080003499286,
+            1.8217500000901055,
+            1.7980000011448283,
+            1.8548750012996607
+          ],
+          "reachable_tubes": [
+            484.1901669988147,
+            476.7841249995399,
+            480.89908300062234,
+            472.1901249995426,
+            469.9884170004225
+          ],
+          "geometry_checks": [
+            0.3003329984494485,
+            0.22312500004773028,
+            0.24304100043082144,
+            0.28316700081632007,
+            0.22483300017483998
+          ],
+          "total": [
+            557.7469159998145,
+            549.1530830004194,
+            554.4269170004554,
+            545.0914160010143,
+            542.9572920002101
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 972.6574579999578,
+          "candidate_generation": 245.58812499890337,
+          "reachable_tubes": 12398.416750000251,
+          "geometry_checks": 73.69958299932478
+        },
+        "monte_carlo_with_compile_ms": 4830.3996249997,
+        "layout_comparison": {
+          "other_layout": "batched",
+          "other_first_call_ms": 12887.6034169989,
+          "other_warm": {
+            "samples_ms": [
+              320.79337499999383,
+              321.16962500003865,
+              321.87558399891714,
+              322.6226669994503,
+              322.87374999941676
+            ],
+            "mean_ms": 321.86700019956334,
+            "median_ms": 321.87558399891714,
+            "min_ms": 320.79337499999383,
+            "max_ms": 322.87374999941676
+          },
+          "identical_inclusion_flags": true,
+          "identical_check_results": true,
+          "maximum_bound_difference": 3.552713678800501e-15
+        }
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            71.00958400042146,
+            71.03070800076239,
+            71.95608300025924,
+            70.85749999896507,
+            70.9619159988506
+          ],
+          "candidate_generation": [
+            1.8122920009773225,
+            1.8071249996864935,
+            1.810083000236773,
+            1.8502080001780996,
+            1.7690839995339047
+          ],
+          "reachable_tubes": [
+            396.67370799907076,
+            397.37616700040235,
+            397.7515829992626,
+            394.5075829997222,
+            396.88762500009034
+          ],
+          "geometry_checks": [
+            0.26533299933362287,
+            0.3081660015595844,
+            0.23779200091667008,
+            0.28070900043530855,
+            0.20570800006680656
+          ],
+          "total": [
+            469.8402080011874,
+            470.5936250011291,
+            471.82824999981676,
+            467.5723330001347,
+            469.9075829994399
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 956.9182499999442,
+          "candidate_generation": 237.6409579992469,
+          "reachable_tubes": 12257.299082999452,
+          "geometry_checks": 74.50849999986531
+        },
+        "monte_carlo_with_compile_ms": 4671.448250001049,
+        "layout_comparison": {
+          "other_layout": "batched",
+          "other_first_call_ms": 12758.149457999025,
+          "other_warm": {
+            "samples_ms": [
+              276.96608299993386,
+              277.3878749994765,
+              277.0905830002448,
+              275.76145800048835,
+              276.0328330004995
+            ],
+            "mean_ms": 276.6477664001286,
+            "median_ms": 276.96608299993386,
+            "min_ms": 275.76145800048835,
+            "max_ms": 277.3878749994765
+          },
+          "identical_inclusion_flags": true,
+          "identical_check_results": true,
+          "maximum_bound_difference": 3.552713678800501e-15
+        }
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "oval-faster",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            70.73666699943715,
+            70.86929199977021,
+            70.34183300129371,
+            70.28095800160372,
+            71.07462500061956
+          ],
+          "candidate_generation": [
+            1.8717500006459886,
+            1.8236659998365212,
+            1.8227079999633133,
+            1.6638750003039604,
+            1.8154999997932464
+          ],
+          "reachable_tubes": [
+            465.89570899959654,
+            458.8796249990992,
+            462.66558400020585,
+            468.17737499986833,
+            457.75249999860534
+          ],
+          "geometry_checks": [
+            0.26145900119445287,
+            0.20995900013076607,
+            0.29316600011952687,
+            0.24987500000861473,
+            0.20183400010864716
+          ],
+          "total": [
+            538.846375000503,
+            531.8448750003881,
+            535.2265830006218,
+            540.4357080005866,
+            530.9260000012728
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1006.2387920006586,
+          "candidate_generation": 246.10895800105936,
+          "reachable_tubes": 4704.459541999313,
+          "geometry_checks": 72.18850000026578
+        },
+        "monte_carlo_with_compile_ms": 4703.287124999406
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            70.74362500134157,
+            72.27120800052944,
+            71.6430409993336,
+            71.53062500037777,
+            70.58270900051866
+          ],
+          "candidate_generation": [
+            1.9399590000830358,
+            1.8088329998136032,
+            1.9109590011794353,
+            1.87858299977961,
+            1.9290000000182772
+          ],
+          "reachable_tubes": [
+            387.35854200058384,
+            387.4493330004043,
+            390.00729200051865,
+            389.7179169998708,
+            386.99704200007545
+          ],
+          "geometry_checks": [
+            0.21537499924306758,
+            0.2192920001107268,
+            0.21116599964443594,
+            0.2337080004508607,
+            0.2705829992919462
+          ],
+          "total": [
+            460.3340419998858,
+            461.8225829999574,
+            463.8514580001356,
+            463.4377920010593,
+            459.8549170004844
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1029.7249590003048,
+          "candidate_generation": 247.50295800004096,
+          "reachable_tubes": 4926.350457999433,
+          "geometry_checks": 71.54366699978709
+        },
+        "monte_carlo_with_compile_ms": 4708.045541001411
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "oval-stronger",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            70.59545800075284,
+            71.12483300079475,
+            70.71825000093668,
+            70.73275000038848,
+            70.6239999999525
+          ],
+          "candidate_generation": [
+            1.8827090007107472,
+            1.8652500002644956,
+            1.8407079987809993,
+            1.8771249997371342,
+            1.8092909995175432
+          ],
+          "reachable_tubes": [
+            460.6979999989562,
+            460.241999999198,
+            468.0625829987548,
+            472.4263329990208,
+            467.84616700097104
+          ],
+          "geometry_checks": [
+            0.23787499958416447,
+            0.21725000078731682,
+            0.20133299949520733,
+            0.2647499986778712,
+            0.2417089999653399
+          ],
+          "total": [
+            533.4954580011981,
+            533.5356249997858,
+            541.2598330003675,
+            545.3725000006671,
+            540.6008749996545
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1000.3095830015809,
+          "candidate_generation": 240.49820900108898,
+          "reachable_tubes": 12490.510833998997,
+          "geometry_checks": 70.95812500119791
+        },
+        "monte_carlo_with_compile_ms": 4776.945458001137
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            70.96545899912599,
+            70.76395799958846,
+            70.4040000000532,
+            70.7762920010282,
+            70.80170799963525
+          ],
+          "candidate_generation": [
+            1.8597910002426943,
+            1.802415999918594,
+            1.7887080011860235,
+            1.8104169994330732,
+            1.8347500008530915
+          ],
+          "reachable_tubes": [
+            396.3305830002355,
+            393.7169580003683,
+            393.9087910002854,
+            395.6702499999665,
+            392.2415830002137
+          ],
+          "geometry_checks": [
+            0.23374999909719918,
+            0.2533750011934899,
+            0.23350000083155464,
+            0.20195800061628688,
+            0.2532500002416782
+          ],
+          "total": [
+            469.4677080005931,
+            466.60145799978636,
+            466.4043339998898,
+            468.52408399900014,
+            465.1862499995332
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1025.1538329994219,
+          "candidate_generation": 237.42983400006779,
+          "reachable_tubes": 12492.673124999783,
+          "geometry_checks": 71.04524999886053
+        },
+        "monte_carlo_with_compile_ms": 4787.539832999755
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "stacked-linear",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            82.75895899896568,
+            101.52058400126407,
+            82.25404099903244,
+            82.63574999909906,
+            82.15958299842896
+          ],
+          "candidate_generation": [
+            2.32500000129221,
+            2.285790998939774,
+            2.3150840006564977,
+            2.2644159998890245,
+            2.2698330012644874
+          ],
+          "reachable_tubes": [
+            463.8620420009829,
+            475.04962499988324,
+            471.93245899870817,
+            462.6853750014561,
+            467.79008300109126
+          ],
+          "geometry_checks": [
+            0.21050000032118987,
+            0.2301659988006577,
+            0.20591700013028458,
+            0.17258399930142332,
+            0.25083400032599457
+          ],
+          "total": [
+            549.2417919995205,
+            579.1717499996594,
+            556.7729159993178,
+            548.2675419989391,
+            552.5406670003576
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1625.192875000721,
+          "candidate_generation": 510.47537500016915,
+          "reachable_tubes": 12559.568458000285,
+          "geometry_checks": 77.49495899952308
+        },
+        "monte_carlo_with_compile_ms": 4661.028542001077
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            82.32641599897761,
+            82.12649999950372,
+            82.15008399929502,
+            82.15654199921119,
+            84.0379170003871
+          ],
+          "candidate_generation": [
+            2.2847499985800823,
+            2.323291999346111,
+            2.284124999277992,
+            2.3104590000002645,
+            2.2705829996994
+          ],
+          "reachable_tubes": [
+            398.71158299865783,
+            397.12137499918754,
+            396.6933749998134,
+            401.2477090000175,
+            393.49579100053234
+          ],
+          "geometry_checks": [
+            0.20466599926294293,
+            0.19712499852175824,
+            0.21033400116721168,
+            0.20787500034202822,
+            0.27433299874246586
+          ],
+          "total": [
+            483.6090830012836,
+            481.85416700107453,
+            481.40487499949813,
+            485.9968340006162,
+            480.1551250002376
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1840.2612079989922,
+          "candidate_generation": 425.88720899948385,
+          "reachable_tubes": 12674.671165999825,
+          "geometry_checks": 78.15054099955887
+        },
+        "monte_carlo_with_compile_ms": 4680.192040999827
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "stacked-narrow",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            82.87829199980479,
+            82.30108399948222,
+            81.73341600013373,
+            78.66145799926016,
+            82.17270800014376
+          ],
+          "candidate_generation": [
+            2.3123339997255243,
+            2.2593339999730233,
+            2.293624998856103,
+            1.9411249995755497,
+            2.2595419995923294
+          ],
+          "reachable_tubes": [
+            463.32695800083457,
+            472.70470800140174,
+            472.9155830009404,
+            459.0444999994361,
+            459.9720000005618
+          ],
+          "geometry_checks": [
+            0.21141599972906988,
+            0.23495900131820235,
+            0.26758399872051086,
+            0.2184999993914971,
+            0.22125000032247044
+          ],
+          "total": [
+            548.793541998748,
+            557.6316670012602,
+            557.2907089990622,
+            539.9345000005269,
+            544.688291998682
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1613.946625000608,
+          "candidate_generation": 480.71204100051546,
+          "reachable_tubes": 4719.901958998889,
+          "geometry_checks": 77.0243750012014
+        },
+        "monte_carlo_with_compile_ms": 4800.081000001228
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            83.12704100171686,
+            82.62866599943663,
+            82.08312500028114,
+            82.25841700004821,
+            82.51341700088233
+          ],
+          "candidate_generation": [
+            2.277540999784833,
+            2.2062079988245387,
+            2.2800419992563548,
+            2.2428749998653075,
+            2.2120419998827856
+          ],
+          "reachable_tubes": [
+            389.4495000004099,
+            396.3000829990051,
+            399.9947499996779,
+            396.14254200023424,
+            389.0417080001498
+          ],
+          "geometry_checks": [
+            0.24487500013492536,
+            0.19283300025563221,
+            0.22012500085111242,
+            0.25695899967104197,
+            0.22929200167709496
+          ],
+          "total": [
+            475.18595899964566,
+            481.4022919999843,
+            484.6504159995675,
+            480.97695800061047,
+            474.0598749995115
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1859.8286249998637,
+          "candidate_generation": 414.552582999022,
+          "reachable_tubes": 4722.333957999581,
+          "geometry_checks": 76.35637499879522
+        },
+        "monte_carlo_with_compile_ms": 4817.659873999219
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    },
+    {
+      "case": "stacked-clearance",
+      "pass_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "first_failure_end_s": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "before": {
+        "stages_ms": {
+          "mppi": [
+            82.46508299998823,
+            81.78808400043636,
+            82.2682910002186,
+            82.20191700092983,
+            82.05304200055252
+          ],
+          "candidate_generation": [
+            2.29991699961829,
+            2.2564579994650558,
+            2.2852500005683396,
+            2.268666999952984,
+            2.2705829996994
+          ],
+          "reachable_tubes": [
+            468.4071249994304,
+            457.7216249999765,
+            459.83145799982594,
+            460.52208400033123,
+            461.9518750005227
+          ],
+          "geometry_checks": [
+            0.19575000078475568,
+            0.216958000237355,
+            0.2455829999234993,
+            0.17837499945017044,
+            0.20266700084903277
+          ],
+          "total": [
+            553.4299999999348,
+            542.0897500007413,
+            544.6986250008194,
+            545.2256669996132,
+            546.5292500011856
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1932.71516599998,
+          "candidate_generation": 409.07270800016704,
+          "reachable_tubes": 4704.48687499993,
+          "geometry_checks": 68.75045799824875
+        },
+        "monte_carlo_with_compile_ms": 4809.943541999019
+      },
+      "after": {
+        "stages_ms": {
+          "mppi": [
+            83.96333299970138,
+            82.0991660002619,
+            82.25649999985762,
+            82.23612499932642,
+            82.27920799981803
+          ],
+          "candidate_generation": [
+            2.2944579995964887,
+            2.2676249991491204,
+            2.197541998611996,
+            2.232041999377543,
+            2.2268749999057036
+          ],
+          "reachable_tubes": [
+            387.70716699946206,
+            393.87250000072527,
+            393.7501250002242,
+            397.01733400033845,
+            398.224124999615
+          ],
+          "geometry_checks": [
+            0.20625000070140231,
+            0.20112499987590127,
+            0.23095899996405933,
+            0.17791699974623043,
+            0.2722079989325721
+          ],
+          "total": [
+            474.23737499957497,
+            478.50354199908907,
+            478.4967920004419,
+            481.7197499996837,
+            483.08245800035365
+          ]
+        },
+        "first_call_stages_ms": {
+          "mppi": 1968.4332500000892,
+          "candidate_generation": 411.8401250016177,
+          "reachable_tubes": 4722.945333000098,
+          "geometry_checks": 66.55449999925622
+        },
+        "monte_carlo_with_compile_ms": 4795.747540998491
+      },
+      "max_absolute_trace_differences": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "slab_lower": 0.0,
+        "slab_upper": 0.0,
+        "inclusion": 0,
+        "candidate_states": 0.0,
+        "commands": 0.0,
+        "references": 0.0,
+        "anchor": 0.0,
+        "sample_paths": 0.0,
+        "sample_slab_lower": 0.0,
+        "sample_slab_upper": 0.0
+      },
+      "all_traces_match_at_1e_minus_12": true,
+      "served_version": "picard-reuse",
+      "max_absolute_difference_from_archived_points": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_truth_points": 3.552713678800501e-15,
+      "max_absolute_difference_from_archived_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_upper": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_lower": 1.7763568394002505e-15,
+      "max_absolute_difference_from_archived_slab_upper": 1.7763568394002505e-15
+    }
+  ],
+  "rechecks": [
+    {
+      "case": "clearance-uncertainty",
+      "pass_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_failure_end_s": [
+        1.4000000000000001,
+        1.4000000000000001,
+        1.4000000000000001,
+        1.3900000000000001,
+        1.3900000000000001,
+        1.3900000000000001
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "source": "stacked-clearance",
+      "before_geometry_times_ms": [
+        0.15708299906691536,
+        0.1782079998520203,
+        0.16350000078091398,
+        0.1477090008847881,
+        0.15337500008172356
+      ],
+      "after_geometry_times_ms": [
+        0.15829200128791854,
+        0.15895899923634715,
+        0.13758299974142574,
+        0.14845799887552857,
+        0.13795800077787135
+      ],
+      "served_version": "picard-reuse"
+    },
+    {
+      "case": "clearance-recheck",
+      "pass_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_failure_end_s": [
+        1.26,
+        1.26,
+        1.26,
+        1.26,
+        1.26,
+        1.26
+      ],
+      "same_decisions_as_archived": true,
+      "same_decisions_before_after": true,
+      "source": "stacked-clearance",
+      "before_geometry_times_ms": [
+        0.15220800014503766,
+        0.13916600073571317,
+        0.1610409999557305,
+        0.13804099944536574,
+        0.14533299872709904
+      ],
+      "after_geometry_times_ms": [
+        0.16529200001969002,
+        0.17862500135379378,
+        0.1465419991291128,
+        0.15129199891816825,
+        0.13379099982557818
+      ],
+      "served_version": "picard-reuse"
+    }
+  ],
+  "audits": {
+    "before": {
+      "status": "passed",
+      "displayed_cases": 9,
+      "displayed_candidates": 54,
+      "distinct_source_cases": 7,
+      "scope": "Export identity, full-horizon geometry and recorded numerical containment in all 12 states. No new trajectories or proof.",
+      "max_endpoint_escape": 5.995204332975845e-15,
+      "max_slab_escape": 5.995204332975845e-15
+    },
+    "after": {
+      "status": "passed",
+      "displayed_cases": 9,
+      "displayed_candidates": 54,
+      "distinct_source_cases": 7,
+      "scope": "Export identity, full-horizon geometry and recorded numerical containment in all 12 states. No new trajectories or proof.",
+      "max_endpoint_escape": 5.995204332975845e-15,
+      "max_slab_escape": 5.995204332975845e-15
+    }
+  },
+  "before_pooled_full_update_ms": {
+    "mean": 547.359300028724,
+    "median": 545.2256669996132,
+    "p95": 571.7815874992084,
+    "count": 35
+  },
+  "after_pooled_full_update_ms": {
+    "mean": 472.70143454297795,
+    "median": 470.67662500012375,
+    "p95": 483.92148290076875,
+    "count": 35
+  },
+  "all_trace_arrays_equal": true,
+  "archive_decisions_reproduced": true,
+  "pooled_mean_speedup": 1.1579387326334805
+}

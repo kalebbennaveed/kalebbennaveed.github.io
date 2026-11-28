@@ -1,0 +1,32 @@
+{
+  "python": "3.12.13",
+  "jax": "0.8.1",
+  "jaxlib": "0.8.1",
+  "system": "macOS-15.7.4-arm64-arm-64bit",
+  "jax_platforms_env": null,
+  "default_backend": "cpu",
+  "visible_devices": [
+    {
+      "platform": "cpu",
+      "device_kind": "cpu",
+      "id": 0
+    }
+  ],
+  "gpu_devices": [],
+  "gpu_query_message": "Unknown backend: 'gpu' requested, but no platforms that are instances of gpu are present. Platforms present are: cpu",
+  "jax_metal_version": null,
+  "float64_probe": {
+    "dtype": "float64",
+    "platform": "cpu",
+    "nextafter_increment": 2.220446049250313e-16
+  },
+  "hardware": [
+    "Model Name: MacBook Air",
+    "Chip: Apple M3",
+    "Total Number of Cores: 8 (4 performance and 4 efficiency)",
+    "Memory: 16 GB",
+    "Chipset Model: Apple M3",
+    "Total Number of Cores: 10"
+  ],
+  "apple_metal_supported_precision_source": "https://developer.apple.com/metal/jax/"
+}

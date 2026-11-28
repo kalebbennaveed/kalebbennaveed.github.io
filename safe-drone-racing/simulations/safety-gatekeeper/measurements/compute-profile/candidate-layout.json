@@ -1,0 +1,278 @@
+{
+  "course": "Chicane course",
+  "trace_sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0",
+  "backend": "cpu",
+  "jax": "0.8.1",
+  "device": "TFRT_CPU_0",
+  "dtype": "float64",
+  "candidates": 6,
+  "slabs_per_candidate": 250,
+  "input_shape": [
+    6,
+    50,
+    3
+  ],
+  "window": 250,
+  "saved_passed": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "restored_passed": {
+    "mapped": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "dense": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "parity_vs_recorded_epoch": {
+    "mapped": {
+      "lower": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "upper": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "slab_upper": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "on_validated_prefix": {
+        "lower": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "upper": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "slab_lower": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            943,
+            16
+          ]
+        },
+        "slab_upper": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    },
+    "dense": {
+      "lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "slab_upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "on_validated_prefix": {
+        "lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "slab_lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            943,
+            16
+          ]
+        },
+        "slab_upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    }
+  },
+  "first_call_ms": {
+    "mapped": 15516.928834,
+    "dense": 16632.227292
+  },
+  "warm": {
+    "mapped": {
+      "median_ms": 669.2010415,
+      "p95_ms": 672.038125,
+      "samples_ms": [
+        661.417417,
+        667.58,
+        667.256833,
+        672.096,
+        670.822083,
+        671.8645
+      ]
+    },
+    "dense": {
+      "median_ms": 564.167333,
+      "p95_ms": 566.289479,
+      "samples_ms": [
+        562.979042,
+        563.026708,
+        566.334375,
+        561.274667,
+        566.154791,
+        565.307958
+      ]
+    }
+  },
+  "scope": "Full six-candidate tube calls only. First call includes compilation/dispatch/execution. Warm repetitions alternate run order each pair and synchronize all five output arrays. Geometry and data comparisons are outside timers."
+}

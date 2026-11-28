@@ -51,7 +51,7 @@
     </div>
   </section>
   <section class="facts"><article><h2>Measured computation time</h2><p id="timing-scope"></p><dl id="timing"></dl>
-    <p id="timing-comparison" class="note" hidden></p><a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/tree/presentation/results/compute-profile/gallery">Benchmark and source revision ↗</a></article>
+    <p id="timing-comparison" class="note" hidden></p><a href="compute-profile.html#single-update-gallery">Gallery benchmark and source revision ↗</a></article>
     <article><h2>Containment check</h2><p id="containment"></p><p id="validity"></p><p class="note">Monte Carlo is a test for missed trajectories, not a proof. Failed Picard steps are shown in gray and are not called reachable bounds.</p></article>
     <article><h2>What is being checked?</h2><p>MPPI chooses velocity commands using the base model plus learned acceleration residual. Each candidate follows those commands, then a slower course-following velocity schedule. The same neural feedback controller produces thrust and torque during prediction, verification and simulation.</p><p>The model-error bound is evaluated over each velocity region. Uncertainty is injected into acceleration and propagated through all 12 states.</p><p id="bound-data"></p></article>
   </section>
