@@ -1,0 +1,71 @@
+[
+  {
+    "variant": "method-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 19,
+      "progress": 228.68821995021588,
+      "mean_speed": 1.9392741808703076,
+      "max_speed": 3.741808086534757,
+      "tube_covered_steps": 12500,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.015785112350544195,
+      "min_altitude": 2.122351986445875,
+      "max_altitude": 7.089503148963614,
+      "passed_candidates": 942,
+      "total_candidates": 1500
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "method-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 18,
+      "progress": 252.6593798424347,
+      "mean_speed": 2.5641085173531053,
+      "max_speed": 7.731840953076378,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.01648127778037492,
+      "min_altitude": 2.015885911058892,
+      "max_altitude": 7.292697602256242,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-2",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 25,
+      "progress": 292.3014683859816,
+      "mean_speed": 2.497489870566655,
+      "max_speed": 6.180560116665176,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.006522456725944842,
+      "min_altitude": 2.049000186284872,
+      "max_altitude": 7.296839690118871,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-2/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  }
+]

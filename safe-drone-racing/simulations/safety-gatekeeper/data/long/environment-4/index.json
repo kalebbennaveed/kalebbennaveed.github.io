@@ -1,0 +1,71 @@
+[
+  {
+    "variant": "method-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 16,
+      "progress": 212.86662922796037,
+      "mean_speed": 1.8942823194041551,
+      "max_speed": 3.9449245484768904,
+      "tube_covered_steps": 12500,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.020677824451588445,
+      "min_altitude": 2.0111561787795553,
+      "max_altitude": 11.050271654886405,
+      "passed_candidates": 836,
+      "total_candidates": 1500
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "method-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 15,
+      "progress": 262.92683428820004,
+      "mean_speed": 2.665496348501159,
+      "max_speed": 7.139951701020195,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.006694510660031405,
+      "min_altitude": 2.0938377039071345,
+      "max_altitude": 11.082285544056486,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-2",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 23,
+      "progress": 309.67557148441864,
+      "mean_speed": 2.7289350390913425,
+      "max_speed": 5.910283230437269,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.006853303236484171,
+      "min_altitude": 2.0945065863195236,
+      "max_altitude": 11.039434576834685,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-2/overview.json.gz",
+    "attempts": [],
+    "seed": 71
+  }
+]

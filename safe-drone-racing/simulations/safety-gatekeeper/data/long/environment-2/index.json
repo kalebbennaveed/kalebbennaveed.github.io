@@ -1,0 +1,94 @@
+[
+  {
+    "variant": "method-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 14,
+      "progress": 195.99378803317504,
+      "mean_speed": 1.6435463127125791,
+      "max_speed": 3.436870215857994,
+      "tube_covered_steps": 12500,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.3543973056284759,
+      "min_altitude": 1.3944506046092644,
+      "max_altitude": 5.156364431788647,
+      "passed_candidates": 331,
+      "total_candidates": 1500
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "method-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 54,
+      "progress": 730.5113184373472,
+      "mean_speed": 6.130191790292722,
+      "max_speed": 19.23483338265105,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.07290836618290653,
+      "min_altitude": 0.923196020022451,
+      "max_altitude": 5.348616721042156,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-2",
+    "metrics": {
+      "duration": 64.9,
+      "gates_passed": 27,
+      "progress": 372.1728940536376,
+      "mean_speed": 5.913450201190979,
+      "max_speed": 12.910669749322535,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": -0.024893905419820977,
+      "min_altitude": 1.2341891164776795,
+      "max_altitude": 5.254828659756157,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "collision_or_boundary",
+    "requested_duration": 125.0,
+    "file": "baseline-2/overview.json.gz",
+    "seed": 71,
+    "attempts": [
+      {
+        "variant": "baseline-2",
+        "metrics": {
+          "duration": 125.0,
+          "gates_passed": 50,
+          "progress": 668.5703954583123,
+          "mean_speed": 5.654403788089475,
+          "max_speed": 13.86084071035926,
+          "tube_covered_steps": 0,
+          "continuation_steps": 0,
+          "continuation_terminal_violations": 0,
+          "min_clearance": 0.07493983575227414,
+          "min_altitude": 1.2360800515858212,
+          "max_altitude": 5.387565219956419,
+          "passed_candidates": 0,
+          "total_candidates": 0
+        },
+        "status": "completed",
+        "requested_duration": 125.0,
+        "file": "baseline-2/seed-72/overview.json.gz",
+        "seed": 72
+      }
+    ]
+  }
+]

@@ -160,26 +160,6 @@ function referenceDecision(){
   return s;
 }
 
-function resultsFigure(timing){
-  const rows=timing?[
-    ['MPPI search','0.276–0.377 s'],['Candidate generation','4.03–5.32 ms'],
-    ['Six reachable tubes','2.351–2.399 s'],['Geometry checks','0.48–0.70 ms']
-  ]:[
-    ['Course 1','17','2.425'],['Course 2','5','1.578'],
-    ['Course 3','7','1.912'],['Course 4','5','1.919']
-  ];
-  let s=title(timing?'Component times for one planning update':'Method 1 over 45 seconds per course');
-  const xs=timing?[60,730]:[60,448,730];
-  const headers=timing?['Component','Range of course means']:['Environment','Gate crossings','Mean speed (m/s)'];
-  headers.forEach((header,i)=>{s+=text(xs[i],135,header,20,C.muted,i?'end':'start');});
-  rows.forEach((row,i)=>{
-    const y=203+72*i;
-    s+=line(60,y-41,730,y-41,C.line,1);
-    row.forEach((v,j)=>{s+=text(xs[j],y,v,25,timing&&i===2?C.blue:C.ink,j?'end':'start');});
-  });
-  return s+note(timing?'CPU measurements exclude the first update on each course.':'Gate crossings count passages through the ordered course gates.',508);
-}
-
 function futureLearning(){
   let s=title('Proposed experiment');
   s+=box(70,90,660,108,'Select a verified candidate',['Prefer a candidate that visits a poorly sampled velocity region.'],C.blue);
@@ -319,7 +299,6 @@ export function renderMethodDiagram(scene,p){
   else if(scene==='fit-slopes')s=fitSlopes(p);
   else if(scene==='simulator-slope')s=simulatorSlope();
   else if(scene==='reference-decision')s=referenceDecision();
-  else if(scene==='flight-results'||scene==='timing')s=resultsFigure(scene==='timing');
   else if(scene==='future-learning')s=futureLearning();
   else if(scene==='model-equations'){
     s=title('At the same state and applied command');

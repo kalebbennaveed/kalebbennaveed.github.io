@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Safely racing at the limits of handling</title>
-    <link rel="stylesheet" href="styles.css?v=flight-profile-1" />
+    <link rel="stylesheet" href="styles.css?v=long-replays-1" />
     <script type="importmap">
       {
         "imports": {
@@ -23,9 +23,20 @@
       ><span class="recorded">Recorded simulation</span>
     </header>
     <section class="selection">
+      <label class="recording-set">Recording
+        <select id="recording-set">
+          <option value="long">125 s flight attempts</option>
+          <option value="benchmark">45 s timing study</option>
+        </select>
+      </label>
       <div id="environments" role="tablist" aria-label="Environment"></div>
       <p id="environment-description"></p>
       <div id="variants" role="tablist" aria-label="Comparison"></div>
+      <div id="attempt-controls" hidden>
+        <label class="recording-set">Independent flight attempt <select id="recording-attempt"></select></label>
+        <label><input id="continue-attempts" type="checkbox" checked> Play the next attempt after a stop</label>
+        <p id="attempt-description" class="muted"></p>
+      </div>
     </section>
     <p id="loading" role="status">Loading recordings…</p>
     <p id="error" role="alert" hidden></p>
@@ -57,6 +68,7 @@
               <strong id="speed">0.0</strong> m/s <span id="gate-count"></span>
             </div>
             <div id="scene-status"></div>
+            <div id="attempt-transition" role="status" hidden></div>
             <span class="orbit-help">Drag to orbit · Scroll to zoom</span>
           </div>
           <div class="layers">
@@ -87,7 +99,7 @@
           <div class="playback">
             <button id="play" aria-label="Play replay">▶</button
             ><button id="restart">↺</button
-            ><span id="clock">0.00 / 45.00 s</span
+            ><span id="clock">0.00 s</span
             ><input
               id="timeline"
               type="range"
@@ -116,8 +128,15 @@
           <span class="eyebrow" id="update-time"></span>
           <h2 id="active-title"></h2>
           <p id="active-detail"></p>
+          <div class="decision-steps">
+            <button id="previous-decision" type="button">Previous decision</button>
+            <button id="next-decision" type="button">Next decision</button>
+            <button id="next-choice" type="button">Next change in selection</button>
+          </div>
+          <p id="geometry-status" class="muted" role="status" hidden></p>
           <div id="gatekeeper-controls">
             <h3>Candidate switching time</h3>
+            <p id="selection-rule"></p>
             <div id="candidate-buttons"></div>
             <p id="candidate-status"></p>
             <div class="layers vertical">
@@ -178,15 +197,20 @@
       </section>
       <section class="comparison">
         <h2>Same controller, three comparisons</h2>
-        <p>
-          Each simulation requests 45 seconds of flight. Contact, a missed gate,
-          a containment failure, or an expired reference can end a run early.
-        </p>
+        <p id="requested-flight"></p>
+        <p>Method 1 and Baseline 2 use the same model mismatch. Method 1 adds tube verification and backup selection. Baseline 1 uses matching dynamics.</p>
         <div id="comparison-results"></div>
+        <details><summary>Replay resolution and downloads</summary>
+          <p>The simulator integrates at 1 ms. The replay keeps every recorded 10 ms plant sample. During playback the browser interpolates the pose and refreshes it about every 60 ms, subject to the display frame rate. Each candidate retains its 250 interval checks and every 10 ms position box in its validated prefix.</p>
+          <p>Extended recordings load the flight summary first. Moving the time cursor loads full-precision position geometry for eight planning decisions at a time. The displayed flight ends at the last executed sample. <a href="data/long/geometry-audit.json">Compare the extended replays with their source recordings</a>.</p>
+          <a id="recording-download" download>Download this flight’s replay data</a> ·
+          <a href="measurements/extended-flights/summary.json">Extended flight settings, outcomes and audit results</a>
+        </details>
       </section>
       <section class="method" id="compute-profile" aria-labelledby="compute-heading">
         <h2 id="compute-heading">Planning time across the flight</h2>
         <p id="profile-source"></p>
+        <p id="long-timing-note" class="muted" hidden>The table uses wall-clock measurements from this extended flight. For the paired before-and-after solver comparison, select the 45 s timing study.</p>
         <div id="profile-paired" hidden>
           <h3>Paired solver timings</h3>
           <p id="profile-layout"></p>
@@ -232,7 +256,7 @@
         <a href="compute-profile.html">Full compute profile ↗</a>
       </section>
       <section class="method" id="mppi-profile" aria-labelledby="mppi-profile-heading">
-        <h2 id="mppi-profile-heading">Inside one MPPI scoring pass</h2>
+        <h2 id="mppi-profile-heading">MPPI scoring in the 45 s timing study</h2>
         <p>Each planning update scores 768 sampled trajectories in three iterations. That requires
           38,400 neural-feedback evaluations and 192,000 RK4 steps, or 768,000 dynamics evaluations.
           Including seed generation and scoring, the shifted previous solution, means and final rollout gives 787 full point trajectories per steady-state chicane update and 789 on the other courses. Padding and replicated mean checks bring the three-device execution to 799 and 801 rows, respectively. Gatekeeper then verifies six candidate tubes over
@@ -314,6 +338,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=flight-profile-4"></script>
+    <script type="module" src="app.js?v=long-replays-1"></script>
   </body>
 </html>

@@ -44,7 +44,7 @@ export function activeCommitment(epoch, time) {
   const phase = time + 1e-9 < switchAt ? "Racing segment" : "Backup segment";
   const checked =
     c.verification?.accepted === false
-      ? `startup assumption; established only through ${(c.position_bounds?.validated_until ?? c.start_time).toFixed(2)} s`
+      ? `startup assumption; established only through ${(c.position_bounds?.validated_until ?? (c.start_time + (c.verification.reachability?.validated_until ?? 0))).toFixed(2)} s`
       : `checked through ${c.verification_end_time.toFixed(2)} s`;
   return {
     label: `Commitment ${c.id + 1} · ${phase}`,

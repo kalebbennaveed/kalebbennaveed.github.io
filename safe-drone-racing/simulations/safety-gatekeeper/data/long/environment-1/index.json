@@ -1,0 +1,71 @@
+[
+  {
+    "variant": "method-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 47,
+      "progress": 277.6816414549538,
+      "mean_speed": 2.4407841909252617,
+      "max_speed": 4.019224042389745,
+      "tube_covered_steps": 12500,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.3138682631057526,
+      "min_altitude": 1.6086367291763182,
+      "max_altitude": 4.473638544549506,
+      "passed_candidates": 700,
+      "total_candidates": 3000
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "method-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-1",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 149,
+      "progress": 876.1291720131806,
+      "mean_speed": 7.578206361737739,
+      "max_speed": 14.415875556186933,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.0895279947138718,
+      "min_altitude": 1.5050522398047743,
+      "max_altitude": 4.690798985913585,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-1/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  },
+  {
+    "variant": "baseline-2",
+    "metrics": {
+      "duration": 125.0,
+      "gates_passed": 142,
+      "progress": 836.6960782182999,
+      "mean_speed": 7.414609015100689,
+      "max_speed": 13.569124790724475,
+      "tube_covered_steps": 0,
+      "continuation_steps": 0,
+      "continuation_terminal_violations": 0,
+      "min_clearance": 0.10334676867028003,
+      "min_altitude": 1.4707558554023505,
+      "max_altitude": 4.418856261595957,
+      "passed_candidates": 0,
+      "total_candidates": 0
+    },
+    "status": "completed",
+    "requested_duration": 125.0,
+    "file": "baseline-2/overview.json.gz",
+    "seed": 71,
+    "attempts": []
+  }
+]

@@ -9,14 +9,17 @@ import {
   addCurrentBound,
 } from "./uncertainty.js";
 import { addRejectionBox, addEventMarker } from "./rejection.js?v=contact-2";
-import { candidateDecision, activeCommitment } from "./decision-state.js";
-import { drawTubeProfile } from "./tube-profile.js";
-import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=devquad-flight-2";
+import { candidateDecision, activeCommitment } from "./decision-state.js?v=long-replays-1";
+import { drawTubeProfile } from "./tube-profile.js?v=long-replays-1";
+import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=long-replay-1";
 import { scenarios, scenarioFor } from "./scenarios.js?v=devquad-full-45";
 import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=4";
 
-const recordingVersion = "compute-20261129-arm64";
-let comparisonIndex;
+import { unpack, ReplayGeometry } from "./long-replay.js?v=1";
+
+const recordingVersion = "long-replays-1";
+let geometryReader, geometryEpoch, pendingEpoch = -1, activeSet = "long", environmentRequest = 0;
+let comparisonIndex, flightAttempts = [], attemptIndex = 0, resetTimer = null;
 const $ = (id) => document.getElementById(id),
   num = (x, n = 2) => (Number.isFinite(x) ? x.toFixed(n) : "—");
 const colors = {
@@ -79,7 +82,7 @@ const course = new THREE.Group(),
 scene.add(course, paths, trailGroup);
 const drone = createDrone();
 scene.add(drone);
-let room, route;
+let room, route, flownTrail, contactGroup;
 function clear(group) {
   group.traverse((child) => {
     child.geometry?.dispose();
@@ -116,13 +119,13 @@ function line(parent, points, color, { dashed = false, opacity = 1 } = {}) {
   return l;
 }
 function currentEpoch() {
-  let i = 0;
-  while (
-    i + 1 < record.epochs.length &&
-    record.epochs[i + 1].time <= time + 1e-8
-  )
-    i++;
-  return [record.epochs[i], i];
+  let lo = 0, hi = record.epochs.length - 1;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (record.epochs[mid].time <= time + 1e-8) lo = mid;
+    else hi = mid - 1;
+  }
+  return [geometryEpoch?.index === lo ? geometryEpoch.value : record.epochs[lo], lo];
 }
 function sampleAt(t) {
   let a = 0,
@@ -228,6 +231,10 @@ function timing(e) {
 function decisions(e, index) {
   $("update-time").textContent = `Update ${index + 1} · ${num(e.time)} s`;
   timing(e);
+  $("previous-decision").disabled = index === 0 && time <= e.time + 1e-8;
+  $("next-decision").disabled = index + 1 >= record.epochs.length;
+  $("next-choice").hidden = !record.gatekeeper_enabled;
+  $("next-choice").disabled = nextChoice(index) === -1;
   if (!record.gatekeeper_enabled) {
     $("active-title").textContent =
       e.selection.index === null
@@ -239,6 +246,12 @@ function decisions(e, index) {
         : "The neural controller executes the planner’s reference directly. Gatekeeper is disabled.";
     return;
   }
+  const pass = e.candidates.filter(c => c.verification.accepted).length;
+  $("selection-rule").textContent = index === 0
+    ? `Startup checks the immediate-backup candidate. ${pass} of ${e.candidates.length} candidates passed.`
+    : e.selection.index == null
+      ? `${pass} of ${e.candidates.length} passed. Gatekeeper retained the previous commitment when available.`
+      : `${pass} of ${e.candidates.length} passed. Gatekeeper selected the longest passing racing prefix, ${num(e.candidates[e.selection.index].switch_seconds, 1)} s.`;
   const active = activeCommitment(e, time);
   $("active-title").textContent = active.label;
   $("active-detail").textContent = active.detail;
@@ -274,17 +287,56 @@ function decisions(e, index) {
   $("candidate-status").textContent = `${state.label} · ${state.detail}`;
   const failure = c.rejection;
   $("focus-failure").disabled = !failure;
+  $("failure-detail").classList.toggle("passed-check", !failure);
   $("failure-detail").textContent = failure
     ? failure.region_validated
       ? `At +${num(failure.time_offset)} s: clearance from ${failure.obstacle || "an obstacle"} was not established.`
       : `At +${num(failure.time_offset)} s: propagation could not establish the next set. The red cross marks the predicted position at that time; it is not a collision or an uncertainty boundary.`
     : "The complete candidate tube passed the recorded checks.";
 }
+function requestGeometry(index) {
+  if (pendingEpoch === index) return;
+  pendingEpoch = index;
+  const reader = geometryReader;
+  $("geometry-status").hidden = false;
+  $("geometry-status").textContent = "Loading recorded paths and tube geometry…";
+  reader.epoch(index).then(value => {
+    if (reader !== geometryReader || pendingEpoch !== index) return;
+    if (currentEpoch()[1] !== index) {
+      pendingEpoch = -1;
+      return;
+    }
+    geometryEpoch = {index, value};
+    pendingEpoch = -1;
+    $("geometry-status").hidden = true;
+    $("focus-tube").disabled = !record.gatekeeper_enabled;
+    drawPaths();
+  }).catch(error => {
+    if (reader !== geometryReader || pendingEpoch !== index) return;
+    pendingEpoch = -1;
+    if (currentEpoch()[1] === index) $("geometry-status").textContent = error.message;
+  });
+}
+
 function drawPaths() {
   if (!record) return;
   const [e, index] = currentEpoch();
   selected = Math.min(selected, e.candidates.length - 1);
   clear(paths);
+  if (geometryReader && e.nominal) {
+    pendingEpoch = -1;
+    $("geometry-status").hidden = true;
+    $("focus-tube").disabled = !record.gatekeeper_enabled;
+  }
+  if (geometryReader && !e.nominal) {
+    decisions(e, index);
+    $("focus-tube").disabled = true;
+    $("tube-note").textContent = "";
+    charts();
+    epochIndex = index;
+    requestGeometry(index);
+    return;
+  }
   if ($("show-nominal").checked)
     line(paths, e.nominal, colors.nominal, { opacity: 0.85 });
   if ($("show-active").checked && e.commitment) {
@@ -371,7 +423,7 @@ function update() {
   $("gate-count").textContent = `${s.sample.gates} gates passed`;
   const [e, index] = currentEpoch();
   if (index !== epochIndex) {
-    selected = 0;
+    selected = e.selection.index ?? 0;
     tubeTime = 2.5;
     drawPaths();
   }
@@ -394,22 +446,17 @@ function update() {
     }
     anchor = s.p.clone();
   }
-  clear(trailGroup);
-  if (record.outcome.position && $("show-contact").checked)
-    addEventMarker(trailGroup, record.outcome.position, 0.3);
-  if ($("show-flown").checked)
-    line(
-      trailGroup,
-      record.samples
-        .slice(0, s.index + 1)
-        .map((s) => s.state.slice(0, 3))
-        .concat([s.p.toArray()]),
-      colors.flown,
-      { opacity: 0.85 },
-    );
+  flownTrail.visible = $("show-flown").checked;
+  flownTrail.geometry.setDrawRange(0, s.index + 1);
+  contactGroup.visible = $("show-contact").checked;
   charts();
 }
 function play(value) {
+  if (!value && resetTimer !== null) {
+    clearTimeout(resetTimer);
+    resetTimer = null;
+    $("attempt-transition").hidden = true;
+  }
   playing = value;
   $("play").textContent = value ? "Ⅱ" : "▶";
   $("play").setAttribute("aria-label", value ? "Pause replay" : "Play replay");
@@ -421,7 +468,23 @@ function showSummary() {
   const mean = epochs.length
     ? epochs.reduce((a, e) => a + e.computation.total_ms, 0) / epochs.length
     : null;
-  $("scenario-label").textContent = info.label;
+  const requestedDuration = record.requested_duration ?? 45;
+  const seed = record.recording_info.planner_seed;
+  $("requested-flight").textContent = activeSet === "long"
+    ? `The three comparison rows use their primary attempt with MPPI seed ${flightAttempts[0].seed}. Each requests ${requestedDuration} s.`
+    : `Each run requests ${requestedDuration} s. A stop is shown at its recorded time and location when available.`;
+  $("attempt-controls").hidden = flightAttempts.length < 2;
+  if (flightAttempts.length > 1) {
+    const total = flightAttempts.reduce((sum, a) => sum + a.metrics.duration, 0);
+    $("recording-attempt").replaceChildren(...flightAttempts.map((a,i) => {
+      const outcome = a.status === "completed" ? "completed" : "stopped";
+      return new Option(`Attempt ${i+1} · seed ${a.seed} · ${num(a.metrics.duration,2)} s · ${outcome}`, String(a.seed));
+    }));
+    $("recording-attempt").value = String(seed);
+    $("attempt-description").textContent = `${num(total,2)} s across ${flightAttempts.length} independent recordings. Each attempt starts from the initial state with its own MPPI seed and clock.`;
+  }
+  $("scenario-label").textContent = flightAttempts.length > 1
+    ? `${info.label} · Attempt ${attemptIndex+1} of ${flightAttempts.length} · seed ${seed}` : info.label;
   $("contact-control").hidden = !record.outcome.position;
   $("focus-contact").hidden = !record.outcome.position;
   $("contact-detail").textContent = record.outcome.position
@@ -432,7 +495,7 @@ function showSummary() {
   $("scenario-observe").textContent = info.observe;
   $("run-summary").replaceChildren(
     ...[
-      `${num(m.duration, 1)} s recorded · ${m.gates_passed} gates`,
+      `${num(m.duration, 2)} / ${requestedDuration} s recorded · ${m.gates_passed} gates`,
       `${num(m.mean_speed)} m/s mean · ${num(m.max_speed)} m/s peak`,
       `${num(mean, 1)} ms per update, excluding the first`,
       record.tracking
@@ -464,6 +527,7 @@ function showSummary() {
           ? `Mean ${num(metrics.mean_speed)} m/s · peak ${num(metrics.max_speed)} m/s`
           : "",
         entry.status?.replaceAll("_", " ") || "",
+        entry.attempts?.length ? `${entry.attempts.length} additional independent attempt${entry.attempts.length > 1 ? "s" : ""} in the playlist` : "",
       ]) {
         const p = document.createElement("p");
         p.textContent = text;
@@ -473,30 +537,62 @@ function showSummary() {
     }),
   );
 }
-async function loadVariant(variant) {
+async function loadVariant(variant, seed, autoplay = false) {
   const token = ++request;
+  try {
+    await showVariant(variant, token, seed, autoplay);
+  } catch (error) {
+    if (token === request) fail(error);
+  }
+}
+
+async function showVariant(variant, token, seed, autoplay) {
   play(false);
   evolving = false;
   $("loading").hidden = false;
   $("content").inert = true;
   $("error").hidden = true;
-  const response = await fetch(
-    `./data/${environment.directory}${variant}.json?v=${recordingVersion}`,
-    { cache: "no-cache" },
-  );
-  if (!response.ok) throw Error(`Recording not available (${response.status})`);
-  const data = await response.json();
+  const primary = entries.find(row => row.variant === variant);
+  const attempts = [{...primary, seed:primary.seed ?? 71}, ...(primary.attempts || [])];
+  const index = Math.max(0, attempts.findIndex(a => a.seed === seed));
+  const entry = attempts[index];
+  const base = activeSet === "long" ? `./data/long/${environment.id}/` : `./data/${environment.directory}`;
+  const url = new URL(base + entry.file, location.href);
+  url.searchParams.set("v", recordingVersion);
+  let data, reader, first;
+  if (activeSet === "long") {
+    data = JSON.parse(new TextDecoder().decode(await unpack(url)));
+    reader = new ReplayGeometry(data, url);
+    first = await reader.epoch(0);
+  } else {
+    const response = await fetch(url);
+    if (!response.ok) throw Error(`Recording unavailable (${response.status})`);
+    data = await response.json();
+  }
   if (token !== request) return;
   if (!data.samples.length)
     throw Error(
       "The recording has no executed trajectory: " + data.outcome.label,
     );
+  flightAttempts = attempts;
+  attemptIndex = index;
   record = data;
+  $("recording-download").href = url.href;
+  $("recording-download").textContent = activeSet === "long" ? "Download this flight’s overview (compressed JSON)" : "Download this flight’s replay (JSON)";
+  geometryReader = reader;
+  geometryEpoch = reader ? {index:0, value:first} : null;
+  pendingEpoch = -1;
+  $("geometry-status").hidden = true;
   time = 0;
   selected = 0;
   epochIndex = -1;
   tubeTime = 2.5;
   clear(course);
+  clear(trailGroup);
+  flownTrail = line(trailGroup, record.samples.map(s => s.state.slice(0,3)), colors.flown, {opacity:.85});
+  contactGroup = new THREE.Group();
+  trailGroup.add(contactGroup);
+  if (record.outcome.position) addEventMarker(contactGroup, record.outcome.position, .3);
   record.track.gates.forEach((g, i) => course.add(createGate(g, i, true)));
   room = record.track.room ? createFlyLabRoom(record.track.room) : null;
   if (room) course.add(room);
@@ -511,7 +607,8 @@ async function loadVariant(variant) {
   showSummary();
   renderComputeProfile(record, environment.name, scenarioFor(record).label);
   $("profile-paired").hidden = true;
-  if (record.variant === "method-1") {
+  $("long-timing-note").hidden = activeSet !== "long";
+  if (activeSet === "benchmark" && record.variant === "method-1") {
     const environmentId = environment.id;
     comparisonIndex ??= fetch(`./data/compute-comparison.json?v=${recordingVersion}`, {cache: "no-cache"})
       .then((res) => res.ok ? res.json() : {})
@@ -528,22 +625,43 @@ async function loadVariant(variant) {
     .forEach((b) =>
       b.setAttribute("aria-selected", String(b.dataset.variant === variant)),
     );
-  const url = new URL(location.href);
-  url.searchParams.set("environment", environment.id);
-  url.searchParams.set("scenario", String(scenarioFor(record).number));
-  history.replaceState(null, "", url);
+  const permalink = new URL(location.href);
+  permalink.searchParams.set("run", activeSet);
+  if (attempts.length > 1) permalink.searchParams.set("attempt", String(entry.seed));
+  else permalink.searchParams.delete("attempt");
+  permalink.searchParams.set("environment", environment.id);
+  permalink.searchParams.set("scenario", String(scenarioFor(record).number));
+  history.replaceState(null, "", permalink);
   resize();
   update();
   resetCamera("orbit");
+  if (autoplay) play(true);
 }
-async function loadEnvironment(env, variant) {
-  environment = env;
+async function loadEnvironment(env, variant, seed) {
+  const token = ++environmentRequest;
+  ++request;
+  try {
+    await showEnvironment(env, variant, token, seed);
+  } catch (error) {
+    if (token === environmentRequest) fail(error);
+  }
+}
+
+async function showEnvironment(env, variant, token, seed) {
+  play(false);
+  const base = activeSet === "long" ? `./data/long/${env.id}/` : `./data/${env.directory}`;
   const response = await fetch(
-    `./data/${env.directory}index.json?v=${recordingVersion}`,
+    `${base}index.json?v=${recordingVersion}`,
     { cache: "no-cache" },
   );
   if (!response.ok) throw Error("Environment recordings unavailable");
-  entries = await response.json();
+  const incoming = await response.json();
+  if (token !== environmentRequest) return;
+  environment = env;
+  const order = ["method-1", "baseline-1", "baseline-2"];
+  entries = activeSet === "long"
+    ? [...incoming].sort((a,b) => order.indexOf(a.variant) - order.indexOf(b.variant))
+    : incoming;
   $("environment-description").textContent = env.description;
   document
     .querySelectorAll("[data-environment]")
@@ -564,8 +682,33 @@ async function loadEnvironment(env, variant) {
       return b;
     }),
   );
-  await loadVariant(variant || "method-1");
+  await loadVariant(variant || "method-1", seed);
 }
+function nextChoice(index) {
+  if (!record.gatekeeper_enabled) return -1;
+  const current = record.epochs[index].selection.index;
+  return record.epochs.findIndex((epoch, i) => i > index && epoch.selection.index !== current);
+}
+$("next-choice").onclick = () => {
+  const next = nextChoice(currentEpoch()[1]);
+  if (next < 0) return;
+  play(false);
+  time = record.epochs[next].time;
+  update();
+  drawPaths();
+};
+function jumpDecision(direction) {
+  if (!record) return;
+  play(false);
+  const [e,index] = currentEpoch();
+  const step = direction < 0 && time > e.time + 1e-8 ? index : index + direction;
+  time = record.epochs[Math.max(0, Math.min(record.epochs.length-1, step))].time;
+  update();
+  drawPaths();
+}
+$("previous-decision").onclick = () => jumpDecision(-1);
+$("next-decision").onclick = () => jumpDecision(1);
+
 function fail(error) {
   console.error(error);
   $("error").textContent = error.message;
@@ -573,9 +716,38 @@ function fail(error) {
   $("loading").hidden = true;
   $("content").inert = false;
 }
+function finishAttempt() {
+  update();
+  drawPaths();
+  const next = flightAttempts[attemptIndex + 1];
+  if (!next || !$("continue-attempts").checked) {
+    play(false);
+    return;
+  }
+  $("attempt-transition").textContent = `${record.outcome.label} at ${num(time)} s. Attempt ${attemptIndex+2} restarts at 0.00 s with seed ${next.seed}.`;
+  $("attempt-transition").hidden = false;
+  resetTimer = setTimeout(() => {
+    resetTimer = null;
+    $("attempt-transition").hidden = true;
+    loadVariant(record.variant, next.seed, true);
+  }, 1800);
+}
+$("recording-attempt").onchange = () => loadVariant(record.variant, Number($("recording-attempt").value));
+$("continue-attempts").onchange = () => {
+  if (resetTimer !== null) play(false);
+};
 $("play").onclick = () => {
-  if (time >= record.metrics.duration) time = 0;
-  play(!playing);
+  if (playing) { play(false); return; }
+  if (time >= record.metrics.duration) {
+    if (flightAttempts[attemptIndex+1] && $("continue-attempts").checked) {
+      play(true);
+      finishAttempt();
+      return;
+    }
+    time = 0;
+    update();
+  }
+  play(true);
 };
 $("restart").onclick = () => {
   play(false);
@@ -660,7 +832,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - lastFrame) / 1000);
   lastFrame = now;
   if (record) {
-    if (playing) {
+    if (playing && resetTimer === null) {
       time = Math.min(
         record.metrics.duration,
         time + dt * Number($("playback-speed").value),
@@ -668,11 +840,7 @@ function frame(now) {
       drone.userData.rotors.forEach(
         (r, i) => (r.rotation.z += (i % 2 ? 1 : -1) * dt * 70),
       );
-      if (time >= record.metrics.duration) {
-        play(false);
-        update();
-        drawPaths();
-      }
+      if (time >= record.metrics.duration) finishAttempt();
     }
     if (evolving) {
       tubeTime = Math.min(2.5, tubeTime + dt);
@@ -717,7 +885,13 @@ async function start() {
     Object.keys(scenarios).find(
       (v) => scenarios[v].number === Number(params.get("scenario")),
     ) || "method-1";
-  await loadEnvironment(env, variant);
+  activeSet = params.get("run") === "benchmark" ? "benchmark" : "long";
+  $("recording-set").value = activeSet;
+  $("recording-set").onchange = () => {
+    activeSet = $("recording-set").value;
+    loadEnvironment(environment || env, record?.variant || variant).catch(fail);
+  };
+  await loadEnvironment(env, variant, Number(params.get("attempt")));
   requestAnimationFrame(frame);
 }
 start().catch(fail);

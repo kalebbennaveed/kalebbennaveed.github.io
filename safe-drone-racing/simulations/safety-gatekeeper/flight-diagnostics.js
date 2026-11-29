@@ -1,4 +1,15 @@
 // Recorded quantities only. A common time cursor links both plots to the replay.
+const chartCache = new WeakMap();
+
+function drawCursor(ctx, x, top, bottom) {
+  ctx.setLineDash([]);
+  ctx.strokeStyle = "#fff8";
+  ctx.beginPath();
+  ctx.moveTo(x, top);
+  ctx.lineTo(x, bottom);
+  ctx.stroke();
+}
+
 export function drawFlightDiagnostics(record, time) {
   if (!record.samples?.length) return;
   const samples = record.samples;
@@ -28,6 +39,16 @@ export function drawFlightDiagnostics(record, time) {
     const w = canvas.clientWidth,
       h = 180,
       dpr = Math.min(devicePixelRatio, 2);
+    const end = samples.at(-1).time, left = 42, right = w - 12, top = 24, bottom = h - 27;
+    const x = t => left + (right - left) * t / end;
+    const cached = chartCache.get(canvas);
+    if (cached?.record === record && cached.width === w && cached.dpr === dpr) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(cached.background, 0, 0, w, h);
+      drawCursor(ctx, x(time), top, bottom);
+      continue;
+    }
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     const ctx = canvas.getContext("2d");
@@ -35,14 +56,8 @@ export function drawFlightDiagnostics(record, time) {
     const values = samples
       .flatMap((s) => [first(s), second(s)])
       .filter(Number.isFinite);
-    const max = Math.max(1, ...values) * 1.12,
-      end = samples.at(-1).time,
-      left = 42,
-      right = w - 12,
-      top = 24,
-      bottom = h - 27;
-    const x = (t) => left + ((right - left) * t) / end,
-      y = (v) => bottom - ((bottom - top) * v) / max;
+    const max = Math.max(1, ...values) * 1.12;
+    const y = v => bottom - (bottom - top) * v / max;
     ctx.font = "11px system-ui";
     ctx.fillStyle = "#b8c4d6";
     ctx.fillText(unit, 5, 13);
@@ -76,15 +91,15 @@ export function drawFlightDiagnostics(record, time) {
       ctx.stroke();
       ctx.fillText(labels[k], left + k * 90, 13);
     });
-    ctx.setLineDash([]);
-    ctx.strokeStyle = "#fff8";
-    ctx.beginPath();
-    ctx.moveTo(x(time), top);
-    ctx.lineTo(x(time), bottom);
-    ctx.stroke();
     ctx.fillStyle = "#b8c4d6";
     ctx.fillText("0 s", left, h - 7);
     ctx.textAlign = "right";
     ctx.fillText(`${end.toFixed(0)} s`, right, h - 7);
+    const background = document.createElement("canvas");
+    background.width = canvas.width;
+    background.height = canvas.height;
+    background.getContext("2d").drawImage(canvas, 0, 0);
+    chartCache.set(canvas, {record, width:w, dpr, background});
+    drawCursor(ctx, x(time), top, bottom);
   }
 }

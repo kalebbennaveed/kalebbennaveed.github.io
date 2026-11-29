@@ -2,7 +2,12 @@
 export function drawTubeProfile(bounds, elapsed, dt) {
   const canvas=document.getElementById('tube-width-chart');
   const caption=document.getElementById('tube-width-caption');
-  if(!canvas||!bounds?.radii?.length)return;
+  if (!canvas) return;
+  if (!bounds?.radii?.length) {
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    caption.textContent = bounds ? 'This candidate has no validated position box.' : '';
+    return;
+  }
   const w=canvas.clientWidth,h=155,dpr=Math.min(devicePixelRatio,2);
   canvas.width=w*dpr;canvas.height=h*dpr;
   const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
