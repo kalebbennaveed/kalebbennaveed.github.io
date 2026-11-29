@@ -200,6 +200,7 @@
         <p id="requested-flight"></p>
         <p>Method 1 and Baseline 2 use the same model mismatch. Method 1 adds tube verification and backup selection. Baseline 1 uses matching dynamics.</p>
         <div id="comparison-results"></div>
+        <p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/course-results">Compare track videos, lap times and replanning times</a> · <a href="measurements/extended-flights/course-results.json">Download measurements</a></p>
         <details><summary>Replay resolution and downloads</summary>
           <p>The simulator integrates at 1 ms. The replay keeps every recorded 10 ms plant sample. During playback the browser interpolates the pose and refreshes it about every 60 ms, subject to the display frame rate. Each candidate retains its 250 interval checks and every 10 ms position box in its validated prefix.</p>
           <p>Extended recordings load the flight summary first. Moving the time cursor loads full-precision position geometry for eight planning decisions at a time. The displayed flight ends at the last executed sample. <a href="data/long/geometry-audit.json">Compare the extended replays with their source recordings</a>.</p>

@@ -841,21 +841,31 @@ vertical-align:middle;
 </style>
   <style type="text/css">.reveal .general-method .method-pair {
 display: grid;
-grid-template-columns: minmax(0, .94fr) minmax(0, 1.12fr);
-gap: 56px;
+grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+gap: 40px;
 align-items: center;
-min-height: 470px;
+min-height: 508px;
 }
 .reveal .general-method .method-copy p {
-margin: 0 0 26px;
+margin: 0 0 12px;
 color: #18364d;
-font-size: 27px;
-line-height: 1.37;
+font-size: 26px;
+line-height: 1.3;
 }
 .reveal .general-method .method-copy p:last-child {margin-bottom: 0}
-.reveal .general-method .method-copy .fragment {margin-top: 25px}
+.reveal .general-method .method-copy .fragment {margin-top: 22px}
 .reveal .general-method .method-copy .katex {font-size: 1.04em}
 .reveal .general-method .method-copy strong {color: #00274c}
+.reveal .general-method .method-copy .katex-display {margin: 12px 0; font-size: 0.98em}
+.reveal .general-method .method-copy .katex-display > .katex {text-align: left}
+.reveal .general-method .method-theorem {max-width: 1140px; margin: 29px auto 0 0}
+.reveal .general-method .method-theorem p {margin: 0; color: #18364d; font-size: 26px; line-height: 1.3}
+.reveal .general-method .method-theorem strong {color: #00274c}
+.reveal .general-method .method-theorem > div + div {margin-top: 22px}
+.reveal .general-method .theorem-result {padding: 15px 24px; border-left: 4px solid #007d76; background: #eef6f5}
+.reveal .general-method .theorem-result .katex-display {margin: 12px 0 0}
+.reveal .general-method .method-theorem .theorem-scope {border-top: 1px solid #b9cbd1; padding-top: 12px}
+.method-figure .backup.unresolved-path {stroke: #a43e3b}
 .method-figure {display: block; width: 100%; height: auto; overflow: visible}
 .method-figure text {fill: #163852; font: 21px Arial, Helvetica, sans-serif}
 .method-figure .small-label {font-size: 18px}
@@ -877,9 +887,12 @@ display: grid; grid-template-columns: 1fr 1fr; gap: 28px 50px; max-width: 1090px
 .reveal .method-index p strong {display: block; font-size: 30px; margin-bottom: 5px}
 @media (max-width: 800px) and (orientation: portrait) {
 .reveal .general-method .method-pair {display: flex; flex-direction: column; gap: 12px; align-items: stretch; min-height: 0}
-.reveal .general-method .method-copy p {font-size: 20px; margin-bottom: 12px}
+.reveal .general-method .method-copy p {font-size: 19px; margin-bottom: 10px}
 .reveal .general-method .method-copy .fragment {margin-top: 12px}
-.reveal .general-method .method-figure {width: 100%; max-width: 520px; margin: 0 auto}
+.reveal .general-method .method-figure {width: 100%; max-width: 360px; margin: 0 auto}
+.reveal .general-method .method-theorem p {font-size: 18px}
+.reveal .general-method .method-theorem {margin-top: 14px}
+.reveal .general-method .method-theorem > div + div {margin-top: 12px}
 .reveal .method-index {grid-template-columns: 1fr; gap: 20px; margin-top: 18px}
 .reveal .method-index p, .reveal .method-index p strong {font-size: 21px}
 }
@@ -897,6 +910,98 @@ from {clip-path:inset(-4px 100% -4px -4px)}
 to {clip-path:inset(-4px)}
 }
 }
+</style>
+  <style type="text/css">.reveal .course-results .result-lead {
+max-width: 1200px; margin: 0 0 20px;
+font-size: 27px; line-height: 1.32;
+}
+.reveal .course-results .controller-definitions {
+display: grid; grid-template-columns: 235px 1fr; gap: 12px 28px;
+margin: 24px 0 28px; max-width: 1200px;
+font-size: 24px; line-height: 1.3;
+}
+.reveal .course-results dt {font-weight: 700; color: #00274c}
+.reveal .course-results dd {margin: 0}
+.reveal .course-results :is(.result-subhead, .repeat-detail h3, .result-film h3) {
+margin: 16px 0 9px; text-transform: none; color: #00274c;
+font: 700 26px/1.2 Arial, Helvetica, sans-serif; letter-spacing: -.45px;
+}
+.reveal .course-results .result-subhead span {font-weight: 400; color: #3a5162}
+.reveal .course-results .result-note {
+margin: 12px 0 0; color: #385267; font-size: 20px; line-height: 1.32;
+}
+.reveal .course-results .result-table {width: 100%; overflow-x: auto}
+.reveal .course-results table {
+width: 100%; margin: 0; font-size: 22px; line-height: 1.2;
+font-variant-numeric: tabular-nums; border-collapse: collapse;
+}
+.reveal .course-results :is(th,td) {
+padding: 8px 13px; border: 0; border-bottom: 1px solid #d4dfe7;
+text-align: right; vertical-align: middle;
+}
+.reveal .course-results th:first-child {text-align: left}
+.reveal .course-results thead th {background: #00274c; color: #fff; font-weight: 600}
+.reveal .course-results tbody th {color: #143650; font-weight: 600}
+.reveal .course-results tr:nth-child(even) :is(td,th[scope=row]) {background: #f1f5f8}
+.reveal .course-results tfoot :is(th,td) {background: #e6eef3; color: #203f54; font-weight: 600}
+.reveal .course-results .lap-grid {max-width: 1030px}
+.reveal .course-results .lap-grid.split {
+display: grid; max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px;
+}
+.reveal .course-results .lap-grid.split table {font-size: 20px}
+.reveal .course-results .lap-grid.split :is(th,td) {padding: 5px 9px}
+.reveal .course-results .film-grid {
+display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px;
+}
+.reveal .course-results .result-film {width: 100%; margin: 0; text-align: left}
+.reveal .course-results .result-film h3 {margin: 0 0 8px}
+.reveal .course-results video {
+display: block; width: 100%; height: auto; aspect-ratio: 16/9;
+max-width: none; max-height: none; margin: 0; object-fit: contain; background: #f0f4f6;
+}
+.reveal .course-results figcaption {
+display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+flex-wrap: wrap; padding: 0; margin: 7px 0 0; text-align: left; color: #37536a;
+font-size: 17px; line-height: 1.25;
+}
+.reveal .course-results .flight-transport {
+display: flex; align-items: center; gap: 14px; width: 100%;
+margin: 15px 0 0; font: 19px/1.2 Arial, Helvetica, sans-serif;
+}
+.flight-transport input {flex: 1; min-width: 35px; accent-color: #1e657e}
+.flight-transport button {
+border: 1px solid #375671; border-radius: 3px; padding: 6px 15px;
+background: white; color: #00274c; font: 600 18px/1.1 Arial,sans-serif; cursor: pointer;
+}
+.flight-transport output {min-width: 126px; text-align: right; font-variant-numeric: tabular-nums}
+.reveal .course-results .film-error {font-size: 18px;margin: 4px 0;color: #853e34}
+.film-error:empty {display: none}
+.reveal .course-results .independent-run {
+display: grid; grid-template-columns: .96fr 1fr; gap: 50px; align-items: center;
+}
+.reveal .course-results .independent-run .film-grid {grid-template-columns: 1fr}
+.reveal .course-results .repeat-detail .lap-grid :is(th,td) {padding: 3px 12px; font-size: 19px}
+.reveal .course-results .course-findings {max-width: 1130px}
+.reveal .course-results .course-findings h3 {margin: 28px 0 6px; color: #00274c; font: 700 28px/1.2 Arial,sans-serif; text-transform: none}
+.reveal .course-results .course-findings p {margin: 0; font-size: 26px; line-height: 1.35}
+.reveal .course-results .repeat-detail p {margin: 8px 0 24px; font-size: 25px}
+.reveal .course-results .repeat-detail .result-note {font-size: 19px; margin: 4px 0}
+@media (max-width: 800px) and (orientation: portrait) {
+.reveal .course-results .course-findings h3 {font-size: 21px}
+.reveal .course-results .course-findings p {font-size: 19px}
+.reveal .course-results .controller-definitions {display: block; font-size: 19px}
+.reveal .course-results dd {margin: 3px 0 14px}
+.reveal .course-results :is(.film-grid, .lap-grid.split, .independent-run) {display: grid; grid-template-columns: 1fr; gap: 20px}
+.reveal .course-results .result-lead,.reveal .course-results .repeat-detail p {font-size: 20px}
+.reveal .course-results :is(.result-subhead,.result-film h3,.repeat-detail h3) {font-size: 22px}
+.reveal .course-results .result-note,.reveal .course-results figcaption {font-size: 16px}
+.reveal .course-results table,.reveal .course-results .lap-grid.split table {font-size: 16px}
+.reveal .course-results :is(th,td),.reveal .course-results .lap-grid.split :is(th,td) {padding: 6px}
+.reveal .course-results .flight-transport {gap: 6px; font-size: 15px}
+.reveal .course-results .flight-transport button {padding: 6px 8px; font-size: 15px}
+.reveal .course-results .flight-transport output {min-width: 90px}
+}
+@media print {.flight-transport,.film-error {display: none!important}}
 </style>
   
   <script>
@@ -1446,7 +1551,7 @@ margin-right: 0; }
 </style>
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Motion planning with unknown residual dynamics, bounds on model error, and closed-loop reachability.">
-  <meta name="animation-version" content="2026-11-29-general-method">
+  <meta name="animation-version" content="2026-11-29-method-and-course-results">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -1639,12 +1744,12 @@ display:block!important;
 <h2>Safe tracking under uncertain dynamics</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>The high-level planner supplies a nominal trajectory. A tracking controller uses the robot’s current state to follow it.</p>
+<p>A tracking controller applies feedback to follow the planner’s nominal trajectory <span class="math inline">\xi^{\rm nom}</span>. The unknown residual <span class="math inline">r^\star</span> can change the motion and the subsequent feedback commands.</p>
 <div class="fragment" data-fragment-index="0">
-<p>Model error changes the robot’s motion and the commands that feedback will apply.</p>
+<p>The <strong>reachable set</strong> contains all states compatible with the reference, the feedback law, and the allowed model error.</p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Before changing the reference,</strong> enclose the possible closed-loop motions and check them against the safety constraints.</p>
+<p>The gatekeeper accepts a replacement reference only if it can establish <span class="math inline">x(t)\in\mathcal S(t)</span> and <span class="math inline">u(t)\in\mathcal U</span> throughout its execution horizon.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="A reference path clears an obstacle. The possible motions spread around the reference and can reach it.">
@@ -1660,12 +1765,12 @@ display:block!important;
   <g class="fragment" data-fragment-index="1">
     <path d="M374 224H539V234Q446 266 374 253Z" fill="#d9aaa6" fill-opacity=".72" />
     <path class="guide" d="M401 247L343 300H280" />
-    <text x="181" y="327" class="red-label">Possible contact</text>
+    <text x="181" y="327" class="red-label">Tube overlaps obstacle</text>
   </g>
 </svg>
 </div>
 <aside class="notes">
-<p>The diagram is a projection of the state into the plane of the obstacle. The blue curve is a single nominal motion. The shaded region illustrates states compatible with the same reference, the specified tracking policy and admissible model error. An overlap with an outer enclosure means clearance has not been established. It does not determine whether the true robot collides.</p>
+<p>The high-level reference describes the requested motion. A single rollout with the learned dynamics predicts one response. For each candidate, verification covers the feedback responses to all admissible residual functions. The figure projects state onto the obstacle plane. The highlighted intersection means the outer enclosure fails the clearance test. The actual robot may still clear the obstacle. We begin with a finite planning horizon and later show how successive commitments extend the guarantee.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1679,15 +1784,19 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-candidates" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Candidates switch from the nominal reference to a backup</h2>
+<h2>One reference for each switching time</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>Use the planner’s reference up to a chosen switching time. Then follow a backup reference through the rest of the horizon.</p>
+<p>At a replan, divide the horizon <span class="math inline">H=N\Delta</span> into <span class="math inline">N</span> feedback periods of length <span class="math inline">\Delta</span>. Choose a switch index <span class="math inline">s\in\{0,\ldots,N-1\}</span> from the candidate list.</p>
 <div class="fragment" data-fragment-index="0">
-<p>An earlier switch leaves a shorter nominal segment. Switching immediately gives a backup-only candidate.</p>
+<p>At update <span class="math inline">k</span>, the tracking target <span class="math inline">q_k^s\in\mathbb R^p</span> is</p>
+<p><span class="math display">q_k^s=\begin{cases}
+q_k^{\rm nom}, &amp; k&lt;s,\\
+q_k^{\rm back,s}, &amp; k\ge s.
+\end{cases}</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Fix each candidate’s complete reference.</strong> The tracking controller still responds to the state throughout the maneuver.</p>
+<p>Generate the backup targets along the predicted motion. Fix the resulting sequence for verification and execution. The controller still uses state feedback.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="Candidate timelines share a horizon. One switches late, one early, and one follows backup immediately. Blue solid lines are nominal and green dashed lines are backup.">
@@ -1712,7 +1821,7 @@ display:block!important;
 </svg>
 </div>
 <aside class="notes">
-<p>A candidate consists of targets for the tracking controller. During construction a backup generator may use the candidate’s predicted states to form the remaining targets. The selected schedule is then fixed for verification and execution. The backup label describes how the reference was generated. The full candidate must still pass the safety test.</p>
+<p>Here <span class="math inline">k=0,\ldots,N-1</span> and <span class="math inline">p</span> is the reference dimension. The nominal targets come from the high-level planner. Each backup target is evaluated on the predicted history of its own branch. All candidates execute the same nominal targets until their respective switches. The zero-switch candidate follows the backup from the first update. All candidates have the same horizon. The backup itself must satisfy the same verification test. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/candidate.tex">Candidate definition in the manuscript</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1726,15 +1835,17 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-model-error" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Bound the residual error where the robot may operate</h2>
+<h2>Bound the error in the learned dynamics</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>The learned residual predicts the missing part of the dynamics at a state and input. Observations bound its error at measured state–input pairs.</p>
+<p>At a state–input pair <span class="math inline">z=(x,u)</span>, let <span class="math inline">e(z)=r^\star(z)-\hat r(z)\in\mathbb R^n</span> be the error in the learned residual <span class="math inline">\hat r</span>.</p>
 <div class="fragment" data-fragment-index="0">
-<p>A justified bound on how quickly the error changes extends those observations to nearby pairs.</p>
+<p>For one component <span class="math inline">e_a</span>, suppose <span class="math inline">|e_a(z_i)|\le\alpha_i</span> at each observation <span class="math inline">i</span>, and <span class="math inline">e_a</span> has a known Lipschitz constant <span class="math inline">L</span> on the model domain.</p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Use a bound valid throughout the region</strong> of states and inputs that the candidate could reach.</p>
+<p>For a compact region <span class="math inline">Q</span> of state–input pairs, every <span class="math inline">z\in Q</span> satisfies</p>
+<p><span class="math display">|e_a(z)|\le\min_i\!\left(\alpha_i + L\max_{w\in Q}\|w-z_i\|_2\right).</span></p>
+<p>The component bounds define an error box <span class="math inline">\mathcal E(Q)\subset\mathbb R^n</span> for the whole region.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="On one input coordinate, a known upper bound at an observed pair extends by a slope bound. The largest bound across the queried interval covers the whole region.">
@@ -1759,7 +1870,7 @@ display:block!important;
 </svg>
 </div>
 <aside class="notes">
-<p>The figure shows a one-dimensional slice and a single observation. If the error magnitude at a measured pair is at most epsilon and its change is bounded by a Lipschitz constant L, the magnitude at another pair is at most epsilon plus L times the distance. Maximizing that bound over a queried region gives an allowance valid on that region. Multiple observations may tighten it. A robot can use any justified model-error set with the same coverage property. The regularity assumption and validity domain must be supplied.</p>
+<p>Each observation gives an upper bound on the error at its own location. If a sample is noisy, its bound includes the justified observation error. The triangle inequality and Lipschitz continuity extend that bound to every point in a compact region. The largest distance to the region covers all of its points. Any anchor supplies a valid bound, so their minimum is still valid. Use each component’s own constants and symmetric interval to form the error box. The figure shows one anchor and one scalar slice. The Lipschitz constant must hold throughout the queried domain. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/residual-bound.tex">Pointwise and regional residual bounds in the manuscript</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1773,15 +1884,17 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-feedback-tube" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Build a reachable tube under feedback</h2>
+<h2>Propagate the state and its feedback command</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>Start with a set that contains the current state. For the candidate’s reference, bound the commands the controller can produce across that set.</p>
+<p>At feedback time <span class="math inline">t_k</span>, let <span class="math inline">X_k</span> enclose the possible states. With target <span class="math inline">q_k^s</span>, the controller <span class="math inline">\pi</span> can produce the following state–command pairs.</p>
+<p><span class="math display">G_k^s=\{(x,\pi(x,q_k^s)):x\in X_k\}.</span></p>
 <div class="fragment" data-fragment-index="0">
-<p>Propagate the states and their feedback commands with the learned dynamics and its error bound. Enclose the motion <strong>throughout the interval</strong>.</p>
+<p>Each command is held until <span class="math inline">t_{k+1}</span>. On a region <span class="math inline">Q</span> covering the motion, enclose the flow of</p>
+<p><span class="math display">\dot x\in f_0(x,u)+\hat r(x,u)+\mathcal E(Q),\qquad \dot u=0.</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p>Use the endpoint set to start the next interval. Together, the enclosures form a <strong>reachable tube</strong>.</p>
+<p>Keep the <strong>swept set</strong> over the entire interval for safety checks. Carry its <strong>endpoint</strong> forward and evaluate feedback again at the next update.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="A current state set expands into a swept interval under uncertainty and feedback. Its endpoint is propagated into the next interval.">
@@ -1806,7 +1919,58 @@ display:block!important;
 </svg>
 </div>
 <aside class="notes">
-<p>The feedback policy connects each represented state to the command that state could produce. The reference is fixed, whereas subsequent commands depend on the actual state. Propagation must cover the sampled controller’s hold convention or, for a continuous controller, the corresponding closed-loop dynamics. Both the endpoint and the entire swept interval must enclose all admissible motions. A failed enclosure terminates the established prefix. The plotted state coordinate is a projection, and the central curve illustrates one possible response.</p>
+<p>Use <span class="math inline">t_k=t_0+k\Delta</span>, where <span class="math inline">t_0</span> is the activation time. Here <span class="math inline">\pi:\mathcal X\times\mathbb R^p\to\mathcal U</span> is the tracking law with the target written explicitly. Begin from the measured state or an enclosure containing it. Propagation begins from a sound outer approximation of the graph <span class="math inline">G_k^s</span>, preserving the actual state–command pairing. For interval arithmetic with multiple integration steps within a feedback period, keep the same held command between steps. Each trial query region must contain every state–command pair used by that flow step. The sum with <span class="math inline">\mathcal E(Q)</span> means all derivatives obtained by adding one vector in the box. Allowing the disturbance to vary in the box at each time covers every fixed admissible residual function. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/reachability.tex">Feedback reset, validated flow and containment in the manuscript</a></p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="method-flow-step" class="slide level2 animated-slide general-method" data-part="method">
+<h2>Validate one propagation step</h2>
+<div class="method-pair">
+<div class="method-copy">
+<p>For a step of length <span class="math inline">h</span>, choose a trial tube <span class="math inline">C(\tau)</span> for <span class="math inline">y=(x,u)</span> that encloses the initial state–command pairs at <span class="math inline">\tau=0</span>.</p>
+<div class="fragment" data-fragment-index="0">
+<p>For admissible <span class="math inline">r</span>, write <span class="math inline">F_r(x,u)=(f_0(x,u)+r(x,u),0_m)</span>. For each initial pair <span class="math inline">y_0</span> and continuous path <span class="math inline">y(\tau)\in C(\tau)</span>, enclose its <strong>Picard image</strong>.</p>
+<p><span class="math display">(\mathcal P_{r,y_0}y)(\tau)=y_0+\int_0^\tau F_r(y(\sigma))\,d\sigma.</span></p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p>Accept the step if every such image stays in the trial.</p>
+<p><span class="math display">(\mathcal P_{r,y_0}y)(\tau)\in C(\tau),\qquad 0\le\tau\le h.</span></p>
+<p>The final slice <span class="math inline">C(h)</span> encloses the outgoing state–command pair.</p>
+</div>
+</div>
+<svg class="method-figure" viewbox="0 0 610 355" role="img" aria-label="The integral image fits within a proposed tube throughout one time step. The final slice bounds the next state and its held command.">
+  <text x="33" y="31" class="small-label">One state coordinate</text>
+  <path class="axis" d="M60 58V294H560" />
+  <path class="light-band" d="M90 205C206 157 331 103 500 92V176C336 172 208 224 90 247Z" />
+  <text x="333" y="64" class="small-label">Trial tube</text>
+  <path class="guide" d="M386 71L392 104" />
+  <path d="M90 217V238" stroke="#00274c" stroke-width="6" />
+  <text x="90" y="316" class="small-label" text-anchor="middle">0</text>
+  <text x="525" y="342" class="small-label">Time</text>
+  <g class="fragment" data-fragment-index="0">
+    <path class="safe-band" d="M90 217C211 174 343 122 500 108V158C341 160 215 207 90 238Z" />
+    <path class="guide" d="M267 202L292 242H383" />
+    <text x="293" y="268" class="small-label teal-label">Enclosed Picard image</text>
+  </g>
+  <g class="fragment" data-fragment-index="1">
+    <path d="M500 92V176" stroke="#00274c" stroke-width="5" />
+    <path class="guide" d="M500 183V294" />
+    <text x="500" y="316" class="small-label" font-style="italic" text-anchor="middle">h</text>
+    <text x="498" y="64" text-anchor="middle" class="small-label">Endpoint</text>
+  </g>
+</svg>
+</div>
+<aside class="notes">
+<p>Fix the shared initial parameter in the trial and check all such parameters. The trial has compact, convex interval fibers around a continuous polynomial and covers the initial augmented states. For each fixed admissible residual <span class="math inline">r</span> and initial pair, the Picard image is computed with the learned field and a regional error box covering the entire trial. If the trial is <span class="math inline">P+I</span> and the computed image is <span class="math inline">P^++I^+</span>, the manuscript checks <span class="math inline">\operatorname{box}(P^+-P)+I^+\subseteq I</span>, with the range taken over the full parameter and time domain. This includes changes to the polynomial as well as its remainder. Under continuity, local uniqueness and sound enclosing arithmetic, Picard self-inclusion gives a solution in the trial by Schauder’s fixed-point theorem. Uniqueness identifies it with the actual motion. Use the trial endpoint with its held command to compose the next step. A failed self-inclusion leaves that step unverified. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/reachability.tex">Validated flowpipe step and proof</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1820,37 +1984,50 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-safe-set" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Check clearance throughout the candidate horizon</h2>
+<h2>Check the full swept set against the constraints</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>A candidate passes only if its swept states stay inside the safe set and its possible commands stay within the input limits.</p>
+<p>For candidate <span class="math inline">s</span>, let <span class="math inline">Y_j^s</span> enclose every state during integration interval <span class="math inline">I_j</span>. Check every interval against the time-varying safe set.</p>
+<p><span class="math display">Y_j^s\subseteq\bigcap_{t\in I_j}\mathcal S(t).</span></p>
 <div class="fragment" data-fragment-index="0">
-<p>For collision avoidance, include the robot’s physical extent when checking the swept positions against obstacles.</p>
+<p>For obstacle avoidance, check the robot’s full body throughout the sweep. Check the applied feedback inputs at every update.</p>
+<p><span class="math display">\{\pi(x,q_k^s):x\in X_k\}\subseteq\mathcal U.</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p>If the bounds overlap an obstacle, or a propagation step fails, <strong>reject that candidate</strong>. A different switching time produces a different tube.</p>
+<p>A failed enclosure or an overlap with an obstacle leaves safety unresolved. Test each switching time independently.</p>
 </div>
 </div>
-<svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="Two candidate tubes pass the same obstacle. The earlier-switch tube leaves a positive gap. The later-switch tube overlaps the obstacle.">
-  <path class="outline" d="M370 130h180v100H370Z" />
-  <text x="460" y="184" text-anchor="middle">Obstacle</text>
-  <path class="reference" d="M64 260Q182 220 281 138T551 75" />
-  <circle class="measure" cx="64" cy="260" r="8"></circle>
+<svg class="method-figure" viewbox="0 0 610 350" role="img" aria-label="Two candidate occupancy tubes follow the same path to switch A. An early backup at A clears the obstacle. Continuing to switch B yields a tube that overlaps the obstacle.">
+  <defs><clippath id="method-obstacle-intersection"><rect x="435" y="215" width="133" height="72" /></clippath></defs>
+  <rect class="outline" x="435" y="215" width="133" height="72" />
+  <path class="light-band" d="M45 278Q122 260 205 231L205 249Q123 272 45 278Z" />
+  <path class="reference" d="M45 278Q123 266 205 240" />
+  <circle class="measure" cx="45" cy="278" r="6"></circle>
+  <text x="45" y="313" class="small-label">Shared nominal prefix</text>
   <g class="fragment" data-fragment-index="0">
-    <path class="safe-band" d="M64 260Q160 237 272 121T551 46L551 98Q412 90 322 131T64 260Z" />
-    <path d="M64 260Q182 220 281 138T551 75" class="backup" />
-    <text x="297" y="31" class="small-label teal-label">Earlier switch · clearance established</text>
+    <path class="safe-band" d="M205 231C261 211 295 132 373 100S514 64 562 64V108C503 108 448 118 396 137S278 235 205 249Z" />
+    <path class="backup" d="M205 240C269 221 293 150 382 117S508 88 562 85" />
+    <text x="545" y="39" text-anchor="end" class="small-label teal-label">Switch at A · clearance verified</text>
   </g>
   <g class="fragment" data-fragment-index="1">
-    <path class="unsafe-band" d="M64 260Q182 259 277 212T548 192L548 275Q417 268 307 253T64 260Z" />
-    <path d="M64 260Q174 258 282 233T548 237" class="reference" />
-    <path d="M371 202Q463 183 548 192L548 230H371Z" fill="#d19893" fill-opacity=".78" />
-    <text x="247" y="321" class="small-label red-label">Later switch · clearance unresolved</text>
+    <path class="light-band" d="M205 231Q281 208 350 204V234Q271 236 205 249Z" />
+    <path class="reference" d="M205 240Q278 218 350 219" />
+    <path class="unsafe-band" d="M350 204C411 203 469 164 562 153V208C512 209 482 226 438 233S372 235 350 234Z" />
+    <path clip-path="url(#method-obstacle-intersection)" d="M350 204C411 203 469 164 562 153V208C512 209 482 226 438 233S372 235 350 234Z" fill="#cd827b" />
+    <path d="M350 219C416 219 480 185 562 180" class="backup unresolved-path" />
+    <circle class="measure" cx="350" cy="219" r="6"></circle>
+    <text x="339" y="259" class="small-label">B</text>
+    <text x="567" y="321" text-anchor="end" class="small-label red-label">Switch at B · clearance unresolved</text>
   </g>
+  <g class="fragment" data-fragment-index="0">
+    <circle class="measure" cx="205" cy="240" r="6"></circle>
+    <text x="187" y="211" class="small-label">A</text>
+  </g>
+  <text x="501" y="264" text-anchor="middle" class="small-label">Obstacle</text>
 </svg>
 </div>
 <aside class="notes">
-<p>For a time-dependent safe set, check enclosure membership throughout each interval at the corresponding absolute times. A sufficient test is to enclose the sweep in the intersection of the safe sets over that interval. For a body with orientation-dependent shape, enclose every possible occupied position under the represented orientations. In the illustration the filled strips include body extent. The overlap can result from a loose outer approximation. Proceeding requires a candidate for which both state and input checks succeed.</p>
+<p>The shaded region in the figure represents swept occupancy in a projection of the workspace, including body extent. Both candidates share the same nominal prefix and its enclosure until A. Candidate A switches there. Candidate B continues nominally to B and then follows its own backup. Only B’s outer enclosure intersects the obstacle in this example. Sweeps may overlap obstacles even when the true trajectory clears them. Switch order alone does not determine feasibility. For a time-varying safe set the intersection is over all absolute times in that integration interval. Input feasibility may also follow from a constrained policy output. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/verification.tex">Candidate validity and geometric separation in the manuscript</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1864,15 +2041,15 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-commitment" class="slide level2 animated-slide general-method" data-part="method">
-<h2>When to replace the current commitment</h2>
+<h2>Replace or retain the verified commitment</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>Start with a safe commitment. At each replan, select the passing candidate that follows the nominal reference longest.</p>
+<p>At replan time <span class="math inline">t_i</span>, let <span class="math inline">\mathcal V_i</span> be the set of switch indices that passed every check.</p>
 <div class="fragment" data-fragment-index="0">
-<p>If every new candidate fails, keep executing the existing commitment from its current point.</p>
+<p>If <span class="math inline">\mathcal V_i\ne\varnothing</span>, select <span class="math inline">s_i^\star=\max\mathcal V_i</span>. This candidate tracks the nominal reference for the longest verified prefix. Its commitment expires at <span class="math inline">t_i+H</span>.</p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Its expiry stays fixed.</strong> Continuing beyond that time requires another verified commitment or a proven safe continuation.</p>
+<p>If <span class="math inline">\mathcal V_i=\varnothing</span>, keep the previous reference and controller at their original elapsed time. Their <strong>original expiry</strong> still applies.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="A commitment has a fixed validity interval. After a new proposal is rejected, the robot continues its original schedule only until the original expiry.">
@@ -1896,7 +2073,41 @@ display:block!important;
 </svg>
 </div>
 <aside class="notes">
-<p>The general safety argument begins from a verified or externally justified safe commitment. A rejected proposal keeps the previous activation time and reference schedule. During its coverage, safety is conditional on valid model-error bounds, sound propagation and clearance tests, and execution of the verified policy with the specified timing. An all-time statement additionally requires successive verified commitments that cover execution indefinitely or a verified invariant continuation.</p>
+<p>Start with a valid commitment, or explicitly assume one at initialization. A replacement is activated from a state covered by its verification. If no candidate is accepted, the previous schedule continues from its original time index. The execution interval must remain covered by a commitment. If the old commitment expires, continued physical execution needs a newly verified candidate or a proven safe continuation. The experiment pauses simulated time during planning. For delayed activation on hardware, the initial set must contain the state reached by the activation time. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/verification.tex">Commitment theorem and activation-time condition</a></p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="method-safety-theorem" class="slide level2 animated-slide general-method" data-part="method">
+<h2>Safety theorem for covered execution</h2>
+<div class="method-theorem">
+<div class="theorem-hypotheses">
+<p><strong>Hypotheses.</strong> Assume locally Lipschitz dynamics, valid regional error bounds and sound enclosure arithmetic. Enclose the activation state and each feedback reset. Every flow step passes the Picard test. Execute the verified reference with the same controller and timing.</p>
+</div>
+<div class="theorem-result fragment" data-fragment-index="0">
+<p><strong>Finite-horizon safety.</strong> If a candidate passes the swept-state and input checks and starts at <span class="math inline">t_i</span>, then</p>
+<p><span class="math display">\begin{aligned}
+x(t)&amp;\in\mathcal S(t) &amp;&amp;\text{for every }t\in[t_i,t_i+H],\\
+u(t)&amp;\in\mathcal U &amp;&amp;\text{for every }t\in[t_i,t_i+H).
+\end{aligned}</span></p>
+</div>
+<div class="fragment theorem-continuation" data-fragment-index="1">
+<p><strong>Proof idea.</strong> Induction over feedback updates and validated steps places the true motion in every checked sweep. From a valid initial commitment, a verified replacement starts a new covered interval. Retention preserves coverage until the original expiry.</p>
+</div>
+<div class="fragment theorem-scope" data-fragment-index="2">
+<p><strong>All-time safety</strong> requires uninterrupted coverage or a verified continuation in a controlled-invariant safe set.</p>
+</div>
+</div>
+<aside class="notes">
+<p>For each held command the true vector field is continuous and locally Lipschitz in the state on the validated domain. Bounds must hold on every queried region. The one-step construction tests that the integral operator maps a trial enclosure of paths into itself. With sound numerical operations and a valid starting enclosure, the one-step lemma places the unique true solution inside that trial for the whole step. The next reset encloses the command paired with the actual endpoint state. Induction over resets and flow steps gives finite-horizon containment. The swept-set inclusion then gives state safety, and the feedback input test gives admissible inputs until expiry. At the final endpoint the next command belongs to the next commitment. The commitment theorem applies the finite-horizon result to each replacement and to the unexpired remainder of each retained commitment. If planning runs asynchronously, verification must enclose the state at activation. The recorded numerical implementation has no end-to-end outward-rounding proof or verified terminal invariant set. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/reachability.tex">Finite-horizon containment theorem</a> · <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/verification.tex">Candidate safety and commitment theorems</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1913,12 +2124,13 @@ display:block!important;
 <h2>Active learning along the mission trajectory</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>Safety verification determines which candidates the robot can execute under the current model-error bound.</p>
+<p>The learning objective is to design a safe trajectory <span class="math inline">\xi</span> that improves state predictions along the nominal mission <span class="math inline">\xi^{\rm nom}</span>.</p>
 <div class="fragment" data-fragment-index="0">
-<p><strong>Active learning is the next objective.</strong> Among verified candidates, favor motions that improve predictions at the states and inputs needed to track the nominal mission.</p>
+<p>Let <span class="math inline">U_\xi(t)\ge0</span> denote the predicted state uncertainty at mission time <span class="math inline">t</span> after executing <span class="math inline">\xi</span>. With mission horizon <span class="math inline">T</span>, the objective is</p>
+<p><span class="math display">\min_{\xi\;\mathrm{safe}}\ \int_0^T U_\xi(t)\,dt.</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p>Update the residual model and its error bound with the new observations. Verify subsequent candidates using the updated pair.</p>
+<p>The reported flights evaluate the safety method with a fixed residual model. Designing <span class="math inline">\xi</span> and updating the model online remain research objectives.</p>
 </div>
 </div>
 <svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="Observations cover part of state–input space. A verified exploration path visits the region used by the mission, providing observations that can improve the next bound.">
@@ -1941,7 +2153,889 @@ display:block!important;
 </svg>
 </div>
 <aside class="notes">
-<p>The safety method verifies a proposed closed-loop maneuver given a model and a bound. Designing a trajectory to reduce future state-prediction uncertainty along the nominal mission is a distinct research objective. Its effect depends on the observations and the learning rule. Online selection, model updates and the corresponding re-verification are proposed work. An existing commitment retains the controller and assurance conditions under which it was verified.</p>
+<p>The nominal mission and uncertainty measure are the same when comparing candidate exploration trajectories of equal duration. The objective concerns state prediction during later mission tracking. After a model update, its error bound must be justified and replacement candidates must be verified under the controller that will execute them. The experiments did not optimize this objective. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/learning.tex">Learning scope in the manuscript</a></p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="course-results" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Four-course flight comparison</h2>
+<p class="result-lead">Four tracks, three controllers, and 125 s of requested flight per run. Each primary comparison starts from rest at the same gate and uses planner seed 71.</p>
+<dl class="controller-definitions"><dt>Gatekeeper</dt><dd>Checks candidate references and selects the longest nominal prefix with a verified backup. Retains the current commitment if every candidate fails.</dd>
+<dt>Mismatch baseline</dt><dd>Uses the same learned predictor, true dynamics and tracking controller as Gatekeeper. Executes the planner’s reference directly.</dd>
+<dt>Matched baseline</dt><dd>Executes the planner’s reference directly with matching prediction and plant dynamics.</dd></dl>
+<h3 class="result-subhead">Completed laps</h3><div class="result-table ">
+<table class="caption-top" aria-label="Completed laps in primary flights">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Track</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row"><a href="#//results-chicane">Chicane</a></th>
+<td>5</td>
+<td>17</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row"><a href="#//results-stacked">Stacked gates</a></th>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row"><a href="#//results-fly-lab">Fly Lab</a></th>
+<td>6</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row"><a href="#//results-spread-gates">Fly Lab · spread gates</a></th>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+</div><p class="result-note">One primary flight ended at contact. The stacked-gate results include that flight and an independent repeat.</p>
+<aside class="notes">
+<p>Both baselines keep the planner’s sampled-path feasibility check. The matched baseline uses zero residual in both the plant and the predictor. The other two runs share a velocity-dependent true residual and its fixed learned approximation. The controller parameters, geometry and initial state match within each track. The full-duration trial is a time-limited observation. Select a track name to open its films.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-chicane" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Chicane flights and replanning</h2>
+<div class="flight-player" data-duration="125.0">
+<div class="film-grid"><figure class="result-film">
+<h3>Gatekeeper</h3>
+<video data-film="assets/flight-results/environment-1-method-1.mp4" poster="assets/flight-results/environment-1-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Gatekeeper, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 47 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Chicane">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Mismatch baseline</h3>
+<video data-film="assets/flight-results/environment-1-baseline-2.mp4" poster="assets/flight-results/environment-1-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Mismatch baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 142 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Chicane">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Matched baseline</h3>
+<video data-film="assets/flight-results/environment-1-baseline-1.mp4" poster="assets/flight-results/environment-1-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Matched baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 149 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Chicane">3D replay</a></figcaption>
+</figure></div>
+<div class="flight-transport"><button type="button" data-play>Play flights</button>
+<input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
+<output>0.0 / 125 s</output></div><p class="film-error" role="status"></p></div><h3 class="result-subhead">Replanning on Apple M3 <span>· 250 ms update period</span></h3><div class="result-table timings">
+<table class="caption-top" aria-label="Complete planning-update wall times">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Controller</th>
+<th data-quarto-table-cell-role="th" scope="col">First update (s)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm mean (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm 95th (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm updates &gt; 250 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Gatekeeper</th>
+<td>19.50</td>
+<td>207.8</td>
+<td>280.4</td>
+<td>42 / 499</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Mismatch baseline</th>
+<td>3.37</td>
+<td>193.7</td>
+<td>211.7</td>
+<td>0 / 499</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Matched baseline</th>
+<td>3.01</td>
+<td>111.3</td>
+<td>159.5</td>
+<td>0 / 499</td>
+</tr>
+</tbody>
+</table>
+</div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
+<aside class="notes">
+<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="laps-chicane" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Chicane lap times</h2>
+<p class="result-lead">Each lap crosses all 8 gates in order and returns to the start gate. Lap 1 starts from rest. Times are in seconds.</p><div class="lap-grid split"><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 1 through 9">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">1</th>
+<td>21.49</td>
+<td>7.40</td>
+<td>6.88</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">2</th>
+<td>20.93</td>
+<td>11.24</td>
+<td>6.92</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">3</th>
+<td>21.22</td>
+<td>6.67</td>
+<td>5.84</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">4</th>
+<td>21.45</td>
+<td>7.33</td>
+<td>6.74</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">5</th>
+<td>21.11</td>
+<td>6.92</td>
+<td>6.07</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">6</th>
+<td>—</td>
+<td>6.41</td>
+<td>6.21</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">7</th>
+<td>—</td>
+<td>6.85</td>
+<td>6.85</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">8</th>
+<td>—</td>
+<td>7.20</td>
+<td>6.16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">9</th>
+<td>—</td>
+<td>7.01</td>
+<td>7.14</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Flying mean (s)</th>
+<td>21.18</td>
+<td>7.04</td>
+<td>6.52</td>
+</tr>
+</tfoot>
+
+</table>
+</div><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 10 through 18">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">10</th>
+<td>—</td>
+<td>6.49</td>
+<td>8.27</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">11</th>
+<td>—</td>
+<td>6.78</td>
+<td>6.51</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">12</th>
+<td>—</td>
+<td>7.27</td>
+<td>6.69</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">13</th>
+<td>—</td>
+<td>6.58</td>
+<td>6.46</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">14</th>
+<td>—</td>
+<td>6.49</td>
+<td>6.06</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">15</th>
+<td>—</td>
+<td>7.03</td>
+<td>6.55</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">16</th>
+<td>—</td>
+<td>5.53</td>
+<td>6.63</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">17</th>
+<td>—</td>
+<td>6.87</td>
+<td>6.14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">18</th>
+<td>—</td>
+<td>—</td>
+<td>5.58</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Min. clearance (m)</th>
+<td>0.314</td>
+<td>0.103</td>
+<td>0.090</td>
+</tr>
+</tfoot>
+
+</table>
+</div></div><p class="result-note">Clearance is sampled at 10 ms intervals. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json" target="_blank" rel="noopener">Measurements</a></p>
+<aside class="notes">
+<p>The crossing time is the first 10 ms recording sample at which the ordered gate counter increments to a positive multiple of the gate count. Lap time is the difference between consecutive returns, or elapsed time from launch for lap 1. A dash denotes an uncompleted lap. The flying-lap mean excludes lap 1. Minimum sampled body clearance is the minimum recorded distance from the collision sphere to the nearest course solid; a negative value means overlap.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-stacked" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Stacked gates flights and replanning</h2>
+<div class="flight-player" data-duration="125.0">
+<div class="film-grid"><figure class="result-film">
+<h3>Gatekeeper</h3>
+<video data-film="assets/flight-results/environment-2-method-1.mp4" poster="assets/flight-results/environment-2-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Gatekeeper, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 14 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Stacked gates">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Mismatch baseline</h3>
+<video data-film="assets/flight-results/environment-2-baseline-2.mp4" poster="assets/flight-results/environment-2-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 71"></video>
+<figcaption><span>Gate contact · 64.90 s · 27 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Stacked gates">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Matched baseline</h3>
+<video data-film="assets/flight-results/environment-2-baseline-1.mp4" poster="assets/flight-results/environment-2-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Matched baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 54 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Stacked gates">3D replay</a></figcaption>
+</figure></div>
+<div class="flight-transport"><button type="button" data-play>Play flights</button>
+<input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
+<output>0.0 / 125 s</output></div><p class="film-error" role="status"></p></div><h3 class="result-subhead">Replanning on Apple M3 <span>· 500 ms update period</span></h3><div class="result-table timings">
+<table class="caption-top" aria-label="Complete planning-update wall times">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Controller</th>
+<th data-quarto-table-cell-role="th" scope="col">First update (s)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm mean (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm 95th (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm updates &gt; 500 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Gatekeeper</th>
+<td>19.81</td>
+<td>203.0</td>
+<td>238.3</td>
+<td>0 / 249</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Mismatch baseline</th>
+<td>5.89</td>
+<td>216.7</td>
+<td>237.1</td>
+<td>0 / 129</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Matched baseline</th>
+<td>4.00</td>
+<td>114.1</td>
+<td>121.9</td>
+<td>0 / 249</td>
+</tr>
+</tbody>
+</table>
+</div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
+<aside class="notes">
+<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="laps-stacked" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Stacked gates lap times</h2>
+<p class="result-lead">Each lap crosses all 7 gates in order and returns to the start gate. Lap 1 starts from rest. Times are in seconds.</p><div class="lap-grid"><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 1 through 7">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">1</th>
+<td>59.07</td>
+<td>16.84</td>
+<td>17.22</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">2</th>
+<td>58.72</td>
+<td>15.49</td>
+<td>15.91</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">3</th>
+<td>—</td>
+<td>16.93</td>
+<td>15.84</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">4</th>
+<td>—</td>
+<td>—</td>
+<td>16.98</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">5</th>
+<td>—</td>
+<td>—</td>
+<td>13.67</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">6</th>
+<td>—</td>
+<td>—</td>
+<td>17.04</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">7</th>
+<td>—</td>
+<td>—</td>
+<td>15.68</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Flying mean (s)</th>
+<td>58.72</td>
+<td>16.21</td>
+<td>15.85</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Min. clearance (m)</th>
+<td>0.354</td>
+<td>-0.025</td>
+<td>0.073</td>
+</tr>
+</tfoot>
+
+</table>
+</div></div><p class="result-note">The mismatch baseline contacted a gate side bar at 64.90 s during lap 4. <a href="#/results-stacked-repeat">Independent repeat</a> · Clearance is sampled at 10 ms intervals. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json" target="_blank" rel="noopener">Measurements</a></p>
+<aside class="notes">
+<p>The crossing time is the first 10 ms recording sample at which the ordered gate counter increments to a positive multiple of the gate count. Lap time is the difference between consecutive returns, or elapsed time from launch for lap 1. A dash denotes an uncompleted lap. The flying-lap mean excludes lap 1. Minimum sampled body clearance is the minimum recorded distance from the collision sphere to the nearest course solid; a negative value means overlap.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-stacked-repeat" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Stacked gates · mismatch baseline repeat</h2>
+<div class="independent-run"><div class="flight-player" data-duration="125.0">
+<div class="film-grid"><figure class="result-film">
+<h3>Mismatch baseline</h3>
+<video data-film="assets/flight-results/environment-2-baseline-2-seed-72.mp4" poster="assets/flight-results/environment-2-baseline-2-seed-72.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 72"></video>
+<figcaption><span>Completed · 125.00 s · 50 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2&amp;attempt=72" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Stacked gates">3D replay</a></figcaption>
+</figure></div>
+<div class="flight-transport"><button type="button" data-play>Play flight</button>
+<input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
+<output>0.0 / 125 s</output></div><p class="film-error" role="status"></p></div><div class="repeat-detail"><h3>Independent start · seed 72</h3>
+<p>The mismatch baseline finished 7 laps and passed 50 gates in 125 s. Its minimum sampled body clearance was 0.075 m.</p>
+<h3>Lap times (s)</h3><div class="lap-grid"><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 1 through 7">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">1</th>
+<td>17.60</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">2</th>
+<td>18.14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">3</th>
+<td>17.55</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">4</th>
+<td>16.56</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">5</th>
+<td>16.38</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">6</th>
+<td>17.45</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">7</th>
+<td>17.96</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></div><h3 class="result-subhead">Replanning on Apple M3 <span>· 500 ms update period</span></h3><div class="result-table timings">
+<table class="caption-top" aria-label="Complete planning-update wall times">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Controller</th>
+<th data-quarto-table-cell-role="th" scope="col">First update (s)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm mean (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm 95th (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm updates &gt; 500 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Mismatch baseline</th>
+<td>2.59</td>
+<td>157.2</td>
+<td>277.3</td>
+<td>0 / 249</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>The primary comparison uses the same planner seed for all controllers. This additional attempt resets the vehicle and changes the planner seed. Its lap times and update timings are reported separately from the primary results.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-fly-lab" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Fly Lab flights and replanning</h2>
+<div class="flight-player" data-duration="125.0">
+<div class="film-grid"><figure class="result-film">
+<h3>Gatekeeper</h3>
+<video data-film="assets/flight-results/environment-3-method-1.mp4" poster="assets/flight-results/environment-3-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Gatekeeper, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 19 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Fly Lab">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Mismatch baseline</h3>
+<video data-film="assets/flight-results/environment-3-baseline-2.mp4" poster="assets/flight-results/environment-3-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Mismatch baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 25 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Fly Lab">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Matched baseline</h3>
+<video data-film="assets/flight-results/environment-3-baseline-1.mp4" poster="assets/flight-results/environment-3-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Matched baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 18 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Fly Lab">3D replay</a></figcaption>
+</figure></div>
+<div class="flight-transport"><button type="button" data-play>Play flights</button>
+<input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
+<output>0.0 / 125 s</output></div><p class="film-error" role="status"></p></div><h3 class="result-subhead">Replanning on Apple M3 <span>· 500 ms update period</span></h3><div class="result-table timings">
+<table class="caption-top" aria-label="Complete planning-update wall times">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Controller</th>
+<th data-quarto-table-cell-role="th" scope="col">First update (s)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm mean (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm 95th (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm updates &gt; 500 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Gatekeeper</th>
+<td>11.12</td>
+<td>189.7</td>
+<td>278.2</td>
+<td>0 / 249</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Mismatch baseline</th>
+<td>6.36</td>
+<td>257.5</td>
+<td>282.4</td>
+<td>0 / 249</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Matched baseline</th>
+<td>4.51</td>
+<td>108.4</td>
+<td>114.5</td>
+<td>0 / 249</td>
+</tr>
+</tbody>
+</table>
+</div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
+<aside class="notes">
+<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="laps-fly-lab" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Fly Lab lap times</h2>
+<p class="result-lead">Each lap crosses all 3 gates in order and returns to the start gate. Lap 1 starts from rest. Times are in seconds.</p><div class="lap-grid"><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 1 through 8">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">1</th>
+<td>19.05</td>
+<td>14.73</td>
+<td>14.20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">2</th>
+<td>18.60</td>
+<td>15.04</td>
+<td>15.89</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">3</th>
+<td>20.32</td>
+<td>14.56</td>
+<td>18.53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">4</th>
+<td>19.06</td>
+<td>14.31</td>
+<td>15.34</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">5</th>
+<td>20.41</td>
+<td>16.25</td>
+<td>42.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">6</th>
+<td>18.19</td>
+<td>15.54</td>
+<td>16.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">7</th>
+<td>—</td>
+<td>15.48</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">8</th>
+<td>—</td>
+<td>14.63</td>
+<td>—</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Flying mean (s)</th>
+<td>19.32</td>
+<td>15.12</td>
+<td>21.55</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Min. clearance (m)</th>
+<td>0.016</td>
+<td>0.007</td>
+<td>0.016</td>
+</tr>
+</tfoot>
+
+</table>
+</div></div><p class="result-note">Clearance is sampled at 10 ms intervals. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json" target="_blank" rel="noopener">Measurements</a></p>
+<aside class="notes">
+<p>The crossing time is the first 10 ms recording sample at which the ordered gate counter increments to a positive multiple of the gate count. Lap time is the difference between consecutive returns, or elapsed time from launch for lap 1. A dash denotes an uncompleted lap. The flying-lap mean excludes lap 1. Minimum sampled body clearance is the minimum recorded distance from the collision sphere to the nearest course solid; a negative value means overlap.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-spread-gates" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Fly Lab · spread gates flights and replanning</h2>
+<div class="flight-player" data-duration="125.0">
+<div class="film-grid"><figure class="result-film">
+<h3>Gatekeeper</h3>
+<video data-film="assets/flight-results/environment-4-method-1.mp4" poster="assets/flight-results/environment-4-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Gatekeeper, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 16 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Fly Lab · spread gates">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Mismatch baseline</h3>
+<video data-film="assets/flight-results/environment-4-baseline-2.mp4" poster="assets/flight-results/environment-4-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Mismatch baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 23 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Fly Lab · spread gates">3D replay</a></figcaption>
+</figure><figure class="result-film">
+<h3>Matched baseline</h3>
+<video data-film="assets/flight-results/environment-4-baseline-1.mp4" poster="assets/flight-results/environment-4-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Matched baseline, seed 71"></video>
+<figcaption><span>Completed · 125.00 s · 15 gates</span>
+<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Fly Lab · spread gates">3D replay</a></figcaption>
+</figure></div>
+<div class="flight-transport"><button type="button" data-play>Play flights</button>
+<input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
+<output>0.0 / 125 s</output></div><p class="film-error" role="status"></p></div><h3 class="result-subhead">Replanning on Apple M3 <span>· 500 ms update period</span></h3><div class="result-table timings">
+<table class="caption-top" aria-label="Complete planning-update wall times">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Controller</th>
+<th data-quarto-table-cell-role="th" scope="col">First update (s)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm mean (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm 95th (ms)</th>
+<th data-quarto-table-cell-role="th" scope="col">Warm updates &gt; 500 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Gatekeeper</th>
+<td>11.40</td>
+<td>190.9</td>
+<td>238.3</td>
+<td>0 / 249</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Mismatch baseline</th>
+<td>6.69</td>
+<td>254.3</td>
+<td>287.2</td>
+<td>0 / 249</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Matched baseline</th>
+<td>4.50</td>
+<td>181.9</td>
+<td>215.4</td>
+<td>0 / 249</td>
+</tr>
+</tbody>
+</table>
+</div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
+<aside class="notes">
+<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="laps-spread-gates" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Fly Lab · spread gates lap times</h2>
+<p class="result-lead">Each lap crosses all 3 gates in order and returns to the start gate. Lap 1 starts from rest. Times are in seconds.</p><div class="lap-grid"><div class="result-table ">
+<table class="caption-top" aria-label="Lap times in seconds for laps 1 through 7">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Lap</th>
+<th data-quarto-table-cell-role="th" scope="col">Gatekeeper</th>
+<th data-quarto-table-cell-role="th" scope="col">Mismatch baseline</th>
+<th data-quarto-table-cell-role="th" scope="col">Matched baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">1</th>
+<td>23.98</td>
+<td>16.90</td>
+<td>14.84</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">2</th>
+<td>22.88</td>
+<td>15.97</td>
+<td>49.13</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">3</th>
+<td>22.17</td>
+<td>14.79</td>
+<td>16.31</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">4</th>
+<td>22.79</td>
+<td>14.35</td>
+<td>14.49</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">5</th>
+<td>23.06</td>
+<td>16.82</td>
+<td>15.44</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">6</th>
+<td>—</td>
+<td>16.24</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">7</th>
+<td>—</td>
+<td>14.76</td>
+<td>—</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Flying mean (s)</th>
+<td>22.73</td>
+<td>15.49</td>
+<td>23.84</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Min. clearance (m)</th>
+<td>0.021</td>
+<td>0.007</td>
+<td>0.007</td>
+</tr>
+</tfoot>
+
+</table>
+</div></div><p class="result-note">Clearance is sampled at 10 ms intervals. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json" target="_blank" rel="noopener">Measurements</a></p>
+<aside class="notes">
+<p>The crossing time is the first 10 ms recording sample at which the ordered gate counter increments to a positive multiple of the gate count. Lap time is the difference between consecutive returns, or elapsed time from launch for lap 1. A dash denotes an uncompleted lap. The flying-lap mean excludes lap 1. Minimum sampled body clearance is the minimum recorded distance from the collision sphere to the nearest course solid; a negative value means overlap.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="results-conclusions" class="slide level2 animated-slide course-results" data-part="results">
+<h2>Safety, lap time and replanning</h2>
+<div class="course-findings">
+<h3>Safety and lap time</h3><p>Gatekeeper completed 4 of 4 primary flights. The mismatch baseline completed 3 of 4 and contacted a gate on the stacked course. Gatekeeper had a longer mean flying lap on every track.</p>
+<h3>Replanning</h3><p>Gatekeeper’s warm updates averaged 189.7–207.8 ms by track. On the chicane, 42 of 499 warm updates exceeded the 250 ms planning period. Simulated flight time pauses during each update.</p>
+<h3>Scope of the result</h3><p>The flights use a fixed residual model. The implementation has no end-to-end rounding guarantee for the computed tubes. Safety beyond the last verified horizon also requires a verified continuation.</p>
+</div>
+<aside class="notes">
+<p>Each primary controller–track pair has one recorded attempt with seed 71. A collision count from four tracks cannot estimate a failure probability. The seed-72 repeat is reported separately. The measured wall times cover full planning updates on the Apple M3. Individual state samples and gate crossings support the reported lap times and sampled clearances. See the theorem for the conditions under which complete swept tubes imply safety.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -6342,6 +7436,115 @@ window.QuartoSupport = function () {
         }
       });
       </script>
+    <script>/* Side-by-side playbacks share the longest flight's recorded clock.
+   A shorter run holds its final frame when the other runs continue. */
+(() => {
+  function setup() {
+    if (!window.Reveal || !Reveal.isReady()) {
+      setTimeout(setup, 70);
+      return;
+    }
+    if (new URLSearchParams(location.search).has('print-pdf')) return;
+    for (const player of document.querySelectorAll('.flight-player')) {
+      const section = player.closest('section');
+      const videos = [...player.querySelectorAll('video[data-film]')];
+      const button = player.querySelector('[data-play]');
+      const slider = player.querySelector('input[type=range]');
+      const output = player.querySelector('output');
+      const message = player.querySelector('.film-error');
+      const duration = Number(player.dataset.duration);
+      const playLabel = button.textContent;
+      let master, frame = 0, playing = false, revision = 0;
+      function available() {
+        return Reveal.getCurrentSlide() === section && !document.hidden &&
+          !Reveal.isPaused() && !Reveal.isOverview();
+      }
+      function display(time) {
+        slider.value = Math.min(time, duration);
+        output.value = Number(slider.value).toFixed(1) + ' / ' + duration + ' s';
+      }
+      function pause() {
+        for (const video of videos) video.pause();
+        revision++;
+        playing = false;
+        cancelAnimationFrame(frame);
+        button.textContent = playLabel;
+      }
+      function activate() {
+        if (!available()) { pause(); return; }
+        for (const video of videos) {
+          if (!video.hasAttribute('src')) {
+            video.preload = 'metadata';
+            video.src = video.dataset.film;
+          }
+        }
+      }
+      function seek(video, time) {
+        if (Number.isFinite(video.duration)) {
+          const target = Math.min(time, video.duration - 0.001);
+          if (Math.abs(video.currentTime - target) > 0.015) video.currentTime = Math.max(0, target);
+        }
+      }
+      function sample() {
+        if (!playing) return;
+        const time = master.currentTime;
+        display(time);
+        if (master.ended || time >= duration + 0.015) {
+          pause();
+          for (const video of videos) seek(video, duration);
+          display(duration);
+          return;
+        }
+        for (const video of videos) {
+          if (video !== master && !video.ended && !video.seeking && Math.abs(video.currentTime - time) > 0.18) seek(video, time);
+        }
+        frame = requestAnimationFrame(sample);
+      }
+      for (const video of videos) {
+        video.addEventListener('loadedmetadata', () => seek(video, Number(slider.value)));
+        video.addEventListener('error', () => {
+          pause();
+          message.textContent = 'Video unavailable. Open its 3D replay to inspect the flight.';
+        });
+      }
+      button.addEventListener('click', async () => {
+        if (playing) { pause(); return; }
+        activate();
+        if (!available()) return;
+        const time = Number(slider.value) >= duration ? 0 : Number(slider.value);
+        display(time);
+        const active = videos.filter(v => !Number.isFinite(v.duration) || time < v.duration - .025);
+        if (!active.length) return;
+        playing = true;
+        button.textContent = 'Pause';
+        const current = ++revision;
+        try {
+          for (const v of active) seek(v, time);
+          await Promise.all(active.map(v => v.play()));
+          if (current !== revision || !available()) return;
+          master = active.reduce((longest, v) => v.duration > longest.duration ? v : longest);
+          sample();
+        } catch (error) {
+          if (current !== revision) return;
+          pause();
+          message.textContent = 'Playback interrupted. Select Play to retry or open a 3D replay.';
+        }
+      });
+      slider.addEventListener('input', () => {
+        pause();
+        const time = Number(slider.value);
+        display(time);
+        for (const v of videos) seek(v, time);
+      });
+      for (const el of [slider,button]) el.addEventListener('keydown', event => event.stopPropagation());
+      for (const event of ['slidechanged','overviewshown','overviewhidden','paused','resumed']) Reveal.on(event, activate);
+      document.addEventListener('visibilitychange', activate);
+      activate();
+    }
+  }
+  setup();
+})();
+</script>
     <script>/* Deterministic explanatory drawings. These are not numerical reachable sets.
  * Source equations: reviewed manuscript 5144a6f; implementation 1212261.
  * Every frame depends only on scene ID and slider position, including propellers.
@@ -6491,7 +7694,7 @@ window.QuartoSupport = function () {
       reachability: ['Reachability', 'Reachability'],
       decision: ['Decision', 'Decision'],
       implementation: ['Implementation', 'Implementation'],
-      results: ['Results and outlook', 'Results'],
+      results: ['Flight results', 'Results'],
       timing: ['Compute time', 'Timing']
     };
     const controls = document.createElement('nav');
