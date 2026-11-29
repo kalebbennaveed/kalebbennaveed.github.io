@@ -1,0 +1,281 @@
+{
+  "edge_failures": {
+    "current": [],
+    "VectorGuard": [],
+    "SparseGuard": []
+  },
+  "traces": [
+    {
+      "epoch": 12,
+      "comparison": {
+        "current": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "VectorGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "SparseGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        }
+      },
+      "ms": {
+        "current": [
+          124.294375,
+          148.548166,
+          127.043958,
+          120.078917,
+          126.438667,
+          125.258166,
+          116.0925,
+          129.10275,
+          123.81075,
+          126.871625,
+          129.199084,
+          125.176875
+        ],
+        "VectorGuard": [
+          126.948542,
+          128.460125,
+          123.804458,
+          127.313375,
+          151.502917,
+          149.475917,
+          132.077625,
+          122.570125,
+          123.890917,
+          118.383208,
+          126.750584,
+          128.708625
+        ],
+        "SparseGuard": [
+          121.102708,
+          116.5175,
+          130.936375,
+          118.780667,
+          126.936375,
+          121.240375,
+          121.394875,
+          122.389,
+          119.071084,
+          120.438709,
+          126.386416,
+          119.73575
+        ]
+      },
+      "median": {
+        "current": 125.8484165,
+        "VectorGuard": 127.13095849999999,
+        "SparseGuard": 121.1715415
+      }
+    },
+    {
+      "epoch": 90,
+      "comparison": {
+        "current": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "VectorGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "SparseGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        }
+      },
+      "ms": {
+        "current": [
+          143.092083,
+          135.600208,
+          133.853458,
+          147.606042,
+          197.835625,
+          135.56825,
+          138.735292,
+          134.1695,
+          136.010958,
+          137.697125,
+          134.048833,
+          165.498583
+        ],
+        "VectorGuard": [
+          129.925667,
+          142.75325,
+          142.6785,
+          134.763792,
+          139.351375,
+          132.190542,
+          135.893208,
+          135.633417,
+          132.835167,
+          133.516209,
+          136.440166,
+          135.350292
+        ],
+        "SparseGuard": [
+          137.113917,
+          133.658791,
+          132.510917,
+          139.297625,
+          172.795167,
+          217.32275,
+          132.964542,
+          133.00125,
+          136.317083,
+          132.371541,
+          134.884416,
+          133.735375
+        ]
+      },
+      "median": {
+        "current": 136.8540415,
+        "VectorGuard": 135.4918545,
+        "SparseGuard": 134.30989549999998
+      }
+    },
+    {
+      "epoch": 178,
+      "comparison": {
+        "current": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "VectorGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        },
+        "SparseGuard": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "equal": true
+        }
+      },
+      "ms": {
+        "current": [
+          165.876625,
+          167.774417,
+          139.392583,
+          137.620625,
+          135.515083,
+          165.556375,
+          140.505792,
+          136.725834,
+          134.644667,
+          132.562541,
+          136.762125,
+          136.497875
+        ],
+        "VectorGuard": [
+          132.471375,
+          136.668917,
+          136.185583,
+          139.035,
+          141.342542,
+          163.5315,
+          136.196084,
+          138.54925,
+          142.868667,
+          136.024833,
+          137.735875,
+          139.393875
+        ],
+        "SparseGuard": [
+          135.613209,
+          133.96075,
+          142.700333,
+          132.614708,
+          130.637542,
+          131.295167,
+          149.5805,
+          134.636333,
+          131.51825,
+          137.816333,
+          141.218542,
+          135.456458
+        ]
+      },
+      "median": {
+        "current": 137.191375,
+        "VectorGuard": 138.1425625,
+        "SparseGuard": 135.04639550000002
+      }
+    }
+  ],
+  "source_sha256": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0",
+  "scope": "Three saved chicane inputs, six full candidates, 12 synchronized warm solves per input and implementation in rotating order. Each implementation also faced the same 50 exceptional and finite input cases."
+}

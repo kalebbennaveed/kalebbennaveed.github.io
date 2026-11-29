@@ -1,0 +1,48 @@
+{
+  "machine": {
+    "model": "Apple M3",
+    "hardware": "arm64",
+    "memory_bytes": 17179869184,
+    "macos": "15.7.4",
+    "performance_cores": 4,
+    "efficiency_cores": 4
+  },
+  "software": {
+    "python": "3.12.13",
+    "jax": "0.8.1",
+    "jaxlib": "0.8.1",
+    "numpy": "2.5.4",
+    "equinox": "0.13.2",
+    "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)"
+  },
+  "solver": {
+    "backend": "cpu",
+    "precision": "float64",
+    "visible_logical_devices": 6,
+    "planner_devices": 3,
+    "tube_devices": 6,
+    "blas_threads": 1,
+    "build_flags": [
+      "-O3",
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-dynamiclib"
+    ],
+    "source": "src/drone_racing/_native/history_arm64.cc",
+    "source_sha256": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0",
+    "ffi_target": "drone_history_1a5642b2f14aadb59134",
+    "benchmark_dylib_sha256": "eb01dc13e5eb6c38ce8306913591b4ca267ea7dc460905be67b3366740bd404a"
+  },
+  "thermal": {
+    "api": "NSProcessInfo.thermalState",
+    "sample_interval_seconds": 15,
+    "first_utc": "2026-11-29T16:48:12.146461+00:00",
+    "last_utc": "2026-11-29T16:55:12.401527+00:00",
+    "counts": {
+      "nominal": 29
+    },
+    "scope": "Operating-system thermal pressure during the canonical four-course timing session."
+  },
+  "optimized_revision": "36053569003828b1da2f82e26845cb3b1b9c4355"
+}

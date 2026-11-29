@@ -1,0 +1,52 @@
+{
+  "num_epochs": 450,
+  "num_warm_pairs": 446,
+  "all_exact": true,
+  "cases": [
+    {
+      "course": "chicane",
+      "all_exact": true,
+      "warm_planner_p50_ms": {
+        "wave_one": 64.712667,
+        "seed_reuse": 63.311834
+      },
+      "median_paired_saving_ms": 1.9311250000000015,
+      "faster_pairs": 139
+    },
+    {
+      "course": "stacked",
+      "all_exact": true,
+      "warm_planner_p50_ms": {
+        "wave_one": 68.461791,
+        "seed_reuse": 67.032542
+      },
+      "median_paired_saving_ms": 1.6996249999999975,
+      "faster_pairs": 64
+    },
+    {
+      "course": "flylab",
+      "all_exact": true,
+      "warm_planner_p50_ms": {
+        "wave_one": 69.517667,
+        "seed_reuse": 67.567
+      },
+      "median_paired_saving_ms": 2.217041000000009,
+      "faster_pairs": 65
+    },
+    {
+      "course": "flylab-spread",
+      "all_exact": true,
+      "warm_planner_p50_ms": {
+        "wave_one": 70.098208,
+        "seed_reuse": 68.125042
+      },
+      "median_paired_saving_ms": 2.183290999999997,
+      "faster_pairs": 64
+    }
+  ],
+  "pooled_warm_p50_ms": {
+    "wave_one": 69.0947295,
+    "seed_reuse": 67.1872915
+  },
+  "median_paired_saving_ms": 2.0290630000000007
+}

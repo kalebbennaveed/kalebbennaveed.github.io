@@ -1,0 +1,837 @@
+{
+  "source_entry_sha256": {
+    "lookup.patch": "e1b8c60c5d6e75e5c38c2272946b8bb14b30c0797e67be8a40081a179773e426",
+    "controller.patch": "cbd9ae1daf6862f38ef0bcd1e5b4d018b603ff403325183614809946aa20a67a",
+    "cache_quad.py": "806a5bd08a775b980ea488052bae6abf09b4c1506e393d80cbdaeea617702f5a",
+    "fast_quad.py": "88bbe04076b5210917e460eae070abb35ddf27e3e3f5ce2d830e82ae9c41a5c3",
+    "special_quad.py": "035d4cef1c2f5bf39ffa3e2c291ab72fbd991621159494b56956e3dbc22827d4",
+    "preact_quad.py": "c6ff2fe4ca4832c94a270bd319600d406a7cedac2c181b77b0298f15eb5b67e5",
+    "packed_quad.py": "f64496079e129e43d33bdd1f10d8c7b58ba7cbd48c878c982c5f39a656ab8570",
+    "factor_quad.py": "ad312746d2db0a736cdda085da1f04c2389d6572883ab70a1aecbdb6b4fdb627",
+    "lookup_check.py": "20666b93e98af0b899ecff1a2115f153812a6b274ed2260fba119bfe80a55667",
+    "profile_controller.py": "78c419d9052098ee740555276a82e884a5c9bdb461f5a725bbded6362ceec8c6",
+    "run.py": "0efdfae68f4a1f9d06cd5d9ae77cc6280347e2dbd485449ac146696fc06d921d",
+    "chicane-report.json": "8f38fb25757b0ed8756dbdecf6f7b243623a21a10b71c0794461dba29ae606c5"
+  },
+  "source_zip_sha256": "d198ac41ba899806f7e9a8ea1f050a73b1e954d4a643bf91525f456ff6ceceae",
+  "git_base": "849f130dc3b22ad9ed669efedccf448d36e8d5ff",
+  "scope": "Three frozen chicane replans on six float64 JAX CPU devices. Timed component is the synchronized six-candidate (6\u00d7250 slabs) propagation including output gather. Timings exclude geometry checks, full flight, standalone edge tests and compilation. release = identically configured direct learned-hinge candidate in each isolated process.",
+  "lookup_scope": "The verified interpolation and verified dyadic rank-table candidates retain the reference binary search on a failed or ineligible bracket. Tests include exact ties, adjacent representable values, unsorted data, duplicate, empty and singleton grids, subnormal and nonfinite values. Full bounds were checked on 3,000 intervals.",
+  "lookup_warm": {
+    "jax": "0.8.1",
+    "devices": [
+      "TFRT_CPU_0",
+      "TFRT_CPU_1",
+      "TFRT_CPU_2",
+      "TFRT_CPU_3",
+      "TFRT_CPU_4",
+      "TFRT_CPU_5"
+    ],
+    "traces": [
+      {
+        "trace": "chicane-epoch-012.npz",
+        "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+        "first_ms": {
+          "release": 14060.29625,
+          "cache": 14702.124708,
+          "fast": 15304.287541
+        },
+        "samples_ms": {
+          "release": [
+            221.947791,
+            237.384875,
+            219.31875,
+            218.515083,
+            196.801167,
+            196.515125
+          ],
+          "cache": [
+            214.261917,
+            206.414792,
+            217.439,
+            218.399125,
+            224.181,
+            201.305916
+          ],
+          "fast": [
+            218.643792,
+            221.723042,
+            223.42125,
+            228.147625,
+            206.700542,
+            201.968208
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "cache": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "fast": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 218.9169165,
+          "cache": 215.8504585,
+          "fast": 220.183417
+        }
+      },
+      {
+        "trace": "epoch-090.npz",
+        "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+        "first_ms": {
+          "release": 209.866625,
+          "cache": 212.196792,
+          "fast": 215.44525
+        },
+        "samples_ms": {
+          "release": [
+            211.806625,
+            217.768791,
+            222.141458,
+            222.182541,
+            217.891166,
+            213.525917
+          ],
+          "cache": [
+            218.173333,
+            224.253083,
+            222.947959,
+            226.474875,
+            223.842708,
+            214.869
+          ],
+          "fast": [
+            231.2565,
+            228.834666,
+            224.587833,
+            228.558916,
+            220.234125,
+            221.177708
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "cache": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "fast": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 217.82997849999998,
+          "cache": 223.3953335,
+          "fast": 226.5733745
+        }
+      },
+      {
+        "trace": "epoch-178.npz",
+        "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+        "first_ms": {
+          "release": 221.277459,
+          "cache": 213.774209,
+          "fast": 220.448625
+        },
+        "samples_ms": {
+          "release": [
+            215.770625,
+            223.007,
+            229.179917,
+            223.606917,
+            218.1565,
+            219.575291
+          ],
+          "cache": [
+            219.404417,
+            214.479167,
+            223.634875,
+            221.457042,
+            214.488042,
+            222.476083
+          ],
+          "fast": [
+            222.420666,
+            225.007583,
+            258.046917,
+            222.531083,
+            223.822875,
+            223.642167
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "cache": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "fast": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 221.2911455,
+          "cache": 220.43072949999998,
+          "fast": 223.73252100000002
+        }
+      }
+    ],
+    "failures": {}
+  },
+  "controller_warm": {
+    "jax": "0.8.1",
+    "devices": [
+      "TFRT_CPU_0",
+      "TFRT_CPU_1",
+      "TFRT_CPU_2",
+      "TFRT_CPU_3",
+      "TFRT_CPU_4",
+      "TFRT_CPU_5"
+    ],
+    "traces": [
+      {
+        "trace": "chicane-epoch-012.npz",
+        "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+        "first_ms": {
+          "release": 13888.479125,
+          "special": 14661.896875,
+          "preact": 14772.267417
+        },
+        "samples_ms": {
+          "release": [
+            180.001709,
+            188.897875,
+            202.589167,
+            203.143667,
+            235.780792,
+            199.155291
+          ],
+          "special": [
+            199.58825,
+            191.21775,
+            197.602416,
+            195.9865,
+            198.5445,
+            204.533709
+          ],
+          "preact": [
+            198.0185,
+            189.4105,
+            192.231667,
+            200.360667,
+            210.333042,
+            206.753708
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "special": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 1.4210854715202004e-13,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "preact": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 1.4210854715202004e-13,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 200.872229,
+          "special": 198.07345800000002,
+          "preact": 199.1895835
+        }
+      },
+      {
+        "trace": "epoch-090.npz",
+        "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+        "first_ms": {
+          "release": 214.045375,
+          "special": 216.347083,
+          "preact": 215.566292
+        },
+        "samples_ms": {
+          "release": [
+            222.290084,
+            227.295458,
+            220.375,
+            222.329042,
+            218.922125,
+            230.047
+          ],
+          "special": [
+            221.435833,
+            218.262916,
+            223.556,
+            231.343333,
+            220.374333,
+            215.19525
+          ],
+          "preact": [
+            221.140792,
+            217.516666,
+            233.221375,
+            242.8675,
+            219.022375,
+            227.293709
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "special": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 1.2079226507921703e-13,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "preact": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 1.2079226507921703e-13,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 222.309563,
+          "special": 220.905083,
+          "preact": 224.2172505
+        }
+      },
+      {
+        "trace": "epoch-178.npz",
+        "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+        "first_ms": {
+          "release": 216.455334,
+          "special": 223.554375,
+          "preact": 222.899417
+        },
+        "samples_ms": {
+          "release": [
+            228.499375,
+            221.636542,
+            231.38175,
+            221.180167,
+            220.81275,
+            231.785291
+          ],
+          "special": [
+            224.7175,
+            216.992542,
+            214.3335,
+            224.830792,
+            236.08225,
+            214.643584
+          ],
+          "preact": [
+            215.798791,
+            219.485083,
+            219.451167,
+            236.859667,
+            227.77475,
+            221.755292
+          ]
+        },
+        "parity": {
+          "release": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 0.0,
+            "all_bounds_and_local_flags_equal": true,
+            "all_geometry_and_decisions_equal": true,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "special": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 2.1316282072803006e-14,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          },
+          "preact": {
+            "flags": {
+              "passed": true,
+              "inclusion_valid": true,
+              "separated": true,
+              "first_failure": true,
+              "inclusion": true
+            },
+            "validated_bounds_match": true,
+            "max_validated_absolute_error": 2.1316282072803006e-14,
+            "all_bounds_and_local_flags_equal": false,
+            "all_geometry_and_decisions_equal": false,
+            "all_finite_masks_equal": true,
+            "raw_flag_disagreements": 0
+          }
+        },
+        "median_ms": {
+          "release": 225.06795849999997,
+          "special": 220.855021,
+          "preact": 220.6201875
+        }
+      }
+    ],
+    "failures": {}
+  },
+  "lookup_edge_cases": {
+    "float32/regular": {
+      "queries": 578,
+      "coordinates": 1734,
+      "all_exact": true,
+      "partitioned": true
+    },
+    "float32/nonuniform": {
+      "queries": 224,
+      "coordinates": 672,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/duplicates": {
+      "queries": 158,
+      "coordinates": 474,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/empty": {
+      "queries": 95,
+      "coordinates": 285,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/singleton": {
+      "queries": 98,
+      "coordinates": 294,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/unordered": {
+      "queries": 146,
+      "coordinates": 438,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/constant": {
+      "queries": 194,
+      "coordinates": 582,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/nonfinite": {
+      "queries": 125,
+      "coordinates": 375,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/asymmetric": {
+      "queries": 578,
+      "coordinates": 1734,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float32/opposite_extremes": {
+      "queries": 104,
+      "coordinates": 312,
+      "all_exact": true,
+      "partitioned": true
+    },
+    "float64/regular": {
+      "queries": 578,
+      "coordinates": 1734,
+      "all_exact": true,
+      "partitioned": true
+    },
+    "float64/nonuniform": {
+      "queries": 224,
+      "coordinates": 672,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/duplicates": {
+      "queries": 158,
+      "coordinates": 474,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/empty": {
+      "queries": 95,
+      "coordinates": 285,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/singleton": {
+      "queries": 98,
+      "coordinates": 294,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/unordered": {
+      "queries": 146,
+      "coordinates": 438,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/constant": {
+      "queries": 194,
+      "coordinates": 582,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/nonfinite": {
+      "queries": 125,
+      "coordinates": 375,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/asymmetric": {
+      "queries": 578,
+      "coordinates": 1734,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "float64/opposite_extremes": {
+      "queries": 104,
+      "coordinates": 312,
+      "all_exact": true,
+      "partitioned": false
+    },
+    "full_bound": {
+      "intervals": 3000,
+      "components": 9000,
+      "all_exact": true,
+      "partitioned": true
+    }
+  },
+  "controller_reset_us": {
+    "interior": {
+      "parity": {
+        "release": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "special": {
+          "all_equal": false,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 1.734723475976807e-18
+        },
+        "packed": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "factor": {
+          "all_equal": false,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 1.734723475976807e-18
+        }
+      },
+      "median_us": {
+        "release": 626.542,
+        "special": 460.541,
+        "packed": 526.458,
+        "factor": 376.41700000000003
+      }
+    },
+    "singleton": {
+      "parity": {
+        "release": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "special": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "packed": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "factor": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        }
+      },
+      "median_us": {
+        "release": 641.125,
+        "special": 397.583,
+        "packed": 122.5,
+        "factor": 210.833
+      }
+    },
+    "nan_velocity": {
+      "parity": {
+        "release": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "special": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "packed": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "factor": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        }
+      },
+      "median_us": {
+        "release": 679.375,
+        "special": 525.667,
+        "packed": 583.2090000000001,
+        "factor": 449.16700000000003
+      }
+    },
+    "inf_position": {
+      "parity": {
+        "release": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "special": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "packed": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        },
+        "factor": {
+          "all_equal": true,
+          "finite_masks_equal": true,
+          "allclose": true,
+          "max_abs": 0.0
+        }
+      },
+      "median_us": {
+        "release": 654.667,
+        "special": 493.375,
+        "packed": 571.875,
+        "factor": 412.5
+      }
+    }
+  },
+  "controller_scope": "special = precomputed first affine coefficients and signed bias. preact = original backward bias computation with precomputed first-layer coefficients. Both use the full physical input and region, the two hidden ReLUs, allocation, actuator clipping and final CROWN output. The separately compiled controller-reset diagnostic reconstructs epoch 12, candidate 4, reset 25, and includes three synthetic domains."
+}

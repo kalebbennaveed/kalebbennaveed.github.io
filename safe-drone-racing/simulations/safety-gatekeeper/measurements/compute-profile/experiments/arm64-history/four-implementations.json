@@ -1,0 +1,355 @@
+{
+  "backend": "cpu",
+  "jax": "0.8.1",
+  "machine": "arm64",
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "precision": "float64",
+  "history_kernel": "arm64-f64",
+  "repeats": 8,
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0",
+  "traces": [
+    {
+      "trace": "chicane-epoch-012.npz",
+      "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+      "samples_ms": {
+        "jax": [
+          199.7518750067684,
+          205.8679170004325,
+          210.2880830061622,
+          207.8935419995105,
+          234.3322500018985,
+          209.89287499833154,
+          209.12691699777497,
+          213.48370899795555
+        ],
+        "hinges": [
+          185.97387499903562,
+          191.21533400175394,
+          196.4068329980364,
+          195.79933299974073,
+          213.69529199728277,
+          198.4552909998456,
+          201.6192079972825,
+          235.9061669994844
+        ],
+        "native": [
+          149.20470800279872,
+          147.06933299748925,
+          146.78787499724422,
+          149.44066700263647,
+          157.41054100362817,
+          161.75429099530447,
+          155.62274999683723,
+          175.25991600268753
+        ],
+        "combined": [
+          133.41337499878136,
+          122.93820799823152,
+          124.63616600143723,
+          136.95924999774434,
+          140.28841700201156,
+          137.70954200299457,
+          126.93395899987081,
+          134.8375000015949
+        ]
+      },
+      "comparison": {
+        "jax": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "hinges": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "native": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "combined": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        }
+      },
+      "first_ms": {
+        "jax": 14115.386040997691,
+        "hinges": 14588.188458001241,
+        "native": 14877.49666700256,
+        "combined": 14922.065166996617
+      },
+      "median_ms": {
+        "jax": 209.50989599805325,
+        "hinges": 197.431061998941,
+        "native": 152.53170849973685,
+        "combined": 134.12543750018813
+      }
+    },
+    {
+      "trace": "epoch-090.npz",
+      "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+      "samples_ms": {
+        "jax": [
+          238.1003749978845,
+          227.06704099982744,
+          226.36775000137277,
+          234.68758299713954,
+          232.38474999379832,
+          227.21104200172704,
+          228.0649579988676,
+          288.2407080032863
+        ],
+        "hinges": [
+          215.46733300056076,
+          201.07383399590617,
+          223.25650000129826,
+          219.2440840008203,
+          220.28012499504257,
+          210.19729199906578,
+          286.3108329984243,
+          222.8078749976703
+        ],
+        "native": [
+          172.13908299891045,
+          165.21379099867772,
+          164.3867919992772,
+          164.95379200205207,
+          175.86999999912223,
+          172.07808300008764,
+          165.5807499992079,
+          200.0874580044183
+        ],
+        "combined": [
+          142.26579199748812,
+          140.04600000043865,
+          143.16629200038733,
+          145.45666699996218,
+          140.69637499778764,
+          143.34475000214297,
+          142.16229199519148,
+          178.16045899962774
+        ]
+      },
+      "comparison": {
+        "jax": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "hinges": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "native": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "combined": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        }
+      },
+      "first_ms": {
+        "jax": 285.01854200294474,
+        "hinges": 219.31820800091373,
+        "native": 164.6238329994958,
+        "combined": 153.18729199498193
+      },
+      "median_ms": {
+        "jax": 230.22485399633297,
+        "hinges": 219.76210449793143,
+        "native": 168.82941649964778,
+        "combined": 142.71604199893773
+      }
+    },
+    {
+      "trace": "epoch-178.npz",
+      "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+      "samples_ms": {
+        "jax": [
+          230.57783400145127,
+          235.18550000153482,
+          234.26283300068462,
+          242.23279099533102,
+          242.65087499952642,
+          240.4702499989071,
+          232.43633299716748,
+          236.7331249988638
+        ],
+        "hinges": [
+          221.1795830007759,
+          265.9849170013331,
+          222.9877919962746,
+          241.6910839965567,
+          233.665416999429,
+          288.06345900375163,
+          215.8201670026756,
+          218.78595900489017
+        ],
+        "native": [
+          168.55462500097929,
+          196.11812500079395,
+          181.07641599635826,
+          183.06416700215777,
+          172.0013750018552,
+          247.6842910036794,
+          170.41237499506678,
+          172.12912500690436
+        ],
+        "combined": [
+          148.71216699975776,
+          150.924583998858,
+          142.27179199951934,
+          160.5554999987362,
+          149.50270800181897,
+          154.85683299630182,
+          144.38220799638657,
+          149.78145899658557
+        ]
+      },
+      "comparison": {
+        "jax": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "hinges": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "native": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        },
+        "combined": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_equal": true,
+          "all_checks_equal": true
+        }
+      },
+      "first_ms": {
+        "jax": 229.52416699990863,
+        "hinges": 219.65808299864875,
+        "native": 167.96933300065575,
+        "combined": 144.7887499962235
+      },
+      "median_ms": {
+        "jax": 235.9593125001993,
+        "hinges": 228.3266044978518,
+        "native": 176.6027705016313,
+        "combined": 149.64208349920227
+      }
+    }
+  ]
+}

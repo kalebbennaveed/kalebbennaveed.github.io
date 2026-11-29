@@ -1,0 +1,1281 @@
+{
+  "scope": "One Chicane decision and 0.25 simulated seconds per fresh Python process. Process wall time includes startup, model loading, native library build or load, and recording export. Each cohort starts with its own empty JAX and native cache.",
+  "source_sha256": {
+    "tools/record_matched_flight.py": "0fde04872d7907168c6ff30792d4848c6933248888a9c916fe890a8eebd71f2d",
+    "src/drone_racing/history_kernel.py": "ac1089b2c1b9e86be507e8e4b02b99a20b454e29675097bc9c4c43c70f554228",
+    "src/drone_racing/_native/history_arm64.cc": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0"
+  },
+  "python": "3.12.13",
+  "recorder_args": [
+    "--profile",
+    "devquad",
+    "--checkpoint",
+    "results/devquad/yaw-control/controller.eqx",
+    "--course",
+    "chicane",
+    "--scale",
+    "1",
+    "--body-radius",
+    ".19",
+    "--update-period",
+    ".25",
+    "--reach-window",
+    "250",
+    "--backup-speed",
+    "1.5",
+    "--racing-speed",
+    "10",
+    "--command-limit",
+    "18",
+    "--progress-weight",
+    "160",
+    "--contour-weight",
+    "600",
+    "--effort-weight",
+    ".002",
+    "--smoothness-weight",
+    ".2",
+    "--course-position-gain",
+    "5",
+    "--course-acceleration-feedforward",
+    ".3",
+    "--backup-position-gain",
+    ".9",
+    "--backup-acceleration-feedforward",
+    "0",
+    "--noise",
+    "1.5",
+    "--coherent-noise",
+    ".5",
+    "--warm-start",
+    "--nominal-constraints",
+    "--seed-speeds",
+    "3",
+    "5",
+    "7",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "runs": [
+    {
+      "mode": "default",
+      "cache_at_launch": "empty",
+      "process_s": 21.8121834160047,
+      "peak_rss_bytes": 1742438400,
+      "first_update_ms": {
+        "total_ms": 17940.790375003417,
+        "planner_ms": 2411.5174999969895,
+        "candidate_generation_ms": 303.5143339948263,
+        "reachable_tubes_ms": 15042.278291999537,
+        "geometry_checks_ms": 90.45962499658344,
+        "selection_and_dispatch_ms": 93.02062401548028
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 0,
+        "bytes": 0,
+        "compiled_programs": {},
+        "native_libraries": []
+      },
+      "after": {
+        "files": 2,
+        "bytes": 2733503,
+        "compiled_programs": {
+          "jit_call_wrapped": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {},
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.610389948
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.840585947
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.598737955
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.217130899
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.179796934
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.123245955
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.084824085
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.07024312
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:12:21.611608+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": null
+    },
+    {
+      "mode": "default",
+      "cache_at_launch": "populated",
+      "process_s": 21.126193125004647,
+      "peak_rss_bytes": 1734541312,
+      "first_update_ms": {
+        "total_ms": 18060.239582999202,
+        "planner_ms": 2528.6800839967327,
+        "candidate_generation_ms": 313.1131659974926,
+        "reachable_tubes_ms": 15029.593250001199,
+        "geometry_checks_ms": 94.41483300179243,
+        "selection_and_dispatch_ms": 94.43825000198558
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 2,
+        "bytes": 2733503,
+        "compiled_programs": {
+          "jit_call_wrapped": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 3,
+        "bytes": 5401069,
+        "compiled_programs": {
+          "jit_call_wrapped": 2
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {},
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.63645792
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.932286024
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.613466024
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.220408201
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.186759949
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.12063694
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.084578037
+        },
+        {
+          "name": "jit(checks)",
+          "elapsed_s": 0.072896719
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:12:42.753838+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": null
+    },
+    {
+      "mode": "default",
+      "cache_at_launch": "populated-again",
+      "process_s": 20.703647540998645,
+      "peak_rss_bytes": 1761574912,
+      "first_update_ms": {
+        "total_ms": 17628.646083001513,
+        "planner_ms": 2476.204833998054,
+        "candidate_generation_ms": 309.42808300460456,
+        "reachable_tubes_ms": 14657.660124998074,
+        "geometry_checks_ms": 93.16525000031106,
+        "selection_and_dispatch_ms": 92.18779100046959
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 3,
+        "bytes": 5401069,
+        "compiled_programs": {
+          "jit_call_wrapped": 2
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 4,
+        "bytes": 8073789,
+        "compiled_programs": {
+          "jit_call_wrapped": 3
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {},
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.359207869
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.917424917
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.584526062
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.215285063
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.182456017
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.121430159
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.093987942
+        },
+        {
+          "name": "jit(checks)",
+          "elapsed_s": 0.071711302
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:13:03.460114+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": null
+    },
+    {
+      "mode": "cache-small-computations",
+      "cache_at_launch": "empty",
+      "process_s": 21.800195540999994,
+      "peak_rss_bytes": 1735180288,
+      "first_update_ms": {
+        "total_ms": 17781.42758300237,
+        "planner_ms": 2543.2842500013066,
+        "candidate_generation_ms": 316.8599999989965,
+        "reachable_tubes_ms": 14732.660708003095,
+        "geometry_checks_ms": 93.67000000202097,
+        "selection_and_dispatch_ms": 94.95262499694945
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 0,
+        "bytes": 0,
+        "compiled_programs": {},
+        "native_libraries": []
+      },
+      "after": {
+        "files": 137,
+        "bytes": 3992884,
+        "compiled_programs": {
+          "jit_multiply": 13,
+          "jit_atleast_2d": 1,
+          "jit__lambda": 2,
+          "jit_add": 14,
+          "jit_broadcast_in_dim": 15,
+          "jit_concatenate": 7,
+          "jit__uniform": 5,
+          "jit_checks": 1,
+          "jit_iota": 5,
+          "jit_reshape": 7,
+          "jit_convert_element_type": 17,
+          "jit_dynamic_slice": 8,
+          "jit_negative": 2,
+          "jit_cos": 3,
+          "jit_select_n": 2,
+          "jit__linspace": 1,
+          "jit__multi_slice": 2,
+          "jit_squeeze": 5,
+          "jit_equal": 2,
+          "jit_evaluate_residual": 1,
+          "jit__threefry_split": 2,
+          "jit_subtract": 2,
+          "jit_prepare": 1,
+          "jit_call_wrapped": 2,
+          "jit__unstack": 1,
+          "jit_finish": 1,
+          "jit_sin": 4,
+          "jit_matmul": 3,
+          "jit_gather": 1,
+          "jit_less": 2,
+          "jit_candidates": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_relu": 1,
+          "jit_advance": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit_convert_element_type": 2
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.407969952
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.909926891
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.644629002
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.235873938
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.194409847
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.131230354
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.085180998
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.074409962
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:13:25.287558+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": "0"
+    },
+    {
+      "mode": "cache-small-computations",
+      "cache_at_launch": "populated",
+      "process_s": 17.3614914159989,
+      "peak_rss_bytes": 1814216704,
+      "first_update_ms": {
+        "total_ms": 15906.633457998396,
+        "planner_ms": 907.4531250007567,
+        "candidate_generation_ms": 140.5542080028681,
+        "reachable_tubes_ms": 14783.509583001432,
+        "geometry_checks_ms": 24.584250000771135,
+        "selection_and_dispatch_ms": 50.53229199256748
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 137,
+        "bytes": 3992884,
+        "compiled_programs": {
+          "jit_multiply": 13,
+          "jit_atleast_2d": 1,
+          "jit__lambda": 2,
+          "jit_add": 14,
+          "jit_broadcast_in_dim": 15,
+          "jit_concatenate": 7,
+          "jit__uniform": 5,
+          "jit_checks": 1,
+          "jit_iota": 5,
+          "jit_reshape": 7,
+          "jit_convert_element_type": 17,
+          "jit_dynamic_slice": 8,
+          "jit_negative": 2,
+          "jit_cos": 3,
+          "jit_select_n": 2,
+          "jit__linspace": 1,
+          "jit__multi_slice": 2,
+          "jit_squeeze": 5,
+          "jit_equal": 2,
+          "jit_evaluate_residual": 1,
+          "jit__threefry_split": 2,
+          "jit_subtract": 2,
+          "jit_prepare": 1,
+          "jit_call_wrapped": 2,
+          "jit__unstack": 1,
+          "jit_finish": 1,
+          "jit_sin": 4,
+          "jit_matmul": 3,
+          "jit_gather": 1,
+          "jit_less": 2,
+          "jit_candidates": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_relu": 1,
+          "jit_advance": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 138,
+        "bytes": 6664893,
+        "compiled_programs": {
+          "jit_multiply": 13,
+          "jit_atleast_2d": 1,
+          "jit__lambda": 2,
+          "jit_add": 14,
+          "jit_broadcast_in_dim": 15,
+          "jit_concatenate": 7,
+          "jit__uniform": 5,
+          "jit_checks": 1,
+          "jit_iota": 5,
+          "jit_reshape": 7,
+          "jit_convert_element_type": 17,
+          "jit_dynamic_slice": 8,
+          "jit_negative": 2,
+          "jit_call_wrapped": 3,
+          "jit_cos": 3,
+          "jit_select_n": 2,
+          "jit__linspace": 1,
+          "jit__multi_slice": 2,
+          "jit_squeeze": 5,
+          "jit_equal": 2,
+          "jit_evaluate_residual": 1,
+          "jit__threefry_split": 2,
+          "jit_subtract": 2,
+          "jit_prepare": 1,
+          "jit__unstack": 1,
+          "jit_finish": 1,
+          "jit_sin": 4,
+          "jit_matmul": 3,
+          "jit_gather": 1,
+          "jit_less": 2,
+          "jit_candidates": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_relu": 1,
+          "jit_advance": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit__threefry_split": 2,
+        "jit_dynamic_slice": 8,
+        "jit_squeeze": 5,
+        "jit__unstack": 1,
+        "jit__uniform": 5,
+        "jit_convert_element_type": 19,
+        "jit_less": 2,
+        "jit_add": 14,
+        "jit_select_n": 2,
+        "jit_broadcast_in_dim": 15,
+        "jit_matmul": 3,
+        "jit_relu": 1,
+        "jit_subtract": 2,
+        "jit_negative": 2,
+        "jit_multiply": 13,
+        "jit_sin": 4,
+        "jit_cos": 3,
+        "jit_concatenate": 7,
+        "jit_reshape": 7,
+        "jit_iota": 5,
+        "jit_equal": 2,
+        "jit__broadcast_arrays": 1,
+        "jit_gather": 1,
+        "jit_atleast_2d": 1,
+        "jit__multi_slice": 2,
+        "jit_prepare": 1,
+        "jit_call_wrapped": 1,
+        "jit_finish": 1,
+        "jit_candidates": 1,
+        "jit_checks": 1,
+        "jit_advance": 1,
+        "jit__lambda": 2,
+        "jit_evaluate_residual": 1,
+        "jit__linspace": 1
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.558423996
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.073538065
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.069825172
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.023337841
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.018382072
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.014642954
+        },
+        {
+          "name": "jit(_threefry_seed)",
+          "elapsed_s": 0.009889126
+        },
+        {
+          "name": "jit(evaluate_residual)",
+          "elapsed_s": 0.004663706
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:13:42.649956+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": "0"
+    },
+    {
+      "mode": "cache-small-computations",
+      "cache_at_launch": "populated-again",
+      "process_s": 17.475852999996278,
+      "peak_rss_bytes": 1750220800,
+      "first_update_ms": {
+        "total_ms": 15859.76395799662,
+        "planner_ms": 934.2122499947436,
+        "candidate_generation_ms": 144.37187500152504,
+        "reachable_tubes_ms": 14704.562833998352,
+        "geometry_checks_ms": 25.097083002037834,
+        "selection_and_dispatch_ms": 51.519915999961086
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 138,
+        "bytes": 6664893,
+        "compiled_programs": {
+          "jit_multiply": 13,
+          "jit_atleast_2d": 1,
+          "jit__lambda": 2,
+          "jit_add": 14,
+          "jit_broadcast_in_dim": 15,
+          "jit_concatenate": 7,
+          "jit__uniform": 5,
+          "jit_checks": 1,
+          "jit_iota": 5,
+          "jit_reshape": 7,
+          "jit_convert_element_type": 17,
+          "jit_dynamic_slice": 8,
+          "jit_negative": 2,
+          "jit_call_wrapped": 3,
+          "jit_cos": 3,
+          "jit_select_n": 2,
+          "jit__linspace": 1,
+          "jit__multi_slice": 2,
+          "jit_squeeze": 5,
+          "jit_equal": 2,
+          "jit_evaluate_residual": 1,
+          "jit__threefry_split": 2,
+          "jit_subtract": 2,
+          "jit_prepare": 1,
+          "jit__unstack": 1,
+          "jit_finish": 1,
+          "jit_sin": 4,
+          "jit_matmul": 3,
+          "jit_gather": 1,
+          "jit_less": 2,
+          "jit_candidates": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_relu": 1,
+          "jit_advance": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 139,
+        "bytes": 9334494,
+        "compiled_programs": {
+          "jit_multiply": 13,
+          "jit_atleast_2d": 1,
+          "jit__lambda": 2,
+          "jit_add": 14,
+          "jit_broadcast_in_dim": 15,
+          "jit_concatenate": 7,
+          "jit__uniform": 5,
+          "jit_checks": 1,
+          "jit_iota": 5,
+          "jit_reshape": 7,
+          "jit_convert_element_type": 17,
+          "jit_dynamic_slice": 8,
+          "jit_negative": 2,
+          "jit_call_wrapped": 4,
+          "jit_cos": 3,
+          "jit_select_n": 2,
+          "jit__linspace": 1,
+          "jit__multi_slice": 2,
+          "jit_squeeze": 5,
+          "jit_equal": 2,
+          "jit_evaluate_residual": 1,
+          "jit__threefry_split": 2,
+          "jit_subtract": 2,
+          "jit_prepare": 1,
+          "jit__unstack": 1,
+          "jit_finish": 1,
+          "jit_sin": 4,
+          "jit_matmul": 3,
+          "jit_gather": 1,
+          "jit_less": 2,
+          "jit_candidates": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_relu": 1,
+          "jit_advance": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit__threefry_split": 2,
+        "jit_dynamic_slice": 8,
+        "jit_squeeze": 5,
+        "jit__unstack": 1,
+        "jit__uniform": 5,
+        "jit_convert_element_type": 19,
+        "jit_less": 2,
+        "jit_add": 14,
+        "jit_select_n": 2,
+        "jit_broadcast_in_dim": 15,
+        "jit_matmul": 3,
+        "jit_relu": 1,
+        "jit_subtract": 2,
+        "jit_negative": 2,
+        "jit_multiply": 13,
+        "jit_sin": 4,
+        "jit_cos": 3,
+        "jit_concatenate": 7,
+        "jit_reshape": 7,
+        "jit_iota": 5,
+        "jit_equal": 2,
+        "jit__broadcast_arrays": 1,
+        "jit_gather": 1,
+        "jit_atleast_2d": 1,
+        "jit__multi_slice": 2,
+        "jit_prepare": 1,
+        "jit_call_wrapped": 1,
+        "jit_finish": 1,
+        "jit_candidates": 1,
+        "jit_checks": 1,
+        "jit_advance": 1,
+        "jit__lambda": 2,
+        "jit_evaluate_residual": 1,
+        "jit__linspace": 1
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.390935183
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.078014851
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.068977356
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.024646997
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.01898098
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.016854048
+        },
+        {
+          "name": "jit(_threefry_seed)",
+          "elapsed_s": 0.009912968
+        },
+        {
+          "name": "jit(evaluate_residual)",
+          "elapsed_s": 0.004631758
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:14:00.125887+00:00",
+      "python_hash_seed": null,
+      "minimum_persistent_compile_seconds": "0"
+    },
+    {
+      "mode": "fixed-python-hash-seed",
+      "cache_at_launch": "empty",
+      "process_s": 21.97356158400362,
+      "peak_rss_bytes": 1742553088,
+      "first_update_ms": {
+        "total_ms": 18089.74533300352,
+        "planner_ms": 2571.0659169999417,
+        "candidate_generation_ms": 321.71191600355087,
+        "reachable_tubes_ms": 15005.50270799431,
+        "geometry_checks_ms": 93.90562499902444,
+        "selection_and_dispatch_ms": 97.55916700669331
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 0,
+        "bytes": 0,
+        "compiled_programs": {},
+        "native_libraries": []
+      },
+      "after": {
+        "files": 137,
+        "bytes": 3993133,
+        "compiled_programs": {
+          "jit_add": 14,
+          "jit_reshape": 7,
+          "jit__linspace": 1,
+          "jit_multiply": 13,
+          "jit__multi_slice": 2,
+          "jit_select_n": 2,
+          "jit_convert_element_type": 17,
+          "jit_subtract": 2,
+          "jit_concatenate": 7,
+          "jit_dynamic_slice": 8,
+          "jit_squeeze": 5,
+          "jit_broadcast_in_dim": 15,
+          "jit__lambda": 2,
+          "jit_atleast_2d": 1,
+          "jit_candidates": 1,
+          "jit_sin": 4,
+          "jit__threefry_split": 2,
+          "jit_iota": 5,
+          "jit_equal": 2,
+          "jit_call_wrapped": 2,
+          "jit_gather": 1,
+          "jit_relu": 1,
+          "jit_less": 2,
+          "jit_advance": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_cos": 3,
+          "jit_checks": 1,
+          "jit_matmul": 3,
+          "jit_finish": 1,
+          "jit_negative": 2,
+          "jit__uniform": 5,
+          "jit__unstack": 1,
+          "jit_prepare": 1,
+          "jit_evaluate_residual": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit_convert_element_type": 2
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.585861206
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.947526932
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.637068987
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.234824896
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.198656082
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.135291815
+        },
+        {
+          "name": "jit(_uniform)",
+          "elapsed_s": 0.086580276
+        },
+        {
+          "name": "jit(checks)",
+          "elapsed_s": 0.072280884
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:14:22.098209+00:00",
+      "python_hash_seed": "0",
+      "minimum_persistent_compile_seconds": "0"
+    },
+    {
+      "mode": "fixed-python-hash-seed",
+      "cache_at_launch": "populated",
+      "process_s": 17.655557833000785,
+      "peak_rss_bytes": 1792180224,
+      "first_update_ms": {
+        "total_ms": 16132.663750002393,
+        "planner_ms": 913.6292920011329,
+        "candidate_generation_ms": 141.6596670023864,
+        "reachable_tubes_ms": 15002.570166994701,
+        "geometry_checks_ms": 25.846875003480818,
+        "selection_and_dispatch_ms": 48.957749000692274
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 137,
+        "bytes": 3993133,
+        "compiled_programs": {
+          "jit_add": 14,
+          "jit_reshape": 7,
+          "jit__linspace": 1,
+          "jit_multiply": 13,
+          "jit__multi_slice": 2,
+          "jit_select_n": 2,
+          "jit_convert_element_type": 17,
+          "jit_subtract": 2,
+          "jit_concatenate": 7,
+          "jit_dynamic_slice": 8,
+          "jit_squeeze": 5,
+          "jit_broadcast_in_dim": 15,
+          "jit__lambda": 2,
+          "jit_atleast_2d": 1,
+          "jit_candidates": 1,
+          "jit_sin": 4,
+          "jit__threefry_split": 2,
+          "jit_iota": 5,
+          "jit_equal": 2,
+          "jit_call_wrapped": 2,
+          "jit_gather": 1,
+          "jit_relu": 1,
+          "jit_less": 2,
+          "jit_advance": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_cos": 3,
+          "jit_checks": 1,
+          "jit_matmul": 3,
+          "jit_finish": 1,
+          "jit_negative": 2,
+          "jit__uniform": 5,
+          "jit__unstack": 1,
+          "jit_prepare": 1,
+          "jit_evaluate_residual": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 138,
+        "bytes": 6666787,
+        "compiled_programs": {
+          "jit_add": 14,
+          "jit_reshape": 7,
+          "jit__linspace": 1,
+          "jit_multiply": 13,
+          "jit__multi_slice": 2,
+          "jit_select_n": 2,
+          "jit_convert_element_type": 17,
+          "jit_subtract": 2,
+          "jit_concatenate": 7,
+          "jit_dynamic_slice": 8,
+          "jit_squeeze": 5,
+          "jit_broadcast_in_dim": 15,
+          "jit__lambda": 2,
+          "jit_atleast_2d": 1,
+          "jit_candidates": 1,
+          "jit_sin": 4,
+          "jit__threefry_split": 2,
+          "jit_iota": 5,
+          "jit_equal": 2,
+          "jit_call_wrapped": 3,
+          "jit_gather": 1,
+          "jit_relu": 1,
+          "jit_less": 2,
+          "jit_advance": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_cos": 3,
+          "jit_checks": 1,
+          "jit_matmul": 3,
+          "jit_finish": 1,
+          "jit_negative": 2,
+          "jit__uniform": 5,
+          "jit__unstack": 1,
+          "jit_prepare": 1,
+          "jit_evaluate_residual": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit__threefry_split": 2,
+        "jit_dynamic_slice": 8,
+        "jit_squeeze": 5,
+        "jit__unstack": 1,
+        "jit__uniform": 5,
+        "jit_convert_element_type": 19,
+        "jit_less": 2,
+        "jit_add": 14,
+        "jit_select_n": 2,
+        "jit_broadcast_in_dim": 15,
+        "jit_matmul": 3,
+        "jit_relu": 1,
+        "jit_subtract": 2,
+        "jit_negative": 2,
+        "jit_multiply": 13,
+        "jit_sin": 4,
+        "jit_cos": 3,
+        "jit_concatenate": 7,
+        "jit_reshape": 7,
+        "jit_iota": 5,
+        "jit_equal": 2,
+        "jit__broadcast_arrays": 1,
+        "jit_gather": 1,
+        "jit_atleast_2d": 1,
+        "jit__multi_slice": 2,
+        "jit_prepare": 1,
+        "jit_call_wrapped": 1,
+        "jit_finish": 1,
+        "jit_candidates": 1,
+        "jit_checks": 1,
+        "jit_advance": 1,
+        "jit__lambda": 2,
+        "jit_evaluate_residual": 1,
+        "jit__linspace": 1
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.732347965
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.074363232
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.069018841
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.0243752
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.01867485
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.015999079
+        },
+        {
+          "name": "jit(_threefry_seed)",
+          "elapsed_s": 0.009817123
+        },
+        {
+          "name": "jit(evaluate_residual)",
+          "elapsed_s": 0.004930735
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:14:39.756045+00:00",
+      "python_hash_seed": "0",
+      "minimum_persistent_compile_seconds": "0"
+    },
+    {
+      "mode": "fixed-python-hash-seed",
+      "cache_at_launch": "populated-again",
+      "process_s": 17.41738783299661,
+      "peak_rss_bytes": 1750630400,
+      "first_update_ms": {
+        "total_ms": 15814.575832999253,
+        "planner_ms": 907.2295410005609,
+        "candidate_generation_ms": 141.63083400489995,
+        "reachable_tubes_ms": 14688.385791996552,
+        "geometry_checks_ms": 27.066041002399288,
+        "selection_and_dispatch_ms": 50.26362499484094
+      },
+      "first_decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "before": {
+        "files": 138,
+        "bytes": 6666787,
+        "compiled_programs": {
+          "jit_add": 14,
+          "jit_reshape": 7,
+          "jit__linspace": 1,
+          "jit_multiply": 13,
+          "jit__multi_slice": 2,
+          "jit_select_n": 2,
+          "jit_convert_element_type": 17,
+          "jit_subtract": 2,
+          "jit_concatenate": 7,
+          "jit_dynamic_slice": 8,
+          "jit_squeeze": 5,
+          "jit_broadcast_in_dim": 15,
+          "jit__lambda": 2,
+          "jit_atleast_2d": 1,
+          "jit_candidates": 1,
+          "jit_sin": 4,
+          "jit__threefry_split": 2,
+          "jit_iota": 5,
+          "jit_equal": 2,
+          "jit_call_wrapped": 3,
+          "jit_gather": 1,
+          "jit_relu": 1,
+          "jit_less": 2,
+          "jit_advance": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_cos": 3,
+          "jit_checks": 1,
+          "jit_matmul": 3,
+          "jit_finish": 1,
+          "jit_negative": 2,
+          "jit__uniform": 5,
+          "jit__unstack": 1,
+          "jit_prepare": 1,
+          "jit_evaluate_residual": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "after": {
+        "files": 139,
+        "bytes": 9330101,
+        "compiled_programs": {
+          "jit_add": 14,
+          "jit_reshape": 7,
+          "jit__linspace": 1,
+          "jit_multiply": 13,
+          "jit__multi_slice": 2,
+          "jit_select_n": 2,
+          "jit_convert_element_type": 17,
+          "jit_subtract": 2,
+          "jit_concatenate": 7,
+          "jit_dynamic_slice": 8,
+          "jit_squeeze": 5,
+          "jit_broadcast_in_dim": 15,
+          "jit__lambda": 2,
+          "jit_atleast_2d": 1,
+          "jit_candidates": 1,
+          "jit_sin": 4,
+          "jit__threefry_split": 2,
+          "jit_iota": 5,
+          "jit_equal": 2,
+          "jit_call_wrapped": 4,
+          "jit_gather": 1,
+          "jit_relu": 1,
+          "jit_less": 2,
+          "jit_advance": 1,
+          "jit__broadcast_arrays": 1,
+          "jit_cos": 3,
+          "jit_checks": 1,
+          "jit_matmul": 3,
+          "jit_finish": 1,
+          "jit_negative": 2,
+          "jit__uniform": 5,
+          "jit__unstack": 1,
+          "jit_prepare": 1,
+          "jit_evaluate_residual": 1
+        },
+        "native_libraries": [
+          "jax-authors-racing/native/drone_history_1a5642b2f14aadb59134.dylib"
+        ]
+      },
+      "persistent_cache_hits": {
+        "jit__threefry_split": 2,
+        "jit_dynamic_slice": 8,
+        "jit_squeeze": 5,
+        "jit__unstack": 1,
+        "jit__uniform": 5,
+        "jit_convert_element_type": 19,
+        "jit_less": 2,
+        "jit_add": 14,
+        "jit_select_n": 2,
+        "jit_broadcast_in_dim": 15,
+        "jit_matmul": 3,
+        "jit_relu": 1,
+        "jit_subtract": 2,
+        "jit_negative": 2,
+        "jit_multiply": 13,
+        "jit_sin": 4,
+        "jit_cos": 3,
+        "jit_concatenate": 7,
+        "jit_reshape": 7,
+        "jit_iota": 5,
+        "jit_equal": 2,
+        "jit__broadcast_arrays": 1,
+        "jit_gather": 1,
+        "jit_atleast_2d": 1,
+        "jit__multi_slice": 2,
+        "jit_prepare": 1,
+        "jit_call_wrapped": 1,
+        "jit_finish": 1,
+        "jit_candidates": 1,
+        "jit_checks": 1,
+        "jit_advance": 1,
+        "jit__lambda": 2,
+        "jit_evaluate_residual": 1,
+        "jit__linspace": 1
+      },
+      "largest_xla_compile_or_load_s": [
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 10.402554274
+        },
+        {
+          "name": "jit(call_wrapped)",
+          "elapsed_s": 0.075534821
+        },
+        {
+          "name": "jit(prepare)",
+          "elapsed_s": 0.068715811
+        },
+        {
+          "name": "jit(finish)",
+          "elapsed_s": 0.024230003
+        },
+        {
+          "name": "jit(candidates)",
+          "elapsed_s": 0.019598961
+        },
+        {
+          "name": "jit(advance)",
+          "elapsed_s": 0.015487909
+        },
+        {
+          "name": "jit(_threefry_seed)",
+          "elapsed_s": 0.00997591
+        },
+        {
+          "name": "jit(checks)",
+          "elapsed_s": 0.005488157
+        }
+      ],
+      "epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+      "generated_at": "2026-11-29T17:14:57.211432+00:00",
+      "python_hash_seed": "0",
+      "minimum_persistent_compile_seconds": "0"
+    }
+  ]
+}

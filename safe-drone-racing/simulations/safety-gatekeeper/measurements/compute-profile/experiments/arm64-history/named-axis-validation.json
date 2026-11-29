@@ -1,0 +1,43 @@
+{
+  "scope": "Numerical replay validation of the stable mesh axis. Timings of this validation flight are excluded from performance claims.",
+  "course": "Chicane course",
+  "duration_s": 45.0,
+  "updates": 180,
+  "state_samples": 4500,
+  "gates": 17,
+  "comparison": {
+    "epoch_flags_and_nominal_paths": {
+      "values": 8495820,
+      "unequal": 0
+    },
+    "valid_prefix": {
+      "values": 9767060,
+      "unequal": 0
+    },
+    "invalid_suffix": {
+      "values": 8627500,
+      "unequal": 0
+    },
+    "executed_samples": {
+      "values": 166500,
+      "unequal": 0
+    }
+  },
+  "decisions": {
+    "selection": true,
+    "commitment": true,
+    "nominal": true,
+    "nominal_cost": true
+  },
+  "outcomes": {
+    "status": true,
+    "duration": true,
+    "updates": true,
+    "selected_candidates": true,
+    "passed_candidates": true,
+    "retained_updates": true,
+    "gates_passed": true
+  },
+  "axis_source_sha256": "62ad4f59a57db4024a71fe37d1c92175bff425a55632c427d7a8de64ee790388",
+  "kernel_source_sha256": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0"
+}

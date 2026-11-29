@@ -190,7 +190,7 @@
         <div id="profile-paired" hidden>
           <h3>Paired solver timings</h3>
           <p id="profile-layout"></p>
-          <a id="profile-paired-download" href="measurements/compute-profile/planner-flights.json" hidden>Download the per-update stage timings (JSON)</a>
+          <a id="profile-paired-download" href="measurements/compute-profile/planner-flights.json" data-planner-href="measurements/compute-profile/planner-flights.json" data-accelerated-href="measurements/compute-profile/acceleration-flights.json" hidden>Download the per-update stage timings (JSON)</a>
           <div class="profile-scroll" role="region" aria-label="Paired compute comparison" tabindex="0">
             <table class="profile-table">
               <caption>Median wall-clock time on the same host, excluding each flight’s first update</caption>
@@ -235,7 +235,7 @@
         <h2 id="mppi-profile-heading">Inside one MPPI scoring pass</h2>
         <p>Each planning update scores 768 sampled trajectories in three iterations. That requires
           38,400 neural-feedback evaluations and 192,000 RK4 steps, or 768,000 dynamics evaluations.
-          Seed, mean and final checks add work. Gatekeeper then verifies six candidate tubes over
+          Including seed generation and scoring, the shifted previous solution, means and final rollout gives 787 full point trajectories per steady-state chicane update and 789 on the other courses. Padding and replicated mean checks bring the three-device execution to 799 and 801 rows, respectively. Gatekeeper then verifies six candidate tubes over
           1,500 intervals with 300 feedback resets. Picard trial expansions depend on the enclosure at each interval. At the 3.00 s chicane state, six independent candidates required 2,274 extra expansion trials across those intervals.</p>
         <div class="profile-scroll" role="region" aria-label="Isolated planner operation timings" tabindex="0">
           <table class="profile-table">
@@ -314,6 +314,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=flight-profile-3"></script>
+    <script type="module" src="app.js?v=flight-profile-4"></script>
   </body>
 </html>

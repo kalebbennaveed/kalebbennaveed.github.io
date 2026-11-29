@@ -1,0 +1,112 @@
+{
+  "scope": "Separate untimed diagnostics on the original state and every candidate command. Total interval-RHS counts are measured with partition-local callbacks. Three base interval evaluations and two polynomial seed evaluations per solve follow the recorded solver configuration. A retry is one additional complete interval RHS evaluation.",
+  "epoch_selection": "Slowest total warm update and the other update with the same six-candidate pass mask and selection whose tube duration is closest to the course-wide warm median.",
+  "report_sha256": "1d5d85847e6006e10e82cfa2c5962ebf6b8cfe73ff295ff22eea1302f8381e35",
+  "source": "profile_history_counts.profile uses a separately compiled count-enabled version of the original native history kernel.",
+  "jax_version": "0.8.1",
+  "kernel_sha256": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0",
+  "measurements": [
+    {
+      "epoch": 79,
+      "original_flight_time_s": 19.75,
+      "original_timing_ms": {
+        "total_ms": 236.55416600377066,
+        "planner_ms": 72.63604100444354,
+        "candidate_generation_ms": 2.01500000548549,
+        "reachable_tubes_ms": 161.19154100306332,
+        "geometry_checks_ms": 0.24304099497385323,
+        "selection_and_dispatch_ms": 0.46854299580445513
+      },
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "selected_candidate": 4,
+      "saved_arrays_match": {
+        "lower": true,
+        "upper": true,
+        "inclusion": true,
+        "slab_lower": true,
+        "slab_upper": true,
+        "ceiling_clearance": true,
+        "clearance": true,
+        "first_failure": true,
+        "floor_clearance": true,
+        "gate_clearance": true,
+        "inclusion_valid": true,
+        "passed": true,
+        "separated": true
+      },
+      "picard_solves": 1500,
+      "polynomial_rhs_calls": 3000,
+      "base_interval_rhs_calls": 4500,
+      "seed_expansion_retries": 2417,
+      "total_interval_rhs_calls": 6917,
+      "history": {
+        "calls": 1500,
+        "zero_tail_fast_path": 924,
+        "dense_slot_count": 375000,
+        "matrix_products_executed": 228540,
+        "trace": "epoch-079.npz",
+        "sha256": "b12b001922fbf85edb747524c795718f444c89e3e03bdd341b15226a3e762f4b",
+        "dense_fallbacks": 576,
+        "matrix_products_avoided": 146460
+      }
+    },
+    {
+      "epoch": 162,
+      "original_flight_time_s": 40.5,
+      "original_timing_ms": {
+        "total_ms": 197.2130409994861,
+        "planner_ms": 59.51804100186564,
+        "candidate_generation_ms": 2.097915996273514,
+        "reachable_tubes_ms": 134.8874999966938,
+        "geometry_checks_ms": 0.26854199677472934,
+        "selection_and_dispatch_ms": 0.44104200787842274
+      },
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "selected_candidate": 4,
+      "saved_arrays_match": {
+        "lower": true,
+        "upper": true,
+        "inclusion": true,
+        "slab_lower": true,
+        "slab_upper": true,
+        "ceiling_clearance": true,
+        "clearance": true,
+        "first_failure": true,
+        "floor_clearance": true,
+        "gate_clearance": true,
+        "inclusion_valid": true,
+        "passed": true,
+        "separated": true
+      },
+      "picard_solves": 1500,
+      "polynomial_rhs_calls": 3000,
+      "base_interval_rhs_calls": 4500,
+      "seed_expansion_retries": 2563,
+      "total_interval_rhs_calls": 7063,
+      "history": {
+        "calls": 1500,
+        "zero_tail_fast_path": 883,
+        "dense_slot_count": 375000,
+        "matrix_products_executed": 234735,
+        "trace": "epoch-162.npz",
+        "sha256": "95cba157f1adccfcc1a492530e5f42fc262240ed138e09cd85f2ec98fc2e14cd",
+        "dense_fallbacks": 617,
+        "matrix_products_avoided": 140265
+      }
+    }
+  ]
+}

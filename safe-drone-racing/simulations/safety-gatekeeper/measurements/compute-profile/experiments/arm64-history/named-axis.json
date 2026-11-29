@@ -1,0 +1,421 @@
+{
+  "canonical_epoch_sha256": "6503e146833a02b75277c297fece8cf5b890cbfb2b299d67ed38fb7f97e6e526",
+  "canonical_flight_sha256": "785ebf3eecdf1798c5a5f96a4432b9cb194b48ccb0f78f6b98eeecf53e08d252",
+  "runs": [
+    {
+      "layout": "unnamed",
+      "cache_at_launch": "empty",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "c408b29bed80987afb716a9d8b287884e083b4f1a7ddac94e20847e2d0ebcbdd",
+      "generated_at": "2026-11-29T17:13:25.287558+00:00",
+      "timer_ms": {
+        "total_ms": 17781.42758300237,
+        "planner_ms": 2543.2842500013066,
+        "candidate_generation_ms": 316.8599999989965,
+        "reachable_tubes_ms": 14732.660708003095,
+        "geometry_checks_ms": 93.67000000202097,
+        "selection_and_dispatch_ms": 94.95262499694945
+      },
+      "process_s": 21.800195540999994,
+      "peak_rss_bytes": 1735180288,
+      "cache_before_files": 0,
+      "cache_after_files": 137,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.089658737,
+          "xla_compile_or_load_s": 0.909926891
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.853148937,
+          "xla_compile_or_load_s": 10.407969952
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    },
+    {
+      "layout": "unnamed",
+      "cache_at_launch": "populated",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "c408b29bed80987afb716a9d8b287884e083b4f1a7ddac94e20847e2d0ebcbdd",
+      "generated_at": "2026-11-29T17:13:42.649956+00:00",
+      "timer_ms": {
+        "total_ms": 15906.633457998396,
+        "planner_ms": 907.4531250007567,
+        "candidate_generation_ms": 140.5542080028681,
+        "reachable_tubes_ms": 14783.509583001432,
+        "geometry_checks_ms": 24.584250000771135,
+        "selection_and_dispatch_ms": 50.53229199256748
+      },
+      "process_s": 17.3614914159989,
+      "peak_rss_bytes": 1814216704,
+      "cache_before_files": 137,
+      "cache_after_files": 138,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.089873791,
+          "cache_key": "jit_call_wrapped-875a7ef9224f82172ec48bfc854393cdcd0d883423fc6acd5bb28e1ab6228253",
+          "xla_compile_or_load_s": 0.073538065
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.846288919,
+          "xla_compile_or_load_s": 10.558423996
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    },
+    {
+      "layout": "unnamed",
+      "cache_at_launch": "populated-again",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "c408b29bed80987afb716a9d8b287884e083b4f1a7ddac94e20847e2d0ebcbdd",
+      "generated_at": "2026-11-29T17:14:00.125887+00:00",
+      "timer_ms": {
+        "total_ms": 15859.76395799662,
+        "planner_ms": 934.2122499947436,
+        "candidate_generation_ms": 144.37187500152504,
+        "reachable_tubes_ms": 14704.562833998352,
+        "geometry_checks_ms": 25.097083002037834,
+        "selection_and_dispatch_ms": 51.519915999961086
+      },
+      "process_s": 17.475852999996278,
+      "peak_rss_bytes": 1750220800,
+      "cache_before_files": 138,
+      "cache_after_files": 139,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.093606949,
+          "cache_key": "jit_call_wrapped-875a7ef9224f82172ec48bfc854393cdcd0d883423fc6acd5bb28e1ab6228253",
+          "xla_compile_or_load_s": 0.078014851
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.857167006,
+          "xla_compile_or_load_s": 10.390935183
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    },
+    {
+      "layout": "named",
+      "cache_at_launch": "empty",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "62ad4f59a57db4024a71fe37d1c92175bff425a55632c427d7a8de64ee790388",
+      "generated_at": "2026-11-29T17:20:43.649355+00:00",
+      "timer_ms": {
+        "total_ms": 17931.45845800609,
+        "planner_ms": 2636.857000004966,
+        "candidate_generation_ms": 313.3011659956537,
+        "reachable_tubes_ms": 14820.230292003544,
+        "geometry_checks_ms": 95.87241600092966,
+        "selection_and_dispatch_ms": 65.19758400099818
+      },
+      "process_s": 22.06314291700255,
+      "peak_rss_bytes": 1687945216,
+      "cache_before_files": 0,
+      "cache_after_files": 137,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.093294144,
+          "xla_compile_or_load_s": 0.959361076
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": false,
+          "mlir_conversion_s": 0.872670889,
+          "xla_compile_or_load_s": 10.457123995
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    },
+    {
+      "layout": "named",
+      "cache_at_launch": "populated",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "62ad4f59a57db4024a71fe37d1c92175bff425a55632c427d7a8de64ee790388",
+      "generated_at": "2026-11-29T17:20:51.861710+00:00",
+      "timer_ms": {
+        "total_ms": 6576.808958001493,
+        "planner_ms": 912.445290996402,
+        "candidate_generation_ms": 143.68800000374904,
+        "reachable_tubes_ms": 5446.002208002028,
+        "geometry_checks_ms": 25.590165998437442,
+        "selection_and_dispatch_ms": 49.08329300087644
+      },
+      "process_s": 8.189183084003162,
+      "peak_rss_bytes": 1621229568,
+      "cache_before_files": 137,
+      "cache_after_files": 137,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.089350224,
+          "cache_key": "jit_call_wrapped-ac62326972962175cf8edfe0aa1adcf7f06ed47b34787f67998fcff18f0ae2ff",
+          "xla_compile_or_load_s": 0.072743893
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.861081839,
+          "cache_key": "jit_call_wrapped-dd96c9f8841363407136553effb680cf7ab6608eac7996af7cc566d33ceb4223",
+          "xla_compile_or_load_s": 1.103089809
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    },
+    {
+      "layout": "named",
+      "cache_at_launch": "populated-again",
+      "decision": {
+        "selected_candidate": 5,
+        "passed_candidates": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "source_sha256": "62ad4f59a57db4024a71fe37d1c92175bff425a55632c427d7a8de64ee790388",
+      "generated_at": "2026-11-29T17:20:59.915496+00:00",
+      "timer_ms": {
+        "total_ms": 6568.899041994882,
+        "planner_ms": 898.2469999973546,
+        "candidate_generation_ms": 139.84954199986532,
+        "reachable_tubes_ms": 5457.339959000819,
+        "geometry_checks_ms": 24.390332997427322,
+        "selection_and_dispatch_ms": 49.072207999415696
+      },
+      "process_s": 8.050718833001156,
+      "peak_rss_bytes": 1647099904,
+      "cache_before_files": 137,
+      "cache_after_files": 137,
+      "hash_seed": null,
+      "minimum_persistent_compile_seconds": "0",
+      "pmap_compiler_events": {
+        "mppi_samples": {
+          "global_shapes": "(ShapedArray(int64[3]), ShapedArray(float64[12]), ShapedArray(float64[3]), ShapedArray(float64[]), ShapedArray(uint32[2]), ShapedArray(float64[50,3]), ShapedArray(int64[], weak_type=True))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.089052916,
+          "cache_key": "jit_call_wrapped-ac62326972962175cf8edfe0aa1adcf7f06ed47b34787f67998fcff18f0ae2ff",
+          "xla_compile_or_load_s": 0.072350025
+        },
+        "candidate_tubes": {
+          "global_shapes": "(ShapedArray(float64[12]), ShapedArray(float64[6,1,50,3]))",
+          "persistent_cache_hit": true,
+          "mlir_conversion_s": 0.880491972,
+          "cache_key": "jit_call_wrapped-dd96c9f8841363407136553effb680cf7ab6608eac7996af7cc566d33ceb4223",
+          "xla_compile_or_load_s": 1.11345911
+        }
+      },
+      "canonical_parity": {
+        "archive_bytes": true,
+        "initial_state": true,
+        "epoch_fields": true,
+        "samples": true,
+        "all_report_fields_except_timers_timestamp_and_source": true,
+        "all_other_source_hashes": true
+      }
+    }
+  ],
+  "runtime": {
+    "devices": [
+      "TFRT_CPU_0",
+      "TFRT_CPU_1",
+      "TFRT_CPU_2",
+      "TFRT_CPU_3",
+      "TFRT_CPU_4",
+      "TFRT_CPU_5"
+    ],
+    "backend": "cpu",
+    "jax_version": "0.8.1",
+    "precision": "float64",
+    "history_kernel": "arm64-f64",
+    "tube_device_count": 6,
+    "planner_device_count": 3,
+    "planner_seed": 71,
+    "integration_step": 0.001,
+    "update_period": 0.25,
+    "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0"
+  },
+  "stablehlo": {
+    "fixture": "chicane-epoch-012.npz",
+    "fixture_sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+    "jax_version": "0.8.1",
+    "devices": [
+      "TFRT_CPU_0",
+      "TFRT_CPU_1",
+      "TFRT_CPU_2",
+      "TFRT_CPU_3",
+      "TFRT_CPU_4",
+      "TFRT_CPU_5"
+    ],
+    "dtype": "float64",
+    "grouped_reference_shape": [
+      6,
+      1,
+      50,
+      3
+    ],
+    "unnamed_bytes": 5137388,
+    "named_bytes": 5137263,
+    "unnamed_sha256": "762ef9f51e3d9618662a00ada448f8849ee884914ca3a59309b4ddb1e954f1bc",
+    "named_sha256": "69d2349216783cc5c660bc93e30f68ac41a36b5ece76541628da426ae97dfad3",
+    "normalized_unnamed_sha256": "8e6406ac1397fc443a5e91fade0dc5893289858bbe3b0714ab320f98b103a9cd",
+    "process_local_axis_replacements": 8,
+    "exact_after_axis_normalization": false,
+    "difference_sample": [
+      "--- \n",
+      "+++ \n",
+      "@@ -3 +2,0 @@\n",
+      "-  sdy.mesh @mesh_0 = <[\"candidate\"=6]>",
+      "@@ -5 +4 @@\n",
+      "-    %0:5 = sdy.manual_computation(%arg0, %arg1) in_shardings=[<@mesh_0, [{}]>, <@mesh_0, [{\"candidate\"}, {}, {}, {}]>] out_shardings=[<@mesh_0, [{\"candidate\"}, {}, {}, {}]>, <@mesh_0, [{\"candidate\"}, {}, {}, {}]>, <@mesh_0, [{\"candidate\"}, {}, {}, {}]>, <@mesh_0, [{\"candidate\"}, {}, {}, {}]>, <@mesh_0, [{\"candidate\"}, {}, {}, {}]>] manual_axes={\"candidate\"} (%arg2: tensor<12xf64>, %arg3: tensor<1x1x50x3xf64>) {",
+      "+    %0:5 = sdy.manual_computation(%arg0, %arg1) in_shardings=[<@mesh, [{}]>, <@mesh, [{\"candidate\"}, {}, {}, {}]>] out_shardings=[<@mesh, [{\"candidate\"}, {}, {}, {}]>, <@mesh, [{\"candidate\"}, {}, {}, {}]>, <@mesh, [{\"candidate\"}, {}, {}, {}]>, <@mesh, [{\"candidate\"}, {}, {}, {}]>, <@mesh, [{\"candidate\"}, {}, {}, {}]>] manual_axes={\"candidate\"} (%arg2: tensor<12xf64>, %arg3: tensor<1x1x50x3xf64>) {"
+    ],
+    "duplicate_mesh_aliases": {
+      "@mesh_0": "@mesh"
+    },
+    "exact_after_coalescing_identical_mesh": true,
+    "coalesced_unnamed_sha256": "69d2349216783cc5c660bc93e30f68ac41a36b5ece76541628da426ae97dfad3",
+    "verification": "The untruncated unified diff has two hunks, below. One removes the duplicate mesh declaration; the other replaces its symbol references on one sharding annotation. All other lines match after substituting the process-local axis name."
+  },
+  "python_version": "3.12.13",
+  "pmap_implementation": {
+    "installed_version": "0.8.1",
+    "sources": [
+      {
+        "path": "jax/_src/api.py",
+        "file_sha256": "043c1a9b0f1e86db9f5439ac3d79d8b4e5f0d9a4e74206403e8eab716ff5fe3d",
+        "line": 1718,
+        "construction": "axis_name = core._TempAxisName(fun) if axis_name is None else axis_name"
+      },
+      {
+        "path": "jax/_src/core.py",
+        "file_sha256": "c706c88a9622277ea79a2363b75b3e6721bccee14b4108afeb70d86106c0fa32",
+        "line": 3195,
+        "construction": "self.id = id(obj)"
+      },
+      {
+        "path": "jax/_src/pmap.py",
+        "file_sha256": "eb2300e830b8dd2bd98c31a74c4d9191244f4b59e8bc2917f5684792280b73df",
+        "line": 47,
+        "construction": "axis_name = repr(axis_name)"
+      }
+    ]
+  },
+  "scope": "Each of six fresh Python processes executes one Method 1 decision and 0.25 simulated seconds on Chicane. Repeated same-process execution is measured separately in the 45-second campaign.",
+  "machine": "Apple M3, ARM64, macOS 15.7.4",
+  "source_change": "--- a/src/drone_racing/tube_devices.py\n+++ b/src/drone_racing/tube_devices.py\n@@ -24,7 +24,7 @@\n     mesh = Mesh(devices, ('candidate',))\n     groups_on_devices = NamedSharding(mesh, PartitionSpec('candidate'))\n     replicated = NamedSharding(mesh, PartitionSpec())\n-    on_groups = jax.pmap(batch_tubes, in_axes=(None, 0), devices=devices)\n+    on_groups = jax.pmap(batch_tubes, axis_name='candidate', in_axes=(None, 0), devices=devices)\n \n     def propagate(state, references):\n         candidates = references.shape[0]\n",
+  "comparison_order": "Unnamed empty then two independent processes reusing that cache; named empty then two independent processes reusing its own cache. Each cohort starts with an empty JAX/native cache. The two cohorts ran in separate timing windows.",
+  "method": "Stage durations include first-use tracing or cache loading when incurred. The XLA diagnostic is nested within reachable-tube propagation and identifies the candidate pmap at its six-group input shape."
+}

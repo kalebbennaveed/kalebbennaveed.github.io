@@ -11,12 +11,12 @@
       "gates": 55,
       "mean_speed": 7.682580638105262,
       "timings_ms": {
-        "total_ms": 102.4860646870894,
-        "planner_ms": 101.84811358110424,
+        "total_ms": 101.60259196083399,
+        "planner_ms": 101.01434751405633,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.6379511059851577
+        "selection_and_dispatch_ms": 0.5882444467776657
       }
     },
     {
@@ -27,12 +27,12 @@
       "gates": 47,
       "mean_speed": 7.396887236114038,
       "timings_ms": {
-        "total_ms": 103.07122020113847,
-        "planner_ms": 102.42836010059989,
+        "total_ms": 108.79410704478813,
+        "planner_ms": 108.17550138525493,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.6428601005385817
+        "selection_and_dispatch_ms": 0.6186056595332088
       }
     },
     {
@@ -43,12 +43,12 @@
       "gates": 17,
       "mean_speed": 2.4253982110023258,
       "timings_ms": {
-        "total_ms": 688.3482441956317,
-        "planner_ms": 101.64256094970231,
-        "candidate_generation_ms": 1.83128817876199,
-        "reachable_tubes_ms": 584.0899534356323,
-        "geometry_checks_ms": 0.28585081567367354,
-        "selection_and_dispatch_ms": 0.49859081586137055
+        "total_ms": 200.00279765368333,
+        "planner_ms": 60.65879026276655,
+        "candidate_generation_ms": 2.0766182684413725,
+        "reachable_tubes_ms": 136.5909073572146,
+        "geometry_checks_ms": 0.22062381533398578,
+        "selection_and_dispatch_ms": 0.4558579499268119
       }
     },
     {
@@ -59,12 +59,12 @@
       "gates": 19,
       "mean_speed": 5.935372240323708,
       "timings_ms": {
-        "total_ms": 114.53660998872846,
-        "planner_ms": 113.92800416838276,
+        "total_ms": 114.49303980910199,
+        "planner_ms": 113.90136188693054,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.6086058203456989
+        "selection_and_dispatch_ms": 0.5916779221714411
       }
     },
     {
@@ -75,12 +75,12 @@
       "gates": 19,
       "mean_speed": 5.992008680187407,
       "timings_ms": {
-        "total_ms": 114.86407212365786,
-        "planner_ms": 114.2538591125384,
+        "total_ms": 113.70414052771082,
+        "planner_ms": 113.12244707835234,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.6102130111194741
+        "selection_and_dispatch_ms": 0.5816934493584872
       }
     },
     {
@@ -91,12 +91,12 @@
       "gates": 5,
       "mean_speed": 1.577615198324791,
       "timings_ms": {
-        "total_ms": 719.9090074943516,
-        "planner_ms": 113.15352342692708,
-        "candidate_generation_ms": 2.1828600673554033,
-        "reachable_tubes_ms": 603.8415360897775,
-        "geometry_checks_ms": 0.267103460532014,
-        "selection_and_dispatch_ms": 0.4639844497596437
+        "total_ms": 204.54135905637986,
+        "planner_ms": 64.90451267426977,
+        "candidate_generation_ms": 2.3146960781324717,
+        "reachable_tubes_ms": 136.70978415724716,
+        "geometry_checks_ms": 0.20267505635601585,
+        "selection_and_dispatch_ms": 0.4096910903744368
       }
     },
     {
@@ -107,12 +107,12 @@
       "gates": 8,
       "mean_speed": 2.520827987899234,
       "timings_ms": {
-        "total_ms": 108.7081063259156,
-        "planner_ms": 108.11819894375179,
+        "total_ms": 107.85808192132423,
+        "planner_ms": 107.29065533667564,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.5899073821638012
+        "selection_and_dispatch_ms": 0.5674265846485805
       }
     },
     {
@@ -123,12 +123,12 @@
       "gates": 9,
       "mean_speed": 2.5393108547078693,
       "timings_ms": {
-        "total_ms": 106.9221044045059,
-        "planner_ms": 106.35687264045139,
+        "total_ms": 107.91039974188361,
+        "planner_ms": 107.34236839312727,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.5652317640545262
+        "selection_and_dispatch_ms": 0.5680313487563367
       }
     },
     {
@@ -139,12 +139,12 @@
       "gates": 7,
       "mean_speed": 1.8693230699317647,
       "timings_ms": {
-        "total_ms": 569.02053980904,
-        "planner_ms": 106.74910534838632,
-        "candidate_generation_ms": 2.389885719147448,
-        "reachable_tubes_ms": 459.20781285377836,
-        "geometry_checks_ms": 0.2527706178676617,
-        "selection_and_dispatch_ms": 0.4209652698601745
+        "total_ms": 176.56699397718583,
+        "planner_ms": 65.44391617909456,
+        "candidate_generation_ms": 2.5463810894773027,
+        "reachable_tubes_ms": 107.9698090228642,
+        "geometry_checks_ms": 0.19815314631108613,
+        "selection_and_dispatch_ms": 0.4087345394386983
       }
     },
     {
@@ -155,12 +155,12 @@
       "gates": 3,
       "mean_speed": 2.610863765490677,
       "timings_ms": {
-        "total_ms": 109.48520697738888,
-        "planner_ms": 108.91307352811852,
+        "total_ms": 109.13567834865992,
+        "planner_ms": 108.58152067480711,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.5721334492703677
+        "selection_and_dispatch_ms": 0.5541576738528164
       }
     },
     {
@@ -171,12 +171,12 @@
       "gates": 8,
       "mean_speed": 2.63169732087139,
       "timings_ms": {
-        "total_ms": 107.6875959886493,
-        "planner_ms": 107.13359740442725,
+        "total_ms": 108.06946342649445,
+        "planner_ms": 107.50921071957329,
         "candidate_generation_ms": 0.0,
         "reachable_tubes_ms": 0.0,
         "geometry_checks_ms": 0.0,
-        "selection_and_dispatch_ms": 0.5539985842220589
+        "selection_and_dispatch_ms": 0.5602527069211728
       }
     },
     {
@@ -187,12 +187,12 @@
       "gates": 5,
       "mean_speed": 1.9190600503415092,
       "timings_ms": {
-        "total_ms": 579.868435820296,
-        "planner_ms": 108.08637551687416,
-        "candidate_generation_ms": 2.3663619325857272,
-        "reachable_tubes_ms": 468.7550458202372,
-        "geometry_checks_ms": 0.2472752810186403,
-        "selection_and_dispatch_ms": 0.413377269580267
+        "total_ms": 178.37277387706706,
+        "planner_ms": 64.99897843850397,
+        "candidate_generation_ms": 2.556723786378672,
+        "reachable_tubes_ms": 110.20905902212567,
+        "geometry_checks_ms": 0.2009953149650612,
+        "selection_and_dispatch_ms": 0.4070173150936947
       }
     }
   ]

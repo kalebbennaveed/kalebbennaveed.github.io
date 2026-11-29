@@ -25,6 +25,7 @@ export function renderPairedProfile(record, pair) {
   const layout = layouts[pair.layout];
   if (record.recording_info.tube_layout && layouts[record.recording_info.tube_layout] !== layout) return;
   if (pair.layout === "sharded" && (pair.tube_device_count !== 6 || record.recording_info.tube_device_count !== 6)) return;
+  if (pair.history_kernel && pair.history_kernel !== record.recording_info.history_kernel) return;
   const stages = [["Complete planning update", pair.original_median_ms, pair.published_median_ms]];
   const plannerDevices = pair.planner_device_count;
   if (plannerDevices) {
@@ -35,11 +36,15 @@ export function renderPairedProfile(record, pair) {
   if (!layout || !stages.every(([, before, after]) =>
       Number.isFinite(before) && before > 0 && Number.isFinite(after) && after > 0)) return;
   const period = pair.benchmark_date ? pair.benchmark_date + " paired runs. " : "";
-  const setup = plannerDevices
+  const setup = pair.history_kernel
+    ? "Both planners score MPPI trajectories on three CPU devices and verify six complete tubes. The published solver uses ARM64 history projection and reuses velocity projections across residual thresholds."
+    : plannerDevices
     ? `The reference MPPI planner scores samples on ${pair.reference_planner_devices} device, and the published planner uses ${plannerDevices}. For the residual bound, the published solver computes the three acceleration outputs and a single representative zero output. Both versions propagate six full candidate tubes on six logical CPU devices.`
     : `The published solver propagates all six candidates ${layout}.`;
   document.getElementById("profile-layout").textContent = period + setup;
-  document.getElementById("profile-paired-download").hidden = !plannerDevices;
+  const download = document.getElementById("profile-paired-download");
+  download.hidden = !plannerDevices;
+  download.href = pair.history_kernel ? download.dataset.acceleratedHref : download.dataset.plannerHref;
   document.getElementById("profile-before-label").textContent = pair.baseline_label || "Original";
   document.getElementById("profile-after-label").textContent = pair.published_label || "Published";
   document.getElementById("profile-paired-stages").replaceChildren(...stages.map(([label, before, after]) => {

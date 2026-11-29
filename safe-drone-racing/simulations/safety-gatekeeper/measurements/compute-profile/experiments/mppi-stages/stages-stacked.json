@@ -1,0 +1,119 @@
+{
+  "course": "stacked",
+  "epoch": 30,
+  "trace_sha256": "e433c994d2668ce40bb79886ff00e6c193da3896d61167a941858234866b5c3b",
+  "planner_sha256": "f29ae8a05a9737cc2eab1de2d8f4074f3f33fd468cbea05c261c51fc41138846",
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0",
+  "jax": "0.8.1",
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "cpu_logical_groups": "6",
+  "dtype": "float64",
+  "scope": "First MPPI improvement from recorded state, key and previous command sequence. Derived closures compiled separately on CPU0. Standalone component times include writing/reading intermediates and do not add to end-to-end time.",
+  "batch_sizes": {
+    "86": {
+      "first_call_ms": {
+        "cost_batch": 794.103625,
+        "rollout": 248.449875,
+        "score": 532.6175,
+        "coarse_geometry": 47.406375,
+        "swept_geometry": 56.334542,
+        "ordered_gates": 242.564875,
+        "projection": 261.1285,
+        "held_input_dynamics": 205.5995,
+        "controller": 55.885459
+      },
+      "warm_ms": {
+        "cost_batch": [
+          14.320459,
+          14.365333,
+          14.67275,
+          14.495916,
+          14.102125,
+          14.311708
+        ],
+        "rollout": [
+          11.335041,
+          11.407375,
+          11.391458,
+          11.199417,
+          11.216291,
+          11.261083
+        ],
+        "score": [
+          3.429291,
+          3.377875,
+          3.292042,
+          4.173917,
+          3.417542,
+          3.309708
+        ],
+        "coarse_geometry": [
+          0.230625,
+          0.240291,
+          0.250333,
+          0.313916,
+          0.252625,
+          0.259541
+        ],
+        "swept_geometry": [
+          0.708625,
+          0.736583,
+          0.716167,
+          0.806208,
+          1.197125,
+          0.715708
+        ],
+        "ordered_gates": [
+          0.372583,
+          0.357958,
+          0.348584,
+          0.382583,
+          0.426667,
+          0.3505
+        ],
+        "projection": [
+          1.926625,
+          1.9285,
+          1.923834,
+          1.940375,
+          2.303875,
+          1.93175
+        ],
+        "held_input_dynamics": [
+          9.329125,
+          9.106209,
+          9.370458,
+          9.014042,
+          9.257208,
+          9.013459
+        ],
+        "controller": [
+          0.79625,
+          0.803333,
+          0.715292,
+          0.933292,
+          0.897792,
+          0.739583
+        ]
+      },
+      "median_ms": {
+        "cost_batch": 14.342896,
+        "rollout": 11.298062,
+        "score": 3.3977085000000002,
+        "coarse_geometry": 0.251479,
+        "swept_geometry": 0.726375,
+        "ordered_gates": 0.3652705,
+        "projection": 1.930125,
+        "held_input_dynamics": 9.1817085,
+        "controller": 0.7997915
+      }
+    }
+  }
+}

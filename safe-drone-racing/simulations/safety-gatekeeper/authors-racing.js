@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createGate,createDrone} from './models.js?v=frame-only-gallery';
 
 const $=id=>document.getElementById(id), root='./data/authors-racing/';
-const fetchCaseFile = (file) => fetch(`${root}${file}?v=compute-20261128`, {cache: 'no-cache'});
+const fetchCaseFile = (file) => fetch(`${root}${file}?v=gallery-20261129`, {cache: 'no-cache'});
 const scene=new THREE.Scene();scene.background=new THREE.Color('#292d37');
 const renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
@@ -106,8 +106,13 @@ function showComputation() {
   }));
   const comparison = $('timing-comparison');
   comparison.hidden = recheck || !Number.isFinite(info?.original_mean_ms);
-  comparison.textContent = comparison.hidden ? "" :
-    `On the same host, this update took ${info.original_mean_ms.toFixed(2)} ms with the original solver and ${data.timing.total.mean_ms.toFixed(2)} ms with Picard image reuse.`;
+  if (comparison.hidden) {
+    comparison.textContent = "";
+  } else if (info.baseline_layout === "mapped" && info.layout === "sharded") {
+    comparison.textContent = `The complete update averaged ${info.original_mean_ms.toFixed(2)} ms with one CPU device and ${data.timing.total.mean_ms.toFixed(2)} ms with one candidate on each of ${info.device_count} logical CPU devices. Both runs reused the Picard image.`;
+  } else {
+    comparison.textContent = `On the same host, this update took ${info.original_mean_ms.toFixed(2)} ms with the original solver and ${data.timing.total.mean_ms.toFixed(2)} ms with Picard image reuse.`;
+  }
 }
 function updateTime(){
   if(!data)return;const c=candidate(),t=Number($('time').value),k=Math.min(c.lower.length-1,Math.round(t/data.dt));

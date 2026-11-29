@@ -1,0 +1,37 @@
+{
+  "kernel_sha256": "d80ba6dafefda4e0c06bc779c1a1bfab82a5ac4d093a273c0ba2a493fa554ee0",
+  "jax": "0.8.1",
+  "scope": "Separate instrumented run over one complete replan per trace. All six candidates and all slabs are evaluated.",
+  "traces": [
+    {
+      "calls": 1500,
+      "zero_tail_fast_path": 955,
+      "dense_slot_count": 375000,
+      "matrix_products_executed": 224165,
+      "trace": "chicane-epoch-012.npz",
+      "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+      "dense_fallbacks": 545,
+      "matrix_products_avoided": 150835
+    },
+    {
+      "calls": 1500,
+      "zero_tail_fast_path": 695,
+      "dense_slot_count": 375000,
+      "matrix_products_executed": 252021,
+      "trace": "epoch-090.npz",
+      "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+      "dense_fallbacks": 805,
+      "matrix_products_avoided": 122979
+    },
+    {
+      "calls": 1500,
+      "zero_tail_fast_path": 698,
+      "dense_slot_count": 375000,
+      "matrix_products_executed": 251559,
+      "trace": "epoch-178.npz",
+      "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+      "dense_fallbacks": 802,
+      "matrix_products_avoided": 123441
+    }
+  ]
+}

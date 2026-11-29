@@ -1,0 +1,235 @@
+{
+  "course": "chicane",
+  "epoch": 12,
+  "width": 86,
+  "fixture_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+  "dtype": "float64",
+  "jax": "0.8.1",
+  "versions": {
+    "original": {
+      "first_call_ms": 466.686375,
+      "warm_ms": [
+        12.618791,
+        12.838375,
+        12.990083,
+        12.776542,
+        12.953667,
+        12.891125
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.86475
+    },
+    "rk-hoist": {
+      "first_call_ms": 465.403792,
+      "warm_ms": [
+        12.846708,
+        12.863541,
+        12.705458,
+        12.734334,
+        12.849708,
+        12.749958
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.798333
+    },
+    "rk-concat": {
+      "first_call_ms": 454.344417,
+      "warm_ms": [
+        9.85025,
+        9.766833,
+        9.881875,
+        9.651125,
+        9.924666,
+        9.636083
+      ],
+      "same_cost_bits": false,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 13,
+      "median_ms": 9.8085415
+    },
+    "rk-vtrig": {
+      "first_call_ms": 477.905541,
+      "warm_ms": [
+        12.600584,
+        12.597209,
+        12.754708,
+        12.649875,
+        12.70575,
+        12.54775
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.6252295
+    },
+    "rk-complex": {
+      "first_call_ms": 455.09825,
+      "warm_ms": [
+        12.689333,
+        12.543083,
+        12.699625,
+        12.902833,
+        12.553583,
+        12.692875
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.691104
+    },
+    "rk-res-separate": {
+      "first_call_ms": 541.475875,
+      "warm_ms": [
+        13.333542,
+        13.245875,
+        13.050291,
+        13.077583,
+        13.174208,
+        13.214209
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 13.1942085
+    },
+    "rk-res-transpose": {
+      "first_call_ms": 462.373959,
+      "warm_ms": [
+        12.919084,
+        12.965292,
+        12.929083,
+        12.773834,
+        12.739542,
+        12.935667
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.9240835
+    },
+    "rk-ffi-system-separate": {
+      "first_call_ms": 449.63775,
+      "warm_ms": [
+        7.927209,
+        7.861084,
+        7.856916,
+        8.408958,
+        7.899416,
+        7.977709
+      ],
+      "same_cost_bits": false,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 10,
+      "median_ms": 7.9133125
+    },
+    "rk-ffi-system-pair": {
+      "first_call_ms": 465.257333,
+      "warm_ms": [
+        7.999708,
+        7.943583,
+        7.975792,
+        8.231917,
+        8.164541,
+        7.953083
+      ],
+      "same_cost_bits": false,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 10,
+      "median_ms": 7.98775
+    },
+    "rk-ffi-accelerate-pair": {
+      "first_call_ms": 496.744791,
+      "warm_ms": [
+        7.294542,
+        7.162417,
+        7.184209,
+        7.129542,
+        7.172833,
+        7.152583
+      ],
+      "same_cost_bits": false,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 14,
+      "median_ms": 7.167624999999999
+    },
+    "chunk-32": {
+      "first_call_ms": 942.1825,
+      "warm_ms": [
+        14.163333,
+        13.884875,
+        14.02825,
+        13.881167,
+        13.879083,
+        14.481
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 13.9565625
+    },
+    "chunk-64": {
+      "first_call_ms": 928.294416,
+      "warm_ms": [
+        12.478291,
+        12.833375,
+        12.803917,
+        12.679542,
+        12.750375,
+        12.458667
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 12.7149585
+    },
+    "compact-slice": {
+      "first_call_ms": 451.848083,
+      "warm_ms": [
+        13.170709,
+        13.0425,
+        13.421333,
+        13.092334,
+        13.141792,
+        12.451042
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 13.117063
+    },
+    "compact-inline": {
+      "first_call_ms": 513.211875,
+      "warm_ms": [
+        13.264,
+        13.344375,
+        12.957583,
+        13.3175,
+        13.239333,
+        13.171417
+      ],
+      "same_cost_bits": true,
+      "same_finite": true,
+      "n_finite": 15,
+      "n_different": 0,
+      "median_ms": 13.251666499999999
+    }
+  },
+  "note": "One original first-improvement sample bank. Compiled full cost (all 250 RK4 states, 50 controls, all finite room/gate checks); first call includes JIT. Final selection and planner timing are separate."
+}

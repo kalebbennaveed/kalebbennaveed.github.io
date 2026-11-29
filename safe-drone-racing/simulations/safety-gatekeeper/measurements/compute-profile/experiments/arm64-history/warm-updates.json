@@ -1,0 +1,1159 @@
+{
+  "scope": "Per-course measurements from the original recorder. Warm excludes only epoch 0. Total is the synchronized planning update, excluding physical execution, archive and export.",
+  "quantiles": "Linear interpolation at (N-1)*p among warm samples.",
+  "outcomes": "First failed slab uses zero-based indexing (-1 if all passed). Cumulative inclusion counts describe validity; every candidate horizon is still evaluated. The recorder does not count per-update Picard retries, cache activity or OS scheduling.",
+  "courses": [
+    {
+      "course": "Chicane course",
+      "source_sha256": {
+        "flight.json": "785ebf3eecdf1798c5a5f96a4432b9cb194b48ccb0f78f6b98eeecf53e08d252",
+        "report.json": "1d5d85847e6006e10e82cfa2c5962ebf6b8cfe73ff295ff22eea1302f8381e35"
+      },
+      "planner_seed": 71,
+      "backend": "cpu",
+      "planner_devices": 3,
+      "tube_devices": 6,
+      "history_kernel": "arm64-f64",
+      "cold_update_ms": 17622.65262499568,
+      "warm_update_count": 179,
+      "deadline_ms": 250.0,
+      "warm_above_deadline_count": 0,
+      "warm_above_deadline_epochs": [],
+      "warm_stage_ms": {
+        "total_ms": {
+          "median": 198.43566599593032,
+          "p95": 217.16709639949838,
+          "maximum": 236.55416600377066
+        },
+        "planner_ms": {
+          "median": 60.04462500277441,
+          "p95": 65.44030469449353,
+          "maximum": 90.65004099829821
+        },
+        "candidate_generation_ms": {
+          "median": 2.044749999186024,
+          "p95": 2.2912666965567037,
+          "maximum": 2.984582999488339
+        },
+        "reachable_tubes_ms": {
+          "median": 135.2932919980958,
+          "p95": 151.53003779996652,
+          "maximum": 166.11258299963083
+        },
+        "geometry_checks_ms": {
+          "median": 0.21483300224645063,
+          "p95": 0.2587624985608272,
+          "maximum": 0.508083998283837
+        },
+        "selection_and_dispatch_ms": {
+          "median": 0.447998994786758,
+          "p95": 0.51034850475844,
+          "maximum": 0.5784599925391376
+        }
+      },
+      "fixed_workload": {
+        "planner_samples": 256,
+        "planner_iterations": 3,
+        "candidates": 6,
+        "slabs_per_candidate": 250,
+        "candidate_switch_s": [
+          2.0,
+          1.5,
+          1.0,
+          0.5,
+          0.2,
+          0.0
+        ]
+      },
+      "total_cumulatively_valid_slabs_per_warm_update": {
+        "median": 771,
+        "p95": 963.0,
+        "maximum": 1098
+      },
+      "selection_outcomes": [
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "selected_candidate": 5,
+          "count": 109
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "selected_candidate": 4,
+          "count": 69
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 3,
+          "count": 1
+        }
+      ],
+      "slowest_warm_updates": [
+        {
+          "epoch": 79,
+          "flight_time_s": 19.75,
+          "stage_ms": {
+            "total_ms": 236.55416600377066,
+            "planner_ms": 72.63604100444354,
+            "candidate_generation_ms": 2.01500000548549,
+            "reachable_tubes_ms": 161.19154100306332,
+            "geometry_checks_ms": 0.24304099497385323,
+            "selection_and_dispatch_ms": 0.46854299580445513
+          },
+          "deadline_margin_ms": 13.44583399622934,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 1,
+            "planner_ms": 4,
+            "candidate_generation_ms": 114,
+            "reachable_tubes_ms": 2,
+            "geometry_checks_ms": 26,
+            "selection_and_dispatch_ms": 47
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            104,
+            104,
+            105,
+            96,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            104,
+            104,
+            105,
+            96,
+            250,
+            250
+          ],
+          "selected_candidate": 4,
+          "selected_switch_s": 0.2,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 69
+        },
+        {
+          "epoch": 78,
+          "flight_time_s": 19.5,
+          "stage_ms": {
+            "total_ms": 234.6386249992065,
+            "planner_ms": 77.36962499620859,
+            "candidate_generation_ms": 2.158957999199629,
+            "reachable_tubes_ms": 154.33675000531366,
+            "geometry_checks_ms": 0.2414580012555234,
+            "selection_and_dispatch_ms": 0.5318339972291142
+          },
+          "deadline_margin_ms": 15.361375000793487,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 2,
+            "planner_ms": 2,
+            "candidate_generation_ms": 41,
+            "reachable_tubes_ms": 7,
+            "geometry_checks_ms": 28,
+            "selection_and_dispatch_ms": 7
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            108,
+            108,
+            106,
+            119,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            108,
+            108,
+            106,
+            119,
+            250,
+            250
+          ],
+          "selected_candidate": 4,
+          "selected_switch_s": 0.2,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 69
+        },
+        {
+          "epoch": 153,
+          "flight_time_s": 38.25,
+          "stage_ms": {
+            "total_ms": 228.37387500476325,
+            "planner_ms": 59.726457999204285,
+            "candidate_generation_ms": 1.9380000012461096,
+            "reachable_tubes_ms": 166.11258299963083,
+            "geometry_checks_ms": 0.17549999756738544,
+            "selection_and_dispatch_ms": 0.42133400711463764
+          },
+          "deadline_margin_ms": 21.62612499523675,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 3,
+            "planner_ms": 101,
+            "candidate_generation_ms": 167,
+            "reachable_tubes_ms": 1,
+            "geometry_checks_ms": 179,
+            "selection_and_dispatch_ms": 172
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            92,
+            92,
+            92,
+            94,
+            104,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            92,
+            92,
+            92,
+            94,
+            104,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 109
+        }
+      ]
+    },
+    {
+      "course": "Stacked gates and crossing routes",
+      "source_sha256": {
+        "flight.json": "fd4b02b4c773b6d78accfff6d086b702c81bf920f7b877f1c202b488fa057cd9",
+        "report.json": "66ba198e28ad0d40b312dae2828df5f2ee1df943f1a3f947ad6dde530a4f5a73"
+      },
+      "planner_seed": 71,
+      "backend": "cpu",
+      "planner_devices": 3,
+      "tube_devices": 6,
+      "history_kernel": "arm64-f64",
+      "cold_update_ms": 17246.735208005703,
+      "warm_update_count": 89,
+      "deadline_ms": 500.0,
+      "warm_above_deadline_count": 0,
+      "warm_above_deadline_epochs": [],
+      "warm_stage_ms": {
+        "total_ms": {
+          "median": 204.04354199854424,
+          "p95": 220.84067480172962,
+          "maximum": 245.51383300422458
+        },
+        "planner_ms": {
+          "median": 63.98045899550198,
+          "p95": 69.4319082016591,
+          "maximum": 85.59308399708243
+        },
+        "candidate_generation_ms": {
+          "median": 2.3141249985201284,
+          "p95": 2.4525914021069184,
+          "maximum": 2.5053749996004626
+        },
+        "reachable_tubes_ms": {
+          "median": 136.27891700161854,
+          "p95": 147.86244120041374,
+          "maximum": 161.46683400438633
+        },
+        "geometry_checks_ms": {
+          "median": 0.1998329971684143,
+          "p95": 0.2387247994192876,
+          "maximum": 0.2676250005606562
+        },
+        "selection_and_dispatch_ms": {
+          "median": 0.40341501153307036,
+          "p95": 0.45565860054921353,
+          "maximum": 0.508624994836282
+        }
+      },
+      "fixed_workload": {
+        "planner_samples": 256,
+        "planner_iterations": 3,
+        "candidates": 6,
+        "slabs_per_candidate": 250,
+        "candidate_switch_s": [
+          2.0,
+          1.5,
+          1.0,
+          0.5,
+          0.2,
+          0.0
+        ]
+      },
+      "total_cumulatively_valid_slabs_per_warm_update": {
+        "median": 680,
+        "p95": 886.1999999999999,
+        "maximum": 1028
+      },
+      "selection_outcomes": [
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "selected_candidate": 5,
+          "count": 67
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "selected_candidate": 4,
+          "count": 22
+        }
+      ],
+      "slowest_warm_updates": [
+        {
+          "epoch": 75,
+          "flight_time_s": 37.5,
+          "stage_ms": {
+            "total_ms": 245.51383300422458,
+            "planner_ms": 80.906542003504,
+            "candidate_generation_ms": 2.4717080013942905,
+            "reachable_tubes_ms": 161.46683400438633,
+            "geometry_checks_ms": 0.23800000053597614,
+            "selection_and_dispatch_ms": 0.4307489944039844
+          },
+          "deadline_margin_ms": 254.48616699577542,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 1,
+            "planner_ms": 3,
+            "candidate_generation_ms": 3,
+            "reachable_tubes_ms": 1,
+            "geometry_checks_ms": 6,
+            "selection_and_dispatch_ms": 13
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            76,
+            76,
+            76,
+            83,
+            98,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            76,
+            76,
+            76,
+            83,
+            98,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 67
+        },
+        {
+          "epoch": 64,
+          "flight_time_s": 32.0,
+          "stage_ms": {
+            "total_ms": 231.73504199803574,
+            "planner_ms": 85.59308399708243,
+            "candidate_generation_ms": 2.3141249985201284,
+            "reachable_tubes_ms": 143.20254199992632,
+            "geometry_checks_ms": 0.1833749993238598,
+            "selection_and_dispatch_ms": 0.44191600318299606
+          },
+          "deadline_margin_ms": 268.26495800196426,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 2,
+            "planner_ms": 1,
+            "candidate_generation_ms": 45,
+            "reachable_tubes_ms": 12,
+            "geometry_checks_ms": 77,
+            "selection_and_dispatch_ms": 9
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            70,
+            70,
+            70,
+            84,
+            126,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            70,
+            70,
+            70,
+            93,
+            126,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 67
+        },
+        {
+          "epoch": 74,
+          "flight_time_s": 37.0,
+          "stage_ms": {
+            "total_ms": 223.7819160000072,
+            "planner_ms": 66.49320900032762,
+            "candidate_generation_ms": 2.4696249965927564,
+            "reachable_tubes_ms": 154.16145799827063,
+            "geometry_checks_ms": 0.2510410049580969,
+            "selection_and_dispatch_ms": 0.4065829998580739
+          },
+          "deadline_margin_ms": 276.2180839999928,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 3,
+            "planner_ms": 12,
+            "candidate_generation_ms": 4,
+            "reachable_tubes_ms": 3,
+            "geometry_checks_ms": 3,
+            "selection_and_dispatch_ms": 41
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            65,
+            65,
+            65,
+            72,
+            75,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            65,
+            65,
+            65,
+            72,
+            75,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 67
+        }
+      ]
+    },
+    {
+      "course": "Fly Lab \u00b7 three-gate climb and hairpins",
+      "source_sha256": {
+        "flight.json": "624d285127727dfd82013902a681ed88b7a55b2bcfd734bff22914a679e4381d",
+        "report.json": "6d41456eb2c33ef707178cdd8422786280ada99d584d732cf93caf8d0a8d111e"
+      },
+      "planner_seed": 71,
+      "backend": "cpu",
+      "planner_devices": 3,
+      "tube_devices": 6,
+      "history_kernel": "arm64-f64",
+      "cold_update_ms": 17553.575292004098,
+      "warm_update_count": 89,
+      "deadline_ms": 500.0,
+      "warm_above_deadline_count": 0,
+      "warm_above_deadline_epochs": [],
+      "warm_stage_ms": {
+        "total_ms": {
+          "median": 176.91345799539704,
+          "p95": 198.48884219973115,
+          "maximum": 261.7248329988797
+        },
+        "planner_ms": {
+          "median": 64.42204199993284,
+          "p95": 71.44184979406418,
+          "maximum": 127.41704099607887
+        },
+        "candidate_generation_ms": {
+          "median": 2.5385420012753457,
+          "p95": 2.6576161981211044,
+          "maximum": 2.6989160032826476
+        },
+        "reachable_tubes_ms": {
+          "median": 108.80287500185659,
+          "p95": 128.92532520199893,
+          "maximum": 133.0032499972731
+        },
+        "geometry_checks_ms": {
+          "median": 0.19908400281565264,
+          "p95": 0.22035840083844957,
+          "maximum": 0.2299170009791851
+        },
+        "selection_and_dispatch_ms": {
+          "median": 0.3951660037273541,
+          "p95": 0.4766568003105931,
+          "maximum": 0.5852920075994916
+        }
+      },
+      "fixed_workload": {
+        "planner_samples": 256,
+        "planner_iterations": 3,
+        "candidates": 6,
+        "slabs_per_candidate": 250,
+        "candidate_switch_s": [
+          2.0,
+          1.5,
+          1.0,
+          0.5,
+          0.2,
+          0.0
+        ]
+      },
+      "total_cumulatively_valid_slabs_per_warm_update": {
+        "median": 1377,
+        "p95": 1500.0,
+        "maximum": 1500
+      },
+      "selection_outcomes": [
+        {
+          "passed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 0,
+          "count": 28
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "selected_candidate": 4,
+          "count": 25
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 3,
+          "count": 18
+        },
+        {
+          "passed": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 2,
+          "count": 7
+        },
+        {
+          "passed": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 1,
+          "count": 5
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "selected_candidate": 5,
+          "count": 3
+        },
+        {
+          "passed": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 0,
+          "count": 1
+        },
+        {
+          "passed": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "selected_candidate": 2,
+          "count": 1
+        },
+        {
+          "passed": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 0,
+          "count": 1
+        }
+      ],
+      "slowest_warm_updates": [
+        {
+          "epoch": 64,
+          "flight_time_s": 32.0,
+          "stage_ms": {
+            "total_ms": 261.7248329988797,
+            "planner_ms": 127.41704099607887,
+            "candidate_generation_ms": 2.656165997905191,
+            "reachable_tubes_ms": 130.85720899834996,
+            "geometry_checks_ms": 0.2091249989462085,
+            "selection_and_dispatch_ms": 0.5852920075994916
+          },
+          "deadline_margin_ms": 238.27516700112028,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 1,
+            "planner_ms": 1,
+            "candidate_generation_ms": 6,
+            "reachable_tubes_ms": 2,
+            "geometry_checks_ms": 24,
+            "selection_and_dispatch_ms": 1
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            136,
+            136,
+            158,
+            -1,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            136,
+            136,
+            158,
+            250,
+            250,
+            250
+          ],
+          "selected_candidate": 3,
+          "selected_switch_s": 0.5,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 18
+        },
+        {
+          "epoch": 65,
+          "flight_time_s": 32.5,
+          "stage_ms": {
+            "total_ms": 207.57283300190466,
+            "planner_ms": 74.15933399897767,
+            "candidate_generation_ms": 2.4534589974791743,
+            "reachable_tubes_ms": 130.17179100279463,
+            "geometry_checks_ms": 0.2117080002790317,
+            "selection_and_dispatch_ms": 0.5765410023741424
+          },
+          "deadline_margin_ms": 292.42716699809534,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 2,
+            "planner_ms": 3,
+            "candidate_generation_ms": 86,
+            "reachable_tubes_ms": 3,
+            "geometry_checks_ms": 18,
+            "selection_and_dispatch_ms": 2
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            143,
+            143,
+            145,
+            -1,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            143,
+            143,
+            145,
+            250,
+            250,
+            250
+          ],
+          "selected_candidate": 3,
+          "selected_switch_s": 0.5,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 18
+        },
+        {
+          "epoch": 25,
+          "flight_time_s": 12.5,
+          "stage_ms": {
+            "total_ms": 206.08508399891434,
+            "planner_ms": 74.17279199580662,
+            "candidate_generation_ms": 2.5650829993537627,
+            "reachable_tubes_ms": 128.65312500071013,
+            "geometry_checks_ms": 0.1977499996428378,
+            "selection_and_dispatch_ms": 0.4963340034009889
+          },
+          "deadline_margin_ms": 293.91491600108566,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 3,
+            "planner_ms": 2,
+            "candidate_generation_ms": 29,
+            "reachable_tubes_ms": 6,
+            "geometry_checks_ms": 46,
+            "selection_and_dispatch_ms": 4
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            97,
+            97,
+            97,
+            97,
+            95,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            97,
+            97,
+            97,
+            97,
+            95,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 3
+        }
+      ]
+    },
+    {
+      "course": "Fly Lab \u00b7 widely spaced gates",
+      "source_sha256": {
+        "flight.json": "62c7a539a59d7cf02880577710e5b21edabcc40c48cd3003104a5ef4d6777c99",
+        "report.json": "147d744e8a5a935a06ecbc3dc7011857955351595cdfe62b7c74b53a58b60b05"
+      },
+      "planner_seed": 71,
+      "backend": "cpu",
+      "planner_devices": 3,
+      "tube_devices": 6,
+      "history_kernel": "arm64-f64",
+      "cold_update_ms": 17720.465749996947,
+      "warm_update_count": 89,
+      "deadline_ms": 500.0,
+      "warm_above_deadline_count": 0,
+      "warm_above_deadline_epochs": [],
+      "warm_stage_ms": {
+        "total_ms": {
+          "median": 178.63354199653259,
+          "p95": 198.73282500047935,
+          "maximum": 207.0956249954179
+        },
+        "planner_ms": {
+          "median": 64.59333300153958,
+          "p95": 68.67464139941148,
+          "maximum": 79.87149999826215
+        },
+        "candidate_generation_ms": {
+          "median": 2.555958002631087,
+          "p95": 2.6621999975759536,
+          "maximum": 2.6899160002358258
+        },
+        "reachable_tubes_ms": {
+          "median": 110.9704169939505,
+          "p95": 126.39127540169284,
+          "maximum": 138.84195899299812
+        },
+        "geometry_checks_ms": {
+          "median": 0.2000840031541884,
+          "p95": 0.22420000022975728,
+          "maximum": 0.23708400112809613
+        },
+        "selection_and_dispatch_ms": {
+          "median": 0.3954599960707128,
+          "p95": 0.4607669950928539,
+          "maximum": 0.5878750016563572
+        }
+      },
+      "fixed_workload": {
+        "planner_samples": 256,
+        "planner_iterations": 3,
+        "candidates": 6,
+        "slabs_per_candidate": 250,
+        "candidate_switch_s": [
+          2.0,
+          1.5,
+          1.0,
+          0.5,
+          0.2,
+          0.0
+        ]
+      },
+      "total_cumulatively_valid_slabs_per_warm_update": {
+        "median": 1260,
+        "p95": 1500.0,
+        "maximum": 1500
+      },
+      "selection_outcomes": [
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "selected_candidate": 4,
+          "count": 28
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 3,
+          "count": 16
+        },
+        {
+          "passed": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 0,
+          "count": 14
+        },
+        {
+          "passed": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 2,
+          "count": 14
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "selected_candidate": 5,
+          "count": 8
+        },
+        {
+          "passed": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 1,
+          "count": 6
+        },
+        {
+          "passed": [
+            false,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "selected_candidate": 2,
+          "count": 1
+        },
+        {
+          "passed": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "selected_candidate": 3,
+          "count": 1
+        },
+        {
+          "passed": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "selected_candidate": 0,
+          "count": 1
+        }
+      ],
+      "slowest_warm_updates": [
+        {
+          "epoch": 78,
+          "flight_time_s": 39.0,
+          "stage_ms": {
+            "total_ms": 207.0956249954179,
+            "planner_ms": 65.05650000326568,
+            "candidate_generation_ms": 2.618792001157999,
+            "reachable_tubes_ms": 138.84195899299812,
+            "geometry_checks_ms": 0.17466700228396803,
+            "selection_and_dispatch_ms": 0.40370699571212754
+          },
+          "deadline_margin_ms": 292.9043750045821,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 1,
+            "planner_ms": 36,
+            "candidate_generation_ms": 16,
+            "reachable_tubes_ms": 1,
+            "geometry_checks_ms": 87,
+            "selection_and_dispatch_ms": 33
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            108,
+            108,
+            111,
+            180,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            108,
+            108,
+            111,
+            180,
+            250,
+            250
+          ],
+          "selected_candidate": 4,
+          "selected_switch_s": 0.2,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 28
+        },
+        {
+          "epoch": 61,
+          "flight_time_s": 30.5,
+          "stage_ms": {
+            "total_ms": 203.38758300204063,
+            "planner_ms": 78.39433399931295,
+            "candidate_generation_ms": 2.4196669983211905,
+            "reachable_tubes_ms": 121.95325000357116,
+            "geometry_checks_ms": 0.19916699966415763,
+            "selection_and_dispatch_ms": 0.4211650011711754
+          },
+          "deadline_margin_ms": 296.6124169979594,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 2,
+            "planner_ms": 2,
+            "candidate_generation_ms": 88,
+            "reachable_tubes_ms": 10,
+            "geometry_checks_ms": 47,
+            "selection_and_dispatch_ms": 20
+          },
+          "passed": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            223,
+            246,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            223,
+            246,
+            250,
+            250,
+            250,
+            250
+          ],
+          "selected_candidate": 2,
+          "selected_switch_s": 1.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 14
+        },
+        {
+          "epoch": 59,
+          "flight_time_s": 29.5,
+          "stage_ms": {
+            "total_ms": 202.28108399896882,
+            "planner_ms": 67.29133300541434,
+            "candidate_generation_ms": 2.4976249987958,
+            "reachable_tubes_ms": 131.8862500047544,
+            "geometry_checks_ms": 0.18829100008588284,
+            "selection_and_dispatch_ms": 0.4175849899183959
+          },
+          "deadline_margin_ms": 297.7189160010312,
+          "slower_or_equal_count_per_stage": {
+            "total_ms": 3,
+            "planner_ms": 12,
+            "candidate_generation_ms": 73,
+            "reachable_tubes_ms": 2,
+            "geometry_checks_ms": 69,
+            "selection_and_dispatch_ms": 25
+          },
+          "passed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "first_failed_slab_zero_based": [
+            96,
+            96,
+            96,
+            89,
+            58,
+            -1
+          ],
+          "cumulatively_valid_slabs_per_candidate": [
+            96,
+            96,
+            96,
+            89,
+            123,
+            250
+          ],
+          "selected_candidate": 5,
+          "selected_switch_s": 0.0,
+          "previous_commitment_retained": false,
+          "warm_updates_with_same_pass_pattern_and_selection": 8
+        }
+      ]
+    }
+  ]
+}

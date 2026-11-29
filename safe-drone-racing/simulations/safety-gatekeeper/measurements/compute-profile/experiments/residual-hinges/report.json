@@ -1,0 +1,1153 @@
+{
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "jax": "0.8.1",
+  "report_sha256": "ddd108490a27fbd4eabe8682336749d853f81b48f9031f07558f953d7e45555b",
+  "traces": [
+    {
+      "trace": "chicane-epoch-012.npz",
+      "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+      "first_ms": {
+        "generic_hidden": 14364.794333,
+        "direct_hidden": 15092.654875
+      },
+      "warm_ms": {
+        "generic_hidden": [
+          199.278,
+          204.597083,
+          206.888292,
+          219.434041,
+          223.127792,
+          240.394792
+        ],
+        "direct_hidden": [
+          185.467208,
+          187.704541,
+          194.806584,
+          197.993917,
+          201.427916,
+          212.04775
+        ]
+      },
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0,
+        "all_arrays_equal": true,
+        "all_geometry_and_decisions_equal": true,
+        "all_finite_masks_equal": true
+      },
+      "median_ms": {
+        "generic_hidden": 213.1611665,
+        "direct_hidden": 196.4002505
+      }
+    },
+    {
+      "trace": "epoch-090.npz",
+      "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+      "first_ms": {
+        "generic_hidden": 233.160583,
+        "direct_hidden": 221.118166
+      },
+      "warm_ms": {
+        "generic_hidden": [
+          240.393125,
+          240.54275,
+          241.512625,
+          237.645916,
+          243.497167,
+          253.89225
+        ],
+        "direct_hidden": [
+          242.949959,
+          213.988,
+          220.094208,
+          215.703041,
+          224.39125,
+          226.965625
+        ]
+      },
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0,
+        "all_arrays_equal": true,
+        "all_geometry_and_decisions_equal": true,
+        "all_finite_masks_equal": true
+      },
+      "median_ms": {
+        "generic_hidden": 241.0276875,
+        "direct_hidden": 222.242729
+      }
+    },
+    {
+      "trace": "epoch-178.npz",
+      "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+      "first_ms": {
+        "generic_hidden": 270.898,
+        "direct_hidden": 227.7565
+      },
+      "warm_ms": {
+        "generic_hidden": [
+          254.810209,
+          255.824042,
+          247.702333,
+          257.554875,
+          249.371416,
+          251.257125
+        ],
+        "direct_hidden": [
+          227.899792,
+          232.881083,
+          223.830375,
+          225.972875,
+          221.51525,
+          220.746584
+        ]
+      },
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0,
+        "all_arrays_equal": true,
+        "all_geometry_and_decisions_equal": true,
+        "all_finite_masks_equal": true
+      },
+      "median_ms": {
+        "generic_hidden": 253.03366699999998,
+        "direct_hidden": 224.901625
+      }
+    }
+  ],
+  "regression": "5/5 tests passed. The suite checks generic fallback for unknown/subclassed networks or invalid/traced knots, 15- and 16-dimensional value/derivative parity on finite and nonfinite inputs, and all individual hinge extrema against exact rational references with and without velocity remainders.",
+  "algorithm": "For the built-in 3 x 21 velocity-hinge network, use six signed velocity affine forms to concretize all 63 ReLU preactivation intervals. Preserve signed knot biases, backward offset split, all 33 bounded coordinates, ReLU crossing rule, original network output CROWN, and complete Picard/geometry checks.",
+  "coverage": "Complete 6-candidate 250-slab outputs with all valid and invalid suffixes; this is a kernel-stage comparison, not a closed-loop flight.",
+  "sha256": {
+    "src/drone_racing/authors_quad.py": "8f49c1465097d0b7b671535ee0bf42d30ec06d1befed42b6b255a489c2501676",
+    "src/drone_racing/racing_residual.py": "a91d6eb93e2dc134fe75b3555d4c7a372b670974352956688a21723a0aa8f9b2",
+    "src/drone_racing/_vendor/diffreach/crown_wrapper.py": "28ef0ac20cdf65b67ba5bff9297a58cba16d2ff2e0a6cfadbbe33be292c4864c",
+    "src/drone_racing/_vendor/diffreach/rhs_eval_nn.py": "e268cef623dc9a5595390094fe4b014d162a7f60562afd512fefbe7d9623990f",
+    "src/drone_racing/_vendor/diffreach/PROVENANCE.json": "555a67e5c9d26c9e1dc3a58f8a0057848b93cf97784644d62e433663fb1ee554",
+    "tests/test_velocity_hinge_crown.py": "f9572c6b51c7e514b19ab08362a1c46a2bdc2a29645fd8a709f7cbee41d9e897",
+    "tools/profile_residual_crown.py": "aa296e8f210dfb8b9feeca924df64290214c46e96eddda4ad8c7084869ef368c"
+  },
+  "adversarial_rhs": {
+    "3/release": {
+      "finite": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "singleton": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "at_knots": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "multi_cross": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "zero_quadratic": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "wide_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "near_point": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      }
+    },
+    "3/grouped": {
+      "finite": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "singleton": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "at_knots": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.842170943040401e-14
+      },
+      "multi_cross": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 7.105427357601002e-15
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.220446049250313e-15
+      },
+      "huge_vel_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "zero_quadratic": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "wide_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.9802322387695312e-08
+      },
+      "near_point": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      }
+    },
+    "3/direct": {
+      "finite": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "singleton": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "at_knots": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.842170943040401e-14
+      },
+      "multi_cross": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 7.105427357601002e-15
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.220446049250313e-15
+      },
+      "huge_vel_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "zero_quadratic": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "wide_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.9802322387695312e-08
+      },
+      "near_point": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      }
+    },
+    "3/mixed": {
+      "finite": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "singleton": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "at_knots": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "multi_cross": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "zero_quadratic": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "wide_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "near_point": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      }
+    },
+    "4/release": {
+      "finite": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "singleton": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "at_knots": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "multi_cross": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "zero_quadratic": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "wide_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "near_point": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      }
+    },
+    "4/grouped": {
+      "finite": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "singleton": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "at_knots": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.4210854715202004e-14
+      },
+      "multi_cross": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "inf_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "inf_vel_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 6.938893903907228e-18
+      },
+      "nan_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 8.881784197001252e-16
+      },
+      "nan_vel_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.220446049250313e-16
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "zero_quadratic": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "wide_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.4901161193847656e-08
+      },
+      "near_point": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      }
+    },
+    "4/direct": {
+      "finite": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "singleton": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "at_knots": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.4210854715202004e-14
+      },
+      "multi_cross": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "inf_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 8.881784197001252e-16
+      },
+      "nan_vel_interval": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 2.220446049250313e-16
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "huge_vel_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      },
+      "zero_quadratic": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.7763568394002505e-15
+      },
+      "wide_center": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 1.4901161193847656e-08
+      },
+      "near_point": {
+        "all_equal": false,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 3.552713678800501e-15
+      }
+    },
+    "4/mixed": {
+      "finite": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "singleton": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "at_knots": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "negative": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "positive": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "multi_cross": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "inf_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_interval": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "nan_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_matrix": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_other_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "huge_vel_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "zero_quadratic": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "wide_center": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      },
+      "near_point": {
+        "all_equal": true,
+        "finite_equal": true,
+        "close": true,
+        "max_finite_error": 0.0
+      }
+    }
+  },
+  "other_fixed_input_experiments": {
+    "fixed_seed_dependency_graph": {
+      "fixed_graph_top_level_equations": 5897,
+      "trial_graph_top_level_equations": 6421,
+      "carried_intermediates": 1044,
+      "bytes": 374600,
+      "timings": [
+        {
+          "release": 209.624,
+          "pe": 202.907541
+        },
+        {
+          "release": 237.679083,
+          "pe": 238.859417
+        },
+        {
+          "release": 244.36775,
+          "pe": 227.623334
+        }
+      ],
+      "absolute_validated_bound_differences": [
+        1.2789769243681803e-13,
+        4.263256414560601e-14,
+        1.7763568394002505e-14
+      ]
+    },
+    "conditional_velocity_input_compaction": {
+      "timings": [
+        {
+          "release": 209.624,
+          "mixed": 225.083875
+        },
+        {
+          "release": 237.679083,
+          "mixed": 254.105125
+        },
+        {
+          "release": 244.36775,
+          "mixed": 249.57475
+        }
+      ],
+      "outcome": "Slower on all three replans."
+    },
+    "grouped_original_hinge_slopes": {
+      "timings": [
+        {
+          "release": 198.013083,
+          "grouped": 199.181125
+        },
+        {
+          "release": 223.260542,
+          "grouped": 216.96504149999998
+        },
+        {
+          "release": 229.39639549999998,
+          "grouped": 226.5356045
+        }
+      ],
+      "fully_equal": [
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}
