@@ -1,0 +1,44 @@
+{
+  "scope": "Every original Method 1 planning update on four 45 s flights. First the single-device planner reproduces each saved 251\u00d712 nominal state path and scalar objective. It then supplies the complete previous nominal commands and PRNG key needed to reconstruct the following input. For each input, the parallel planner must return bitwise identical reference commands, nominal states, physical controls, scalar objective and next PRNG key.",
+  "audit": "tools/verify_mppi_flights.py",
+  "cases": [
+    {
+      "course": "chicane",
+      "archive": "chicane.json",
+      "sha256": "63a8aac3c36a412e7f3fe675f5861e6258a1ffc597cf655495e3b5261f8a2300",
+      "num_epochs": 180,
+      "all_exact": true,
+      "duration_s": 45.0,
+      "period_s": 0.25
+    },
+    {
+      "course": "stacked",
+      "archive": "stacked.json",
+      "sha256": "d2dc659305dcaa7fb725869f57e72b3ec08d055b4cb4a1dcd3068558504136b1",
+      "num_epochs": 90,
+      "all_exact": true,
+      "duration_s": 45.0,
+      "period_s": 0.5
+    },
+    {
+      "course": "flylab",
+      "archive": "flylab.json",
+      "sha256": "dbcc65cbbfddc6132ef20f90e56f67aa32deabf587b1d45150f61df3acca582b",
+      "num_epochs": 90,
+      "all_exact": true,
+      "duration_s": 45.0,
+      "period_s": 0.5
+    },
+    {
+      "course": "flylab-spread",
+      "archive": "flylab-spread.json",
+      "sha256": "b480fd2a76223603384636cab557ce8c275e1d764d98599556f633e7cf7074eb",
+      "num_epochs": 90,
+      "all_exact": true,
+      "duration_s": 45.0,
+      "period_s": 0.5
+    }
+  ],
+  "all_exact": true,
+  "total_epochs": 450
+}

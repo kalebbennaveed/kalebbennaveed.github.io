@@ -1,0 +1,487 @@
+{
+  "algorithm": "Evaluate the three acceleration objectives and one repeated constant-zero objective of the residual CROWN backward pass, then expand to all 16 outputs. All 17 Taylor generators and all 16 state/remainder coordinates are retained. Each objective has a lower and upper affine form. The original neural model, controller, whole-domain construction, and Picard checks are retained.",
+  "scope": "Synchronized six-device CPU propagation and gathering for all six 250-slab candidates. Three saved chicane replans. Six warm calls of each layout per fixture in rotating order; timings exclude geometry and selection. The measured rotation included an additional input-sliced prototype. First call on the first trace includes compilation.",
+  "dtype": "float64",
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "jax": "0.8.1",
+  "warm_repeats": 6,
+  "original_git": "849f130",
+  "selected_files_sha256": {
+    "src/drone_racing/authors_quad.py": "7491f32e54826a6c1f59e1c6b60667273e5286f11dedcbd7a1f5e6b7ec91b9ff",
+    "src/drone_racing/_vendor/diffreach/crown_wrapper.py": "70c3f5086bea13ce72f1e008f4a35898481cb986eb8936a9630aaa4a92e746b9",
+    "src/drone_racing/_vendor/diffreach/rhs_eval_nn.py": "8a137da7fce161ffd454039fd4d4c42301057a2af77feb1708f10ec1644f9b5b"
+  },
+  "reproduce": "JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 python tools/profile_residual_crown.py --repeats 6 --output crown-rerun.json",
+  "independent_checks": "Compared a cross-axis coupled ReLU network, polynomial and Taylor-model RHS, and their center-direction derivatives on 15- and 16-state inputs. Tests exercise finite quadratic terms, singleton domains, NaN affine coefficients, nonfinite remainder intervals, and all zero-output affine coefficients and biases.",
+  "equality_convention": "Array equality with NaNs in corresponding positions; signed zeros compare equal. Each validated and post-failure interval is included.",
+  "traces": [
+    {
+      "trace": "chicane-epoch-012.npz",
+      "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+      "first_ms": {
+        "full": 13693.837249999999,
+        "grouped": 14335.204
+      },
+      "warm_ms": {
+        "full": [
+          250.105167,
+          220.19270799999998,
+          232.6905,
+          218.354208,
+          217.64387499999998,
+          218.81645799999998
+        ],
+        "grouped": [
+          196.466084,
+          194.07675,
+          215.90379199999998,
+          204.342167,
+          199.03354199999998,
+          210.69975
+        ]
+      },
+      "median_ms": {
+        "full": 219.50458299999997,
+        "grouped": 201.6878545
+      },
+      "relative_reduction_percent": 8.116791119573108,
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0
+      },
+      "bounds_including_failed_suffixes": {
+        "lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        }
+      },
+      "validated_geometry": {
+        "ceiling_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "floor_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "gate_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        }
+      },
+      "all_flags_differences": {
+        "inclusion": 0,
+        "passed": 0,
+        "first_failure": 0,
+        "inclusion_valid": 0,
+        "separated": 0
+      },
+      "other_prototypes": {
+        "velocity_inputs_only": {
+          "different_raw_inclusion_entries": 28,
+          "median_ms": {
+            "production": 219.76299999999998,
+            "compact": 186.328541
+          }
+        },
+        "grouped_outputs_and_velocity_affine_rows": {
+          "median_ms": 193.02837499999998,
+          "all_five_arrays_equal": true
+        }
+      }
+    },
+    {
+      "trace": "epoch-090.npz",
+      "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+      "first_ms": {
+        "full": 237.568792,
+        "grouped": 214.34675
+      },
+      "warm_ms": {
+        "full": [
+          233.68625,
+          240.853959,
+          244.759708,
+          248.065125,
+          242.02991699999998,
+          238.83075
+        ],
+        "grouped": [
+          228.93379199999998,
+          213.59,
+          227.142541,
+          238.156959,
+          222.182166,
+          222.710333
+        ]
+      },
+      "median_ms": {
+        "full": 241.441938,
+        "grouped": 224.926437
+      },
+      "relative_reduction_percent": 6.840361346006096,
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0
+      },
+      "bounds_including_failed_suffixes": {
+        "lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        }
+      },
+      "validated_geometry": {
+        "ceiling_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "floor_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "gate_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        }
+      },
+      "all_flags_differences": {
+        "inclusion": 0,
+        "passed": 0,
+        "first_failure": 0,
+        "inclusion_valid": 0,
+        "separated": 0
+      },
+      "other_prototypes": {
+        "velocity_inputs_only": {
+          "different_raw_inclusion_entries": 35,
+          "median_ms": {
+            "production": 252.23383299999998,
+            "compact": 212.511375
+          }
+        },
+        "grouped_outputs_and_velocity_affine_rows": {
+          "median_ms": 214.894812,
+          "all_five_arrays_equal": true
+        }
+      }
+    },
+    {
+      "trace": "epoch-178.npz",
+      "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+      "first_ms": {
+        "full": 240.4065,
+        "grouped": 224.524708
+      },
+      "warm_ms": {
+        "full": [
+          250.72883399999998,
+          264.047958,
+          293.507541,
+          245.40337499999998,
+          248.637833,
+          252.85104199999998
+        ],
+        "grouped": [
+          219.749542,
+          220.603667,
+          221.10829199999998,
+          219.498292,
+          218.871041,
+          223.522458
+        ]
+      },
+      "median_ms": {
+        "full": 251.78993799999998,
+        "grouped": 220.1766045
+      },
+      "relative_reduction_percent": 12.555439566453197,
+      "parity": {
+        "flags": {
+          "passed": true,
+          "inclusion_valid": true,
+          "separated": true,
+          "first_failure": true,
+          "inclusion": true
+        },
+        "validated_bounds_match": true,
+        "max_validated_absolute_error": 0.0
+      },
+      "bounds_including_failed_suffixes": {
+        "lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_lower": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        },
+        "slab_upper": {
+          "valid": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          },
+          "invalid_suffix": {
+            "max_abs": 0.0,
+            "exact": true,
+            "allclose_1e-10": true,
+            "finite_masks_equal": true
+          }
+        }
+      },
+      "validated_geometry": {
+        "ceiling_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "floor_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        },
+        "gate_clearance": {
+          "max_abs": 0.0,
+          "exact": true,
+          "allclose_1e-10": true,
+          "finite_masks_equal": true
+        }
+      },
+      "all_flags_differences": {
+        "inclusion": 0,
+        "passed": 0,
+        "first_failure": 0,
+        "inclusion_valid": 0,
+        "separated": 0
+      },
+      "other_prototypes": {
+        "velocity_inputs_only": {
+          "different_raw_inclusion_entries": 35,
+          "median_ms": {
+            "production": 246.60508299999998,
+            "compact": 205.81979199999998
+          }
+        },
+        "grouped_outputs_and_velocity_affine_rows": {
+          "median_ms": 213.92874949999998,
+          "all_five_arrays_equal": true
+        }
+      }
+    }
+  ],
+  "additional_candidates": {
+    "velocity_inputs_only": "Reduced the bounded variables to 17 generators plus only 3 velocity remainders. Rejected: nonfinite masks and local flags beyond failed proof chains changed.",
+    "grouped_outputs_and_velocity_affine_rows": "Kept all 33 input coordinates but dropped 13 affine state rows before CROWN. All three recorded fixture arrays matched, but an injected NaN in an omitted affine coefficient changed finite masks in the coupled-network differential check."
+  },
+  "release_verification": {
+    "trace": "chicane-epoch-012.npz",
+    "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+    "parity": {
+      "flags": {
+        "passed": true,
+        "inclusion_valid": true,
+        "separated": true,
+        "first_failure": true,
+        "inclusion": true
+      },
+      "validated_bounds_match": true,
+      "max_validated_absolute_error": 0.0,
+      "all_arrays_equal": true,
+      "all_geometry_and_decisions_equal": true,
+      "all_finite_masks_equal": true
+    }
+  },
+  "regression_test": "tests/test_residual_crown_objectives.py covers both input dimensions. Both parametrizations and the vendored-source hash test passed in the pinned environment."
+}

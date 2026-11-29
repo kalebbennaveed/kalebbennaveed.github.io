@@ -190,6 +190,7 @@
         <div id="profile-paired" hidden>
           <h3>Paired solver timings</h3>
           <p id="profile-layout"></p>
+          <a id="profile-paired-download" href="measurements/compute-profile/planner-flights.json" hidden>Download the per-update stage timings (JSON)</a>
           <div class="profile-scroll" role="region" aria-label="Paired compute comparison" tabindex="0">
             <table class="profile-table">
               <caption>Median wall-clock time on the same host, excluding each flight’s first update</caption>
@@ -227,8 +228,35 @@
           <p id="profile-runtime-description"></p>
           <dl id="profile-runtime-stages"></dl>
         </div>
-        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-parallel">Parallel verification timings ↗</a> ·
+        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-planner">Parallel planning timings ↗</a> ·
         <a href="compute-profile.html">Full compute profile ↗</a>
+      </section>
+      <section class="method" id="mppi-profile" aria-labelledby="mppi-profile-heading">
+        <h2 id="mppi-profile-heading">Inside one MPPI scoring pass</h2>
+        <p>Each planning update scores 768 sampled trajectories in three iterations. That requires
+          38,400 neural-feedback evaluations and 192,000 RK4 steps, or 768,000 dynamics evaluations.
+          Seed, mean and final checks add work. Gatekeeper then verifies six candidate tubes over
+          1,500 intervals with 300 feedback resets. Picard trial expansions depend on the enclosure at each interval. At the 3.00 s chicane state, six independent candidates required 2,274 extra expansion trials across those intervals.</p>
+        <div class="profile-scroll" role="region" aria-label="Isolated planner operation timings" tabindex="0">
+          <table class="profile-table">
+            <caption>Chicane at 3.00 s · median of six warm calls on one logical CPU device · milliseconds</caption>
+            <thead><tr><th scope="col">Isolated operation</th><th scope="col">256 trajectories</th><th scope="col">86 trajectories</th></tr></thead>
+            <tbody>
+                  <tr><th scope="row">Complete trajectory cost</th><td>33.60</td><td>13.23</td></tr>
+                  <tr><th scope="row">Closed-loop point rollout</th><td>29.08</td><td>11.47</td></tr>
+                  <tr><th scope="row">RK4 integration with saved controls</th><td>23.25</td><td>9.22</td></tr>
+                  <tr><th scope="row">Neural feedback on saved states</th><td>1.79</td><td>0.91</td></tr>
+                  <tr><th scope="row">Score on saved rollout</th><td>5.01</td><td>1.96</td></tr>
+                  <tr><th scope="row">Swept geometry and flight limits</th><td>3.66</td><td>0.85</td></tr>
+                  <tr><th scope="row">Coarse point geometry</th><td>0.64</td><td>0.29</td></tr>
+                  <tr><th scope="row">Ordered-gate check</th><td>0.74</td><td>0.30</td></tr>
+                  <tr><th scope="row">Projection onto the course</th><td>1.00</td><td>0.38</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The complete cost includes the rollout and its score. RK4 and feedback belong to the rollout. The four geometry and projection checks belong to the score.
+          Separate compilation and intermediate writes affect these diagnostic times. The flight timings above use the complete planner.</p>
+        <a href="measurements/compute-profile/experiments/mppi-stages/stage-timings.json">Download the stage measurements (JSON)</a>
       </section>
       <section class="method">
         <h2>What is shared, and what changes</h2>
@@ -286,6 +314,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=flight-profile-2"></script>
+    <script type="module" src="app.js?v=flight-profile-3"></script>
   </body>
 </html>

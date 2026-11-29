@@ -1,0 +1,138 @@
+{
+  "scope": "Six complete 250-step candidate tubes, including gathering all five returned arrays. Geometry outside the tube-only timer. Current six-device layout is remeasured in the same process.",
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "jax": "0.8.1",
+  "trials": {
+    "chicane-epoch-012.npz": {
+      "six": {
+        "first_ms": 14950.42233300046,
+        "warm_ms": [
+          224.21033299906412,
+          211.48254099898622,
+          211.54345800096053,
+          285.82812500098953,
+          437.5090840003395
+        ],
+        "parity": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0
+        },
+        "median_ms": 224.21033299906412
+      },
+      "four": {
+        "first_ms": 32674.15195799913,
+        "warm_ms": [
+          333.0044159993122,
+          327.50245799979893,
+          333.1854999996722,
+          348.6089580001135,
+          1453.8563749993045
+        ],
+        "parity": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 3.375077994860476e-14
+        },
+        "median_ms": 333.1854999996722
+      },
+      "five": {
+        "first_ms": 33835.930457997165,
+        "warm_ms": [
+          249.53895799990278,
+          253.0952499982959,
+          254.30191700070282,
+          250.81795799997053,
+          634.1269580007065
+        ],
+        "parity": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 2.6645352591003757e-15
+        },
+        "median_ms": 253.0952499982959
+      }
+    }
+  },
+  "plan_through_geometry": {
+    "epoch": 12,
+    "results": {
+      "six": {
+        "first_ms": 331.2813750017085,
+        "parity": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0
+        },
+        "warm_ms": [
+          383.6417909988086,
+          374.6820830019715,
+          431.1874160011939,
+          390.52345900199725,
+          386.76050000140094
+        ],
+        "median_ms": 386.76050000140094
+      },
+      "zero-overlap": {
+        "first_ms": 27711.134666998987,
+        "parity": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 4.440892098500626e-16
+        },
+        "warm_ms": [
+          545.954666002217,
+          352.70033399865497,
+          389.8562499998661,
+          372.3557500015886,
+          402.04199999789125
+        ],
+        "median_ms": 389.8562499998661
+      }
+    },
+    "reference_parity": "all six reconstructed candidate reference schedules bitwise equal to saved epoch"
+  },
+  "precision": "float64",
+  "hardware": "Apple M3",
+  "tube_fixture_sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+  "protocol": "Five warm repetitions in rotating order for tube scheduling. Four logical devices use two singleton lanes and two lanes of two candidates. Five devices use four singleton lanes and one lane of two. Six use singleton lanes. Device counts do not pin jobs to physical performance cores. First call of each mixed layout includes sequential compilation of both group shapes. Five alternating warm measurements of the complete MPPI, candidate, tube and geometry calls compare serial and zero-overlap at the same reconstructed update.",
+  "repository_base_revision": "849f130",
+  "harness_sha256": "6933017b47b022bf26e884c5831b18e4c1cebfabac4f7f4185aed3ad3bdbca6d"
+}

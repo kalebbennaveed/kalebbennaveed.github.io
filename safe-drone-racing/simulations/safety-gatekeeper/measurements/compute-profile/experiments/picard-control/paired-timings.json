@@ -1,0 +1,340 @@
+{
+  "source_revision": "849f130dc3b22ad9ed669efedccf448d36e8d5ff",
+  "hardware": "Apple M3",
+  "backend": "cpu",
+  "logical_cpu_devices": 6,
+  "jax": "0.8.1",
+  "dtype": "float64",
+  "units": "milliseconds",
+  "variants": {
+    "baseline": "Published Picard expansion and refinement, default sorted residual lookup.",
+    "fixed": "Skip remaining refinements only if every lower and upper endpoint has the identical bit pattern to the preceding remainder.",
+    "loops": "A while loop stops expansion once inclusion passes or the original retry limit is reached. The remaining refinement scan is unrolled.",
+    "lookup": "Use JAX\u2019s scan_unrolled searchsorted for the existing sorted residual bounds; all sampled anchors and outward steps are retained."
+  },
+  "model": "12-state DevQuad, one full 2.5 s candidate on each of six local JAX devices, 250 intervals per candidate",
+  "scope": "Full six-device tube calls only, synchronized on all five outputs. The first call at epoch 12 includes tracing, compilation and propagation. Before warm timings, each executable also ran once at each input for parity. Warm measurement order rotates each repeat. Geometry is checked outside the measured interval.",
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0",
+  "warm_repeats_per_trace": 6,
+  "cold_repeats_per_variant": 1,
+  "numerical_checks": "The five acceptance and inclusion flags use array equality. Established endpoint and slab bounds use atol=1e-10, rtol=1e-10. Full arrays are also compared by array_equal(equal_nan=True), including suffixes after an inclusion failure.",
+  "patches": {
+    "fixed": {
+      "module": "src/drone_racing/controlled_tube_engine.py",
+      "module_sha256": "620fab4b7987e5811c88eaa0e97c29296cd24a70be5ab5413e71c3113e25dda0",
+      "patch_sha256": "51d87f3a17e43af9d93288a39a672736e724ea9483c3eca114cc5e8c5d7cb158"
+    },
+    "loops": {
+      "module": "src/drone_racing/controlled_tube_engine.py",
+      "module_sha256": "620fab4b7987e5811c88eaa0e97c29296cd24a70be5ab5413e71c3113e25dda0",
+      "patch_sha256": "9980e86b3985a1094605624aca86519a942f7a6c2bcf59e78ef9b6440f9228e5"
+    },
+    "lookup": {
+      "module": "src/drone_racing/racing_residual.py",
+      "module_sha256": "f6cae8d9f31af479679385420f46d822dc402e708aa9819aab614bdbd7148d82",
+      "patch_sha256": "5fc62556eb82eeb779eea8b697c71a32bb43491148a3ed5eccfe5788831176e5"
+    }
+  },
+  "input_sha256": {
+    "results/compute-profile/chicane-epoch-012.npz": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+    "results/compute-profile/parallel-inputs/epoch-090.npz": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+    "results/compute-profile/parallel-inputs/epoch-178.npz": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449"
+  },
+  "recorded_log": "benchmark-output.txt",
+  "recorded_measurements_sha256": "9b9e1246d67d315ac37e8f054018c8030ccbd7b8a8384d1c817a247d132c5e4a",
+  "decision": "Retained the existing implementation. The fixed-point and loop variants did not lower the median on every trace. The unrolled lookup took longer on all three.",
+  "pooled_warm_median_ms": {
+    "baseline": 252.04493750061374,
+    "fixed": 245.7819789979112,
+    "loops": 252.58802049938822,
+    "lookup": 269.96335399962845
+  },
+  "cold_ms": {
+    "baseline": 14199.875667000015,
+    "fixed": 17297.50283300018,
+    "loops": 16727.613958999427,
+    "lookup": 15975.266165998619
+  },
+  "traces": [
+    {
+      "trace": "chicane-epoch-012.npz",
+      "parity": {
+        "baseline": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        },
+        "fixed": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 4.263256414560601e-14,
+          "all_arrays_identical": false
+        },
+        "loops": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": false
+        },
+        "lookup": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        }
+      },
+      "samples_ms": {
+        "baseline": [
+          221.97145899917814,
+          217.2437080007512,
+          225.25954199954867,
+          218.11795800022082,
+          221.329957999842,
+          252.223250001407
+        ],
+        "fixed": [
+          228.51045900097233,
+          245.57766599900788,
+          221.5906659985194,
+          218.77725000013015,
+          222.6594589992601,
+          225.3311249987746
+        ],
+        "loops": [
+          221.59683300196775,
+          254.97216599978856,
+          205.87458400041214,
+          222.9429999970307,
+          209.59262500036857,
+          226.37916700114147
+        ],
+        "lookup": [
+          218.70741699967766,
+          216.72933300214936,
+          220.93941699858988,
+          277.6429580007971,
+          224.67962500013527,
+          392.1063329980825
+        ]
+      },
+      "median_ms": {
+        "baseline": 221.65070849951007,
+        "fixed": 223.99529199901735,
+        "loops": 222.26991649949923,
+        "lookup": 222.80952099936258
+      }
+    },
+    {
+      "trace": "epoch-090.npz",
+      "parity": {
+        "baseline": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        },
+        "fixed": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 7.105427357601002e-15,
+          "all_arrays_identical": false
+        },
+        "loops": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": false
+        },
+        "lookup": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        }
+      },
+      "samples_ms": {
+        "baseline": [
+          251.8666249998205,
+          241.90770800123573,
+          250.23279200104298,
+          267.45424999899114,
+          312.7137919982488,
+          250.542834000953
+        ],
+        "fixed": [
+          229.25387500072247,
+          232.64824999932898,
+          240.39608299790416,
+          389.9437910004053,
+          290.92687500087777,
+          252.96120799976052
+        ],
+        "loops": [
+          230.1473339975928,
+          250.20387499898789,
+          243.63412499951664,
+          279.9338330005412,
+          283.89258300012443,
+          243.1955840002047
+        ],
+        "lookup": [
+          251.96620899805566,
+          274.3791249995411,
+          265.5475829997158,
+          242.4760840003728,
+          292.26924999966286,
+          259.9550829982036
+        ]
+      },
+      "median_ms": {
+        "baseline": 251.20472950038675,
+        "fixed": 246.67864549883234,
+        "loops": 246.91899999925226,
+        "lookup": 262.7513329989597
+      }
+    },
+    {
+      "trace": "epoch-178.npz",
+      "parity": {
+        "baseline": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        },
+        "fixed": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 1.4210854715202004e-14,
+          "all_arrays_identical": false
+        },
+        "loops": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": false
+        },
+        "lookup": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0,
+          "all_arrays_identical": true
+        }
+      },
+      "samples_ms": {
+        "baseline": [
+          262.5030000017432,
+          508.2938750019821,
+          268.90970800013747,
+          269.22545799970976,
+          267.46770799945807,
+          635.1287079996837
+        ],
+        "fixed": [
+          267.0942920012749,
+          340.19433399953414,
+          271.305875001417,
+          248.0934579980385,
+          245.98629199681454,
+          335.0110829996993
+        ],
+        "loops": [
+          307.84050000147545,
+          286.05966699979035,
+          266.8327089995728,
+          264.33499999984633,
+          281.0192079996341,
+          414.73995900014415
+        ],
+        "lookup": [
+          347.20862500034855,
+          361.52941700129304,
+          278.55799999815645,
+          265.0338749990624,
+          346.2271669995971,
+          516.8119170011778
+        ]
+      },
+      "median_ms": {
+        "baseline": 269.0675829999236,
+        "fixed": 269.20008350134594,
+        "loops": 283.5394374997122,
+        "lookup": 346.7178959999728
+      }
+    }
+  ],
+  "reproduction_command": "JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 python results/compute-profile/experiments/picard-control/benchmark.py --source /path/to/849f130-checkout --output /tmp/picard-control-repeat.json"
+}

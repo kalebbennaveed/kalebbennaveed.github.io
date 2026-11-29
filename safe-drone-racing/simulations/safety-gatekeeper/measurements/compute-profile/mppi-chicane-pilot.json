@@ -1,0 +1,657 @@
+{
+  "hardware": "Apple M3",
+  "backend": "cpu",
+  "jax": "0.8.1",
+  "dtype": "float64",
+  "samples": 256,
+  "iterations": 3,
+  "epochs": [
+    0,
+    1,
+    2,
+    11,
+    12,
+    33,
+    73,
+    105,
+    144,
+    179
+  ],
+  "updates": 10,
+  "warm_repeats_per_epoch": 4,
+  "units": "milliseconds",
+  "baseline_source_revision": "849f130dc3b22ad9ed669efedccf448d36e8d5ff",
+  "scope": "Complete MPPI call, all five outputs synchronized. Contiguous independent cost batches; original weights and argmin order; final winning rollout on the planner device. Chicane Baseline 2, 45 simulation seconds. Group sizes tested with six logical CPU devices. Raw samples are unaffected by compilation; first_call_ms includes compilation only on the first input of each layout.",
+  "actual_lanes_per_group": {
+    "3": [
+      86,
+      86,
+      84
+    ],
+    "4": [
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  "padding_lanes": {
+    "3": 2,
+    "4": 0
+  },
+  "output_order": [
+    "references",
+    "states",
+    "commands",
+    "cost",
+    "next_key"
+  ],
+  "exact_output_test": "numpy.array_equal(equal_nan=True) against the single-device call on the same input",
+  "pooled_warm_median_ms": {
+    "stock": 104.4420625003113,
+    "devices-3": 56.184271001257,
+    "devices-4": 58.81010400116793
+  },
+  "runs": {
+    "0": {
+      "stock": {
+        "first_ms": 2029.6579590030888,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          104.75566699824412,
+          104.4514999994135,
+          103.71583300002385,
+          104.43262500120909
+        ],
+        "median_ms": 104.4420625003113,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 2346.6576669998176,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          109.6705829986604,
+          66.79345900192857,
+          58.29325000013341,
+          58.87216600240208
+        ],
+        "median_ms": 62.832812502165325,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 2500.0110420005512,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          59.68387499888195,
+          56.89412499850732,
+          59.9169589986559,
+          56.76437500005704
+        ],
+        "median_ms": 58.288999998694635,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "1": {
+      "stock": {
+        "first_ms": 104.23991700008628,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          106.31970800022827,
+          103.18749999714782,
+          135.95874999737134,
+          105.25054100071429
+        ],
+        "median_ms": 105.78512450047128,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 61.325334001594456,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          59.819874997629086,
+          59.04587500117486,
+          125.25545900280122,
+          57.77066699738498
+        ],
+        "median_ms": 59.432874999401974,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 59.330749998480314,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          55.02445900128805,
+          55.14820800090092,
+          73.07345799927134,
+          55.605790999834426
+        ],
+        "median_ms": 55.376999500367674,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "2": {
+      "stock": {
+        "first_ms": 101.58224999759113,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          101.78195899788989,
+          102.58866699950886,
+          119.54479199994239,
+          102.48520800087135
+        ],
+        "median_ms": 102.5369375001901,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 58.058083999640075,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          58.748041999933776,
+          57.96220800039009,
+          73.6587920000602,
+          57.27537500206381
+        ],
+        "median_ms": 58.355125000161934,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 54.61804100195877,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          54.12008300118032,
+          54.50129200107767,
+          73.46012500056531,
+          55.15866600035224
+        ],
+        "median_ms": 54.82997900071496,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "11": {
+      "stock": {
+        "first_ms": 105.5281670014665,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          105.73733400087804,
+          105.78149999855668,
+          108.75487500015879,
+          106.06320799706737
+        ],
+        "median_ms": 105.92235399781202,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 58.02058300105273,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          58.89716599995154,
+          64.3504590007069,
+          60.52350000027218,
+          59.00595799903385
+        ],
+        "median_ms": 59.764728999653016,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 56.10595799953444,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          56.337250000069616,
+          56.63033400196582,
+          58.69287499808706,
+          56.14337500082911
+        ],
+        "median_ms": 56.48379200101772,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "12": {
+      "stock": {
+        "first_ms": 106.70429200035869,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          107.25687500234926,
+          106.9991670010495,
+          112.76808399998117,
+          106.42987499886658
+        ],
+        "median_ms": 107.12802100169938,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 59.61479200050235,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          59.28008300179499,
+          59.97116700018523,
+          60.72654200033867,
+          59.783832999528386
+        ],
+        "median_ms": 59.87749999985681,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 56.96337500194204,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          57.512833998771384,
+          56.225167001684895,
+          60.49558399899979,
+          56.70845799977542
+        ],
+        "median_ms": 57.1106459992734,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "33": {
+      "stock": {
+        "first_ms": 104.00845899857813,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          103.37345799780451,
+          105.00137499911943,
+          99.7625420022814,
+          103.9212920004502
+        ],
+        "median_ms": 103.64737499912735,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 59.18691700208001,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          58.4421250023297,
+          57.80149999918649,
+          58.669750000262866,
+          57.81129100068938
+        ],
+        "median_ms": 58.12670800150954,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 55.80666600144468,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          54.968541000562254,
+          54.96258299899637,
+          56.1230829989654,
+          55.79625000245869
+        ],
+        "median_ms": 55.38239550151047,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "73": {
+      "stock": {
+        "first_ms": 101.69937500177184,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          101.80975000184844,
+          104.68212500200025,
+          103.34954200152424,
+          106.38920799829066
+        ],
+        "median_ms": 104.01583350176224,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 58.110750000196276,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          58.10616599774221,
+          57.94170900117024,
+          58.15962499764282,
+          60.10387499918579
+        ],
+        "median_ms": 58.132895497692516,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 54.80154199904064,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          54.1327499995532,
+          54.413541998656,
+          56.76991700238432,
+          56.983749997016275
+        ],
+        "median_ms": 55.59172950052016,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "105": {
+      "stock": {
+        "first_ms": 102.92654200020479,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          105.30795899830991,
+          104.23683399858419,
+          104.05666700171423,
+          104.04962499887915
+        ],
+        "median_ms": 104.14675050014921,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 58.49491700064391,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          61.62083300296217,
+          58.5852080002951,
+          58.04841600183863,
+          59.19141699996544
+        ],
+        "median_ms": 58.88831250013027,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 55.71495899857837,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          55.867458002467174,
+          56.08895800105529,
+          54.50479200226255,
+          57.16441700133146
+        ],
+        "median_ms": 55.97820800176123,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "144": {
+      "stock": {
+        "first_ms": 102.43154199997662,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          101.59520800152677,
+          101.35141700084205,
+          101.6213750008319,
+          106.26779099766281
+        ],
+        "median_ms": 101.60829150117934,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 58.980542002245784,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          58.58195900145802,
+          58.71158300215029,
+          57.88987499909126,
+          61.45058300171513
+        ],
+        "median_ms": 58.646771001804154,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 55.727166996803135,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          54.93354200007161,
+          54.840832999616396,
+          55.126708997704554,
+          56.90879200119525
+        ],
+        "median_ms": 55.03012549888808,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "179": {
+      "stock": {
+        "first_ms": 98.5200420000183,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          98.87475000141421,
+          105.03041699848836,
+          98.93266700237291,
+          101.61275000064052
+        ],
+        "median_ms": 100.27270850150671,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-4": {
+        "first_ms": 57.81458300043596,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          62.63908300024923,
+          57.40212499949848,
+          57.52049999864539,
+          58.4538330003852
+        ],
+        "median_ms": 57.9871664995153,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "devices-3": {
+        "first_ms": 53.938665998430224,
+        "selected_matches_recording": true,
+        "cost_equal_recording": true,
+        "warm_ms": [
+          65.90516699725413,
+          57.27900000056252,
+          54.90491700038547,
+          65.60820899903774
+        ],
+        "median_ms": 61.44360449980013,
+        "exact_outputs": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "fixture": "results/compute-profile/mppi-inputs/chicane.npz",
+  "fixture_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+  "aggregate_method": "Median of all 40 warm wall times per layout (10 epochs \u00d7 4 repeats), with no cold calls.",
+  "pooled_median_reduction_percent": {
+    "devices-3": 46.20532220810026,
+    "devices-4": 43.69116944526766
+  },
+  "implementation_status": "Initial replicated-seed prototype, superseded on all courses. Complete production measurements on these same inputs are recorded in mppi-centralized-pilot.json.",
+  "pilot_scope": "This prototype placed the nominal seed, random draws and global selection inside pmap. On the stacked course its nominal seed differed from the scalar planner by approximately 3.3e-14. The production planner initializes the seed on the primary device and retains the original fused sampling, weighting and selection loop while distributing independent sample scores.",
+  "reproduction_note": "tools/profile_mppi.py evaluates the production planner on these same stored inputs. All updates in the four recorded Gatekeeper flights were separately checked by tools/verify_mppi_flights.py."
+}

@@ -1,0 +1,609 @@
+{
+  "hardware": "Apple M3, 4 performance + 4 efficiency cores, 16 GB; six logical XLA CPU devices",
+  "jax": "0.8.1",
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "planner_source_sha256": "f29ae8a05a9737cc2eab1de2d8f4074f3f33fd468cbea05c261c51fc41138846",
+  "implementation": "Single-device nominal seed and final scalar rollout. A fused compiled loop preserves the original draws, ordered sample weights, mean and selection across all three iterations.",
+  "dtype": "float64",
+  "groups": [
+    1,
+    3,
+    4
+  ],
+  "repeats": 4,
+  "cases": [
+    {
+      "course": "chicane",
+      "epoch": 0,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 2250.411708,
+        "3": 2556.285458,
+        "4": 1204.978542
+      },
+      "warm_ms": {
+        "1": [
+          108.646916,
+          108.126542,
+          108.631834,
+          109.113709
+        ],
+        "3": [
+          59.916875,
+          61.88175,
+          59.561791,
+          60.891458
+        ],
+        "4": [
+          63.308959,
+          63.634667,
+          60.415333,
+          65.042125
+        ]
+      },
+      "median_ms": {
+        "1": 108.639375,
+        "3": 60.4041665,
+        "4": 63.471813
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 1,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 110.264459,
+        "3": 59.264417,
+        "4": 64.760125
+      },
+      "warm_ms": {
+        "1": [
+          110.164417,
+          107.136041,
+          107.519958,
+          112.226625
+        ],
+        "3": [
+          60.4595,
+          62.209875,
+          62.027375,
+          60.42825
+        ],
+        "4": [
+          62.770125,
+          63.778167,
+          60.695667,
+          63.103458
+        ]
+      },
+      "median_ms": {
+        "1": 108.8421875,
+        "3": 61.2434375,
+        "4": 62.9367915
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 2,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 106.580667,
+        "3": 58.451625,
+        "4": 62.595958
+      },
+      "warm_ms": {
+        "1": [
+          108.42675,
+          107.056166,
+          106.285416,
+          108.169333
+        ],
+        "3": [
+          58.698958,
+          62.212875,
+          58.561708,
+          58.656083
+        ],
+        "4": [
+          62.148584,
+          62.9805,
+          61.161416,
+          62.158375
+        ]
+      },
+      "median_ms": {
+        "1": 107.6127495,
+        "3": 58.6775205,
+        "4": 62.1534795
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 11,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 108.510375,
+        "3": 60.940667,
+        "4": 64.728333
+      },
+      "warm_ms": {
+        "1": [
+          111.72425,
+          111.006375,
+          110.806334,
+          109.739542
+        ],
+        "3": [
+          61.111583,
+          63.906291,
+          61.941791,
+          61.246917
+        ],
+        "4": [
+          63.569292,
+          65.409209,
+          63.767916,
+          63.720041
+        ]
+      },
+      "median_ms": {
+        "1": 110.9063545,
+        "3": 61.594354,
+        "4": 63.7439785
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 12,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 109.042625,
+        "3": 61.971666,
+        "4": 66.573584
+      },
+      "warm_ms": {
+        "1": [
+          173.714084,
+          113.488,
+          112.752166,
+          110.309542
+        ],
+        "3": [
+          64.575833,
+          64.627333,
+          61.940541,
+          61.120167
+        ],
+        "4": [
+          64.245792,
+          65.004167,
+          61.576541,
+          64.275417
+        ]
+      },
+      "median_ms": {
+        "1": 113.120083,
+        "3": 63.25818700000001,
+        "4": 64.2606045
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 33,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 112.09425,
+        "3": 62.96075,
+        "4": 65.424458
+      },
+      "warm_ms": {
+        "1": [
+          109.772833,
+          109.022625,
+          107.835916,
+          107.728166
+        ],
+        "3": [
+          60.912375,
+          62.884583,
+          60.388125,
+          61.003708
+        ],
+        "4": [
+          62.948041,
+          64.223583,
+          60.276083,
+          62.861417
+        ]
+      },
+      "median_ms": {
+        "1": 108.4292705,
+        "3": 60.9580415,
+        "4": 62.904729
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 73,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 107.253333,
+        "3": 59.6485,
+        "4": 62.581334
+      },
+      "warm_ms": {
+        "1": [
+          107.090333,
+          107.668083,
+          107.992083,
+          107.485666
+        ],
+        "3": [
+          58.576,
+          62.48625,
+          61.290667,
+          60.243458
+        ],
+        "4": [
+          64.316917,
+          69.422667,
+          60.236833,
+          63.384166
+        ]
+      },
+      "median_ms": {
+        "1": 107.5768745,
+        "3": 60.767062499999994,
+        "4": 63.850541500000006
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 105,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 107.983125,
+        "3": 61.257209,
+        "4": 64.0055
+      },
+      "warm_ms": {
+        "1": [
+          110.758292,
+          107.991041,
+          109.7455,
+          108.823458
+        ],
+        "3": [
+          60.817709,
+          65.989625,
+          61.166292,
+          60.25725
+        ],
+        "4": [
+          63.0335,
+          65.064583,
+          62.212833,
+          65.349459
+        ]
+      },
+      "median_ms": {
+        "1": 109.284479,
+        "3": 60.9920005,
+        "4": 64.0490415
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 144,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 106.306667,
+        "3": 59.765,
+        "4": 63.09725
+      },
+      "warm_ms": {
+        "1": [
+          107.545833,
+          108.497334,
+          108.847833,
+          106.836917
+        ],
+        "3": [
+          60.031333,
+          62.58175,
+          58.590167,
+          60.140375
+        ],
+        "4": [
+          63.836458,
+          64.565208,
+          61.334,
+          62.316042
+        ]
+      },
+      "median_ms": {
+        "1": 108.02158349999999,
+        "3": 60.085854,
+        "4": 63.07625
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    },
+    {
+      "course": "chicane",
+      "epoch": 179,
+      "trace_sha256": "b5d4701227f3f1b9f4ff7ee284cfa3f4b956647e2ea053a68133764f3a63b81d",
+      "first_call_ms": {
+        "1": 103.412667,
+        "3": 58.666584,
+        "4": 62.797833
+      },
+      "warm_ms": {
+        "1": [
+          105.746792,
+          105.846083,
+          105.435167,
+          107.338541
+        ],
+        "3": [
+          59.447042,
+          62.458917,
+          63.935458,
+          67.044875
+        ],
+        "4": [
+          62.853542,
+          63.134375,
+          67.187333,
+          63.350541
+        ]
+      },
+      "median_ms": {
+        "1": 105.7964375,
+        "3": 63.1971875,
+        "4": 63.242458
+      },
+      "parity": {
+        "1": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "3": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        },
+        "4": {
+          "references": true,
+          "states": true,
+          "commands": true,
+          "cost": true,
+          "next_key": true
+        }
+      }
+    }
+  ],
+  "scope": "Full planner wall time with all five outputs synchronized. Each group scores a disjoint contiguous set of the original samples. Padding is discarded before global weights, mean and argmin. Every comparison uses the recorded PRNG key, prior warm start, robot state, course phase and next gate. The first call for the first fixture of a course includes compilation; later fixtures reuse the compiled shape.",
+  "pooled_warm_median_ms": {
+    "1": 108.462042,
+    "3": 61.115875,
+    "4": 63.329750000000004
+  }
+}

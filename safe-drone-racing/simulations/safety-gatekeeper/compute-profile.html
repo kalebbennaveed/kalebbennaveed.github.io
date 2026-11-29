@@ -55,6 +55,7 @@
   <header><nav aria-label="Simulation pages"><strong>Gatekeeper</strong><a href="index.html">Flight replays</a><a href="authors-racing.html">Single-update cases</a></nav></header>
   <div class="page">
     <aside><details id="contents" open><summary>Contents</summary><nav aria-label="Report sections"><ul>
+<li><a href="#mppi-scoring-and-residual-verification" id="toc-mppi-scoring-and-residual-verification">MPPI scoring and residual verification</a></li>
 <li><a href="#parallel-candidate-verification-on-november-29" id="toc-parallel-candidate-verification-on-november-29">Parallel candidate verification on November 29</a></li>
 <li><a href="#november-28-flight-latency" id="toc-november-28-flight-latency">November 28 flight latency</a></li>
 <li><a href="#work-performed-at-each-rate" id="toc-work-performed-at-each-rate">Work performed at each rate</a></li>
@@ -65,9 +66,188 @@
 <li><a href="#fidelity-and-reproducibility" id="toc-fidelity-and-reproducibility">Fidelity and reproducibility</a></li>
 <li><a href="#single-update-gallery" id="toc-single-update-gallery">Single-update gallery</a></li>
 </ul></nav></details></aside>
-    <main><h1>Compute time for full-horizon safety verification</h1><p>Running the six reachable tubes in parallel on an Apple M3 reduced mean tube time from <strong>517.7 to 217.1 ms</strong> and mean complete planning time from <strong>626.9 to 328.6 ms</strong> across four 45 s flights. <strong>179 of 446</strong> warm updates exceeded their scheduled replanning period, compared with <strong>420</strong> for the dense batch. The simulator pauses while planning.</p>
-<p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-parallel">Parallel verification slide</a> · <a href="index.html">Flight replays</a> · <a href="measurements/compute-profile/parallel-flights.json">November 29 paired flights</a></p>
+    <main><h1>Compute time for full-horizon safety verification</h1><p>With parallel MPPI scoring and four CROWN objectives for the residual, the revised solver averaged <strong>303.5 ms per warm planning update</strong>, compared with <strong>348.9 ms</strong> for the same-session reference across four 45 s flights. <strong>179 of 446</strong> updates exceeded the course’s simulated replanning period. The plant waits for each planning decision in these recordings.</p>
+<p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-planner">Planner timing slide</a> · <a href="index.html">Flight replays</a> · <a href="measurements/compute-profile/planner-flights.json">Paired planner flights</a></p>
+<h2 id="mppi-scoring-and-residual-verification">MPPI scoring and residual verification</h2>
+<p>Each of MPPI’s three iterations evaluates the costs of 256 sampled trajectories. The planner device constructs the initial seed. Three logical CPU devices share the independent cost evaluations, then gather all 256 costs in their original order. Each device executes the same compiled improvement loop, including the random draw, weighting, weighted mean and selection. The groups evaluate 86, 86 and 84 distinct samples. Two repeated costs fill the final group and are discarded before weighting. The final selected rollout and scalar cost are computed on the planner’s first device.</p>
+<p>In the final planner-only benchmark, ten saved chicane inputs each ran four times after compilation. The pooled median fell from <strong>108.5 ms on one device to 61.1 ms on three</strong>, a 43.7% reduction. Four devices took 63.3 ms. On all 450 Method 1 inputs from the four courses, the reference commands, nominal state trajectory, control commands, scalar objective and next random key matched the one-device planner bit for bit. <a href="measurements/compute-profile/mppi-centralized-pilot.json">Final planner timing samples</a> · <a href="measurements/compute-profile/mppi-all-updates/index.json">All-update audit index</a> · <a href="measurements/compute-profile/mppi-all-updates/chicane.json">Chicane</a> · <a href="measurements/compute-profile/mppi-all-updates/stacked.json">Stacked gates</a> · <a href="measurements/compute-profile/mppi-all-updates/flylab.json">Fly Lab</a> · <a href="measurements/compute-profile/mppi-all-updates/flylab-spread.json">Spread gates</a></p>
+<p>An early prototype ran the optimization loop on each device and gathered the sample costs. On ten chicane inputs its pooled warm median was 104.4 ms with one device, 56.2 ms with three and 58.8 ms with four. The prototype reproduced these chicane planner outputs but changed the result on spline courses. A second prototype moved the complete improvement step to the planner device and changed one warm-started chicane nominal trajectory at roundoff. The revised planner constructs the seed centrally and keeps the improvement loop fused. <a href="measurements/compute-profile/mppi-chicane-pilot.json">Timing samples</a> · <a href="measurements/compute-profile/mppi-inputs/chicane.npz">Saved planner inputs</a></p>
+<h3 id="where-the-point-planner-spends-its-time">Where the point planner spends its time</h3>
+<p>Each of the three MPPI iterations scores 256 sampled trajectories. The 768 trajectories account for 38,400 neural feedback evaluations, 192,000 10 ms RK4 steps and 768,000 right-hand-side evaluations. Seed trajectories, weighted means and the final selected rollout add evaluations. The six reachable tubes are a separate verification workload. They require 300 feedback enclosures and 1,500 interval propagation steps per update. The number of Picard expansion retries depends on each candidate’s state.</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Isolated operation</th>
+<th style="text-align: right;">256 trajectories (ms)</th>
+<th style="text-align: right;">86 trajectories (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete trajectory cost</td>
+<td style="text-align: right;">33.60</td>
+<td style="text-align: right;">13.23</td>
+</tr>
+<tr>
+<td>Closed-loop point rollout</td>
+<td style="text-align: right;">29.08</td>
+<td style="text-align: right;">11.47</td>
+</tr>
+<tr>
+<td>RK4 integration with saved controls</td>
+<td style="text-align: right;">23.25</td>
+<td style="text-align: right;">9.22</td>
+</tr>
+<tr>
+<td>Neural feedback on saved states</td>
+<td style="text-align: right;">1.79</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td>Score on saved rollout</td>
+<td style="text-align: right;">5.01</td>
+<td style="text-align: right;">1.96</td>
+</tr>
+<tr>
+<td>Swept geometry and flight limits</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">0.85</td>
+</tr>
+<tr>
+<td>Coarse point geometry</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr>
+<td>Ordered-gate check</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr>
+<td>Projection onto the course</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.38</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six warm calls per operation used the first MPPI improvement at the saved 3.00 s chicane state. Both batch widths ran on one logical CPU device. The first is the full sample batch and the second is the width of one parallel group. The complete cost includes closed-loop rollout and scoring. RK4 and neural feedback are within rollout. The geometry and projection checks are within scoring. These independently compiled measurements include intermediate materialization, so adding the rows does not reconstruct a complete planner update. <a href="measurements/compute-profile/experiments/mppi-stages/stage-timings.json">Stage samples and timing scope</a></p>
+<h3 id="four-distinct-residual-outputs">Four distinct residual outputs</h3>
+<p>The DevQuad model adds an unknown acceleration to three coordinates of the 16-dimensional state-and-command dynamics. The other 13 residual outputs are identically zero. At each residual-bound evaluation, the original CROWN calculation bounded every output separately. The revised calculation bounds three acceleration outputs and one representative zero output, then copies that bound back to the other zero-output rows. It retains all 17 affine generators and 16 remainder coordinates, the full network and all Picard checks.</p>
+<p>With six full tubes at the same three chicane inputs, the tube medians fell from 219.5 to 201.7 ms at 3.00 s, 241.4 to 224.9 ms at 22.50 s, and 251.8 to 220.2 ms at 44.50 s. Every endpoint, swept enclosure and inclusion flag agreed bit for bit, including values after a failed inclusion test. The isolated bound and gradient checks also covered singleton domains and nonfinite coefficients. A more aggressive input reduction changed how nonfinite domains propagated, so the released solver retains every original input coordinate. <a href="measurements/compute-profile/experiments/crown-objectives/report.json">CROWN timing and numerical checks</a></p>
+<h3 id="four-paired-planner-flights">Four paired planner flights</h3>
+<p>Each course ran twice from the same initial state with the same checkpoint and pseudo-random sequence. Both propagated six complete tubes on six logical devices. The reference used one MPPI device and separate bounds for all residual outputs. The revised solver scored each MPPI batch on three devices and bounded four distinct residual outputs. Each column gives reference → revised timings from the same benchmark campaign. The reference ran first on courses 1 and 3, the revised solver first on 2 and 4. The table excludes each flight’s first update. Each course contributes one flight per implementation. Repeated microbenchmarks and full-flight timings have different workloads and thermal conditions.</p>
+<div class="report-table" tabindex="0"><table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Course and period</th>
+<th style="text-align: right;">Warm updates</th>
+<th style="text-align: right;">Median MPPI (ms)</th>
+<th style="text-align: right;">Median tube (ms)</th>
+<th style="text-align: right;">Median update (ms)</th>
+<th style="text-align: right;">p95 update (ms)</th>
+<th style="text-align: right;">Updates over period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chicane · 250 ms</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">103.4 → 63.9</td>
+<td style="text-align: right;">243.4 → 253.2</td>
+<td style="text-align: right;">349.3 → 320.7</td>
+<td style="text-align: right;">380.3 → 351.3</td>
+<td style="text-align: right;">179 → 179</td>
+</tr>
+<tr>
+<td>Stacked gates · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">115.1 → 69.0</td>
+<td style="text-align: right;">263.3 → 246.2</td>
+<td style="text-align: right;">381.3 → 319.5</td>
+<td style="text-align: right;">436.5 → 343.7</td>
+<td style="text-align: right;">1 → 0</td>
+</tr>
+<tr>
+<td>Fly Lab · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">110.8 → 68.6</td>
+<td style="text-align: right;">210.9 → 203.1</td>
+<td style="text-align: right;">325.2 → 276.6</td>
+<td style="text-align: right;">360.7 → 331.2</td>
+<td style="text-align: right;">0 → 0</td>
+</tr>
+<tr>
+<td>Fly Lab · spread gates · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">112.5 → 68.8</td>
+<td style="text-align: right;">213.5 → 202.7</td>
+<td style="text-align: right;">329.1 → 274.6</td>
+<td style="text-align: right;">365.5 → 302.2</td>
+<td style="text-align: right;">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean warm MPPI time fell from <strong>109.6 to 68.0 ms</strong> (1.61×). The complete planning update improved by <strong>1.15×</strong>. The first update, including compilation or cache loading, took 16.2–20.7 s on the reference and 18.5–20.9 s on the revised implementation. Across the full flights, mean tube time changed from 236.6 to 232.4 ms. The chicane tube median rose from 243.4 to 253.2 ms even though the isolated CROWN tests improved on all three saved inputs. Most of the full-update saving in this campaign came from MPPI.</p>
+<div class="report-table" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mean per warm planning update</th>
+<th style="text-align: right;">Reference (ms)</th>
+<th style="text-align: right;">Revised (ms)</th>
+<th style="text-align: right;">Revised time share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPPI search</td>
+<td style="text-align: right;">109.56</td>
+<td style="text-align: right;">67.99</td>
+<td style="text-align: right;">22.4%</td>
+</tr>
+<tr>
+<td>Candidate construction</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">0.8%</td>
+</tr>
+<tr>
+<td>Reachable tubes</td>
+<td style="text-align: right;">236.55</td>
+<td style="text-align: right;">232.40</td>
+<td style="text-align: right;">76.6%</td>
+</tr>
+<tr>
+<td>Geometry checks</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.1%</td>
+</tr>
+<tr>
+<td>Selection and dispatch</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full-flight comparison covered 450 planning updates and 18,000 executed states. Nominal plans, candidate decisions, commitments and executed states matched. The maximum absolute difference in validated tube bounds was 0.00e+00. The independent containment and geometry audits passed on all four revised recordings. <a href="measurements/compute-profile/planner-flights.json">Paired samples, checks and audit summaries</a></p>
 <h2 id="parallel-candidate-verification-on-november-29">Parallel candidate verification on November 29</h2>
+<p>Running the six reachable tubes in parallel on an Apple M3 reduced mean tube time from <strong>517.7 to 217.1 ms</strong> and mean complete planning time from <strong>626.9 to 328.6 ms</strong> across four 45 s flights. <strong>179 of 446</strong> warm updates exceeded their scheduled replanning period, compared with <strong>420</strong> for the dense batch. The simulator pauses while planning.</p>
 <p>Each planning update evaluates six candidate trajectories. Once MPPI supplies the references, each candidate can propagate its own reachable tube independently through the full 2.5 s horizon. The parallel implementation places one candidate on each of six logical JAX CPU devices and gathers the five endpoint, swept-bound and inclusion arrays on the planner device for collision checks and selection. The six devices share one Apple M3. Float64 arithmetic, the 250-step horizon, the controller and the acceptance checks are the same in both implementations.</p>
 <p>The Picard inclusion test can require extra trials for some candidates. A single dense batch repeats a trial for all six lanes when any candidate needs it. One candidate per device can retry independently. At the saved 3.00 s update, the November 28 counter experiment recorded 7,962 candidate-level interval dynamics evaluations in the dense batch versus 6,774 across independent candidates. The timing experiments measure parallel execution and independent retries together. <a href="measurements/compute-profile/picard-invocations.json">Interval dynamics counters</a></p>
 <h3 id="four-complete-flights">Four complete flights</h3>
@@ -207,7 +387,10 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="alternative-cpu-schedules">Alternative CPU schedules</h3>
+<p>At the 3.00 s chicane update, five warm measurements of the six complete tubes gave a median of 333.2 ms on four logical devices (groups of 2, 2, 1 and 1), 253.1 ms on five devices (2, 1, 1, 1 and 1), and 224.2 ms on six devices (one candidate each). The zero-switch candidate can also begin before MPPI because its backup reference depends only on the observed state, position and course-phase hint. Starting it early took 389.9 ms from MPPI through the geometry check, compared with 386.8 ms for sequential stages. The five racing candidates needed the new MPPI command in both schedules. All six reference schedules matched the archived update exactly. Both tests reproduced all checked inclusion flags, candidate decisions and validated bounds within tolerance. <a href="measurements/compute-profile/experiments/candidate-scheduling/timings.json">Candidate scheduling measurements</a></p>
 <h3 id="other-tube-kernel-experiments">Other tube-kernel experiments</h3>
+<p>Three changes to Picard loop control and residual lookup were tested at 3.00, 22.50 and 44.50 s with one complete candidate per device. The baseline medians were 221.7, 251.2 and 269.1 ms. Testing for an exact fixed point gave 224.0, 246.7 and 269.2 ms. Rewriting loop control gave 222.3, 246.9 and 283.5 ms. Unrolling the lookup gave 222.8, 262.8 and 346.7 ms. The published solver retains its existing control flow. <a href="measurements/compute-profile/experiments/picard-control/paired-timings.json">Picard and lookup measurements</a></p>
 <p>Several candidates begin with the same racing commands. Computing their shared prefix once reduced the number of candidate intervals propagated from 1,500 to 1,180 while returning all six complete tubes. In eight warm evaluations on a single CPU device, the median fell from 524.6 to 445.6 ms. The first call increased from 14.4 to 74.3 s. All candidate decisions matched. <a href="measurements/compute-profile/experiments/shared-prefix/report.json">Shared-command prefix experiment</a></p>
 <p>In a separate nine-repeat test at 3.00 s, the dense symbolic kernel took 521.6 ms. Restricting the contraction to the active half of the history took 520.4 ms (0.24% less). Selecting interval products by sign took 553.1 ms (6.0% more). The standard symbolic kernel was retained. <a href="measurements/compute-profile/experiments/symbolic-history/paired-timings.json">Timing samples and numerical comparisons</a></p>
 <h2 id="november-28-flight-latency">November 28 flight latency</h2>
@@ -934,6 +1117,11 @@ python slides/build_compute_profile.py</code></pre>
 <p>Replay the substage benchmark on its recorded input with this command.</p>
 <pre class="sh"><code>JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python tools/profile_reach_step.py   results/comparisons/environment-1/method-1   --trace results/compute-profile/chicane-epoch-012.npz --epoch 12 --reset 25   --output /tmp/reach-step.json</code></pre>
 <p>The full flight settings, installation and validation commands are in the repository README (<code>README.md</code>).</p>
+<p>To reproduce the isolated planner and residual measurements, run these commands with the pinned project environment from the repository root.</p>
+<pre class="sh"><code>JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src \
+  python tools/profile_mppi.py --courses 1 --groups 1 3 4 --repeats 4 --output /tmp/mppi.json
+JAX_ENABLE_X64=1 JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src \
+  python tools/profile_residual_crown.py --repeats 6 --output /tmp/crown.json</code></pre>
 <p>To reproduce the November 29 saved-state timings, run from the repository root with the pinned dependencies:</p>
 <pre class="sh"><code>JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src \
   python tools/profile_parallel_tubes.py --groups 2 3 6 --repeats 4 \
