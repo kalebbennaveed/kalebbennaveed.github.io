@@ -1,0 +1,280 @@
+{
+  "devices": [
+    "TFRT_CPU_0",
+    "TFRT_CPU_1",
+    "TFRT_CPU_2",
+    "TFRT_CPU_3",
+    "TFRT_CPU_4",
+    "TFRT_CPU_5"
+  ],
+  "jax": "0.8.1",
+  "dtype": "float64",
+  "report": "report.json",
+  "repeats": 4,
+  "traces": [
+    {
+      "trace": "chicane-epoch-012.npz",
+      "sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+      "first_call_ms": {
+        "dense": 15344.650333001482,
+        "shards-2": 15051.545416998124,
+        "shards-3": 14973.361708001903,
+        "shards-6": 15607.007625003462
+      },
+      "warm_ms": {
+        "dense": [
+          544.7364579995337,
+          532.2760829985782,
+          529.3449169985252,
+          534.9209580017487
+        ],
+        "shards-2": [
+          277.8360000011162,
+          279.72345799935283,
+          300.7708749973972,
+          277.429084002506
+        ],
+        "shards-3": [
+          222.54316699763876,
+          224.83845799797564,
+          231.48666600172874,
+          222.2719169985794
+        ],
+        "shards-6": [
+          195.9192920003261,
+          199.70916700185626,
+          200.12033300008625,
+          199.96025000000373
+        ]
+      },
+      "parity": {
+        "dense": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0
+        },
+        "shards-2": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 1.3500311979441904e-13
+        },
+        "shards-3": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 1.3500311979441904e-13
+        },
+        "shards-6": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 1.9184653865522705e-13
+        }
+      },
+      "median_ms": {
+        "dense": 533.5985205001634,
+        "shards-2": 278.7797290002345,
+        "shards-3": 223.6908124978072,
+        "shards-6": 199.83470850093
+      }
+    },
+    {
+      "trace": "epoch-090.npz",
+      "sha256": "053bf87f16a1ec5a34c5ad74f1aac9616e57a15b410e3da02a229f1d2bcec09c",
+      "first_call_ms": {
+        "dense": 553.6635409989685,
+        "shards-2": 309.120999998413,
+        "shards-3": 237.76483300025575,
+        "shards-6": 218.72712500044145
+      },
+      "warm_ms": {
+        "dense": [
+          549.1470830020262,
+          548.3221669965133,
+          549.8554580008204,
+          562.210457999754
+        ],
+        "shards-2": [
+          300.24545800188207,
+          284.60954099864466,
+          284.9432920011168,
+          287.2872500010999
+        ],
+        "shards-3": [
+          233.85316699932446,
+          238.84004099818412,
+          290.5277079989901,
+          235.85254199861083
+        ],
+        "shards-6": [
+          223.86345899940352,
+          221.68645900092088,
+          220.3315830010979,
+          217.89991599871428
+        ]
+      },
+      "parity": {
+        "dense": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0
+        },
+        "shards-2": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 4.796163466380676e-14
+        },
+        "shards-3": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 4.796163466380676e-14
+        },
+        "shards-6": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 4.973799150320701e-14
+        }
+      },
+      "median_ms": {
+        "dense": 549.5012705014233,
+        "shards-2": 286.11527100110834,
+        "shards-3": 237.34629149839748,
+        "shards-6": 221.0090210010094
+      }
+    },
+    {
+      "trace": "epoch-178.npz",
+      "sha256": "c287af53b820dc38b742a2808b68357a4ecea05e02455ba33aae08733cc39449",
+      "first_call_ms": {
+        "dense": 557.4684169987449,
+        "shards-2": 288.8284170003317,
+        "shards-3": 238.05145799997263,
+        "shards-6": 221.4336249999178
+      },
+      "warm_ms": {
+        "dense": [
+          563.3585830000811,
+          553.9447500013921,
+          558.1208330004301,
+          557.2654160023376
+        ],
+        "shards-2": [
+          285.22058299859054,
+          284.2184590008401,
+          286.4070409996202,
+          288.22924999985844
+        ],
+        "shards-3": [
+          240.52099999971688,
+          245.1902920001885,
+          234.97074999977485,
+          253.58799999958137
+        ],
+        "shards-6": [
+          224.77016699849628,
+          224.24354199756635,
+          223.54524999900605,
+          219.20029099783278
+        ]
+      },
+      "parity": {
+        "dense": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 0.0
+        },
+        "shards-2": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 2.6645352591003757e-14
+        },
+        "shards-3": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 2.6645352591003757e-14
+        },
+        "shards-6": {
+          "flags": {
+            "passed": true,
+            "inclusion_valid": true,
+            "separated": true,
+            "first_failure": true,
+            "inclusion": true
+          },
+          "validated_bounds_match": true,
+          "max_validated_absolute_error": 5.3290705182007514e-14
+        }
+      },
+      "median_ms": {
+        "dense": 557.6931245013839,
+        "shards-2": 285.8138119991054,
+        "shards-3": 242.85564599995269,
+        "shards-6": 223.8943959982862
+      }
+    }
+  ]
+}

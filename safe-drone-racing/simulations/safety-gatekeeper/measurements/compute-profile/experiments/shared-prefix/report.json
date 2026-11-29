@@ -1,0 +1,418 @@
+{
+  "course": "Chicane course",
+  "trace_sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+  "checkpoint_sha256": "47804381fe62ff564f4684f307f48ae411f539b3309ca83e1b18d90f34afe0e0",
+  "backend": "cpu",
+  "jax": "0.8.1",
+  "device": "TFRT_CPU_0",
+  "dtype": "float64",
+  "candidates": 6,
+  "slabs_per_candidate": 250,
+  "input_shape": [
+    6,
+    50,
+    3
+  ],
+  "window": 250,
+  "saved_passed": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "restored_passed": {
+    "dense": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "shared_prefix": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "parity_vs_recorded_epoch": {
+    "dense": {
+      "lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "slab_upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "on_validated_prefix": {
+        "lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "slab_lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            943,
+            16
+          ]
+        },
+        "slab_upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    },
+    "shared_prefix": {
+      "lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          251,
+          16
+        ]
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "slab_upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 7.018593449970237e+167,
+        "shape": [
+          6,
+          250,
+          16
+        ]
+      },
+      "on_validated_prefix": {
+        "lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            949,
+            16
+          ]
+        },
+        "slab_lower": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 8.171241461241152e-14,
+          "shape": [
+            943,
+            16
+          ]
+        },
+        "slab_upper": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3145040611561853e-13,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    }
+  },
+  "segments": [
+    {
+      "start_period": 0,
+      "stop_period": 4,
+      "representatives": [
+        0,
+        5
+      ],
+      "lanes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "start_period": 4,
+      "stop_period": 10,
+      "representatives": [
+        0,
+        4,
+        5
+      ],
+      "lanes": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "start_period": 10,
+      "stop_period": 20,
+      "representatives": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "lanes": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "start_period": 20,
+      "stop_period": 30,
+      "representatives": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lanes": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "start_period": 30,
+      "stop_period": 50,
+      "representatives": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lanes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "logical_candidate_slabs": 1500,
+  "evaluated_candidate_slabs": 1180,
+  "first_call_ms": {
+    "dense": 14372.99525,
+    "shared_prefix": 74313.4365
+  },
+  "warm": {
+    "dense": {
+      "median_ms": 524.6389165,
+      "p95_ms": 555.23014365,
+      "samples_ms": [
+        528.458834,
+        523.471375,
+        529.649042,
+        569.004583,
+        522.564083,
+        522.581625,
+        523.534042,
+        525.743791
+      ]
+    },
+    "shared_prefix": {
+      "median_ms": 445.60197900000003,
+      "p95_ms": 467.68686195,
+      "samples_ms": [
+        472.425541,
+        443.677833,
+        458.886458,
+        442.771083,
+        442.854625,
+        444.54225,
+        450.946542,
+        446.661708
+      ]
+    }
+  },
+  "scope": "Full six-candidate tube calls only. First call includes compilation/dispatch/execution. Warm repetitions alternate run order each pair and synchronize all five output arrays. Geometry and data comparisons are outside timers.",
+  "experiment": {
+    "name": "Full-carry sharing of identical racing-command prefixes",
+    "data": "results/compute-profile/chicane-epoch-012.npz",
+    "host": "Apple M3, 8 CPU cores, 16 GB",
+    "scope": "Eight warm measurements per layout, alternating execution order, on the saved full-resolution chicane update. Both layouts ran on one JAX CPU device. Each timed call returned all six complete candidate tubes, and command-prefix validation was included in the shared measurement.",
+    "full_horizon_s": 2.5,
+    "symbolic_history_capacity_slabs": 250,
+    "first_call_scope": "Includes compilation and the first execution in a fresh process.",
+    "changed_command_fallback": "Any bitwise mismatch in a proposed common racing prefix uses the ordinary dense solver.",
+    "implementation_sha256": "9bc47a2105cd54dac3ca3f20af27d3cf24ac78e88f830816fd5c00ec3fc85365",
+    "sources": {
+      "src/drone_racing/authors_quad.py": {
+        "experiment_sha256": "b260d51dc25bdde2ef13912c18430bddf92491432e1296d114a2f115749bc664",
+        "base_sha256": "1b7c8e8802478ac22914bd45b9947e7890ee255d17d29e0124fd8f78a331fd4c"
+      },
+      "src/drone_racing/authors_racing.py": {
+        "experiment_sha256": "be270c4dbbe3cd2c2a3400b7fa3cee33f1dedae315298d17e8df4b095e9decc1",
+        "base_sha256": "d871e377c0a67d7889f82ef857cf963c7a6a635cf33c5f96a4ec84a20689044b"
+      },
+      "src/drone_racing/shared_prefix.py": {
+        "experiment_sha256": "07145285da45108b3c0aa72bb727d9561bffe30fb75e322ba5fad4335c3394bd",
+        "base_sha256": null
+      },
+      "tools/profile_candidate_layout.py": {
+        "experiment_sha256": "a208a17e522dd083d63c9536857c2a02ddd0ae81a840b5380b5f8c8766820a3b",
+        "base_sha256": "e99e742410aecb792e469b818ec28a5342482b64fb148e52f7c153c726da0f2b"
+      },
+      "tests/test_shared_prefix.py": {
+        "experiment_sha256": "71310b75757282c151359448fee03c57b30e4f5a330d78d468c3234f9da420d8",
+        "base_sha256": null
+      }
+    },
+    "focused_tests": {
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "production switch grid and logical work count",
+        "unsorted and repeated switch times with latent state and scalar history",
+        "different signed-zero command requires dense fallback"
+      ]
+    }
+  }
+}

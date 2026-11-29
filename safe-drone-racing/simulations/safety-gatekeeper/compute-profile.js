@@ -18,11 +18,13 @@ export function renderPairedProfile(record, pair) {
       pair.generated_at !== record.recording_info?.generated_at) return;
   const layouts = {
     mapped: "in a compiled loop",
+    sharded: "on six logical CPU devices, one full trajectory per device",
     batched: "in one dense batch",
     dense: "in one dense batch",
   };
   const layout = layouts[pair.layout];
   if (record.recording_info.tube_layout && layouts[record.recording_info.tube_layout] !== layout) return;
+  if (pair.layout === "sharded" && (pair.tube_device_count !== 6 || record.recording_info.tube_device_count !== 6)) return;
   const stages = [
     ["Complete planning update", pair.original_median_ms, pair.published_median_ms],
     ["Reachable-set propagation", pair.original_tube_median_ms, pair.published_tube_median_ms],
@@ -30,7 +32,9 @@ export function renderPairedProfile(record, pair) {
   if (!layout || !stages.every(([, before, after]) =>
       Number.isFinite(before) && before > 0 && Number.isFinite(after) && after > 0)) return;
   document.getElementById("profile-layout").textContent =
-    `The published solver propagates all six candidates ${layout}.`;
+    `${pair.benchmark_date ? pair.benchmark_date + " paired runs. " : ""}The published solver propagates all six candidates ${layout}.`;
+  document.getElementById("profile-before-label").textContent = pair.baseline_label || "Original";
+  document.getElementById("profile-after-label").textContent = pair.published_label || "Published";
   document.getElementById("profile-paired-stages").replaceChildren(...stages.map(([label, before, after]) => {
     const row = document.createElement("tr");
     const stage = document.createElement("th");

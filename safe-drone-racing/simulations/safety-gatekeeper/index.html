@@ -188,14 +188,14 @@
         <h2 id="compute-heading">Planning time across the flight</h2>
         <p id="profile-source"></p>
         <div id="profile-paired" hidden>
-          <h3>Original and published solver</h3>
+          <h3>Paired solver timings</h3>
           <p id="profile-layout"></p>
           <div class="profile-scroll" role="region" aria-label="Paired compute comparison" tabindex="0">
             <table class="profile-table">
               <caption>Median wall-clock time on the same host, excluding each flight’s first update</caption>
               <thead><tr>
-                <th scope="col">Work per update</th><th scope="col">Original</th>
-                <th scope="col">Published</th><th scope="col">Speedup</th>
+                <th scope="col">Work per update</th><th scope="col" id="profile-before-label">Original</th>
+                <th scope="col" id="profile-after-label">Published</th><th scope="col">Speedup</th>
               </tr></thead>
               <tbody id="profile-paired-stages"></tbody>
             </table>
@@ -227,7 +227,7 @@
           <p id="profile-runtime-description"></p>
           <dl id="profile-runtime-stages"></dl>
         </div>
-        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/computing-time">Timing slides ↗</a> ·
+        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-parallel">Parallel verification timings ↗</a> ·
         <a href="compute-profile.html">Full compute profile ↗</a>
       </section>
       <section class="method">
@@ -286,6 +286,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=flight-profile-1"></script>
+    <script type="module" src="app.js?v=flight-profile-2"></script>
   </body>
 </html>

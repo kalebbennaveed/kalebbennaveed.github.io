@@ -1,0 +1,282 @@
+{
+  "source_revision": "587848f84d809555c1be051108cdfe327cedd4fa",
+  "source_sha256": "ab072c0a43139ad223adc8f585ba836f4a86340ecb8e5ab453dc487c2540bee7",
+  "patch_sha256": {
+    "prefix": "7b4cfab4348d61bd164c365d3be9cf11afab2da36b316238289de129689644ce",
+    "sign": "b1fd267dbd8ecd4f9d09cd69265fb796d3a0b874e51152d5e4b42b0964ba2511"
+  },
+  "backend": "cpu",
+  "hardware": "Apple M3",
+  "python": "3.12.13",
+  "jax": "0.8.1",
+  "dtype": "float64",
+  "configuration": {
+    "candidates": 6,
+    "steps_per_candidate": 250,
+    "symbolic_window": 250,
+    "step_seconds": 0.01
+  },
+  "epoch_archive": "results/compute-profile/chicane-epoch-012.npz",
+  "epoch_sha256": "4cb41f0d3e6df0725f599905778c0d1c9800b632acd50dbc7c7ca05f1a58a8cc",
+  "repeats": 9,
+  "units": "milliseconds",
+  "decision": "Retain the production symbolic kernel. Prefix saved 0.24% on this input. The sign-selected contraction took 6.0% longer.",
+  "scope": "One saved chicane planning update. Each warm call propagates all six candidates and synchronizes all five endpoint, slab and inclusion arrays. Forward and reverse run orders alternate. Geometry and parity checks lie outside the timer.",
+  "summary": {
+    "original": {
+      "median_ms": 521.61,
+      "min_ms": 519.8075,
+      "p95_ms": 566.2863496
+    },
+    "prefix": {
+      "median_ms": 520.380292,
+      "min_ms": 518.341708,
+      "p95_ms": 523.486492
+    },
+    "sign": {
+      "median_ms": 553.062208,
+      "min_ms": 546.363125,
+      "p95_ms": 558.1421164000001
+    }
+  },
+  "cold": {
+    "original": 14613.336833,
+    "prefix": 15126.782208,
+    "sign": 15293.9225
+  },
+  "samples": {
+    "original": [
+      522.863291,
+      583.350416,
+      520.483833,
+      519.8075,
+      520.493542,
+      521.61,
+      522.488208,
+      520.117375,
+      540.69025
+    ],
+    "prefix": [
+      523.528542,
+      520.038459,
+      520.380292,
+      519.202958,
+      518.341708,
+      522.330833,
+      523.423417,
+      519.203791,
+      520.84025
+    ],
+    "sign": [
+      551.357,
+      547.468542,
+      553.062208,
+      554.850583,
+      553.1745,
+      559.702166,
+      555.802042,
+      546.363125,
+      550.855458
+    ]
+  },
+  "checks": {
+    "prefix": {
+      "lower": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          251,
+          16
+        ],
+        "established": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            949,
+            16
+          ]
+        }
+      },
+      "upper": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          251,
+          16
+        ],
+        "established": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            949,
+            16
+          ]
+        }
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          250,
+          16
+        ],
+        "established": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "slab_upper": {
+        "identical": true,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 0.0,
+        "shape": [
+          6,
+          250,
+          16
+        ],
+        "established": {
+          "identical": true,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 0.0,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    },
+    "sign": {
+      "lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 2.9584281251950358e+168,
+        "shape": [
+          6,
+          251,
+          16
+        ],
+        "established": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 9.059419880941277e-14,
+          "shape": [
+            949,
+            16
+          ]
+        }
+      },
+      "upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 2.9584281251950358e+168,
+        "shape": [
+          6,
+          251,
+          16
+        ],
+        "established": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3500311979441904e-13,
+          "shape": [
+            949,
+            16
+          ]
+        }
+      },
+      "inclusion": {
+        "identical": true,
+        "unequal_flags": 0
+      },
+      "slab_lower": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 2.9584281251950358e+168,
+        "shape": [
+          6,
+          250,
+          16
+        ],
+        "established": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 9.059419880941277e-14,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "slab_upper": {
+        "identical": false,
+        "allclose": true,
+        "matching_nonfinite": true,
+        "max_finite_absolute_difference": 2.9584281251950358e+168,
+        "shape": [
+          6,
+          250,
+          16
+        ],
+        "established": {
+          "identical": false,
+          "allclose": true,
+          "matching_nonfinite": true,
+          "max_finite_absolute_difference": 1.3500311979441904e-13,
+          "shape": [
+            943,
+            16
+          ]
+        }
+      },
+      "passed": {
+        "identical": true
+      },
+      "first_failure": {
+        "identical": true
+      },
+      "inclusion_valid": {
+        "identical": true
+      }
+    }
+  }
+}

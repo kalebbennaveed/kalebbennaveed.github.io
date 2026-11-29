@@ -55,7 +55,8 @@
   <header><nav aria-label="Simulation pages"><strong>Gatekeeper</strong><a href="index.html">Flight replays</a><a href="authors-racing.html">Single-update cases</a></nav></header>
   <div class="page">
     <aside><details id="contents" open><summary>Contents</summary><nav aria-label="Report sections"><ul>
-<li><a href="#measured-latency" id="toc-measured-latency">Measured latency</a></li>
+<li><a href="#parallel-candidate-verification-on-november-29" id="toc-parallel-candidate-verification-on-november-29">Parallel candidate verification on November 29</a></li>
+<li><a href="#november-28-flight-latency" id="toc-november-28-flight-latency">November 28 flight latency</a></li>
 <li><a href="#work-performed-at-each-rate" id="toc-work-performed-at-each-rate">Work performed at each rate</a></li>
 <li><a href="#synchronized-planning-profile" id="toc-synchronized-planning-profile">Synchronized planning profile</a></li>
 <li><a href="#inside-the-reachable-tube-calculation" id="toc-inside-the-reachable-tube-calculation">Inside the reachable-tube calculation</a></li>
@@ -64,9 +65,153 @@
 <li><a href="#fidelity-and-reproducibility" id="toc-fidelity-and-reproducibility">Fidelity and reproducibility</a></li>
 <li><a href="#single-update-gallery" id="toc-single-update-gallery">Single-update gallery</a></li>
 </ul></nav></details></aside>
-    <main><h1>Compute time for full-horizon safety verification</h1><p>The four-course Gatekeeper replay reduced mean warm planning latency from <strong>862.3 to 649.2 ms</strong> (24.7% less time). The revised tube computation occupied <strong>83.2%</strong> of planning time. <strong>441 of 446</strong> warm updates exceeded the course’s scheduled replanning period. The plant waits for each decision in these simulations.</p>
-<p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/computing-time">Presentation</a> · <a href="index.html">Flight replays</a> · <a href="measurements/comparisons/compute-profile.json">Paired measurements and array comparison</a></p>
-<h2 id="measured-latency">Measured latency</h2>
+    <main><h1>Compute time for full-horizon safety verification</h1><p>Running the six reachable tubes in parallel on an Apple M3 reduced mean tube time from <strong>517.7 to 217.1 ms</strong> and mean complete planning time from <strong>626.9 to 328.6 ms</strong> across four 45 s flights. <strong>179 of 446</strong> warm updates exceeded their scheduled replanning period, compared with <strong>420</strong> for the dense batch. The simulator pauses while planning.</p>
+<p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-parallel">Parallel verification slide</a> · <a href="index.html">Flight replays</a> · <a href="measurements/compute-profile/parallel-flights.json">November 29 paired flights</a></p>
+<h2 id="parallel-candidate-verification-on-november-29">Parallel candidate verification on November 29</h2>
+<p>Each planning update evaluates six candidate trajectories. Once MPPI supplies the references, each candidate can propagate its own reachable tube independently through the full 2.5 s horizon. The parallel implementation places one candidate on each of six logical JAX CPU devices and gathers the five endpoint, swept-bound and inclusion arrays on the planner device for collision checks and selection. The six devices share one Apple M3. Float64 arithmetic, the 250-step horizon, the controller and the acceptance checks are the same in both implementations.</p>
+<p>The Picard inclusion test can require extra trials for some candidates. A single dense batch repeats a trial for all six lanes when any candidate needs it. One candidate per device can retry independently. At the saved 3.00 s update, the November 28 counter experiment recorded 7,962 candidate-level interval dynamics evaluations in the dense batch versus 6,774 across independent candidates. The timing experiments measure parallel execution and independent retries together. <a href="measurements/compute-profile/picard-invocations.json">Interval dynamics counters</a></p>
+<h3 id="four-complete-flights">Four complete flights</h3>
+<p>Each layout ran once per course with the same checkpoint, initial state and planner random stream. Both saw six JAX CPU devices. The dense batch executed all six lanes on the first device. The parallel run split them across the six devices. The parallel layout ran first on courses 1 and 3 and second on courses 2 and 4. All latency statistics below exclude the first update of each flight. The tables compare dense → parallel timings from these November 29 runs.</p>
+<div class="report-table" tabindex="0"><table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Course and period</th>
+<th style="text-align: right;">Warm updates</th>
+<th style="text-align: right;">Median tube (ms)</th>
+<th style="text-align: right;">Median full update (ms)</th>
+<th style="text-align: right;">p95 full update (ms)</th>
+<th style="text-align: right;">Full updates over period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chicane · 250 ms</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">544.3 → 223.3</td>
+<td style="text-align: right;">647.7 → 326.9</td>
+<td style="text-align: right;">677.3 → 374.6</td>
+<td style="text-align: right;">179 → 179</td>
+</tr>
+<tr>
+<td>Stacked gates · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">560.7 → 235.1</td>
+<td style="text-align: right;">674.8 → 355.4</td>
+<td style="text-align: right;">720.4 → 372.2</td>
+<td style="text-align: right;">89 → 0</td>
+</tr>
+<tr>
+<td>Fly Lab · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">473.4 → 197.3</td>
+<td style="text-align: right;">581.6 → 311.1</td>
+<td style="text-align: right;">683.2 → 346.4</td>
+<td style="text-align: right;">78 → 0</td>
+</tr>
+<tr>
+<td>Fly Lab · spread gates · 500 ms</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">464.8 → 196.8</td>
+<td style="text-align: right;">576.5 → 309.1</td>
+<td style="text-align: right;">629.0 → 345.6</td>
+<td style="text-align: right;">74 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pooled mean tube speedup was <strong>2.38×</strong>. Mean end-to-end planning speedup was <strong>1.91×</strong>. Tube propagation still accounted for <strong>66.1%</strong> of warm planning time. The first complete update took 8.4–19.7 s for the dense batch and 16.9–20.6 s for the parallel solver, including compilation or cache loading.</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mean per warm planning update</th>
+<th style="text-align: right;">Dense (ms)</th>
+<th style="text-align: right;">Parallel (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPPI search</td>
+<td style="text-align: right;">106.31</td>
+<td style="text-align: right;">108.71</td>
+</tr>
+<tr>
+<td>Candidate generation</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">2.13</td>
+</tr>
+<tr>
+<td>Reachable tubes</td>
+<td style="text-align: right;">517.72</td>
+<td style="text-align: right;">217.14</td>
+</tr>
+<tr>
+<td>Geometry checks</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr>
+<td>Selection and dispatch</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across all 450 planning updates, both solvers produced identical decisions, commitments and 18,000 executed state samples. The largest absolute differences on validated tube bounds and obstacle clearances were 2.52e-11 and 3.09e-13, respectively. 2,183 values on suffixes after a failed inclusion test differed beyond the diagnostic tolerance. The independent containment and geometry audits passed on all four parallel replays. <a href="measurements/compute-profile/parallel-flights.json">Full-flight timing samples, comparisons and audits</a></p>
+<h3 id="scaling-from-one-to-six-cpu-devices">Scaling from one to six CPU devices</h3>
+<p>At three saved chicane states, each layout received the same six references. Each row gives the median of four warm, synchronized tube evaluations per layout. The timer includes the transfer back to the planner device. MPPI, collision checks and selection run outside this measurement. All three states reproduced the dense solver’s inclusion flags, first failures and pass decisions. The maximum absolute difference over validated bounds was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.92</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.92 \times 10^{-13}</annotation></semantics></math>. <a href="measurements/compute-profile/parallel-tubes.json">Timing samples</a> · <a href="measurements/compute-profile/chicane-epoch-012.npz">3.00 s input</a> · <a href="measurements/compute-profile/parallel-inputs/epoch-090.npz">22.50 s input</a> · <a href="measurements/compute-profile/parallel-inputs/epoch-178.npz">44.50 s input</a></p>
+<div class="report-table" tabindex="0"><table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Simulated time on chicane</th>
+<th style="text-align: right;">Dense, 1 device (ms)</th>
+<th style="text-align: right;">2 devices (ms)</th>
+<th style="text-align: right;">3 devices (ms)</th>
+<th style="text-align: right;">6 devices (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.00 s</td>
+<td style="text-align: right;">533.6</td>
+<td style="text-align: right;">278.8</td>
+<td style="text-align: right;">223.7</td>
+<td style="text-align: right;">199.8</td>
+</tr>
+<tr>
+<td>22.50 s</td>
+<td style="text-align: right;">549.5</td>
+<td style="text-align: right;">286.1</td>
+<td style="text-align: right;">237.3</td>
+<td style="text-align: right;">221.0</td>
+</tr>
+<tr>
+<td>44.50 s</td>
+<td style="text-align: right;">557.7</td>
+<td style="text-align: right;">285.8</td>
+<td style="text-align: right;">242.9</td>
+<td style="text-align: right;">223.9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="other-tube-kernel-experiments">Other tube-kernel experiments</h3>
+<p>Several candidates begin with the same racing commands. Computing their shared prefix once reduced the number of candidate intervals propagated from 1,500 to 1,180 while returning all six complete tubes. In eight warm evaluations on a single CPU device, the median fell from 524.6 to 445.6 ms. The first call increased from 14.4 to 74.3 s. All candidate decisions matched. <a href="measurements/compute-profile/experiments/shared-prefix/report.json">Shared-command prefix experiment</a></p>
+<p>In a separate nine-repeat test at 3.00 s, the dense symbolic kernel took 521.6 ms. Restricting the contraction to the active half of the history took 520.4 ms (0.24% less). Selecting interval products by sign took 553.1 ms (6.0% more). The standard symbolic kernel was retained. <a href="measurements/compute-profile/experiments/symbolic-history/paired-timings.json">Timing samples and numerical comparisons</a></p>
+<h2 id="november-28-flight-latency">November 28 flight latency</h2>
+<p>On November 28, Picard image reuse and dense candidate batching reduced mean warm planning latency from <strong>862.3 to 649.2 ms</strong> (24.7% less time). The revised tube computation occupied <strong>83.2%</strong> of planning time. <strong>441 of 446</strong> warm updates exceeded the course’s scheduled replanning period. The plant waits for each decision in these simulations. <a href="measurements/comparisons/compute-profile.json">November 28 paired measurements</a></p>
 <div class="report-table" tabindex="0"><table>
 <colgroup>
 <col style="width: 12%" />
@@ -243,6 +388,7 @@
 </table></div>
 <p>Each candidate still propagates all 250 steps after an early failure. Only a candidate’s cumulative validated prefix can support a containment claim. The total work counts include the rejected candidates and all computed suffixes.</p>
 <h2 id="synchronized-planning-profile">Synchronized planning profile</h2>
+<p>The November 28 recordings compare the original mapped loop with Picard image reuse and dense candidate batching.</p>
 <div class="report-table" tabindex="0"><table>
 <colgroup>
 <col style="width: 20%" />
@@ -423,7 +569,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The released four-course recorder advances all six candidates together with the dense layout. Each lane carries its own Taylor model, symbolic history, feedback reset and regional residual bounds. The earlier layout used a compiled loop over the same candidates. The standalone recorder and library keep the mapped option for other devices or configurations. Each dense run followed its course’s paired runs; thermal and cache effects contribute to measured differences. <a href="measurements/compute-profile/dense-flights.json">Full-course layout trial</a> · <a href="measurements/compute-profile/candidate-layout.json">Single-epoch controlled experiment</a></p>
+<p>The November 28 four-course recorder advanced all six candidates together with the dense layout. Each lane carries its own Taylor model, symbolic history, feedback reset and regional residual bounds. The earlier layout used a compiled loop over the same candidates. The standalone recorder and library keep the mapped option for other devices or configurations. Each dense run followed its course’s paired runs; thermal and cache effects contribute to measured differences. <a href="measurements/compute-profile/dense-flights.json">Full-course layout trial</a> · <a href="measurements/compute-profile/candidate-layout.json">Single-epoch controlled experiment</a></p>
 <h3 id="when-trial-expansion-runs">When trial expansion runs</h3>
 <div class="report-table" tabindex="0"><table style="width:100%;">
 <colgroup>
@@ -465,6 +611,7 @@
 </table></div>
 <p>A single candidate can trigger an expansion for the entire batch. At this update the batched solver therefore evaluated more candidate lanes while requiring fewer separate calls. The diagnostic counted actual calls during a separate replay of the same saved update. It retained every invalid suffix, since the release computes complete horizons. These counters were disabled for timing. <a href="measurements/compute-profile/picard-invocations.json">Invocation counts and validation</a></p>
 <h2 id="recording-cost-for-all-twelve-flights">Recording cost for all twelve flights</h2>
+<p>These flight-loop and export measurements are from November 28.</p>
 <div class="report-table" tabindex="0"><table>
 <colgroup>
 <col style="width: 12%" />
@@ -683,7 +830,7 @@
 <p>After batching, every gatekeeping decision, first failure, commitment and executed state matched the original on all four courses. Median timings can therefore be compared on the same executed trajectory. The largest absolute discrepancy on validated enclosure bounds was 1.76e-11, and on validated clearance it was 3.86e-14. 1,556 values beyond previously failed inclusion chains differed outside the comparison tolerance (atol = rtol = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>). Those suffixes are already ineligible to establish safety. The dense audit compares those suffixes separately and independently checks fresh trajectories and all committed states.</p>
 <p>All four independent audits passed. Across 4,608 fresh candidate trajectories the maximum endpoint and swept-slab excesses were <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.71</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.71\times10^{-15}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.02</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.02\times10^{-15}</annotation></semantics></math>, respectively. The independent flight audit reconstructs geometry from each exported candidate, checks all twelve state coordinates against the executing commitment and reruns 32 true or bounded-error trajectories for each candidate at six plan times per course. It tests 1 ms and 0.5 ms RK4 integration and uses an absolute containment tolerance of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>. A startup zero-switch commitment is an explicit assumption whenever its own check fails. Later replacements must pass for the complete horizon. The replay validates finite-horizon numerical behavior under the model assumptions. A hardware safety claim would also require end-to-end outward rounding, a verified startup condition and a timing model that includes computation delay. <a href="measurements/comparisons/comparison-audit.json">Comparison audit</a></p>
 <h2 id="single-update-gallery">Single-update gallery</h2>
-<p>The gallery uses the archived three-command controller, 0.16 m body radius and four-bar gate-frame geometry at revision 486ac3e. Seven cases compare a full MPPI and six-candidate verification update; two narrower openings reuse the source case’s existing tubes and recompute only clearance. Each full-update timing is based on five warm repeats. The gallery timer ends when its geometry checks synchronize. Candidate selection, Monte Carlo, serialization and rendering follow. Each candidate has 128 independently integrated trajectories for the containment check.</p>
+<p>The November 28 gallery uses the archived three-command controller, 0.16 m body radius and four-bar gate-frame geometry at revision 486ac3e. Seven cases compare a full MPPI and six-candidate verification update; two narrower openings reuse the source case’s existing tubes and recompute only clearance. Each full-update timing is based on five warm repeats. The gallery timer ends when its geometry checks synchronize. Candidate selection, Monte Carlo, serialization and rendering follow. Each candidate has 128 independently integrated trajectories for the containment check.</p>
 <div class="report-table" tabindex="0"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -776,7 +923,7 @@
 </table></div>
 <p>All seven full-update cases improved. Their mean over 35 warm samples fell from <strong>547.4 to 472.7 ms</strong> (13.6%). The independent audits reproduced all 54 gallery candidate decisions and found zero violations on 5,376 test trajectories per implementation. The 0.40 m geometry-only recheck was slightly slower and inherits its refreshed source tubes. The gallery’s source identities, per-case verification and measured samples are available in the <a href="authors-racing.html">gallery report</a> and <a href="measurements/compute-profile/gallery/comparison.json">paired results</a>.</p>
 <h3 id="backend-and-execution-layout">Backend and execution layout</h3>
-<p>The pinned runtime used <code>TFRT_CPU_0</code>. The M3 has an integrated GPU, but Apple lists float64 as unsupported by its JAX Metal plug-in. Retaining the verifier’s arithmetic rules out that backend on this machine. All cited timing measurements used CPU. On a host with a working float64 CUDA backend, the paired recorder accepts <code>--platform cuda</code> to run the same workload on both revisions. CUDA performance remains unmeasured here. <a href="measurements/compute-profile/device-probe.json">Device probe</a> · <a href="https://developer.apple.com/metal/jax/">Apple Metal support</a></p>
+<p>The November 28 recording used one logical JAX device, <code>TFRT_CPU_0</code>. The November 29 experiment exposed six logical CPU devices on the same M3. The M3 has an integrated GPU, but Apple lists float64 as unsupported by its JAX Metal plug-in. Retaining the verifier’s arithmetic rules out that backend on this machine. All cited timing measurements used CPU. On a host with a working float64 CUDA backend, the paired recorder accepts <code>--platform cuda</code> to run the same workload on both revisions. CUDA performance remains unmeasured here. <a href="measurements/compute-profile/device-probe.json">Device probe</a> · <a href="https://developer.apple.com/metal/jax/">Apple Metal support</a></p>
 <p>The release includes a separate return path for one refinement when JIT is disabled. All measured flights use three refinements. The compiled StableHLO of both complete three-round candidate layouts matched the timed source byte for byte after this compatibility fix. <a href="measurements/compute-profile/release-engine-validation.json">Release kernel comparison</a></p>
 <p>A further optimization opportunity is to share the racing prefix common to multiple candidates. Their racing prefixes span 40, 30, 20, 10, 4 and 0 controller periods. In principle, executing the longest common trunk once removes 64 repeated feedback periods (320 flow steps). A branch would have to inherit the complete Taylor model and symbolic history. Its runtime benefit remains unmeasured.</p>
 <h3 id="reproduce">Reproduce</h3>
@@ -787,7 +934,14 @@ python slides/build_compute_profile.py</code></pre>
 <p>Replay the substage benchmark on its recorded input with this command.</p>
 <pre class="sh"><code>JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python tools/profile_reach_step.py   results/comparisons/environment-1/method-1   --trace results/compute-profile/chicane-epoch-012.npz --epoch 12 --reset 25   --output /tmp/reach-step.json</code></pre>
 <p>The full flight settings, installation and validation commands are in the repository README (<code>README.md</code>).</p>
-<p>For the dense flight experiment, run the same four-course recorder in a third revised checkout with <code>--variants method-1 --tube-layout batched</code>. Compare each dense run with its mapped counterpart using <code>python tools/compare_reach_layout_flights.py PATH_TO_MAPPED_RUN PATH_TO_BATCHED_RUN --output layout-check.json</code>. The per-course independent audit commands are in the README. Full flight comparator (<code>tools/compare_reach_layout_flights.py</code>)</p></main>
+<p>To reproduce the November 29 saved-state timings, run from the repository root with the pinned dependencies:</p>
+<pre class="sh"><code>JAX_PLATFORMS=cpu JAX_NUM_CPU_DEVICES=6 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src \
+  python tools/profile_parallel_tubes.py --groups 2 3 6 --repeats 4 \
+    --traces results/compute-profile/chicane-epoch-012.npz \
+      results/compute-profile/parallel-inputs/epoch-090.npz \
+      results/compute-profile/parallel-inputs/epoch-178.npz \
+    --output /tmp/parallel-tubes.json</code></pre>
+<p>For the November 28 dense flight experiment, run the same four-course recorder in a third revised checkout with <code>--variants method-1 --tube-layout batched</code>. Compare each dense run with its mapped counterpart using <code>python tools/compare_reach_layout_flights.py PATH_TO_MAPPED_RUN PATH_TO_BATCHED_RUN --output layout-check.json</code>. The per-course independent audit commands are in the README. Full flight comparator (<code>tools/compare_reach_layout_flights.py</code>)</p></main>
   </div>
   <script>if (matchMedia("(max-width: 820px)").matches) document.getElementById("contents").open = false;</script>
 </body>

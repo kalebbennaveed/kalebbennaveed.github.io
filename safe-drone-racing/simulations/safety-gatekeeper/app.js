@@ -13,9 +13,9 @@ import { candidateDecision, activeCommitment } from "./decision-state.js";
 import { drawTubeProfile } from "./tube-profile.js";
 import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=devquad-flight-2";
 import { scenarios, scenarioFor } from "./scenarios.js?v=devquad-full-45";
-import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js";
+import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=2";
 
-const recordingVersion = "compute-20261128";
+const recordingVersion = "compute-20261129";
 let comparisonIndex;
 const $ = (id) => document.getElementById(id),
   num = (x, n = 2) => (Number.isFinite(x) ? x.toFixed(n) : "—");
