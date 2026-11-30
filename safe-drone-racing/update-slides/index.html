@@ -1919,36 +1919,43 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-feedback-tube" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Propagate the state and its feedback command</h2>
+<h2>Reachable states between feedback updates</h2>
 <div class="method-pair">
 <div class="method-copy">
-<p>At feedback time <span class="math inline">t_k</span>, let <span class="math inline">X_k</span> enclose the possible states. With target <span class="math inline">q_k^s</span>, the controller <span class="math inline">\pi</span> can produce the following state–command pairs.</p>
-<p><span class="math display">G_k^s=\{(x,\pi(x,q_k^s)):x\in X_k\}.</span></p>
+<p>The controller updates at times <span class="math inline">t_0&lt;t_1&lt;\cdots&lt;t_N</span>. Index <span class="math inline">k=0,\ldots,N-1</span> labels the interval from <span class="math inline">t_k</span> to <span class="math inline">t_{k+1}</span>.</p>
+<p>At <span class="math inline">t_k</span>, the robot has one state <span class="math inline">x(t_k)</span>. The set <span class="math inline">X_k\subseteq\mathcal X</span> encloses all states it could reach at <span class="math inline">t_k</span> under the modeled uncertainty. Thus <span class="math inline">x(t_k)\in X_k</span>.</p>
 <div class="fragment" data-fragment-index="0">
-<p>Each command is held until <span class="math inline">t_{k+1}</span>. On a region <span class="math inline">Q</span> covering the motion, enclose the flow of</p>
+<p>For candidate <span class="math inline">s</span> with target <span class="math inline">q_k^s</span>, the controller <span class="math inline">\pi</span> pairs each possible state with its command.</p>
+<p><span class="math display">G_k^s=\{(x,\pi(x,q_k^s)):x\in X_k\}\subseteq\mathcal X\times\mathcal U.</span></p>
+<p>Hold each command until <span class="math inline">t_{k+1}</span>. Allow every residual error in the box <span class="math inline">\mathcal E(Q)</span> for the state–input region <span class="math inline">Q</span>.</p>
 <p><span class="math display">\dot x\in f_0(x,u)+\hat r(x,u)+\mathcal E(Q),\qquad \dot u=0.</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p>Keep the <strong>swept set</strong> over the entire interval for safety checks. Carry its <strong>endpoint</strong> forward and evaluate feedback again at the next update.</p>
+<p>Check the <strong>whole tube</strong> for safety. Its slice at <span class="math inline">t_{k+1}</span> gives <span class="math inline">X_{k+1}</span>, the starting set for the next feedback update.</p>
 </div>
 </div>
-<svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="A current state set expands into a swept interval under uncertainty and feedback. Its endpoint is propagated into the next interval.">
-  <path class="axis" d="M60 286H566" /><text x="564" y="333" text-anchor="end">Time</text>
-  <text x="38" y="46">State coordinate</text>
-  <path class="guide" d="M83 258V293M303 206V293M525 177V293" />
+<svg class="method-figure" viewbox="0 0 610 370" role="img" aria-label="The left slice represents the set X_k at time t_k. The blue tube encloses states throughout the feedback interval. The middle slice X_(k+1) is the starting set for the green tube.">
+  <path class="axis" d="M60 286H566" /><text x="567" y="344" text-anchor="end">Feedback update time</text>
+  <text x="38" y="32">One state coordinate</text>
+  <path class="guide" d="M83 233V293" />
+  <text x="83" y="314" text-anchor="middle">tₖ</text>
   <path stroke="#00274c" stroke-width="7" stroke-linecap="round" d="M83 206v25" />
-  <text x="45" y="172" class="small-label">Initial set</text>
+  <text x="27" y="145">Starting set Xₖ</text>
+  <path class="guide" d="M99 151L85 200" />
   <g class="fragment" data-fragment-index="0">
     <path class="light-band" d="M83 206Q190 167 303 97V185Q193 211 83 231Z" />
-    <path d="M83 219Q185 192 303 141" class="reference" />
     <path d="M303 97V185" fill="none" stroke="#00274c" stroke-width="5" />
-    <text x="138" y="243" class="small-label">Swept states</text>
-    <text x="302" y="74" text-anchor="middle" class="small-label">Endpoint set</text>
+    <path class="guide" d="M303 190V293" />
+    <text x="303" y="314" text-anchor="middle">tₖ₊₁</text>
+    <text x="156" y="250" class="small-label">Reachable tube</text>
+    <path class="guide" d="M219 229L210 198" />
+    <text x="272" y="58" text-anchor="middle">Endpoint set Xₖ₊₁</text>
   </g>
   <g class="fragment" data-fragment-index="1">
     <path class="safe-band" d="M303 97Q413 46 525 57V193Q424 166 303 185Z" />
-    <path d="M303 141Q406 104 525 124" class="reference" />
     <path d="M525 57V193" fill="none" stroke="#00675e" stroke-width="5" />
+    <path class="guide" d="M525 197V293" />
+    <text x="525" y="314" text-anchor="middle">tₖ₊₂</text>
     <text x="421" y="243" text-anchor="middle" class="small-label teal-label">Next interval</text>
   </g>
 </svg>
