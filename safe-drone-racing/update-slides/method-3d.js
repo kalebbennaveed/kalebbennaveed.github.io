@@ -11,10 +11,10 @@ const HEADINGS = {
   intro:'A reference becomes a verified commitment', start:'One exact start · several possible futures',
   planner:'Fast motion proposed by the planner', propagate:'Model error changes future motion',
   tube:'Reachable position sets along the candidate', swept:'Include motion between consecutive endpoints',
-  collision:'First failed clearance · the full tube remains visible', retry:'Earlier backup · a different complete candidate',
+  collision:'Schematic swept body envelope at a gate', retry:'Earlier backup · a different complete candidate',
   commit:'Rejected proposal · current commitment continues', guarantee:'Verified coverage has a finite horizon',
   clock:'Held command: 0.05 s · propagation step: 0.01 s', switches:'Six switching times · complete 2.5 s horizons',
-  geometry:'Check the entire quad against solid geometry', 'failure-types':'Only the established prefix has a containment claim',
+  geometry:'Schematic clearance test against a gate frame', 'failure-types':'Only the established prefix has a containment claim',
   sources:'Propose a reference · verify a tube · commit', evidence:'Sampled flights are finite numerical evidence',
   candidate:'Racing reference → backup reference', taylor:'Polynomial shape + bounded remainder',
   mppi:'Search reference schedules through feedback rollouts',
@@ -215,7 +215,7 @@ export async function createMethod3D(){
       label(r.clone().addScaledVector(d,.35).addScaledVector(n,-.6),'Along tangent','#007b7d');
       label(a.clone().addScaledVector(n,.32+.225*p).add(V(0,0,.65)),'Across route','#326bc0');
     }
-    else if(collision)label(point(.58).add(V(0,0,.8)),'First failed clearance','#c43951');
+    else if(collision)label(point(.58).add(V(0,0,.8)),'Body envelope overlaps bar','#c43951');
     else if(name==='candidate')label(point(.49,'safe').add(V(0,0,.35)),'Switch to backup','#007b7d');
     else if(name==='failure-types')label(point(.55).add(V(0,0,.45)),'Last established step','#306bc0');
     else if(name==='switches'){const times=[2,1.5,1,.5,.2,0],k=Math.min(5,Math.floor(p*6));label(point(times[k]/2.5,'safe').add(V(0,0,.35)),`Switch: ${times[k]} s`,'#007b7d');}

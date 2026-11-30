@@ -46,9 +46,9 @@ function systemOverview(){
 
 function safetySets(){
   let s=title('At one elapsed time in the proposed motion');
-  s+=rect(62,120,669,334,C.teal,.035,20)+text(90,165,'Allowed states  S(t)',25,C.teal,'start',true);
-  s+=rect(143,205,507,205,C.blue,.055,16)+text(163,244,'Computed outer bound  T(t)',23,C.blue,'start',true);
-  s+=rect(229,282,337,93,C.purple,.1,40)+text(397,337,'Reachable states  R(t)',22,C.purple,'middle',true);
+  s+=rect(62,120,669,334,C.teal,.035,20)+text(90,165,'Allowed states  S(tᵢ + τ)',25,C.teal,'start',true);
+  s+=rect(143,205,507,205,C.blue,.055,16)+text(163,244,'Computed outer bound  T(τ)',23,C.blue,'start',true);
+  s+=rect(229,282,337,93,C.purple,.1,40)+text(397,337,'Reachable states  R(τ)',22,C.purple,'middle',true);
   return s+note('The inclusions must hold at every time in the horizon.',526);
 }
 
@@ -73,8 +73,33 @@ function candidateTimeline(phase){
   s+=rect(left,386,right-left,61,C.teal,.12,4)+text((left+right)/2,424,'Backup reference',22,C.teal,'middle',true);
   const pos=left+phase*(right-left);
   s+=line(pos,449,pos,465,C.ink)+dot(pos,465,4,C.ink);
-  s+=text(left,494,'0',19,C.muted)+text(right,494,'T',19,C.muted,'end');
+  s+=text(left,494,'0',19,C.muted)+text(right,494,'H',19,C.muted,'end');
   return s+note('One tracking policy supplies the physical commands in both cases.');
+}
+
+// Measured outcomes at the 0.75 s update of the primary chicane recording.
+// Source: web_demo/data/long/environment-1/method-1/overview.json.gz, epoch 3.
+function switchSchedules(showDecision,phase){
+  const rows=[
+    [2, 'Clearance unresolved'],[1.5, 'Clearance unresolved'],[1, 'Clearance unresolved'],
+    [.5, 'Inclusion failed'],[.2, 'Passed · selected'],[0, 'Passed']
+  ];
+  const left=126, width=showDecision?386:560, horizon=2.5;
+  let s=title(showDecision?'Chicane · replan at 0.75 s':'Nominal and backup durations for each candidate');
+  s+=line(left,102,left+43,102,C.blue,6)+text(left+56,108,'Nominal',21,C.blue);
+  s+=line(left+175,102,left+219,102,C.teal,6,'8 4')+text(left+232,108,'Backup',21,C.teal);
+  const focus=showDecision?4:Math.min(rows.length-1,Math.floor(phase*rows.length));
+  rows.forEach(([seconds,result],i)=>{
+    const y=169+i*53, pivot=left+width*seconds/horizon;
+    if(i===focus)s+=rect(26,y-21,745,42,showDecision?C.teal:C.muted,.055,4);
+    s+=text(left-16,y+7,seconds.toFixed(1)+' s',21,C.ink,'end');
+    if(seconds>0)s+=line(left,y,pivot,y,C.blue,5);
+    s+=line(pivot,y,left+width,y,C.teal,5,'8 4')+dot(pivot,y,4,C.teal);
+    if(showDecision)s+=text(left+width+22,y+7,result,20,i<4?C.red:C.teal,'start',i===4);
+  });
+  s+=line(left,472,left+width,472,C.line,2);
+  s+=text(left,506,'0',20,C.muted,'middle')+text(left+width,506,'2.5 s',20,C.muted,'middle');
+  return s+note(showDecision?'The 0.2 s switch has the longest nominal duration among the passing branches.':'Every branch uses the same tracking controller for the complete 2.5 s horizon.');
 }
 
 function plantExample(scene){
@@ -291,7 +316,8 @@ export function renderMethodDiagram(scene,p){
   const worked=exampleFigure(scene,p);
   if(worked!==null) return svgFigure(scene,worked);
   let s='';
-  if(scene==='safety-sets')s=safetySets();
+  if(scene==='recorded-switch-decision'||scene==='recorded-switch-horizons')s=switchSchedules(scene==='recorded-switch-decision',p);
+  else if(scene==='safety-sets')s=safetySets();
   else if(scene==='nominal-flow')s=nominalFlow();
   else if(scene==='candidate-timeline')s=candidateTimeline(p);
   else if(['quad-residual','base-terms','audit-evidence'].includes(scene))s=plantExample(scene);
@@ -317,18 +343,18 @@ export function renderMethodDiagram(scene,p){
     s+=note('Integrating the derivative gives a bound on motion.');
   }else if(scene==='crown-input'){
     s+=title('Preserve the state parameters through the network');
-    s+=box(70,89,660,104,'Inputs w = (ξ, eₓ)',['Reconstruct the represented state: x = cₓ + Aₓ ξ + eₓ'],C.blue);
+    s+=box(70,89,660,104,'Inputs w = (ζ, eₓ)',['Reconstruct the represented state: x = cₓ + Aₓ ζ + eₓ'],C.blue);
     s+=arrow(400,198,400,235,C.blue);
-    s+=box(70,244,660,104,'Complete applied map G(w) = π(x, rₖ)',['Feature transforms → neural network → physical command limits'],C.teal);
+    s+=box(70,244,660,104,'Complete applied map G(w) = π(x, qₖ)',['Feature transforms → neural network → physical command limits'],C.teal);
     s+=arrow(400,352,400,389,C.teal);
     s+=box(70,398,660,116,'Each command lies between two affine functions of w',['Lower(w) ≤ actual command ≤ upper(w)','The bounds hold throughout the input box.'],C.blue);
   }else if(scene==='joint-state-command'){
     s+=title('Use the same parameter for the state and its command');
-    s+=dot(126,290,38,C.blue)+text(126,299,'ξ',33,'#fff','middle',true);
+    s+=dot(126,290,38,C.blue)+text(126,299,'ζ',33,'#fff','middle',true);
     s+=arrow(165,273,291,183,C.blue)+arrow(165,306,291,392,C.blue);
-    s+=box(305,110,416,139,'State',['x = cₓ + Aₓ ξ + eₓ','State remainder: eₓ in Iₓ'],C.blue);
-    s+=box(305,324,416,139,'Command',['u lies in A₍ξ₎ ξ + Iᵤ','Iᵤ includes the CROWN gap'],C.teal);
-    s+=note('The same ξ appears in both affine expressions.');
+    s+=box(305,110,416,139,'State',['x = cₓ + Aₓ ζ + eₓ','State remainder: eₓ in Iₓ'],C.blue);
+    s+=box(305,324,416,139,'Command',['u lies in A₍ζ₎ ζ + Iᵤ','Iᵤ includes the CROWN gap'],C.teal);
+    s+=note('The same ζ appears in both affine expressions.');
   }else if(scene==='held-command'||scene==='implementation-clock'){
     const impl=scene==='implementation-clock';
     s+=title(impl?'One 0.05 s control interval contains five 0.01 s steps':'Alternate neural updates and continuous motion');
@@ -365,7 +391,7 @@ export function renderMethodDiagram(scene,p){
     }
   }else if(scene==='containment-chain'){
     s+=title('Containment follows interval by interval');
-    const labels=[['Exact start','X₀ contains x₀'],['Validated step','Y₀ contains the full interval'],['Enclosed endpoint','X₁ contains the next state']];
+    const labels=[['Start at activation','X₀ contains the measured state'],['Validated step','Y₀ contains the full interval'],['Enclosed endpoint','X₁ contains the next state']];
     labels.forEach(([a,b],i)=>{const y=94+i*145;s+=box(90,y,620,104,a,[b],i===0?C.teal:C.blue);if(i<2)s+=arrow(400,y+108,400,y+140,C.blue);});
     s+=note('Bound the feedback command again at each controller update.');
   }else if(scene==='coverage'){

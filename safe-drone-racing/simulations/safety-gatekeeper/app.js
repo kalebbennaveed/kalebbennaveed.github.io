@@ -892,6 +892,17 @@ async function start() {
     loadEnvironment(environment || env, record?.variant || variant).catch(fail);
   };
   await loadEnvironment(env, variant, Number(params.get("attempt")));
+  if (record && location.hash === "#flight-scene") {
+    const startTime = Number(params.get("t"));
+    if (Number.isFinite(startTime) && startTime > 0) {
+      time = Math.min(startTime, record.metrics.duration);
+      update();
+      drawPaths();
+    }
+    // A link to one flight should hold its terminal state until the user restarts it.
+    $("continue-attempts").checked = false;
+    $("flight-scene").scrollIntoView();
+  }
   requestAnimationFrame(frame);
 }
 start().catch(fail);

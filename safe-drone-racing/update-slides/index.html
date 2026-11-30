@@ -954,7 +954,9 @@ display: grid; max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); 
 display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px;
 }
 .reveal .course-results .result-film {width: 100%; margin: 0; text-align: left}
-.reveal .course-results .result-film h3 {margin: 0 0 8px}
+.reveal .course-results .film-heading {display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 8px}
+.reveal .course-results .film-heading a {font: 17px/1.2 Arial,sans-serif; white-space: nowrap}
+.reveal .course-results .result-film h3 {margin: 0}
 .reveal .course-results video {
 display: block; width: 100%; height: auto; aspect-ratio: 16/9;
 max-width: none; max-height: none; margin: 0; object-fit: contain; background: #f0f4f6;
@@ -1002,6 +1004,22 @@ display: grid; grid-template-columns: .96fr 1fr; gap: 50px; align-items: center;
 .reveal .course-results .flight-transport output {min-width: 90px}
 }
 @media print {.flight-transport,.film-error {display: none!important}}
+.flight-demo-dialog {
+box-sizing: border-box; padding: 0; width: min(96vw,1650px); height: 94dvh;
+max-width: none; max-height: none; margin: auto; border: 1px solid #2c4557;
+background: #101317; color: white; font: 17px/1.25 Arial,sans-serif;
+}
+.flight-demo-dialog[open] {display: flex; flex-direction: column}
+.flight-demo-dialog::backdrop {background: rgb(8 23 37 / .78)}
+.flight-demo-dialog header {display: flex; align-items: center; gap: 18px; padding: 9px 16px; background: #00274c}
+.flight-demo-dialog header strong {margin-right: auto}
+.flight-demo-dialog a {color: white}
+.flight-demo-dialog button {font: inherit; color: #00274c; background: white; border: 0; padding: 6px 11px; cursor: pointer}
+.flight-demo-dialog iframe {border: 0; display: block; width: 100%; flex: 1; min-height: 0}
+@media(max-width:600px) {
+.flight-demo-dialog {width: 100vw; height: 100dvh; font-size: 15px}
+.flight-demo-dialog header {gap: 8px; padding: 9px}
+}
 </style>
   
   <script>
@@ -1551,7 +1569,7 @@ margin-right: 0; }
 </style>
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Motion planning with unknown residual dynamics, bounds on model error, and closed-loop reachability.">
-  <meta name="animation-version" content="2026-11-29-method-and-course-results">
+  <meta name="animation-version" content="2026-11-30-verified-appendix-original-demo">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -2228,20 +2246,20 @@ display:block!important;
 <h2>Chicane flights and replanning</h2>
 <div class="flight-player" data-duration="125.0">
 <div class="film-grid"><figure class="result-film">
-<h3>Gatekeeper</h3>
-<video data-film="assets/flight-results/environment-1-method-1.mp4" poster="assets/flight-results/environment-1-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Gatekeeper, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 47 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Chicane">3D replay</a></figcaption>
+<div class="film-heading"><h3>Gatekeeper</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=3#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Gatekeeper on Chicane">Open demo</a></div>
+<video data-film="assets/flight-results/environment-1-method-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-1-method-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Chicane, Gatekeeper, seed 71"></video>
+<figcaption>Completed · 125.00 s · 47 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Mismatch baseline</h3>
-<video data-film="assets/flight-results/environment-1-baseline-2.mp4" poster="assets/flight-results/environment-1-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Mismatch baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 142 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Chicane">3D replay</a></figcaption>
+<div class="film-heading"><h3>Mismatch baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=2#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Mismatch baseline on Chicane">Open demo</a></div>
+<video data-film="assets/flight-results/environment-1-baseline-2.mp4?v=viewer-capture" poster="assets/flight-results/environment-1-baseline-2.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Chicane, Mismatch baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 142 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Matched baseline</h3>
-<video data-film="assets/flight-results/environment-1-baseline-1.mp4" poster="assets/flight-results/environment-1-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Chicane, Matched baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 149 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Chicane">3D replay</a></figcaption>
+<div class="film-heading"><h3>Matched baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=1#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Matched baseline on Chicane">Open demo</a></div>
+<video data-film="assets/flight-results/environment-1-baseline-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-1-baseline-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Chicane, Matched baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 149 gates</figcaption>
 </figure></div>
 <div class="flight-transport"><button type="button" data-play>Play flights</button>
 <input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
@@ -2282,7 +2300,7 @@ display:block!important;
 </table>
 </div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
 <aside class="notes">
-<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<p>These recordings use the original simulation demo’s 3D renderer at normal simulation speed. Play or seek them together. Open demo loads the interactive viewer at the selected flight time. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2466,20 +2484,20 @@ display:block!important;
 <h2>Stacked gates flights and replanning</h2>
 <div class="flight-player" data-duration="125.0">
 <div class="film-grid"><figure class="result-film">
-<h3>Gatekeeper</h3>
-<video data-film="assets/flight-results/environment-2-method-1.mp4" poster="assets/flight-results/environment-2-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Gatekeeper, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 14 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Stacked gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Gatekeeper</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=3#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Gatekeeper on Stacked gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-2-method-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-2-method-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Gatekeeper, seed 71"></video>
+<figcaption>Completed · 125.00 s · 14 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Mismatch baseline</h3>
-<video data-film="assets/flight-results/environment-2-baseline-2.mp4" poster="assets/flight-results/environment-2-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 71"></video>
-<figcaption><span>Gate contact · 64.90 s · 27 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Stacked gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Mismatch baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Mismatch baseline on Stacked gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-2-baseline-2.mp4?v=viewer-capture" poster="assets/flight-results/environment-2-baseline-2.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 71"></video>
+<figcaption>Gate contact · 64.90 s · 27 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Matched baseline</h3>
-<video data-film="assets/flight-results/environment-2-baseline-1.mp4" poster="assets/flight-results/environment-2-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Matched baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 54 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Stacked gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Matched baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=1#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Matched baseline on Stacked gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-2-baseline-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-2-baseline-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Matched baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 54 gates</figcaption>
 </figure></div>
 <div class="flight-transport"><button type="button" data-play>Play flights</button>
 <input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
@@ -2520,7 +2538,7 @@ display:block!important;
 </table>
 </div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
 <aside class="notes">
-<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<p>These recordings use the original simulation demo’s 3D renderer at normal simulation speed. Play or seek them together. Open demo loads the interactive viewer at the selected flight time. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2623,10 +2641,10 @@ display:block!important;
 <h2>Stacked gates · mismatch baseline repeat</h2>
 <div class="independent-run"><div class="flight-player" data-duration="125.0">
 <div class="film-grid"><figure class="result-film">
-<h3>Mismatch baseline</h3>
-<video data-film="assets/flight-results/environment-2-baseline-2-seed-72.mp4" poster="assets/flight-results/environment-2-baseline-2-seed-72.jpg" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 72"></video>
-<figcaption><span>Completed · 125.00 s · 50 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2&amp;attempt=72" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Stacked gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Mismatch baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-2&amp;scenario=2&amp;attempt=72#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Mismatch baseline on Stacked gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-2-baseline-2-seed-72.mp4?v=viewer-capture" poster="assets/flight-results/environment-2-baseline-2-seed-72.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Stacked gates, Mismatch baseline, seed 72"></video>
+<figcaption>Completed · 125.00 s · 50 gates</figcaption>
 </figure></div>
 <div class="flight-transport"><button type="button" data-play>Play flight</button>
 <input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
@@ -2711,20 +2729,20 @@ display:block!important;
 <h2>Fly Lab flights and replanning</h2>
 <div class="flight-player" data-duration="125.0">
 <div class="film-grid"><figure class="result-film">
-<h3>Gatekeeper</h3>
-<video data-film="assets/flight-results/environment-3-method-1.mp4" poster="assets/flight-results/environment-3-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Gatekeeper, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 19 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Fly Lab">3D replay</a></figcaption>
+<div class="film-heading"><h3>Gatekeeper</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=3#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Gatekeeper on Fly Lab">Open demo</a></div>
+<video data-film="assets/flight-results/environment-3-method-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-3-method-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Gatekeeper, seed 71"></video>
+<figcaption>Completed · 125.00 s · 19 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Mismatch baseline</h3>
-<video data-film="assets/flight-results/environment-3-baseline-2.mp4" poster="assets/flight-results/environment-3-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Mismatch baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 25 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Fly Lab">3D replay</a></figcaption>
+<div class="film-heading"><h3>Mismatch baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=2#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Mismatch baseline on Fly Lab">Open demo</a></div>
+<video data-film="assets/flight-results/environment-3-baseline-2.mp4?v=viewer-capture" poster="assets/flight-results/environment-3-baseline-2.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Mismatch baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 25 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Matched baseline</h3>
-<video data-film="assets/flight-results/environment-3-baseline-1.mp4" poster="assets/flight-results/environment-3-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Matched baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 18 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Fly Lab">3D replay</a></figcaption>
+<div class="film-heading"><h3>Matched baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-3&amp;scenario=1#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Matched baseline on Fly Lab">Open demo</a></div>
+<video data-film="assets/flight-results/environment-3-baseline-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-3-baseline-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab, Matched baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 18 gates</figcaption>
 </figure></div>
 <div class="flight-transport"><button type="button" data-play>Play flights</button>
 <input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
@@ -2765,7 +2783,7 @@ display:block!important;
 </table>
 </div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
 <aside class="notes">
-<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<p>These recordings use the original simulation demo’s 3D renderer at normal simulation speed. Play or seek them together. Open demo loads the interactive viewer at the selected flight time. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2874,20 +2892,20 @@ display:block!important;
 <h2>Fly Lab · spread gates flights and replanning</h2>
 <div class="flight-player" data-duration="125.0">
 <div class="film-grid"><figure class="result-film">
-<h3>Gatekeeper</h3>
-<video data-film="assets/flight-results/environment-4-method-1.mp4" poster="assets/flight-results/environment-4-method-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Gatekeeper, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 16 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=3" target="_blank" rel="noopener" aria-label="Open interactive replay of Gatekeeper on Fly Lab · spread gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Gatekeeper</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=3#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Gatekeeper on Fly Lab · spread gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-4-method-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-4-method-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Gatekeeper, seed 71"></video>
+<figcaption>Completed · 125.00 s · 16 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Mismatch baseline</h3>
-<video data-film="assets/flight-results/environment-4-baseline-2.mp4" poster="assets/flight-results/environment-4-baseline-2.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Mismatch baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 23 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=2" target="_blank" rel="noopener" aria-label="Open interactive replay of Mismatch baseline on Fly Lab · spread gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Mismatch baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=2#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Mismatch baseline on Fly Lab · spread gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-4-baseline-2.mp4?v=viewer-capture" poster="assets/flight-results/environment-4-baseline-2.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Mismatch baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 23 gates</figcaption>
 </figure><figure class="result-film">
-<h3>Matched baseline</h3>
-<video data-film="assets/flight-results/environment-4-baseline-1.mp4" poster="assets/flight-results/environment-4-baseline-1.jpg" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Matched baseline, seed 71"></video>
-<figcaption><span>Completed · 125.00 s · 15 gates</span>
-<a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=1" target="_blank" rel="noopener" aria-label="Open interactive replay of Matched baseline on Fly Lab · spread gates">3D replay</a></figcaption>
+<div class="film-heading"><h3>Matched baseline</h3>
+<a data-open-demo href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-4&amp;scenario=1#flight-scene" target="_blank" rel="noopener" aria-label="Open the simulation demo for Matched baseline on Fly Lab · spread gates">Open demo</a></div>
+<video data-film="assets/flight-results/environment-4-baseline-1.mp4?v=viewer-capture" poster="assets/flight-results/environment-4-baseline-1.jpg?v=viewer-capture" preload="none" data-external="1" muted playsinline aria-label="Fly Lab · spread gates, Matched baseline, seed 71"></video>
+<figcaption>Completed · 125.00 s · 15 gates</figcaption>
 </figure></div>
 <div class="flight-transport"><button type="button" data-play>Play flights</button>
 <input type="range" min="0" max="125.0" step="0.1" value="0" aria-label="Flight time in seconds">
@@ -2928,7 +2946,7 @@ display:block!important;
 </table>
 </div><p class="result-note">Elapsed time per decision. Gatekeeper uses 3 logical CPU devices for planning and 6 for verification. Each baseline plans on 1.</p>
 <aside class="notes">
-<p>The three films show executed states on the same course at normal simulation speed. Play or seek them together. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
+<p>These recordings use the original simulation demo’s 3D renderer at normal simulation speed. Play or seek them together. Open demo loads the interactive viewer at the selected flight time. All runs use 64-bit arithmetic on the M3 CPU. Device counts are logical XLA partitions. These timings include the different execution layouts. The first update includes startup work. Warm statistics use every subsequent update in these recordings. The fraction counts updates whose wall time exceeded the scheduled planning period. The separate 45-second study in the compute appendix measures the speedup using paired implementations.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3093,22 +3111,22 @@ display:block!important;
 <h2>Safety guarantee for a proposed motion</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Fix a reference and a tracking controller for duration <span class="math inline">T</span>. At elapsed time <span class="math inline">t</span> let <span class="math inline">\mathcal R(t)</span> contain all states allowed by the residual uncertainty.</p>
-<p><span class="math display">\mathcal R(t)\subseteq\mathcal T(t)\subseteq\mathcal S(t),
-\qquad 0\le t\le T.</span></p>
+<p>Fix a reference and tracking controller for horizon <span class="math inline">H</span> starting at <span class="math inline">t_i</span>. At elapsed time <span class="math inline">\tau</span>, let <span class="math inline">\mathcal R(\tau)</span> be the set of states reachable under the allowed residuals.</p>
+<p><span class="math display">\mathcal R(\tau)\subseteq\mathcal T(\tau)\subseteq\mathcal S(t_i+\tau),
+\qquad 0\le \tau\le H.</span></p>
 <ul>
-<li><span class="math inline">\mathcal T(t)</span> is a computed outer bound on those states.</li>
-<li><span class="math inline">\mathcal S(t)</span> is the allowed state set, including body clearance.</li>
-<li>Every possible applied command must also belong to the allowed input set <span class="math inline">\mathcal U</span>.</li>
+<li><span class="math inline">\mathcal T(\tau)</span> is a computed outer bound on those states.</li>
+<li><span class="math inline">\mathcal S(t_i+\tau)</span> is the allowed state set, including body clearance.</li>
+<li>Every applied command must lie in <span class="math inline">\mathcal U</span> until the horizon expires.</li>
 </ul>
-<p>With a valid residual bound and sound enclosures, these checks imply safety over <span class="math inline">T</span>.</p>
+<p>With a valid residual bound and sound enclosures, these checks imply safety over <span class="math inline">H</span>.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Safety guarantee for a proposed motion"></div>
 </div>
 </div>
 <aside class="notes">
-<p>Start from the exact measured state and keep the proposed reference and feedback policy fixed. Every true trajectory consistent with the residual assumptions belongs to the reachable set by definition. The central proof obligation is that our computation encloses that set at every instant. Inclusion of the enclosure in the allowed state set then establishes state safety. Separately we verify input feasibility, either using a command enclosure or the policy’s physical output limits. The statement covers this proposal only through its horizon. We next define precisely which reference is being tested.</p>
+<p>Start from the exact measured state and keep the proposed reference and feedback policy fixed. Every true trajectory consistent with the residual assumptions belongs to the reachable set by definition. The central proof obligation is that our computation encloses that set at every instant. Inclusion of the enclosure in the allowed state set then establishes state safety. Separately we verify input feasibility, either using a command enclosure or the policy’s physical output limits. State safety includes the final endpoint. Input feasibility covers the half-open execution interval before expiry. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/verification.tex">Candidate safety theorem</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3125,9 +3143,9 @@ display:block!important;
 <h2>Nominal reference and predicted motion</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>The <strong>nominal reference</strong> is the sequence of targets the planner proposes for rapid progress. <span class="math display">\rho^{\rm nom}=(r_0^{\rm nom},\ldots,r_{N-1}^{\rm nom}).</span> <span class="math inline">r_k^{\rm nom}</span> is the tracking target at update <span class="math inline">k</span>. There are <span class="math inline">N</span> updates of duration <span class="math inline">\Delta</span>, so <span class="math inline">T=N\Delta</span>.</p>
+<p>The <strong>nominal reference</strong> is the sequence of targets the planner proposes for rapid progress. <span class="math display">\rho^{\rm nom}=(q_0^{\rm nom},\ldots,q_{N-1}^{\rm nom}).</span> <span class="math inline">q_k^{\rm nom}</span> is the tracking target at update <span class="math inline">k</span>. There are <span class="math inline">N</span> updates of duration <span class="math inline">\Delta</span>, so <span class="math inline">H=N\Delta</span>.</p>
 <p>Starting at the measured state <span class="math inline">\bar x_0=x_0</span>, <span class="math display">\begin{aligned}
-\bar u_k&amp;=\pi(\bar x_k,r_k^{\rm nom}),\\
+\bar u_k&amp;=\pi(\bar x_k,q_k^{\rm nom}),\\
 \bar x_{k+1}&amp;=\hat\Phi_\Delta(\bar x_k,\bar u_k).
 \end{aligned}</span> <span class="math inline">\pi</span> is the tracking policy. <span class="math inline">\hat\Phi_\Delta</span> advances the prediction model for <span class="math inline">\Delta</span> with its command held constant. Bars denote predicted quantities.</p>
 </div>
@@ -3153,15 +3171,15 @@ display:block!important;
 <h2>Candidate reference for a switching time</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Choose a switching index <span class="math inline">s\in\{0,\ldots,N-1\}</span>. The switch occurs at <span class="math inline">s\Delta</span>. Its target at update <span class="math inline">k</span> is <span class="math display">r_k^s=
+<p>Choose a switching index <span class="math inline">s</span> from a finite list <span class="math inline">\mathcal K\subseteq\{0,\ldots,N-1\}</span> containing zero. The switch occurs at <span class="math inline">s\Delta</span>. Its target at update <span class="math inline">k</span> is <span class="math display">q_k^s=
 \begin{cases}
-r_k^{\rm nom}, &amp; k&lt;s,\\
+q_k^{\rm nom}, &amp; k&lt;s,\\
 b_k(\bar x^s_{0:k}), &amp; k\ge s .
 \end{cases}</span></p>
 <ul>
 <li><span class="math inline">b_k</span> generates a <strong>backup reference</strong> from predicted state history <span class="math inline">\bar x^s_{0:k}=(\bar x^s_0,\ldots,\bar x^s_k)</span>.</li>
-<li>Initialize <span class="math inline">\bar x^s_0=x_0</span>. The next predicted state is <span class="math inline">\bar x^s_{k+1}=\hat\Phi_\Delta(\bar x^s_k,\pi(\bar x^s_k,r_k^s))</span>.</li>
-<li>The <strong>candidate</strong> uses the stored schedule <span class="math inline">\rho^s=(r^s_0,\ldots,r^s_{N-1})</span> and the same <span class="math inline">\pi</span> for the full horizon.</li>
+<li>Initialize <span class="math inline">\bar x^s_0=x_0</span>. The next predicted state is <span class="math inline">\bar x^s_{k+1}=\hat\Phi_\Delta(\bar x^s_k,\pi(\bar x^s_k,q_k^s))</span>.</li>
+<li>The <strong>candidate</strong> uses the stored schedule <span class="math inline">\rho^s=(q^s_0,\ldots,q^s_{N-1})</span> and the same <span class="math inline">\pi</span> for the full horizon.</li>
 </ul>
 </div>
 <div class="visual-panel">
@@ -3186,9 +3204,9 @@ display:block!important;
 <h2>Commitment and execution</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p><strong>Commitment.</strong> The reference schedule currently authorized for execution.</p>
+<p><strong>Commitment.</strong> An authorized reference and its tracking policy, activation time and expiry.</p>
 <p><strong>Replacement.</strong> Among passing candidates, select the longest verified nominal portion. If none passes, continue the unexpired commitment.</p>
-<p><strong>Execution.</strong> For the selected candidate <span class="math inline">s</span>, <span class="math display">u_k=\pi(x_k,r_k^s).</span> The target <span class="math inline">r_k^s</span> is stored. The controller evaluates the measured state <span class="math inline">x_k</span> anew at each update.</p>
+<p><strong>Execution.</strong> For the selected candidate <span class="math inline">s</span>, <span class="math display">u_k=\pi(x_k,q_k^s).</span> The target <span class="math inline">q_k^s</span> is stored. The controller evaluates the measured state <span class="math inline">x_k</span> anew at each update.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Commitment and execution"></div>
@@ -3197,7 +3215,7 @@ display:block!important;
 <aside class="notes">
 <p>The <strong>committed reference</strong> is the schedule currently authorized for flight. Gatekeeper is the rule for replacing that schedule.</p>
 <p>At each planning update, Gatekeeper checks the candidates. Among those that pass, it commits the one with the longest racing portion. If none passes, the quadrotor continues the unexpired portion of its previous commitment.</p>
-<p>While executing the selected schedule, the neural controller evaluates <span class="math inline">\pi(x_k,r_k)</span> at the newly measured state. A prediction error can therefore change both the next state and the next command. The safety check must cover this feedback.</p>
+<p>While executing the selected schedule, the neural controller evaluates <span class="math inline">\pi(x_k,q_k)</span> at the newly measured state. A prediction error can therefore change both the next state and the next command. The safety check must cover this feedback.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3214,8 +3232,8 @@ display:block!important;
 <h2>Two bounds are needed for the safety check</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p><strong>Model error</strong><br>
-At residual input <span class="math inline">z</span>, the acceleration error is <span class="math display">\delta(z)=a^\star(z)-\hat a(z).</span> Use residual measurements to bound <span class="math inline">\delta</span> throughout the inputs a candidate could reach.</p>
+<p><strong>Acceleration-residual example</strong><br>
+For the quadrotor, let <span class="math inline">a^\star(z)</span> denote the true acceleration residual and <span class="math inline">\hat a(z)</span> its learned estimate. Their error is <span class="math display">\delta(z)=a^\star(z)-\hat a(z).</span> Use residual measurements to bound <span class="math inline">\delta</span> throughout the inputs a candidate could reach.</p>
 <p><strong>Closed-loop reachability</strong><br>
 Integrate all allowed acceleration errors. When the state varies, include the commands the tracking policy could apply.</p>
 <p>The first bound has units of acceleration. The second encloses states over time.</p>
@@ -3339,7 +3357,7 @@ display:block!important;
 <div class="explanation-layout">
 <div class="math-panel">
 <p>For component <span class="math inline">j=1,2,3</span>, let <span class="math inline">\beta_j(Q)</span> bound its residual error over <span class="math inline">Q</span>. The acceleration-error set is <span class="math display">\mathcal E(Q)=\prod_{j=1}^3[-\beta_j(Q),\beta_j(Q)].</span></p>
-<p>For every <span class="math inline">z=\chi(x,u)\in Q</span>, the true dynamics satisfy <span class="math display">\dot x\in\hat f(x,u)+B_a\mathcal E(Q).</span></p>
+<p>Let <span class="math inline">z=\chi(x,u)</span> denote the residual input (<span class="math inline">z=v</span> here). For <span class="math inline">z\in Q</span> and <span class="math inline">\hat f(x,u)=f_0(x,u)+B_a\hat a(z)</span>, <span class="math display">\dot x\in\hat f(x,u)+B_a\mathcal E(Q).</span></p>
 <p>The matrix <span class="math inline">B_a</span> places these errors in the acceleration equations. Integrating those equations carries uncertainty into velocity and position.</p>
 </div>
 <div class="visual-panel">
@@ -3368,7 +3386,7 @@ display:block!important;
 |v(t)-5|&amp;=\left|\int_0^t e(\tau)\,d\tau\right|\le\beta t,\\
 |p(t)-5t|&amp;\le\tfrac12\beta t^2.
 \end{aligned}</span></p>
-<p><strong>At 0.50 s</strong> the maximum velocity error is 0.19 m/s and the maximum position error is 4.75 cm. Reaching an edge of <span class="math inline">Q</span> requires 0.25 m/s, so the bound holds throughout.</p>
+<p><strong>At 0.50 s</strong> velocity error is at most 0.19 m/s and position error is at most 4.75 cm. Reaching an edge of <span class="math inline">Q</span> requires 0.25 m/s, so the bound holds throughout.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="From acceleration error to position error"></div>
@@ -3398,10 +3416,10 @@ display:block!important;
 <h2>Feedback changes the command set</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Let <span class="math inline">X_k</span> enclose the possible states at controller update <span class="math inline">k</span>. For the fixed candidate target <span class="math inline">r_k</span>, the possible commands are <span class="math display">\pi(X_k,r_k)=\{\pi(x,r_k)\mid x\in X_k\}.</span></p>
+<p>Let <span class="math inline">X_k^{\rm fb}</span> enclose the possible states at controller update <span class="math inline">k</span>. For the fixed candidate target <span class="math inline">q_k</span>, the possible commands are <span class="math display">\pi(X_k^{\rm fb},q_k)=\{\pi(x,q_k)\mid x\in X_k^{\rm fb}\}.</span></p>
 <ul>
 <li>After the first interval, different states can produce different feedback commands.</li>
-<li><strong>CROWN</strong> gives affine upper and lower bounds on the known neural tracking policy over <span class="math inline">X_k</span>.</li>
+<li>For an uncertain state, <strong>CROWN</strong> bounds the neural policy over the state enclosure. At a known state the simulator evaluates the policy directly.</li>
 <li>The residual-error set still enters the physical dynamics.</li>
 </ul>
 </div>
@@ -3412,7 +3430,7 @@ display:block!important;
 </div>
 <aside class="notes">
 <p>At the end of the example segment, the velocity lies in <span class="math inline">[4.81,5.19]</span> m/s. A controller tracking <span class="math inline">5</span> m/s requests different corrections at the two ends.</p>
-<p>For the quadrotor, let <span class="math inline">X_k</span> enclose the full state at control update <span class="math inline">k</span>. The candidate fixes <span class="math inline">r_k</span>, so the set of possible applied commands is <span class="math display">\{\pi(x,r_k):x\in X_k\}.</span></p>
+<p>For the quadrotor, let <span class="math inline">X_k^{\rm fb}</span> enclose the full state at control update <span class="math inline">k</span>. The candidate fixes <span class="math inline">q_k</span>, so the set of possible applied commands is <span class="math display">\{\pi(x,q_k):x\in X_k^{\rm fb}\}.</span></p>
 <p>We use <strong>CROWN</strong>, a method for computing affine lower and upper bounds on a neural network, to enclose these commands. It uses the known weights of the tracking controller. The acceleration-error bound still enters the physical dynamics at every integration step.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3461,8 +3479,8 @@ display:block!important;
 <h2>State-dependent command bounds</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Parameterize the state as <span class="math inline">x=c_x+A_x\xi+e_x</span>. Here <span class="math inline">c_x</span> is its center, <span class="math inline">A_x</span> contains shared directions, <span class="math inline">\xi\in[-1,1]^q</span> holds their <span class="math inline">q</span> coefficients, and <span class="math inline">e_x</span> lies in a remainder box <span class="math inline">I_x</span>.</p>
-<p>Let <span class="math inline">w=(\xi,e_x)</span> and let <span class="math inline">W</span> be its box. For the applied command <span class="math inline">G(w)=\pi(x,r_k)</span>, CROWN computes <span class="math display">A^-w+b^-\le G(w)\le A^+w+b^+.</span></p>
+<p>Parameterize the state as <span class="math inline">x=c_x+A_x\zeta+e_x</span>. Here <span class="math inline">c_x</span> is its center, <span class="math inline">A_x</span> contains shared directions, <span class="math inline">\zeta\in[-1,1]^q</span> holds their <span class="math inline">q</span> coefficients, and <span class="math inline">e_x</span> lies in a remainder box <span class="math inline">I_x</span>.</p>
+<p>Let <span class="math inline">w=(\zeta,e_x)</span> and let <span class="math inline">W</span> be its box. For the applied command <span class="math inline">G(w)=\pi(x,q_k)</span>, CROWN computes <span class="math display">A^-w+b^-\le G(w)\le A^+w+b^+.</span></p>
 <p>The lower and upper coefficients <span class="math inline">(A^\pm,b^\pm)</span> bound each output over all <span class="math inline">w\in W</span>.</p>
 </div>
 <div class="visual-panel">
@@ -3470,8 +3488,8 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>Represent a state at the update as <span class="math inline">x=c_x+A_x\xi+e_x</span>. Here <span class="math inline">c_x</span> is its center. The <span class="math inline">q</span> columns of <span class="math inline">A_x</span> describe state variation using shared parameters <span class="math inline">\xi\in[-1,1]^q</span>. The box <span class="math inline">I_x</span> contains the remainder <span class="math inline">e_x</span>.</p>
-<p>Use those same variables as input to CROWN. Set <span class="math inline">w=(\xi,e_x)</span> and let <span class="math inline">W</span> be their box of allowed values. The applied command is <span class="math display">G(w)=\pi(c_x+A_x\xi+e_x,r_k).</span> CROWN computes lower coefficients <span class="math inline">(A^-,b^-)</span> and upper coefficients <span class="math inline">(A^+,b^+)</span> so that, componentwise on <span class="math inline">W</span>, <span class="math display">A^-w+b^-\le G(w)\le A^+w+b^+.</span> The calculation includes the input scaling and physical command limits used in flight.</p>
+<p>Represent a state at the update as <span class="math inline">x=c_x+A_x\zeta+e_x</span>. Here <span class="math inline">c_x</span> is its center. The <span class="math inline">q</span> columns of <span class="math inline">A_x</span> describe state variation using shared parameters <span class="math inline">\zeta\in[-1,1]^q</span>. The box <span class="math inline">I_x</span> contains the remainder <span class="math inline">e_x</span>.</p>
+<p>Use those same variables as input to CROWN. Set <span class="math inline">w=(\zeta,e_x)</span> and let <span class="math inline">W</span> be their box of allowed values. The applied command is <span class="math display">G(w)=\pi(c_x+A_x\zeta+e_x,q_k).</span> CROWN computes lower coefficients <span class="math inline">(A^-,b^-)</span> and upper coefficients <span class="math inline">(A^+,b^+)</span> so that, componentwise on <span class="math inline">W</span>, <span class="math display">A^-w+b^-\le G(w)\le A^+w+b^+.</span> The calculation includes the input scaling and physical command limits used in flight.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3492,7 +3510,7 @@ display:block!important;
 d^-&amp;=\min_{w\in W}[(A^--A)w+b^-],\\
 d^+&amp;=\max_{w\in W}[(A^+-A)w+b^+].
 \end{aligned}</span> Take each output’s extrema separately. Then <span class="math inline">u_k\in Aw+[d^-,d^+]</span>.</p>
-<p>Writing <span class="math inline">A=[A_\xi\ A_e]</span> preserves the same <span class="math inline">\xi</span> in state and command. A command remainder box <span class="math inline">I_u</span> encloses <span class="math inline">A_e I_x+[d^-,d^+]</span>.</p>
+<p>Writing <span class="math inline">A=[A_\zeta\ A_e]</span> preserves the same <span class="math inline">\zeta</span> in state and command. A command remainder box <span class="math inline">I_u</span> encloses <span class="math inline">A_e I_x+[d^-,d^+]</span>.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Joint bounds on state and command"></div>
@@ -3502,9 +3520,9 @@ d^+&amp;=\max_{w\in W}[(A^+-A)w+b^+].
 <p>Choose the common slope <span class="math inline">A=(A^-+A^+)/2</span>. Subtract <span class="math inline">Aw</span> from both bounds and take extrema over <span class="math inline">W</span>, component by component. <span class="math display">\begin{aligned}
 d^-&amp;=\min_W ((A^--A)w+b^-),\\
 d^+&amp;=\max_W ((A^+-A)w+b^+).
-\end{aligned}</span> Thus <span class="math inline">u_k\in Aw+[d^-,d^+]</span>. Split <span class="math inline">A=[A_\xi\;A_e]</span> and let <span class="math inline">I_u</span> enclose <span class="math inline">A_e I_x+[d^-,d^+]</span>. The pair used in propagation is <span class="math display">\begin{aligned}
-x&amp;\in c_x+A_x\xi+I_x,\\
-u_k&amp;\in A_\xi\xi+I_u,\qquad\text{with the same }\xi.
+\end{aligned}</span> Thus <span class="math inline">u_k\in Aw+[d^-,d^+]</span>. Split <span class="math inline">A=[A_\zeta\;A_e]</span> and let <span class="math inline">I_u</span> enclose <span class="math inline">A_e I_x+[d^-,d^+]</span>. The pair used in propagation is <span class="math display">\begin{aligned}
+x&amp;\in c_x+A_x\zeta+I_x,\\
+u_k&amp;\in A_\zeta\zeta+I_u,\qquad\text{with the same }\zeta.
 \end{aligned}</span></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3523,7 +3541,7 @@ display:block!important;
 <div class="explanation-layout">
 <div class="math-panel">
 <p>Between updates, propagate state and held command together as <span class="math inline">y=(x,u)</span> with <span class="math inline">\dot u=0</span>.</p>
-<p>For local time <span class="math inline">0\le t\le h</span>, propose a <strong>Taylor model</strong> <span class="math display">Y(\xi,t)=P(\xi,t)+I.</span> <span class="math inline">h</span> is the step duration, <span class="math inline">P</span> is a polynomial in parameters and time, and <span class="math inline">I</span> is a box for the remaining error.</p>
+<p>For local time <span class="math inline">0\le t\le h</span>, propose a <strong>Taylor model</strong> <span class="math display">Y(\zeta,t)=P(\zeta,t)+I.</span> <span class="math inline">h</span> is the step duration, <span class="math inline">P</span> is a polynomial in parameters and time, and <span class="math inline">I</span> is a box for the remaining error.</p>
 <p>Choose <span class="math inline">Q</span> to cover every <span class="math inline">\chi(x,u)</span> in this trial. Only then use <span class="math inline">\mathcal E(Q)</span> over the step.</p>
 </div>
 <div class="visual-panel">
@@ -3619,7 +3637,7 @@ display:block!important;
 <p><strong>Claim.</strong> Suppose the trial covers its initial set, the regional error bound is valid, the computed integral bounds enclose the exact integrals, and the inclusion test passes. If the true dynamics are locally Lipschitz in the state on the trial domain, the true trajectory stays in the trial for the entire step.</p>
 <p><strong>Proof.</strong> Fix one permitted residual, initial value and shared parameter. The continuous paths in <span class="math inline">P+I</span> form a nonempty closed convex set. The integral update maps this set into itself. Its bounded derivatives on the compact trial region give an equicontinuous, bounded family of updated paths.</p>
 <p>Schauder’s fixed-point theorem gives a path equal to its integral update. It therefore solves the true dynamics. Local uniqueness identifies it with the physical flight from that initial value.</p>
-<p>For fixed ξ the trial has pointwise convex interval fibers. The integral map is continuous on this path set. Bounded derivatives give uniform boundedness and equicontinuity of its image. Arzelà–Ascoli gives relative compactness. Sound inclusion puts the image inside the path set, so Schauder applies.</p>
+<p>For fixed ζ the trial has pointwise convex interval fibers. The integral map is continuous on this path set. Bounded derivatives give uniform boundedness and equicontinuity of its image. Arzelà–Ascoli gives relative compactness. Sound inclusion puts the image inside the path set, so Schauder applies.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3636,11 +3654,11 @@ display:block!important;
 <h2>Endpoint and swept state sets</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Let <span class="math inline">H_x</span> select the state from <span class="math inline">(x,u)</span> and <span class="math inline">\Xi=[-1,1]^q</span> be the parameter domain. Step <span class="math inline">j</span> has polynomial <span class="math inline">P_j</span>, remainder <span class="math inline">I_j</span> and duration <span class="math inline">h</span>. <span class="math display">\begin{aligned}
-X_{j+1}&amp;=H_x\big(\operatorname{box}P_j(\Xi,h)+I_j\big),\\
-Y_j&amp;=H_x\big(\operatorname{box}P_j(\Xi,[0,h])+I_j\big).
+<p>Let <span class="math inline">H_x</span> select the state from <span class="math inline">(x,u)</span> and <span class="math inline">\mathcal P=[-1,1]^q</span> be the parameter domain. Step <span class="math inline">j</span> has polynomial <span class="math inline">P_j</span>, remainder <span class="math inline">I_j</span> and duration <span class="math inline">h</span>. <span class="math display">\begin{aligned}
+X_{j+1}&amp;=H_x\big(\operatorname{box}P_j(\mathcal P,h)+I_j\big),\\
+Y_j&amp;=H_x\big(\operatorname{box}P_j(\mathcal P,[0,h])+I_j\big).
 \end{aligned}</span></p>
-<p><strong>Endpoint <span class="math inline">X_{j+1}</span></strong> initializes the next step. Retain the held command until its update.</p>
+<p><strong>Endpoint <span class="math inline">X_{j+1}</span></strong> bounds the final state. Carry the joint Taylor model and its shared parameters into the next step.</p>
 <p><strong>Sweep <span class="math inline">Y_j</span></strong> encloses every intermediate state. Use it to check constraints between endpoints.</p>
 </div>
 <div class="visual-panel">
@@ -3649,12 +3667,12 @@ Y_j&amp;=H_x\big(\operatorname{box}P_j(\Xi,[0,h])+I_j\big).
 </div>
 </div>
 <aside class="notes">
-<p>For a validated step <span class="math inline">j</span>, evaluate the same polynomial two ways. Let <span class="math inline">H_x</span> select the physical state from <span class="math inline">(x,u)</span> and let <span class="math inline">\Xi=[-1,1]^q</span>.</p>
+<p>For a validated step <span class="math inline">j</span>, evaluate the same polynomial two ways. Let <span class="math inline">H_x</span> select the physical state from <span class="math inline">(x,u)</span> and let <span class="math inline">\mathcal P=[-1,1]^q</span>.</p>
 <p><span class="math display">\begin{aligned}
-X_{j+1}&amp;=H_x\big(\operatorname{box} P_j(\Xi,h)+I_j\big),\\
-Y_j&amp;=H_x\big(\operatorname{box} P_j(\Xi,[0,h])+I_j\big).
+X_{j+1}&amp;=H_x\big(\operatorname{box} P_j(\mathcal P,h)+I_j\big),\\
+Y_j&amp;=H_x\big(\operatorname{box} P_j(\mathcal P,[0,h])+I_j\big).
 \end{aligned}</span></p>
-<p><span class="math inline">X_{j+1}</span> encloses the endpoint. Propagate its state and the held command together until the next feedback update, then apply CROWN again. <span class="math inline">Y_j</span> covers motion <strong>between</strong> endpoints, when a propeller could touch a gate.</p>
+<p><span class="math inline">X_{j+1}</span> is an output box for the endpoint. Internally the solver retains a parameterized endpoint and symbolic remainder, preserving dependence between coordinates and the held command. At the next feedback update it encloses the new command on the resulting state set. <span class="math inline">Y_j</span> covers motion <strong>between</strong> endpoints, when a propeller could touch a gate.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3671,19 +3689,19 @@ display:block!important;
 <h2>Containment over the proposed horizon</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p><strong>Initial state.</strong> Exact measurement gives <span class="math inline">X_0=\{x_0\}</span>.</p>
-<p><strong>Induction.</strong> At each controller update enclose <span class="math inline">\pi(X_k,r_k)</span>. On each held-command step validate the sweep and carry its endpoint forward.</p>
-<p>If step <span class="math inline">j</span> begins at <span class="math inline">t_j</span>, the resulting enclosure satisfies <span class="math display">\mathcal R(t)\subseteq Y_j,\qquad t\in[t_j,t_j+h].</span></p>
-<p>Covering every interval through <span class="math inline">T</span> gives the reachable tube for this reference.</p>
+<p><strong>Initial state.</strong> Require <span class="math inline">x(t_i)\in X_0</span> at activation. The simulations use the exact measured state, <span class="math inline">X_0=\{x_0\}</span>.</p>
+<p><strong>Induction.</strong> At each controller update enclose <span class="math inline">\pi(X_k^{\rm fb},q_k)</span>. On each held-command step validate the sweep and carry its endpoint forward.</p>
+<p>If step <span class="math inline">j</span> begins at elapsed time <span class="math inline">\tau_j</span>, its swept enclosure satisfies <span class="math display">\mathcal R(\tau)\subseteq Y_j,\qquad \tau\in[\tau_j,\tau_j+h].</span></p>
+<p>Covering every interval through <span class="math inline">H</span> gives the reachable tube for this reference.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Containment over the proposed horizon"></div>
 </div>
 </div>
 <aside class="notes">
-<p><strong>Start.</strong> The measured state is exact, so <span class="math inline">X_0=\{x_0\}</span>. The initial feedback command is <span class="math inline">\pi(x_0,r_0)</span>.</p>
+<p><strong>Start.</strong> The measured state is exact, so <span class="math inline">X_0=\{x_0\}</span>. The initial feedback command is <span class="math inline">\pi(x_0,q_0)</span>.</p>
 <p><strong>Step.</strong> If the current set contains the actual state and held command, a validated integration step contains their motion and endpoint. At a feedback update, the neural bound includes the new command paired with that state.</p>
-<p>By induction, for each successful step starting at <span class="math inline">t_j</span>, <span class="math display">\mathcal R(t)\subseteq Y_j,\qquad t_j\le t\le t_j+h.</span> Once the steps cover <span class="math inline">[0,T]</span>, their sweeps supply the tube used for clearance.</p>
+<p>By induction, for each successful step starting at elapsed time <span class="math inline">\tau_j</span>, <span class="math display">\mathcal R(\tau)\subseteq Y_j,\qquad \tau_j\le\tau\le\tau_j+h.</span> Once the steps cover <span class="math inline">[0,H]</span>, their sweeps supply the tube used for clearance.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3709,7 +3727,7 @@ display:block!important;
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Body clearance over a swept interval"></div>
-<div class="visual-caption">The red marker denotes the first failed clearance test in this illustration.</div>
+<div class="visual-caption">The red marker illustrates an overlap between the body envelope and a gate bar.</div>
 </div>
 </div>
 <aside class="notes">
@@ -3735,7 +3753,7 @@ display:block!important;
 <p><strong>Containment failure</strong><br>
 The trial leaves the domain of the error bound, or the integral inclusion fails. Coverage ends at the last validated step.</p>
 <p><strong>Constraint failure</strong><br>
-The swept body intersects an obstacle, or input feasibility cannot be established.</p>
+The swept body enclosure overlaps an obstacle, or the applied input cannot be proved admissible.</p>
 <p>Both outcomes exclude this candidate. An enclosure can overlap an obstacle even when the actual motion would clear it.</p>
 </div>
 <div class="visual-panel">
@@ -3745,7 +3763,7 @@ The swept body intersects an obstacle, or input feasibility cannot be establishe
 <aside class="notes">
 <p><strong>The tube calculation fails.</strong> An integration step cannot enclose its Picard image, or its trial leaves the domain of the error bound. The containment proof ends at the preceding validated step.</p>
 <p><strong>The clearance check fails.</strong> The body envelope intersects a solid obstacle. Some of that overlap may come from overestimating the reachable set. The actual flight could still clear the gate.</p>
-<p>Either result prevents the candidate from replacing the current commitment.</p>
+<p>Either result prevents a new commitment. In the DevQuad experiments, the command map enforces rotor-feasible thrust and torque by construction. The candidate pass flag tests numerical enclosure validity and swept clearance.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3758,11 +3776,11 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="earlier-switch" class="slide level2 animated-slide" data-scene="retry" data-part="appendices">
+<section id="earlier-switch" class="slide level2 animated-slide" data-scene="recorded-switch-decision" data-part="appendices" data-motion="static">
 <h2>Selection among switching times</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Let <span class="math inline">\mathcal V</span> contain the switch indices whose candidates pass all state, input and containment checks over <span class="math inline">T</span>.</p>
+<p>Let <span class="math inline">\mathcal V</span> contain the switch indices that establish state and input safety over the complete horizon <span class="math inline">H</span>.</p>
 <p>If <span class="math inline">\mathcal V</span> is nonempty, choose <span class="math display">s^\star=\max\mathcal V.</span></p>
 <ul>
 <li><span class="math inline">s^\star\Delta</span> is the longest verified nominal duration among the choices.</li>
@@ -3775,9 +3793,9 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>An earlier switch replaces more of the racing reference with the backup reference. That changes the commands the quad could apply, so each switch needs its own tube through time <span class="math inline">T</span>.</p>
+<p>At a replan after initialization, an earlier switch replaces more of the racing reference with the backup reference. That changes the commands the quad could apply, so each switch needs its own tube through time <span class="math inline">H</span>.</p>
 <p>Let <span class="math inline">\mathcal V</span> contain the switching indices <span class="math inline">s=T_s/\Delta</span> whose candidates pass containment, clearance and command-limit checks. If any pass, select <span class="math display">s^\star=\max\mathcal V.</span></p>
-<p>This chooses the longest verified racing segment. A switch at zero follows the backup from the start.</p>
+<p>The diagram uses the 0.75 s replan in the primary chicane recording (seed 71). The 2.0, 1.5 and 1.0 s branches failed the swept-clearance check. The 0.5 s branch failed the Picard test. The 0.2 s and backup-only branches passed; Gatekeeper selected 0.2 s. Input admissibility follows from the shared control policy. <a href="../simulations/safety-gatekeeper/?run=long&amp;environment=environment-1&amp;scenario=3">Recorded flight</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3794,7 +3812,7 @@ display:block!important;
 <h2>Validity of the retained commitment</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Let <span class="math inline">t_i</span> be the activation time of a verified commitment. Its coverage ends at <span class="math inline">t_i+T</span>.</p>
+<p>Let <span class="math inline">t_i</span> be the activation time of a verified commitment. Its coverage ends at <span class="math inline">t_i+H</span>.</p>
 <ul>
 <li><strong>Initialization.</strong> Start with a verified commitment, or assume a safe initial one explicitly.</li>
 <li><strong>Rejection.</strong> Continue at the current elapsed time on that same reference.</li>
@@ -3807,7 +3825,7 @@ display:block!important;
 </div>
 <aside class="notes">
 <p>The finite-horizon argument requires a safe initial commitment. The implementation selects the immediate backup at startup even if verification fails. That candidate passed in all four published flights. <a href="#/compute-safety-decision">Implemented startup rule</a></p>
-<p>Suppose a commitment starts at time <span class="math inline">t_i</span> and covers duration <span class="math inline">T</span>. If a later proposal fails, execution continues at the current elapsed time on that same schedule. Its coverage still ends at <span class="math inline">t_i+T</span>.</p>
+<p>Suppose a commitment starts at time <span class="math inline">t_i</span> and covers duration <span class="math inline">H</span>. If a later proposal fails, execution continues at the current elapsed time on that same schedule. Its coverage still ends at <span class="math inline">t_i+H</span>.</p>
 <p>A new verified commitment can extend coverage. If none is available by expiration, the finite-horizon argument ends there. The simulator stops in that case.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3827,7 +3845,7 @@ display:block!important;
 <div class="math-panel">
 <p><strong>Conditional claim.</strong> During covered execution, safety follows from valid residual bounds, sound numerical enclosures and execution of the verified feedback law with its specified timing.</p>
 <p><strong>Probabilistic bounds.</strong> Let <span class="math inline">\mathcal G</span> be one event on which all residual bounds used in execution hold. If <span class="math inline">\Pr(\mathcal G)\ge1-p_f</span> and the other conditions hold, <span class="math display">\Pr(\text{collision during covered execution})\le p_f.</span></p>
-<p>The experiments use analytical residual bounds. They do not estimate a collision probability.</p>
+<p>The experiments use deterministic residual bounds. A machine-level proof of the full floating-point enclosure remains open.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Scope of the safety guarantee"></div>
@@ -3897,7 +3915,7 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>The mass is 0.680 kg. The inertia matrix is diagonal with entries 0.002, 0.002 and 0.003 kg m². Base translational acceleration is the net effect of thrust and gravity. The expression for Euler-angle rates is valid away from coordinate singularities on the regions under consideration. Both models share the rotational dynamics and parameters.</p>
+<p>The mass is 0.680 kg. The inertia matrix is diagonal with entries 0.002, 0.002 and 0.003 kg m². Base translational acceleration is the net effect of thrust and gravity. The verifier invalidates a sweep whose pitch interval includes <span class="math inline">\pi/2+k\pi</span> for any integer <span class="math inline">k</span>, where the Euler-angle kinematics are singular. Both models share the rotational dynamics and parameters.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3976,11 +3994,11 @@ display:block!important;
 <h2>Neural velocity tracking policy</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>For desired world velocity <span class="math inline">r</span>, the feature vector is <span class="math display">\varphi(x,r)=\big(0_3,(r-v)/v_s,\eta,\omega/\omega_s,0_3\big).</span></p>
+<p>For desired world velocity <span class="math inline">q</span>, the feature vector is <span class="math display">\varphi(x,q)=\big(0_3,(q-v)/v_s,\eta,\omega/\omega_s,0_3\big).</span></p>
 <ul>
 <li><span class="math inline">v_s=5</span> m/s and <span class="math inline">\omega_s=5</span> rad/s scale the inputs.</li>
 <li>Two 64-unit ReLU layers map the 15 features to four outputs.</li>
-<li>Apply thrust and torque limits. Planning, verification and execution all use this same policy.</li>
+<li>Clip thrust and enforce thrust-dependent torque limits in the policy. Its outputs obey the simulated actuator constraints by construction.</li>
 </ul>
 <p>The geometric controller supplied offline training targets.</p>
 </div>
@@ -3989,8 +4007,8 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>The shared controller takes the full state <span class="math inline">x</span> and the desired velocity <span class="math inline">r</span>. Its 15 input features are <span class="math display">\varphi(x,r)=\big(0_3,(r-v)/v_s,\eta,\omega/\omega_s,0_3\big).</span> Here <span class="math inline">0_3</span> denotes three zeros, <span class="math inline">v_s=5</span> m/s and <span class="math inline">\omega_s=5</span> rad/s. The nonzero features encode velocity error, attitude and angular velocity.</p>
-<p>Two hidden layers of 64 rectified linear units produce four outputs. Scaling, a hover-thrust offset and thrust-dependent torque limits give collective thrust and three torques.</p>
+<p>The shared controller takes the full state <span class="math inline">x</span> and the desired velocity <span class="math inline">q</span>. Its 15 input features are <span class="math display">\varphi(x,q)=\big(0_3,(q-v)/v_s,\eta,\omega/\omega_s,0_3\big).</span> Here <span class="math inline">0_3</span> denotes three zeros, <span class="math inline">v_s=5</span> m/s and <span class="math inline">\omega_s=5</span> rad/s. The nonzero features encode velocity error, attitude and angular velocity.</p>
+<p>Two hidden layers of 64 rectified linear units produce four outputs. Scaling and a hover-thrust offset give the raw commands. The command map bounds collective thrust between 0 and 34.800192 N, and reduces the admissible torque as thrust approaches either endpoint. This map is shared by planning, verification and execution. The geometry check does not separately reject candidates based on an outer command box.</p>
 <p>A geometric controller supplied the training targets offline. Planning, verification and flight all use the resulting neural policy. The simulated DevQuad has mass 0.680 kg and inertia <span class="math inline">\operatorname{diag}(0.002,0.002,0.003)</span> kg m².</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -4040,12 +4058,12 @@ display:block!important;
 <h2>Nominal planner for the racing experiments</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Model predictive path integral control (MPPI) samples 256 velocity schedules per iteration. Let <span class="math inline">\rho^{(b)}</span> denote sample <span class="math inline">b</span>, <span class="math inline">J_b</span> its cost and <span class="math inline">J_{\min}</span> the lowest finite cost. <span class="math display">w_b\propto e^{-(J_b-J_{\min})/\theta},\qquad
+<p>Model predictive path integral control (MPPI) scores 256 velocity schedules per iteration. Let <span class="math inline">\rho^{(b)}</span> denote sample <span class="math inline">b</span>, <span class="math inline">J_b</span> its cost and <span class="math inline">J_{\min}</span> the lowest finite cost. <span class="math display">w_b\propto e^{-(J_b-J_{\min})/\theta},\qquad
 \rho_{\rm avg}=\sum_b w_b\rho^{(b)}.</span></p>
 <ul>
 <li>The weights sum to one. <span class="math inline">\theta&gt;0</span> sets their sensitivity to cost.</li>
 <li>Score each schedule with the prediction model and the shared neural policy.</li>
-<li>After three iterations, retain the lower-cost choice between the weighted schedule and the best sample.</li>
+<li>At each of three iterations, compare the weighted schedule with the best sample. Use the lower-cost choice for the next iteration or the final output.</li>
 </ul>
 </div>
 <div class="visual-panel">
@@ -4053,12 +4071,12 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>Each planning update starts with 256 sampled schedules. For sample <span class="math inline">b</span>, let <span class="math inline">\rho^{(b)}</span> be its velocity schedule and <span class="math inline">J_b</span> its cost under the predictor and the neural controller. Let <span class="math inline">J_{\min}</span> be the smallest finite cost.</p>
+<p>Each update scores course-following seed schedules and, when available, the shifted previous plan. Each of three search iterations evaluates a batch of 256 velocity schedules. For sample <span class="math inline">b</span>, let <span class="math inline">\rho^{(b)}</span> be its velocity schedule and <span class="math inline">J_b</span> its cost under the predictor and the neural controller. Let <span class="math inline">J_{\min}</span> be the smallest finite cost.</p>
 <p>For weighting temperature <span class="math inline">\theta&gt;0</span>, MPPI forms <span class="math display">w_b=\frac{\exp[-(J_b-J_{\min})/\theta]}
             {\sum_a\exp[-(J_a-J_{\min})/\theta]},\qquad
 \rho_{\rm avg}=\sum_b w_b\rho^{(b)}.</span></p>
 <p>Lower cost gives a sample a larger weight. The implementation scores the average schedule against the best individual sample, retains the lower-cost choice and performs three search iterations. The resulting schedule is the nominal reference.</p>
-<p>The weights shown require at least one finite score. Infeasible samples have zero weight. If all samples fail, the implementation also evaluates their uniform average and can report planning failure.</p>
+<p>The weights shown require at least one finite score. A finite score also requires the deterministic predicted path to satisfy sampled gate ordering and clearance of boxes spanning consecutive 10 ms predicted positions. Infeasible samples have zero weight. If all samples fail, the implementation also evaluates their uniform average and can report planning failure.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -4071,13 +4089,13 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="six-switches" class="slide level2 animated-slide" data-scene="switches" data-part="implementation">
+<section id="six-switches" class="slide level2 animated-slide" data-scene="recorded-switch-horizons" data-part="implementation">
 <h2>Switching times in the racing experiments</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p>Each candidate covers <span class="math inline">T=2.5</span> s. The six nominal durations <span class="math inline">s\Delta</span> are <span class="math display">2,\ 1.5,\ 1,\ 0.5,\ 0.2,\ 0\quad \text{seconds}.</span></p>
+<p>Each candidate covers <span class="math inline">H=2.5</span> s. The six nominal durations <span class="math inline">s\Delta</span> are <span class="math display">2,\ 1.5,\ 1,\ 0.5,\ 0.2,\ 0\quad \text{seconds}.</span></p>
 <p><strong>Backup reference.</strong> Follow the course tangent and correct displacement toward the centerline.</p>
-<p><strong>Backup speed.</strong> 1.5 m/s in environments 1–2 and 0.7 m/s in environments 3–4.</p>
+<p><strong>Tangent speed in the backup command.</strong> 1.5 m/s on Chicane and Stacked gates, 0.7 m/s on both Fly Lab courses.</p>
 <p>The zero-switch candidate passed initialization in all four recorded Method 1 runs.</p>
 </div>
 <div class="visual-panel">
@@ -4087,8 +4105,8 @@ display:block!important;
 <aside class="notes">
 <p><span class="math display">T_s\in\{2,\,1.5,\,1,\,0.5,\,0.2,\,0\}\;\mathrm s</span></p>
 <p>Every candidate covers 2.5 s. Changing <span class="math inline">T_s</span> changes how much of that time follows the planner’s fast reference.</p>
-<p>Backup references use a course tangent plus a correction toward the centreline. The speed setting is 1.5 m/s in Environments 1–2 and 0.7 m/s in Environments 3–4.</p>
-<p>A clearance failure marks the first overlap. The simulation retains the full tube when every integration step validates.</p>
+<p>Backup references use a course tangent plus a correction toward the centreline. These values scale the tangent vector before a 0.9 per second centerline correction and componentwise command clipping. The resulting reference speed and the actual vehicle speed can both differ from the tangent setting.</p>
+<p>All six branches are propagated to the same 2.5 s horizon. A failed inclusion ends their validated prefix; a failed clearance test prevents acceptance even if all integration steps validated.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -4107,15 +4125,15 @@ display:block!important;
 <div class="math-panel">
 <p><strong>Feedback period <span class="math inline">\Delta=0.05</span> s.</strong> Enclose the command once per controller update and hold it for five integration steps.</p>
 <p><strong>Reachability step <span class="math inline">h=0.01</span> s.</strong> Compute an endpoint set and a swept set at each step.</p>
-<p><strong>Candidate horizon <span class="math inline">T=2.5</span> s.</strong> Each candidate contains 50 feedback intervals and 250 integration steps.</p>
-<p>The ground-truth simulator integrates at 0.001 s.</p>
+<p><strong>Candidate horizon <span class="math inline">H=2.5</span> s.</strong> Each candidate contains 50 feedback intervals and 250 integration steps.</p>
+<p>The plant integrates at 1 ms. Gatekeeper replans every 250 ms on Chicane and every 500 ms on the other tracks.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Control and integration intervals"></div>
 </div>
 </div>
 <aside class="notes">
-<p><span class="math display">\Delta=0.05\;\mathrm s,\qquad h=0.01\;\mathrm s,\qquad T=2.5\;\mathrm s</span></p>
+<p><span class="math display">\Delta=0.05\;\mathrm s,\qquad h=0.01\;\mathrm s,\qquad H=2.5\;\mathrm s</span></p>
 <p>Every <strong>0.05 s</strong>, bound the neural controller on the current state set. Hold that command for five propagation steps of <strong>0.01 s</strong> each.</p>
 <p>There are <strong>50 controller intervals</strong> and <strong>250 propagation intervals</strong> in each candidate. Every propagation interval produces an endpoint set and a swept set.</p>
 <p>The independent ground-truth simulator uses 0.001 s integration and recomputes the same controller from its own state at each control update.</p>
@@ -4139,7 +4157,7 @@ display:block!important;
 <ul>
 <li>Absolute value and maximum act coordinatewise.</li>
 <li>Require <span class="math inline">d_g&gt;0</span> for every bar and support on every swept interval.</li>
-<li>Also check the floor, ceiling and room geometry.</li>
+<li>Check the floor and ceiling on every track, and the room solids on the two Fly Lab tracks.</li>
 </ul>
 </div>
 <div class="visual-panel">
@@ -4150,7 +4168,7 @@ display:block!important;
 <p><span class="math display">d_g=\left\|\max\bigl(|c_g-a_g|-\rho_g-b_g,0\bigr)\right\|-r_b</span></p>
 <p>In a gate’s coordinates, <span class="math inline">c_g\pm\rho_g</span> encloses possible positions. A solid gate bar has centre <span class="math inline">a_g</span> and half-width <span class="math inline">b_g</span>.</p>
 <p>Here <span class="math inline">r_b</span> denotes the body radius, and the maximum operates componentwise. Positive coordinate gaps give the separation from the solid bar along each gate axis. Subtract the <strong>0.19 m body radius</strong>. Every required clearance must be strictly positive.</p>
-<p>The opening is free space. Its frame and supports are obstacles. Room surfaces, floor and ceiling also enter verification.</p>
+<p>The opening is free space. Its frame and supports are obstacles. Floor and ceiling limits apply on every course. The two Fly Lab courses also check their modeled room walls, walkways and supports using conservative room-geometry bounds.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -4173,14 +4191,14 @@ Execute MPPI directly. Simulator and predictor both use zero residual.</p>
 Execute MPPI directly. The true residual differs from the learned residual.</p>
 <p><strong>Method 1</strong><br>
 Apply Gatekeeper under the same mismatch as Baseline 2.</p>
-<p>Each course uses the same initial state, planner settings and tracking policy across the three runs.</p>
+<p>All three use the same initial state, MPPI cost, sampling settings and tracking policy. The baselines retain the previous feasible plan if MPPI fails.</p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Experimental comparisons"></div>
 </div>
 </div>
 <aside class="notes">
-<p>All four courses use the same three comparisons. Within each course the planner settings, initial state and neural controller are shared.</p>
+<p>All four courses use the same three comparisons. Within each course the planner cost and search settings, initial state and neural tracking policy are shared. MPPI checks clearance and gate order along its sampled nominal path in all three arms. Only Gatekeeper checks a closed-loop reachable tube. In the long recordings, the two baselines score on one logical CPU device; Gatekeeper uses three for MPPI and six for tube propagation.</p>
 <p><strong>Baseline 1.</strong> Execute the nominal reference directly. The simulator and predictor both use zero residual.</p>
 <p><strong>Baseline 2.</strong> Execute the nominal reference directly. The simulator uses the true residual and the predictor uses its learned approximation.</p>
 <p><strong>Method 1.</strong> Use the same mismatch as Baseline 2. Gatekeeper verifies the racing and backup candidates and executes the committed reference.</p>
@@ -4318,7 +4336,7 @@ display:block!important;
 </table>
 </div>
 <div class="profile-note">
-<p>On the chicane, the matched baseline averaged <strong>7.68 m/s</strong>. With model mismatch, its RMS distance to the course centerline changed from <strong>0.45</strong> to <strong>1.37 m</strong>.</p>
+<p>On the chicane, the matched baseline averaged <strong>7.68 m/s</strong>. Its RMS offset from the course point at the estimated progress phase changed from <strong>0.45</strong> to <strong>1.37 m</strong> with model mismatch.</p>
 </div>
 <aside class="notes">
 <p>A gate counts when the simulated drone crosses the next gate in the course order. The final column reports the minimum obstacle clearance of the simulated flight at its recorded states. Candidate acceptance uses swept enclosures over whole time intervals.</p>
@@ -4338,9 +4356,9 @@ display:block!important;
 <h2>Numerical containment checks</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p><strong>Coverage.</strong> The audits checked 2,700 candidates and 18,000 recorded states.</p>
-<p><strong>Independent trajectories.</strong> Integrate 4,608 sampled trajectories with 1 ms and 0.5 ms steps. Recompute feedback from each trajectory’s own state.</p>
-<p><strong>Result.</strong> No tested state exceeded a validated enclosure by more than the <span class="math inline">10^{-8}</span> tolerance in its coordinate.</p>
+<p><strong>Four 45 s flights.</strong> The audit checked geometry and selection for 2,700 candidates and containment for 18,000 executed states.</p>
+<p><strong>Sampled trajectories.</strong> At six replans per course, 32 trajectories per candidate followed their own feedback commands. Each ran at 1 ms and 0.5 ms resolution.</p>
+<p><strong>Result.</strong> All 4,608 fine-step trajectories stayed within the <span class="math inline">10^{-8}</span> tolerance over the validated portion of each tube. Only 64 of the 144 sampled candidate tubes validated to 2.5 s.</p>
 <p>An end-to-end floating-point enclosure proof remains open.</p>
 </div>
 <div class="visual-panel">
@@ -4349,7 +4367,7 @@ display:block!important;
 </div>
 <aside class="notes">
 <p>The audits checked <strong>2,700 candidates and 18,000 recorded states</strong>. A separate test simulated <strong>4,608 sampled trajectories</strong> at both 1 ms and 0.5 ms integration steps, computing feedback from each trajectory’s own state.</p>
-<p>For every validated interval, the tests compared all twelve state coordinates with the swept enclosure. No tested state exceeded a bound by more than the numerical tolerance of <span class="math inline">10^{-8}</span> in the corresponding coordinate.</p>
+<p>Each sampled candidate used one fixed true residual and 31 bounded-error test signals, including both constant extremes. The same signals were reused to compare the two RK4 resolutions. The containment check used the 0.5 ms integration samples throughout each cumulatively validated prefix, testing all twelve state coordinates against interval and endpoint bounds. The 1 ms rollout supplied a numerical refinement comparison. No tested state exceeded a bound by more than the numerical tolerance of <span class="math inline">10^{-8}</span> in the corresponding coordinate.</p>
 <p>The containment theorem requires numerical operations that enclose their exact results. An end-to-end proof of floating-point rounding remains open. These sample checks give no failure probability for untested flights.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -4367,7 +4385,7 @@ display:block!important;
 <h2>Future work on active dynamics learning</h2>
 <div class="explanation-layout">
 <div class="math-panel">
-<p><strong>Select.</strong> Among verified candidates, prefer motions that visit poorly sampled residual inputs.</p>
+<p><strong>Select.</strong> Among verified candidates, seek motions that reduce predicted state uncertainty along the nominal mission.</p>
 <p><strong>Learn.</strong> Collect residual observations along the selected motion. Refit the predictor and update its error bound.</p>
 <p><strong>Verify again.</strong> Check subsequent candidates with the revised model and bound.</p>
 <p>The recorded experiments use a fixed predictor and a fixed tracking policy.</p>
@@ -4378,7 +4396,7 @@ display:block!important;
 </div>
 <aside class="notes">
 <p>The current experiments fit the residual and train the controller before flight. During the recordings, new state measurements drive feedback and replanning with those fixed models.</p>
-<p><strong>Proposed extension.</strong> Among candidates that pass verification, select flights that visit velocities where additional acceleration measurements could tighten the model-error bound.</p>
+<p><strong>Proposed extension.</strong> Evaluate how a safe candidate could improve tracking-state predictions on the nominal mission. In the quadrotor example, information about the residual at velocities used by the mission can tighten those predictions.</p>
 <p>After collecting data, refit the residual and recompute the error bound for the revised predictor. A subsequent candidate would need verification with that updated model. Whether this improves racing progress while preserving continuous safety coverage remains a research question.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -4402,8 +4420,8 @@ Knuth et al., <em>Planning with Learned Dynamics</em>.</p>
 Shen and Chou, <em>Parallel Differentiable Reachability</em>.</p>
 <p><strong>Candidate construction and commitment</strong><br>
 Agrawal, Chen and Panagou, <em>Gatekeeper</em>.</p>
-<p><a href="https://arxiv.org/abs/2010.08993">Model-error paper</a> · <a href="https://www.roboticsproceedings.org/rss22/p191.html">DiffReach paper</a> · <a href="https://doi.org/10.1109/TRO.2024.3454415">Gatekeeper paper</a></p>
-<p><a href="../simulations/safety-gatekeeper/">Simulation recordings</a></p>
+<p><a href="https://arxiv.org/abs/2010.08993">Model-error paper</a> · <a href="https://www.roboticsproceedings.org/rss22/p191.html">DiffReach paper</a> · <a href="https://arxiv.org/abs/2211.14361">Gatekeeper paper</a></p>
+<p><a href="../simulations/safety-gatekeeper/?run=long">Four-track simulation recordings</a></p>
 </div>
 <div class="visual-panel">
 <div class="animation-scene" role="img" aria-label="Method references and recordings"></div>
@@ -4412,9 +4430,9 @@ Agrawal, Chen and Panagou, <em>Gatekeeper</em>.</p>
 <aside class="notes">
 <p><strong>Model-error bound.</strong> Knuth et al., <em>Planning with Learned Dynamics</em>. The residual bound uses measured discrepancies and a bound on their variation.</p>
 <p><strong>Closed-loop reachability.</strong> Shen and Chou’s <em>DiffReach</em> supplies the Taylor-model approach to propagation under neural feedback. CROWN bounds the tracking controller on each state set.</p>
-<p><strong>Reference selection.</strong> Agrawal, Chen and Panagou’s <em>Gatekeeper</em> supplies the rule for constructing candidates with a backup portion and retaining the current commitment when a replacement fails.</p>
-<p><a href="https://arxiv.org/abs/2010.08993">Model-error paper</a> · <a href="https://www.roboticsproceedings.org/rss22/p191.html">DiffReach paper</a> · <a href="https://doi.org/10.1109/TRO.2024.3454415">Gatekeeper paper</a></p>
-<p><a href="../simulations/safety-gatekeeper/">Simulation recordings for all four courses</a></p>
+<p><strong>Reference selection.</strong> Agrawal, Chen and Panagou’s <em>Gatekeeper</em> motivates the backup switch and retention rule. Its all-time result requires a safe continuation. The racing implementation stops at commitment expiry if it has no verified replacement, and has no certified terminal invariant set.</p>
+<p><a href="https://arxiv.org/abs/2010.08993">Model-error paper</a> · <a href="https://www.roboticsproceedings.org/rss22/p191.html">DiffReach paper</a> · <a href="https://arxiv.org/abs/2211.14361">Gatekeeper paper</a></p>
+<p><a href="../simulations/safety-gatekeeper/?run=long">Simulation recordings for all four courses</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -4430,7 +4448,7 @@ display:block!important;
 <section id="current-decision-cost" class="slide level2 animated-slide compute-slide" data-part="timing">
 <h2>Cost of one planning decision</h2>
 <div class="profile-intro">
-<p>A warm decision averaged <strong>191.916 ms</strong> on the M3 CPU (float64). The six tubes accounted for <strong>65.5%</strong>.</p>
+<p>In the paired <strong>45 s</strong> flights, a warm decision averaged <strong>191.916 ms</strong> on the M3 CPU. The six tubes accounted for <strong>65.5%</strong> of that time.</p>
 </div>
 <div class="profile-table">
 <table class="caption-top" style="width:100%;">
@@ -4489,10 +4507,10 @@ display:block!important;
 </table>
 </div>
 <div class="profile-note">
-<p>Means over 446 warm decisions per implementation on four courses. Both used three logical CPU devices for MPPI and six for tubes. <a href="../simulations/safety-gatekeeper/measurements/compute-profile/acceleration-flights.json">Per-update timings</a> · <a href="#/inspect-planning-decision">Inspect a decision</a></p>
+<p>446 warm decisions per implementation, all in float64. The four 125 s Gatekeeper flights averaged <strong>199.836 ms</strong> over 1,246 warm decisions. <a href="../simulations/safety-gatekeeper/measurements/compute-profile/acceleration-flights.json">Per-update timings</a> · <a href="#/inspect-planning-decision">Inspect a decision</a></p>
 </div>
 <aside class="notes">
-<p>These are logical JAX devices on one 16 GB M3 with four performance and four efficiency cores. The operating system schedules their threads. Apple lists float64 as unsupported by its JAX Metal plug-in, so this benchmark uses the CPU. <a href="https://developer.apple.com/metal/jax/">Apple’s JAX Metal documentation</a> One 45 s flight per course and implementation. The first decision of each flight was excluded. The chicane supplies 179 warm decisions and the other three courses supply 89 each. A timer waits for each JAX stage to finish. The tube timer includes gathering all five output arrays on the planner device. The last stage is the measured decision time less the four synchronized calls, so it includes Python and warm-start bookkeeping along with selection. The timer ends after selection and before updating the stored commitment, advancing the plant or recording the replay. The paired runs use the same planner implementation, so the difference in MPPI time here is an observed timing difference. Raw values are in results/compute-profile/acceleration-flights.json. Timer implementation is in src/drone_racing/matched_flight.py, measured_call and run_flight.</p>
+<p>These are logical JAX devices on one 16 GB M3 with four performance and four efficiency cores. The operating system schedules their threads. Apple lists float64 as unsupported by its JAX Metal plug-in, so this benchmark uses the CPU. <a href="https://developer.apple.com/metal/jax/">Apple’s JAX Metal documentation</a> One 45 s flight per course and implementation. The first decision of each flight was excluded. Both implementations used three logical CPU devices for MPPI and six for tube propagation. The chicane supplies 179 warm decisions and the other three courses supply 89 each. The extended 125 s Gatekeeper flights supply 499 and 249 per course, respectively. Their wall times are a separate observational measurement. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json">Extended-flight measurements</a> A timer waits for each JAX stage to finish. The tube timer includes gathering all five output arrays on the planner device. The last stage is the measured decision time less the four synchronized calls, so it includes Python and warm-start bookkeeping along with selection. The timer ends after selection and before updating the stored commitment, advancing the plant or recording the replay. The paired runs use the same planner implementation, so the difference in MPPI time here is an observed timing difference. Raw values are in results/compute-profile/acceleration-flights.json. Timer implementation is in src/drone_racing/matched_flight.py, measured_call and run_flight.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -5246,7 +5264,7 @@ display:block!important;
 <section id="compute-safety-decision" class="slide level2 animated-slide compute-slide" data-part="timing">
 <h2>How Gatekeeper accepts a flight segment</h2>
 <div class="profile-intro">
-<p>Each candidate covers <strong>2.5 s</strong>. All 250 swept intervals must have a valid enclosure and strictly positive clearance.</p>
+<p>Each candidate covers <strong>2.5 s</strong>. Acceptance requires valid enclosures and strictly positive body clearance on all 250 intervals.</p>
 </div>
 <div class="profile-table">
 <table class="caption-top">
@@ -5280,7 +5298,7 @@ display:block!important;
 <p>If a commitment expires before a replacement passes, the simulation stops. The implementation has no terminal invariant set. <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/authors_racing.py#L386-L399">Selection rule in code</a></p>
 </div>
 <aside class="notes">
-<p>The numerical inclusion flag is cumulative. After the first failed step, a later local success cannot reestablish a tube for that candidate. Geometry uses the swept center-position enclosure and the vehicle radius. The mapped room solids enter the two Fly Lab environments. Finite gate bars, posts and feet enter as applicable to each gate. Startup always chooses the zero-switch candidate and records an explicit assumed-safe flag if its check failed. All four canonical profiles selected index 5 at startup with passed_candidates[0][5] true. At subsequent replans, retaining a commitment preserves its original position origin, time and references. The implementation has no terminal invariant set. <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/authors_racing.py#L83-L111">Inclusion and clearance</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/authors_racing.py#L386-L399">Selection and startup</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/matched_flight.py#L20-L44">Commitment and expiry</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/tree/2bf7d23/results/comparisons">Course reports</a></p>
+<p>The verifier requires finite, ordered endpoint bounds and a passing inclusion test in all 16 augmented coordinates. The resulting validity flag is cumulative. Input limits are built into the bounded tracking policy. The post-propagation acceptance test checks state enclosure and geometric clearance. After the first failed step, a later local success cannot reestablish a tube for that candidate. Geometry uses the swept center-position enclosure and the vehicle radius. The mapped room solids enter the two Fly Lab environments. Finite gate bars, posts and feet enter as applicable to each gate. Startup always chooses the zero-switch candidate and records an explicit assumed-safe flag if its check failed. All four canonical profiles selected index 5 at startup with passed_candidates[0][5] true. At subsequent replans, retaining a commitment preserves its original position origin, time and references. The implementation has no terminal invariant set. <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/authors_racing.py#L83-L111">Inclusion and clearance</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/authors_racing.py#L386-L399">Selection and startup</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/src/drone_racing/matched_flight.py#L20-L44">Commitment and expiry</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/tree/2bf7d23/results/comparisons">Course reports</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -5318,7 +5336,7 @@ display:block!important;
 </tr>
 <tr class="odd">
 <td>Planning deadlines</td>
-<td>Each of two planner seeds met all 446 warm planning periods. A separate chicane repeat met 177 of 179. The simulator pauses during planning.</td>
+<td>Each 45 s seed met 446/446 warm periods. The chicane repeat met 177/179 and the 125 s chicane flight met 457/499.</td>
 </tr>
 </tbody>
 </table>
@@ -5327,7 +5345,7 @@ display:block!important;
 <p>These checks cover numerical agreement and finite-horizon behavior. A hardware guarantee also requires verified floating-point bounds, state-estimation bounds and coverage of motion during computation.</p>
 </div>
 <aside class="notes">
-<p>The paired comparison used identical initial conditions and planner seed 71. The second four-course run used seed 997. Monte Carlo tested 32 trajectories per candidate, six candidates at each of six planning updates per course. It checked all twelve physical coordinates at endpoints and along the established tube prefix. The largest raw excesses were 6.71 × 10⁻¹⁵ at endpoints and 6.02 × 10⁻¹⁵ for swept intervals, measured in the coordinates’ native units. The audit tolerance applies to the numerical comparison only. The residual bound uses outward steps, but the complete CROWN, Taylor-model and symbolic-remainder arithmetic lacks an end-to-end outward-rounding proof. The measured worst warm chicane repeat took 294.3 ms against a 250 ms period. Because computation delays do not advance the simulated plant, a hardware implementation would need to account for the state reachable by command activation and for missed deadlines. <a href="../simulations/safety-gatekeeper/compute-profile.html#paired-four-course-flights">Warm-flight comparisons and audit</a> · <a href="../simulations/safety-gatekeeper/compute-profile.html#repeatability-and-a-held-out-planner-seed">Repeat and held-out planner seed</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/tools/audit_matched_flight.py#L91-L126">Sample checks</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/tools/record_matched_flight.py#L125-L133">Recorded timing and safety scope</a></p>
+<p>The four primary 125 s Gatekeeper flights used seed 71. Of their warm updates, 42 exceeded the 250 ms chicane period and none exceeded the 500 ms periods of the other tracks. <a href="../simulations/safety-gatekeeper/measurements/extended-flights/course-results.json">Extended-flight timing</a> The separate 45 s paired comparison used identical initial conditions and planner seed 71. The second four-course run used seed 997. The containment audit used 32 test trajectories for each of six candidates at six replans per course. It compared 0.5 ms RK4 substep samples with the swept bounds and 10 ms endpoints with endpoint bounds. Of these 144 candidate instances, 64 had a valid full 2.5 s horizon. It checked all twelve physical coordinates at endpoints and along the established tube prefix. The largest raw excesses were 6.71 × 10⁻¹⁵ at endpoints and 6.02 × 10⁻¹⁵ for swept intervals, measured in the coordinates’ native units. The audit tolerance applies to the numerical comparison only. The residual bound uses outward steps, but the complete CROWN, Taylor-model and symbolic-remainder arithmetic lacks an end-to-end outward-rounding proof. The measured worst warm chicane repeat took 294.3 ms against a 250 ms period. Because computation delays do not advance the simulated plant, a hardware implementation would need to account for the state reachable by command activation and for missed deadlines. <a href="../simulations/safety-gatekeeper/compute-profile.html#paired-four-course-flights">Warm-flight comparisons and audit</a> · <a href="../simulations/safety-gatekeeper/compute-profile.html#repeatability-and-a-held-out-planner-seed">Repeat and held-out planner seed</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/tools/audit_matched_flight.py#L91-L126">Sample checks</a> · <a href="https://github.com/kalebbennaveed/autonomous-drone-racing-local/blob/2bf7d23/tools/record_matched_flight.py#L125-L133">Recorded timing and safety scope</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -5402,7 +5420,7 @@ display:block!important;
 </table>
 </div>
 <div class="profile-note">
-<p>Median times in ms, reference → revised. First updates include compilation and are excluded. In the chicane repeat, 177/179 warm updates met 250 ms. <a href="#/current-decision-cost">Decision stages</a> · <a href="../simulations/safety-gatekeeper/compute-profile.html">Profile</a></p>
+<p>Median times in ms, reference → revised. Warm statistics exclude the first update, which can include compilation or cache loading. In the chicane repeat, 177/179 warm updates met 250 ms. <a href="#/current-decision-cost">Decision stages</a> · <a href="../simulations/safety-gatekeeper/compute-profile.html">Profile</a></p>
 </div>
 <aside class="notes">
 <p>The reference is the released three-device planner and four-objective residual solver with portable JAX history projection. The revised implementation retains every generator, enclosure, Picard check and 250-step history. Its three-velocity residual has repeated threshold comparisons with the same velocity dependence. Each flight uses the same controller, initial condition, random stream and three optimization iterations. The three-device planner uses 86 cost slots per group. The 256 configured samples occupy 86, 86 and 84 slots. Two repeated scores are discarded before weighting. The final rollout and scalar score run on the first device. The last column counts revised warm updates that met the scheduled period (250 ms on chicane, 500 ms elsewhere). The complete report records every paired sample.</p>
@@ -5463,7 +5481,7 @@ display:block!important;
 <p>During execution, the plant recomputes feedback at <strong>20 Hz</strong> and integrates with <strong>1 ms RK4 steps</strong>. Each <strong>10 ms</strong> interval contributes one replay sample.</p>
 </div>
 <aside class="notes">
-<p>The verification step length is 10 ms within each hypothetical candidate. These inner steps do not run on a separate 100 Hz wall-clock timer. A completed chicane flight requests 180 replans in 45 s. Each other course requests 90. Both baselines run the same MPPI planner without the six candidate schedules, reachable tubes or swept-box checks. Training occurs offline.</p>
+<p>The verification step length is 10 ms within each hypothetical candidate. These inner steps do not run on a separate 100 Hz wall-clock timer. A completed chicane flight requests 180 replans in 45 s. Each other course requests 90. All three arms check clearance of boxes joining consecutive positions on the single predicted MPPI rollout. Only Gatekeeper additionally checks 1,500 swept reachable boxes over six uncertain closed-loop candidates. Training occurs offline.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -5537,7 +5555,7 @@ display:block!important;
 <section id="compute-planner-costs" class="slide level2 animated-slide compute-slide" data-part="timing">
 <h2>Where MPPI spends its time</h2>
 <div class="profile-intro">
-<p>The planner scores 3 × 256 trajectories per update. Each spans 50 feedback periods and 250 RK4 steps. Scoring those samples requires <strong>192,000 RK4 steps</strong> per update.</p>
+<p>Three MPPI rounds score 256 search samples each. With 250 RK4 steps per rollout, the configured samples account for <strong>192,000 steps</strong>.</p>
 </div>
 <div class="profile-table">
 <table class="caption-top">
@@ -5586,7 +5604,7 @@ display:block!important;
 <p>Chicane at 3.00 s, one logical CPU device. Each row was timed separately. <a href="../simulations/safety-gatekeeper/?run=benchmark#mppi-profile">All nine operations</a></p>
 </div>
 <aside class="notes">
-<p>The 768 sampled trajectories account for 38,400 neural-policy evaluations and 768,000 RK4 right-hand-side calls, in addition to the seed, mean and final checks. The first batch width matches all configured trajectories in one improvement. The smaller width matches one of the three groups. Each reported number is the median of six warm calls to a separately compiled component. The measured complete cost includes rollout and scoring. The last row is part of scoring. Independent calls materialize intermediates, so their times cannot be added to reproduce the fused execution.</p>
+<p>The 768 sampled trajectories account for 38,400 neural-policy evaluations and 768,000 RK4 right-hand-side calls, in addition to the seed, mean and final checks. On three devices, each round evaluates 3 × 86 slots, including two padded copies. Before seed, weighted-mean and final checks, that is 193,500 RK4 steps across the three rounds. Only the first 256 costs enter each update. The first batch width matches all configured trajectories in one improvement. The smaller width matches one of the three groups. Each reported number is the median of six warm calls to a separately compiled component. The measured complete cost includes rollout and scoring. The last row is part of scoring. Independent calls materialize intermediates, so their times cannot be added to reproduce the fused execution.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -6091,7 +6109,7 @@ display:block!important;
 <p>Median of five warm updates per case and layout. Two narrower gates reuse the same tubes. <a href="../simulations/safety-gatekeeper/authors-racing.html">Inspect all nine cases</a></p>
 </div>
 <aside class="notes">
-<p>The seven planning cases use the earlier three-command controller and a 0.16 m collision radius. Each matched pair ran on the same Apple M3. The update timer ends after geometry checks. Selection, independent containment checks, export and rendering follow. The two narrower openings recompute clearance using the original tubes at 0.55 m. The full report provides timings for both geometry-only rechecks and identifies the served layout for every case.</p>
+<p>The seven planning cases use the earlier three-command controller and a 0.16 m collision radius. Each matched pair ran on the same Apple M3. The update timer ends after geometry checks. Selection, independent containment checks, export and rendering follow. The two geometry-only cases use 0.50 m and 0.40 m openings. Both reuse the tubes from the 0.55 m stacked-gate case. The full report provides timings for both geometry-only rechecks and identifies the served layout for every case.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -7445,6 +7463,19 @@ window.QuartoSupport = function () {
       return;
     }
     if (new URLSearchParams(location.search).has('print-pdf')) return;
+    // Mount the existing dashboard only while the presenter is inspecting a run.
+    const demo = document.createElement('dialog');
+    demo.className = 'flight-demo-dialog';
+    demo.setAttribute('aria-label', 'Interactive flight simulation');
+    demo.innerHTML = `<header><strong>Simulation demo</strong>
+      <a target="_blank" rel="noopener">Open full page</a>
+      <button type="button">Back to slides</button></header>`;
+    const close = demo.querySelector('button');
+    close.addEventListener('click', () => demo.close());
+    demo.addEventListener('close', () => demo.querySelector('iframe')?.remove());
+    document.body.append(demo);
+    Reveal.on('slidechanged', () => { if (demo.open) demo.close(); });
+
     for (const player of document.querySelectorAll('.flight-player')) {
       const section = player.closest('section');
       const videos = [...player.querySelectorAll('video[data-film]')];
@@ -7499,6 +7530,31 @@ window.QuartoSupport = function () {
           if (video !== master && !video.ended && !video.seeking && Math.abs(video.currentTime - time) > 0.18) seek(video, time);
         }
         frame = requestAnimationFrame(sample);
+      }
+      for (const link of player.querySelectorAll('[data-open-demo]')) {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !demo.showModal) return;
+          event.preventDefault();
+          pause();
+          const url = new URL(link.href);
+          url.searchParams.set('t', slider.value);
+          const viewer = document.createElement('iframe');
+          viewer.title = link.getAttribute('aria-label');
+          viewer.src = url.href;
+          viewer.allowFullscreen = true;
+          viewer.addEventListener('load', () => {
+            viewer.contentDocument?.addEventListener('keydown', key => {
+              if (key.key === 'Escape' && demo.open) {
+                key.preventDefault();
+                demo.close();
+              }
+            });
+          });
+          demo.querySelector('a').href = url.href;
+          demo.append(viewer);
+          demo.showModal();
+          close.focus();
+        });
       }
       for (const video of videos) {
         video.addEventListener('loadedmetadata', () => seek(video, Number(slider.value)));
@@ -7851,10 +7907,10 @@ window.QuartoSupport = function () {
     Reveal.layout();
     // The navigation and cover are available while the illustrations load.
     try {
-      const diagrams = await import(new URL('method-diagrams.js?v=20261120-general-method', document.baseURI));
+      const diagrams = await import(new URL('method-diagrams.js?v=20261130-recorded-results', document.baseURI));
       drawMethodDiagram = diagrams.renderMethodDiagram;
       draw();
-      const module = await import(new URL('method-3d.js?v=20261120-system', document.baseURI));
+      const module = await import(new URL('method-3d.js?v=20261130-recorded-results', document.baseURI));
       threeView = await module.createMethod3D();
     } catch (error) {
       console.error('Animated explanation could not initialize', error);
