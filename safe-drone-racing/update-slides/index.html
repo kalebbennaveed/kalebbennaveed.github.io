@@ -1683,8 +1683,7 @@ display:block!important;
 <h3>
 Objective 1. Safe tracking
 </h3>
-<p>Even when the current state and control input are known, the residual dynamics can cause the robot to deviate from the nominal trajectory.</p>
-<p>Design a controller that minimizes the difference between the actual and nominal states while keeping the robot safe at all times.</p>
+<p>Design a feedback controller that minimizes the cumulative squared error between the robot’s actual state and the desired state on the nominal trajectory. The robot must remain in the safe set at all times despite the unknown residual dynamics.</p>
 </div>
 <div class="problem-objective fragment">
 <h3>
