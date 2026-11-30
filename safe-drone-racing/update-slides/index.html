@@ -748,10 +748,11 @@ font-size:28.8px;
 .reveal .mission-objectives h3 {font-size:27px}
 .reveal .mission-objectives p {font-size:24px;line-height:1.25}
 .reveal .mission-objectives .objective-equation p {flex-direction:column;align-items:flex-start;gap:8px;font-size:24px;margin:12px 0}
+.reveal .mission-objectives .residual-error p {flex-direction:row;align-items:baseline;gap:.4em .12em}
 @media (min-width:801px) {
 .reveal #mathematical-formulation > .problem-objective {margin-top:12px}
 .reveal #mathematical-formulation > .problem-objective .objective-equation p {margin:4px 0 8px}
-.reveal #mathematical-formulation .mission-objectives {grid-template-columns:1.3fr 1fr;gap:26px;margin-top:16px}
+.reveal #mathematical-formulation .mission-objectives {grid-template-columns:1.1fr 1fr;gap:26px;margin-top:16px}
 .reveal #mathematical-formulation .tracking-program p {font-size:20px;margin:4px 0 8px}
 }
 .reveal .overview-slide .math-panel{padding:0}
@@ -1735,7 +1736,11 @@ Objective 1. Safe tracking
 <h3>
 Objective 2. Active data collection
 </h3>
-<p>Design an algorithm that actively and safely collects measurements to minimize the difference between the predicted and actual residuals at the desired states.</p>
+<p>Let <span class="math inline">\hat r(x,u)</span> denote the learned prediction of the actual residual <span class="math inline">r^\star(x,u)</span>. At the desired state and input on the nominal trajectory, the residual prediction error is</p>
+<div class="objective-equation tracking-program residual-error">
+<p><span class="math inline">\displaystyle e_r(t)=\Bigl\|\underbrace{\hat r\bigl(x^{\mathrm{nom}}(t),u^{\mathrm{nom}}(t)\bigr)}_{\text{predicted residual}}</span> <span class="math inline">\displaystyle {}-\underbrace{r^\star\bigl(x^{\mathrm{nom}}(t),u^{\mathrm{nom}}(t)\bigr)}_{\text{actual residual}}\Bigr\|_2.</span></p>
+</div>
+<p>Design an algorithm that actively and safely collects measurements to minimize this error along the nominal trajectory.</p>
 </div>
 </div>
 <aside class="notes">
