@@ -1733,18 +1733,21 @@ Objective 1. Safe tracking
 </div>
 <div class="problem-objective fragment">
 <h3>
-Objective 2. Reduce state uncertainty
+Objective 2. Active data collection
 </h3>
-<p>Design a safe trajectory <span class="math inline">\xi</span> that reduces uncertainty in the states the robot will reach while tracking the nominal trajectory.</p>
-<div class="objective-equation">
-<p><span class="math inline">\displaystyle \min_{\text{safe }\xi}\;\int_0^T U_\xi(t)\,dt.</span></p>
+<p>Let <span class="math inline">\hat r_\xi</span> estimate the unknown residual <span class="math inline">r^\star</span> from data collected along a safe trajectory <span class="math inline">\xi</span>.</p>
+<div class="objective-equation tracking-program">
+<p><span class="math inline">\displaystyle \dot{\hat x}_\xi=f_0(\hat x_\xi,u)+\hat r_\xi(\hat x_\xi,u),\quad \hat x_\xi(0)=x_0.</span></p>
 </div>
-<p><span class="math inline">U_\xi(t)</span> is the uncertainty in the predicted state at mission time <span class="math inline">t</span> after following <span class="math inline">\xi</span>.</p>
+<p>Design an algorithm that selects <span class="math inline">\xi</span> to minimize the error between predicted and actual states under the same mission inputs <span class="math inline">u(t)</span>.</p>
+<div class="objective-equation tracking-program">
+<p><span class="math inline">\displaystyle \min_{\xi\;\mathrm{safe}}\int_0^T \lVert \hat x_\xi(t)-x(t)\rVert_2^2\,dt.</span></p>
+</div>
 </div>
 </div>
 <aside class="notes">
 <p>The feedback controller <span class="math inline">\pi</span> starts from the measured state <span class="math inline">x_0\in\mathcal S(0)</span>. The true dynamics include the unknown residual <span class="math inline">r^\star(x,u)</span>. For the tracking cost, express state errors in fixed, normalized coordinates so that different physical units are comparable. The controller uses the measured state and the given reference. The safe set contains the collision-free states within operating limits. Safety applies despite the admissible residual uncertainty, including after the tracking horizon. Each finite-horizon verification requires a safe continuation.</p>
-<p>For Objective 2, compare dynamically feasible, safe trajectories of the same duration. Use the same initial tracking state, nominal reference, and uncertainty measure for each comparison. The nonnegative function <span class="math inline">U_\xi:[0,T]\to\mathbb R_{\ge0}</span> summarizes how uncertain the robot’s predicted tracking state would be after following <span class="math inline">\xi</span>. The residual model influences those state predictions. Active trajectory design is a research objective. The reported experiments use a residual model fitted before flight.</p>
+<p>For Objective 2, the algorithm chooses where to collect data. Compare feasible exploration trajectories <span class="math inline">\xi</span> with the same initial exploration state and time budget. The state of each exploration trajectory must stay in the safe set. Fit <span class="math inline">\hat r_\xi:\mathcal X\times\mathcal U\to\mathbb R^n</span> to the resulting data. Evaluate each learned model on a separate, fixed run of the nominal mission. Initialize the predicted state at the measured <span class="math inline">x_0</span>, apply the recorded mission inputs <span class="math inline">u(t)</span>, and compare the prediction to the measured mission states <span class="math inline">x(t)</span>. Use the same normalized state coordinates as in Objective 1. This loss defines the design goal. Its value for a proposed exploration trajectory is unknown before executing that trajectory and fitting the model. The reported experiments use a residual model fitted before flight.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
