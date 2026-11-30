@@ -911,6 +911,18 @@ from {clip-path:inset(-4px 100% -4px -4px)}
 to {clip-path:inset(-4px)}
 }
 }
+.reveal #method-model-error .bound-domain p {margin: 15px 0 24px; font-size: 24px; line-height: 1.3;}
+.reveal #method-model-error .bound-columns {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 44px;}
+.reveal #method-model-error .method-copy p {font-size: 22px; line-height: 1.27; margin: 0 0 8px;}
+.reveal #method-model-error .method-copy .fragment {margin-top: 18px;}
+.reveal #method-model-error .method-copy > .fragment:first-child {margin-top: 0;}
+.reveal #method-model-error .method-copy .katex-display {margin: 6px 0;}
+@media (max-width:800px) and (orientation:portrait) {
+.reveal #method-model-error .bound-columns {display:block;}
+.reveal #method-model-error .bound-domain p,.reveal #method-model-error .method-copy p {font-size:18px;}
+.reveal #method-model-error .bound-columns > div + div {margin-top:16px;}
+.reveal #method-model-error .method-copy .katex-display {font-size:.88em;}
+}
 </style>
   <style type="text/css">.reveal .course-results .result-lead {
 max-width: 1200px; margin: 0 0 20px;
@@ -1853,56 +1865,47 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="method-model-error" class="slide level2 animated-slide general-method" data-part="method">
-<h2>Bound the error in the learned dynamics</h2>
-<div class="method-pair">
+<h2>From measured residuals to a bound for one maneuver</h2>
+<div class="bound-domain">
+<p>The state <span class="math inline">x\in\mathcal X\subseteq\mathbb R^n</span> and control <span class="math inline">u\in\mathcal U\subseteq\mathbb R^m</span> form the model input <span class="math inline">z=(x,u)\in\mathcal Z=\mathcal X\times\mathcal U</span>. Fix one of the <span class="math inline">n</span> residual components. Write <span class="math inline">e:\mathcal Z\to\mathbb R</span> for its true value minus its learned prediction.</p>
+</div>
+<div class="bound-columns">
 <div class="method-copy">
-<p>At a state–input pair <span class="math inline">z=(x,u)</span>, let <span class="math inline">e(z)=r^\star(z)-\hat r(z)\in\mathbb R^n</span> be the error in the learned residual <span class="math inline">\hat r</span>.</p>
+<p><strong>What the measurements tell us</strong></p>
+<p>Let <span class="math inline">M</span> be the number of measurements. Measurement <span class="math inline">i\in\{1,\ldots,M\}</span> was taken at <span class="math inline">z_i=(x_i,u_i)\in\mathcal Z</span>. Its error bound <span class="math inline">\alpha_i\ge0</span> is the observed absolute prediction error plus the measurement-error allowance. Thus <span class="math inline">|e(z_i)|\le\alpha_i</span>.</p>
 <div class="fragment" data-fragment-index="0">
-<p>For one component <span class="math inline">e_a</span>, suppose <span class="math inline">|e_a(z_i)|\le\alpha_i</span> at each observation <span class="math inline">i</span>, and <span class="math inline">e_a</span> has a known Lipschitz constant <span class="math inline">L</span> on the model domain.</p>
+<p><strong>What we assume between measurements</strong></p>
+<p>A known <span class="math inline">L\ge0</span> bounds how fast the error changes. For any <span class="math inline">z,z&#39;\in\mathcal Z</span>, <span class="math display">|e(z)-e(z&#39;)|\le L\|z-z&#39;\|_2.</span></p>
+<p>In the simulation, <span class="math inline">L</span> is the sum of slope bounds for the true residual and the learned model.</p>
+</div>
+</div>
+<div class="method-copy">
+<div class="fragment" data-fragment-index="0">
+<p><strong>At one query point</strong> <span class="math inline">z\in\mathcal Z</span></p>
+<svg class="method-figure" viewbox="0 0 550 64" role="img" aria-label="Distance from measurement i to the query point, in input space.">
+  <path d="M76 40H472" class="axis" /><path d="M76 35V45M472 35V45" stroke="#3266a2" stroke-width="2" />
+  <circle cx="76" cy="40" r="5" fill="#00274c"></circle><circle cx="472" cy="40" r="5" fill="#3266a2"></circle>
+  <text x="76" y="24" text-anchor="middle" class="small-label">Measurement zᵢ</text><text x="472" y="24" text-anchor="middle" class="small-label">Query z</text>
+</svg>
+<p><span class="math display">|e(z)|\le \underbrace{\alpha_i}_{\text{at measurement }i}+L\,\underbrace{\|z-z_i\|_2}_{\text{distance to query}}.</span></p>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p>For a compact region <span class="math inline">Q</span> of state–input pairs, every <span class="math inline">z\in Q</span> satisfies</p>
-<p><span class="math display">|e_a(z)|\le\min_i\!\left(\alpha_i + L\max_{w\in Q}\|w-z_i\|_2\right).</span></p>
-<p>The component bounds define an error box <span class="math inline">\mathcal E(Q)\subset\mathbb R^n</span> for the whole region.</p>
-</div>
-</div>
-<svg class="method-figure" viewbox="0 0 610 365" role="img" aria-labelledby="bound-figure-title bound-figure-desc">
-  <title id="bound-figure-title">Residual error at one input and over an interval</title>
-  <desc id="bound-figure-desc">Illustrative scalar example. The error at input zero is at most one. With a slope limit of one, the error magnitude at input two lies between zero and three. The upper bound reaches four at the right end of the interval from one to three.</desc>
-  <text x="13" y="25">Residual error magnitude |eₐ(z)|</text>
-  <path class="axis" d="M47 49V275H564" />
-  <path class="axis" d="M42 233H47 M42 149H47 M42 107H47" />
-  <g class="small-label" text-anchor="end">
-    <text x="35" y="281">0</text><text x="35" y="239">1</text><text x="35" y="155">3</text><text x="35" y="113">4</text>
-  </g>
-  <path class="guide" d="M47 233H168V275" />
-  <circle cx="168" cy="233" r="6" class="measure"></circle>
-  <text x="66" y="174" class="small-label">Sample bound = 1</text>
-  <path class="axis" d="M148 180L166 223" />
-  <text x="168" y="299" text-anchor="middle" class="small-label">Sample 0</text>
-  <text x="565" y="299" text-anchor="end" class="small-label">Input z</text>
-  <g class="fragment" data-fragment-index="0">
-    <path d="M65 191L168 233L555 75.2" class="reference" />
-    <path class="guide" d="M47 149H374" opacity=".55" />
-    <path d="M374 275V149 M367 274H381" stroke="#3266a2" stroke-width="3" fill="none" />
-    <circle cx="374" cy="149" r="6" fill="#3266a2" stroke="white" stroke-width="2"></circle>
-    <text x="389" y="202" class="small-label" style="fill:#24558b">At the query point</text>
-    <text x="389" y="227" style="fill:#24558b">0 ≤ |eₐ(2)| ≤ 3</text>
-    <text x="374" y="299" text-anchor="middle" class="small-label">Query 2</text>
-  </g>
-  <g class="fragment" data-fragment-index="1">
-    <path d="M271 107H477 M271 307V316H477V307" fill="none" stroke="#007d76" stroke-width="3" />
-    <path d="M477 110V183 M477 239V274" class="guide" />
-    <circle cx="477" cy="107" r="6" fill="#007d76" stroke="white" stroke-width="2"></circle>
-    <text x="374" y="92" text-anchor="middle" class="small-label teal-label">Bound over the interval = 4</text>
-    <text x="271" y="299" text-anchor="middle" class="small-label">1</text>
-    <text x="477" y="299" text-anchor="middle" class="small-label">3</text>
-    <text x="374" y="344" text-anchor="middle" class="small-label teal-label">Query interval Q = [1, 3]</text>
-  </g>
+<p><strong>Over one step of the maneuver</strong></p>
+<p>Let <span class="math inline">Q\subseteq\mathcal Z</span> be a compact region containing the possible state–input pairs during the step.</p>
+<svg class="method-figure" viewbox="0 0 550 86" role="img" aria-label="One-dimensional input slice. The bracket spans the possible inputs Q. The marked right endpoint is farthest from this measurement.">
+  <path d="M76 40H500" class="axis" /><circle cx="76" cy="40" r="5" fill="#00274c"></circle>
+  <path d="M292 32V48M292 40H500M500 32V48" fill="none" stroke="#007d76" stroke-width="4" />
+  <text x="76" y="24" text-anchor="middle" class="small-label">Measurement zᵢ</text><text x="396" y="24" text-anchor="middle" class="small-label teal-label">Possible inputs Q</text>
+  <text x="506" y="75" text-anchor="end" class="small-label">Farthest input from zᵢ</text><path d="M493 56L499 47" class="axis" />
 </svg>
+<p><span class="math display">|e(z)|\le\min_{1\le i\le M}\!\left(\alpha_i+L\max_{w\in Q}\|w-z_i\|_2\right),\quad z\in Q.</span></p>
+<p>Each measurement bounds the whole region. Use the smallest of those bounds for this component.</p>
+</div>
+</div>
 </div>
 <aside class="notes">
-<p>Each observation gives an upper bound on the error at its own location. If a sample is noisy, its bound includes the justified observation error. The triangle inequality and Lipschitz continuity extend that bound to every point in a compact region. The largest distance to the region covers all of its points. Any anchor supplies a valid bound, so their minimum is still valid. Use each component’s own constants and symmetric interval to form the error box. The figure shows one anchor and one scalar slice. The Lipschitz constant must hold throughout the queried domain. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/residual-bound.tex">Pointwise and regional residual bounds in the manuscript</a></p>
+<p>The index i identifies a measurement, and M is the number available (at least one). The argument uses one scalar component of the residual at a time. In symbols, choose a component a from 1 through n and set <span class="math inline">e(z)=r_a^\star(z)-\hat r_a(z)</span>. If the measured component at <span class="math inline">z_i</span> is <span class="math inline">y_i\in\mathbb R</span> with absolute measurement error at most <span class="math inline">\nu_i\ge0</span>, take <span class="math inline">\alpha_i=|y_i-\hat r_a(z_i)|+\nu_i</span>. The triangle inequality gives the bound at the measurement. A Lipschitz constant valid on the query domain is a separate input to the method. In the controlled simulation the true residual has a known analytic slope bound and the fitted model has a computable maximum segment slope. Their sum bounds the difference. Finite measurements alone do not justify a slope limit.</p>
+<p>At one query point the triangle inequality gives <span class="math inline">|e(z)|\le |e(z_i)|+|e(z)-e(z_i)|</span>. Over a nonempty compact region, <span class="math inline">w</span> ranges over every input in <span class="math inline">Q</span>; the maximum is the distance to the farthest one. The diagrams depict input distances in a scalar slice. Both extend to the Euclidean norm in the full input space. Applying the regional formula to each component gives bounds <span class="math inline">b_a(Q)</span> and the error box <span class="math inline">\mathcal E(Q)=\prod_{a=1}^n[-b_a(Q),b_a(Q)]</span> used on the next slide. <a href="https://github.com/kalebbennaveed/neural-gtk-overleaf/blob/5144a6f/revisions/proposed/residual-bound.tex">Regional residual bound in the manuscript</a></p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
