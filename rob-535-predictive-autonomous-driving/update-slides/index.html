@@ -606,7 +606,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="pred-safety-autdrive">
-  <meta name="dcterms.date" content="2026-11-16">
+  <meta name="dcterms.date" content="2026-12-02">
   <title>Predictive semantic safety</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1286,7 +1286,7 @@ pred-safety-autdrive
 </div>
 </div>
 
-  <p class="date">2026-11-16</p>
+  <p class="date">2026-12-02</p>
 </section>
 <section id="the-implemented-experiment" class="slide level2">
 <h2>The driving problem</h2>
@@ -1427,9 +1427,9 @@ display:block!important;
 <li>The crossing is at <strong>x = 43 m</strong>. The pedestrian approaches from the lower-y sidewalk.</li>
 <li>A successful episode reaches <strong>x = 82 m within 22 simulated seconds</strong>, without collision.</li>
 </ul>
-<p>An <strong>episode</strong> is one complete run with a newly sampled traffic scenario. The ego can accelerate or brake, but it cannot steer into another lane.</p>
+<p>An <strong>episode</strong> is one complete run with a newly sampled traffic scenario. The ego can accelerate or brake, but it cannot steer into another lane. The code rejects changes to this fixed road and vehicle geometry.</p>
 <aside class="notes">
-<p>Units are meters and seconds. The crossing half-width is 1.7 m. Ego half-length/half-width are 2.15/0.86 m. Config is frozen during calibration. The scene is procedural MJCF: road, sidewalks, zebra crossing, buildings, trees, cars, and capsule pedestrian. The actor order everywhere is lead, pedestrian, oncoming. Geometry tracking is simulated; there is no detector recovering metric positions from pixels.</p>
+<p>Units are meters and seconds. The crossing half-width is 1.7 m. Ego half-length/half-width are 2.15/0.86 m. Config is frozen during calibration. Simulation.__init__ rejects changes to lane_y, crosswalk_x, crosswalk_half_width, ego_half_length and ego_half_width because the MJCF and model prompt use this fixed geometry. The scene is procedural MJCF: road, sidewalks, zebra crossing, buildings, trees, cars, and capsule pedestrian. The actor order everywhere is lead, pedestrian, oncoming. Geometry tracking is simulated; there is no detector recovering metric positions from pixels.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1506,7 +1506,7 @@ display:block!important;
 <li>The simulator prescribes the other actors’ trajectories and places them at each step using MuJoCo’s <strong>mocap</strong> mechanism.</li>
 <li>MuJoCo renders the scene. A separate overlay adds labels, predicted regions and the speed display.</li>
 </ul>
-<p><strong>CPU:</strong> vehicle physics. <strong>GPU:</strong> scene rendering and Code-as-World inference.</p>
+<p><strong>CPU:</strong> MuJoCo physics and safety checks. <strong>GPU:</strong> CUDA model inference and OpenGL scene rendering.</p>
 <aside class="notes">
 <p>This is not a precomputed animation of the ego. The ego has x/y slide joints and yaw, mass and inertia; there is no z freedom, tire slip, suspension, or steering controller. Actor poses are prescribed from TrafficWorld and moved through mocap positions. Contacts can affect the dynamic ego, but do not alter actor intentions. The native MuJoCo viewer was also launched successfully. Runtime verification records the actual OpenGL renderer rather than inferring GPU use from a successful import.</p>
 <style type="text/css">
@@ -1529,11 +1529,11 @@ display:block!important;
 <li>Normal driving tries to reach <strong>8.5 m/s</strong>, with acceleration limited to <strong>2.0 m/s²</strong>.</li>
 <li>The backup brakes at <strong>−5.5 m/s²</strong> until speed reaches zero.</li>
 <li>The actuator applies <strong>force = 1,200 × commanded acceleration</strong> in newtons.</li>
-<li>The trajectory predictor and MuJoCo use matching integration for this simplified car.</li>
+<li>The planner and MuJoCo use the same acceleration limits and integration for this simplified car.</li>
 </ul>
 <p>Normal-driving rule: <span class="math inline">a=\operatorname{clip}(1.6(8.5-v),-5.5,2.0)</span>.</p>
 <aside class="notes">
-<p>Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in its planar longitudinal coordinate; it is not a validated road vehicle dynamics model. There is no actuator lag or unknown external disturbance. The simulation reapplies the committed plan’s acceleration at every 50 Hz physics step, rather than holding only the first action for 0.2 s. No-reverse clipping is duplicated at the simulation boundary. A state that departs from the verified trajectory loses its certificate.</p>
+<p>Nominal desired speed is 8.5 m/s. The ego model is deliberately frictionless in its planar longitudinal coordinate; it is not a validated road vehicle dynamics model. There is no actuator lag or unknown external disturbance. Simulation.__init__ validates braking and acceleration bounds and sets MuJoCo’s actuator control range from those same bounds. The simulation reapplies the committed plan’s acceleration at every 50 Hz physics step, rather than holding only the first action for 0.2 s. No-reverse clipping is duplicated at the simulation boundary. A state that departs from the verified trajectory loses its certificate.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1582,8 +1582,8 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p><strong>The simulation pauses while the model computes.</strong> One fresh model update took about <strong>4.13 real seconds</strong> on the measured GPU.</p>
-<p>A smooth video shows simulation time and hides those pauses.</p>
+<p><strong>The simulation pauses while the model computes.</strong> Fresh model updates averaged <strong>4.13 real seconds</strong> on the measured GPU.</p>
+<p>This implementation does not run in real time. A smooth video shows simulation time and hides those pauses.</p>
 <aside class="notes">
 <p>Issue times for calibration are fixed at 0, 0.2, …, 22 s: 111 indices. Horizons are 0, 0.1, …, 5 s. Ground-truth trajectories extend to 27 s for calibration. Runtime can terminate at the goal or on collision; calibration still covers the full fixed index set. The initial learned update is at 0 s, then 4, 8, 12, 16 and 20 s if the episode continues. During intermediate issue times the numerical predictor executes again from current observations, using the last semantic event parameters.</p>
 <style type="text/css">
@@ -2610,10 +2610,10 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p><strong>Four learned-model trials waited too long to reach the goal.</strong> None collided or lost its certificate.</p>
-<p>The CPU predictors use the same 40 trials. Code-as-World uses the first five of those trials. This small sample does not establish which predictor is better.</p>
+<p><strong>All four learned-model timeouts were sidewalk episodes.</strong> The ego stopped near <strong>x = 38.57 m</strong> until the 22 s limit. None collided or lost its certificate.</p>
+<p>The CPU predictors use the same 40 trials. Code-as-World uses the first five. These results show no goal-completion advantage for the learned predictor.</p>
 <aside class="notes">
-<p>Sources: outputs/final-evaluation/summary.json, outputs/final-evaluation-cv/summary.json and outputs/final-evaluation-model/summary.json; compact copy in data/validation-summary.json. Both CPU baselines use the same 40 episodes. The learned evaluation uses the first five of that set; different sample sizes do not support a broad superiority claim. CPU/CV: seeds 10000–10039. Learned model: seeds 10000–10004. Training and calibration use separate episodes. Earlier seeds 2000–2063, 3000–3019, 5000–5039, 6000–6039 and 9000–9039 informed development/controller audits. The final controller was frozen before the 10000 series.</p>
+<p>Sources: outputs/final-evaluation/summary.json, outputs/final-evaluation-cv/summary.json and outputs/final-evaluation-model/summary.json; compact copy in data/validation-summary.json. Both CPU baselines use the same 40 episodes. Learned seed 10000 crosses and reaches the goal in 20.68 simulated seconds. Seeds 10001–10004 all stay on the sidewalk and time out at x=38.5666–38.5772 m. All five satisfy the separate episode position-coverage test. This five-episode subset is too small and unbalanced to estimate performance over the 60/25/15 scenario mixture. CPU/CV: seeds 10000–10039. Learned model: seeds 10000–10004. Training and calibration use separate episodes. Earlier seeds 2000–2063, 3000–3019, 5000–5039, 6000–6039 and 9000–9039 informed development/controller audits. The final controller was frozen before the 10000 series.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2675,18 +2675,18 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="why-the-controller-sometimes-stopped-and-stayed-stopped" class="slide level2">
-<h2>Why the controller sometimes stopped and stayed stopped</h2>
-<p>These development runs used different checks on the crossing example. They are separate from the final evaluation trials.</p>
+<section id="a-safe-stop-can-still-fail-the-driving-task" class="slide level2">
+<h2>A safe stop can still fail the driving task</h2>
+<p>The final learned controller failed to finish <strong>all four sidewalk trials</strong>, even though the pedestrian stayed out of the road.</p>
 <ul>
-<li><strong>Cruise without Gatekeeper:</strong> the ego hits the lead car in the crossing example.</li>
-<li><strong>Use the large prediction boxes without map limits:</strong> the early learned run loses its certificate and brakes near x = 6.09 m.</li>
-<li><strong>Apply known lane and crossing limits:</strong> the controller can certify a stop, but initially waits near x = 38.57 m.</li>
-<li><strong>Also use the world’s rule that the pedestrian cannot return:</strong> the recorded run can resume and reach the goal.</li>
+<li>The large calibrated prediction regions can still include the crossing.</li>
+<li>Gatekeeper rejects forward plans that cannot pass its checks, then finishes the accepted braking plan.</li>
+<li>The ego remains in <strong><code>HOLD_TERMINAL</code></strong>, meaning a checked stopped position, near <strong>x = 38.57 m</strong>.</li>
+<li>The <strong>22 s</strong> time limit arrives before the car reaches the <strong>82 m</strong> goal.</li>
 </ul>
-<p>The error multiplier q stays unchanged. Progress depends on these strong assumptions about where traffic can move.</p>
+<p>The crossing video shows one successful case. The sidewalk failures show that retaining a stopping plan does not guarantee progress.</p>
 <aside class="notes">
-<p>Initial failure evidence: outputs/profile/initial-unconstrained-metrics.json and initial-unconstrained-timings.json. The first corrected run stopped at x≈38.57 m without losing certification but did not reach the goal in 22 s. The final verifier also applies the pre-existing nondecreasing pedestrian-y world contract, allowing the covered current footprint to rule out a return into the cleared lane. No hidden intent or ground-truth future is used.</p>
+<p>Final failure evidence: outputs/final-evaluation-model/summary.json and each seed’s decisions.json and trajectory.csv. Seeds 10001–10004 spend respectively 53, 54, 64 and 58 decisions in HOLD_TERMINAL, with no certificate loss. Large uncertainty and the stopping checks restrict progress even on benign sidewalk episodes. The observed failures do not by themselves identify whether the semantic label, normalization, hypothesis spread or their combination is responsible. Earlier development runs without map constraints lost certification near x=6.09 m. Adding lane/crossing and nondecreasing pedestrian-y support allowed the crossing demonstration to complete, but did not resolve these final sidewalk failures. The learned calibration threshold remains 16.4027.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2706,11 +2706,11 @@ display:block!important;
 <li>An accepted ego plan includes a complete stop outside the crossing. Changed predictor code invalidates old calibration.</li>
 <li>Bad predictions, changed traffic assumptions, and excessive tracking error trigger the required fallback behavior.</li>
 <li>Retaining a previous plan and holding a stopped state follow their validity checks.</li>
-<li>MuJoCo ego motion agrees with the motion used to check candidate plans.</li>
+<li>MuJoCo motion matches the checked plans. The code rejects unsupported geometry and keeps actuator limits consistent.</li>
 </ul>
-<p>These tests check implementation behavior. They do not prove the papers’ full safety theorems.</p>
+<p><strong>39 regression tests pass.</strong> They check implementation behavior and do not prove the papers’ full safety theorems.</p>
 <aside class="notes">
-<p>Source: tests/test_safety.py. Final pytest output is recorded alongside the validation work. Unit tests and empirical episodes serve different purposes.</p>
+<p>Sources: tests/test_safety.py, tests/test_simulation_config.py and tests/test_cli.py. The audit added checks for fixed geometry, actuator bounds, exported scene consistency and GPU diagnostics on machines without NVIDIA tools. Unit tests and empirical episodes serve different purposes. No predictor or calibration fingerprint changed during this cleanup.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -3271,7 +3271,7 @@ display:block!important;
 </section>
 <section id="reproduce-the-simulation" class="slide level2">
 <h2>Reproduce the simulation</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-label="1"></a><span class="bu">cd</span> /home/kbn/phd_research/repos/rob-535-ws/pred-safety-autdrive</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-label="1"></a><span class="bu">cd</span> ROB535-proj/pred-safety-autdrive</span>
 <span id="cb2-2"><a href aria-label="2"></a><span class="ex">uv</span> sync <span class="at">--extra</span> gpu</span>
 <span id="cb2-3"><a href aria-label="3"></a><span class="ex">uv</span> run <span class="at">--extra</span> gpu autodrive doctor</span>
 <span id="cb2-4"><a href aria-label="4"></a><span class="ex">uv</span> run <span class="at">--extra</span> gpu autodrive model-probe</span>
