@@ -1,0 +1,13 @@
+Predict the two traffic actors from this current traffic-camera image and past measurements.
+Coordinates and velocities below are in world meters and meters/second; x points east and y north.
+The camera omits our controlled car. Do not infer hidden future measurements from it.
+Actors stay on their specified routes and do not reverse. Forecast their next speed change.
+Return ONLY a JSON array of exactly two objects: [{"action":"continue","target_speed":7.0,"delay":0.0},
+{"action":"continue","target_speed":7.0,"delay":0.0}].
+Keep the listed actor order. action is continue or brake; target_speed is a nonnegative speed
+within each listed bound; delay is seconds before the change, from 0 to 4.
+For continue, estimate their continued speed from the measurements. For brake, predict a slower
+speed. A stopped actor stays stopped unless the observations indicate movement. No reasoning or code.
+A four-way junction. Our eastbound car must yield. Both observed cars travel north on the priority road, without a stop signal.
+Measurements:
+{"time": 8.0, "actors": ["crossing_car", "following_car"], "route_directions": [[0.0, 1.0], [0.0, 1.0]], "speed_bounds": [9.0, 9.0], "positions_xy": [[37.2659, 26.8799], [37.265, 4.6799]], "velocities_xy": [[0.0605, 7.7526], [-0.0043, 7.7951]], "history_times": [7.6, 7.8, 8.0], "history_positions_xy": [[[37.2417, 23.7789], [37.2667, 1.5619]], [[37.2302, 25.3119], [37.2303, 3.1167]], [[37.2659, 26.8799], [37.265, 4.6799]]]}

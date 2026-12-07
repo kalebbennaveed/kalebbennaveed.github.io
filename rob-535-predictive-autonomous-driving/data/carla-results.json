@@ -1,0 +1,41 @@
+{
+  "source_commit": "0360c921ad1af1e8fd7be2e509341d18c1a07fc9",
+  "source_branch": "madhu",
+  "results": {
+    "gk_vlm_json_annot": {
+      "runs": 30,
+      "goals": 30,
+      "collisions": 0,
+      "mean_time_to_goal_s": 30.12166666666667,
+      "time_denominator": 30
+    },
+    "gk_cv": {
+      "runs": 30,
+      "goals": 30,
+      "collisions": 0,
+      "mean_time_to_goal_s": 27.326666666666668,
+      "time_denominator": 30
+    },
+    "gk_semantic": {
+      "runs": 30,
+      "goals": 30,
+      "collisions": 0,
+      "mean_time_to_goal_s": 26.48166666666667,
+      "time_denominator": 30
+    },
+    "gk_oracle": {
+      "runs": 30,
+      "goals": 30,
+      "collisions": 0,
+      "mean_time_to_goal_s": 25.37,
+      "time_denominator": 30
+    },
+    "nominal": {
+      "runs": 30,
+      "goals": 2,
+      "collisions": 28,
+      "mean_time_to_goal_s": 11.850000000000001,
+      "time_denominator": 2
+    }
+  }
+}

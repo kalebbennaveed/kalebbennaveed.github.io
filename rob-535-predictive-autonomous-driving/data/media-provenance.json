@@ -1,0 +1,38 @@
+{
+  "assets/videos/mujoco-intersection.mp4": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/intersection-code-as-world.mp4",
+    "sha256": "d74b17727d798a3a213b4766d2d542c621c9316f54c97bcf44c1b828d11a5ab3"
+  },
+  "assets/images/mujoco-intersection.jpg": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/intersection-code-as-world-labeled.jpg",
+    "sha256": "e888154798d1dde2b17c109191d7c99145be3b5344cb9fbd3a15f67a26ee89bb"
+  },
+  "assets/videos/mujoco-lane_change.mp4": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/lane_change-code-as-world.mp4",
+    "sha256": "d252a23a1c1caa00eae6ed5a5da165273b2c343cf3fe3a89f6a488810560b496"
+  },
+  "assets/images/mujoco-lane_change.jpg": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/lane_change-code-as-world-labeled.jpg",
+    "sha256": "161bd49ed6c1fe81a8d81eca508bd689e2557435aec08a8c1a4a18de323569c6"
+  },
+  "assets/videos/mujoco-overtaking.mp4": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/overtaking-code-as-world.mp4",
+    "sha256": "122001b61aaa6dd948d52f38ce8127f4741720187a08e83566aecef776e931b7"
+  },
+  "assets/images/mujoco-overtaking.jpg": {
+    "path": "pred-safety-autdrive/slides/assets/maneuvers/overtaking-code-as-world-labeled.jpg",
+    "sha256": "1d42e75b166884809dc54528d1c8970b51c9dcd1b1048ecbfafaee50ada30b6f"
+  },
+  "assets/videos/carla-10006.mp4": {
+    "path": "poster_carla/videos/10006_sidebyside_overview.mp4",
+    "commit": "0360c921ad1af1e8fd7be2e509341d18c1a07fc9",
+    "source_sha256": "38fd89bcaadff81c49e1ed75456d70adda80e714b368476b600430eb30bc723d",
+    "transcode": "H.264 CRF 25, original dimensions/rate, faststart"
+  },
+  "assets/videos/carla-10019.mp4": {
+    "path": "poster_carla/videos/10019_sidebyside_overview.mp4",
+    "commit": "0360c921ad1af1e8fd7be2e509341d18c1a07fc9",
+    "source_sha256": "cfd05cb5ae4c2624cf7f57e3f007278b655c07b58aaf7468960351308b907e3e",
+    "transcode": "H.264 CRF 25, original dimensions/rate, faststart"
+  }
+}

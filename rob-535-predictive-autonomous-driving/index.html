@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="VLM-Guided Predictive Safety for Autonomous Driving: an interactive method walkthrough with recorded MuJoCo and CARLA results.">
+  <meta name="theme-color" content="#00274c">
+  <link rel="icon" href="assets/images/university-of-michigan.svg" type="image/svg+xml">
+  <title>VLM-Guided Predictive Safety for Autonomous Driving</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="gatekeeper.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero" id="top">
+  <img class="wordmark" src="assets/images/university-of-michigan.svg" width="270" height="55" alt="University of Michigan">
+  <p class="eyebrow">ROB 535 · Team 13</p>
+  <h1>VLM-Guided Predictive Safety<br class="desktop-break"> for Autonomous Driving</h1>
+  <p class="authors">Kaleb Ben Naveed · Madhumita Singh · Phillip Zacharoudis · Weijia Zhao</p>
+  <div class="project-links">
+    <a class="button primary" href="https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb">Code &amp; data</a>
+    <a class="button" href="assets/poster.pdf">Poster PDF</a>
+    <a class="button" href="https://kalebbennaveed.github.io/rob-535-predictive-autonomous-driving/update-slides/">Slides</a>
+    <a class="button" href="#results">Recorded simulations</a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="On this page">
+  <a href="#problem">Problem</a><a href="#gatekeeper">Gatekeeper</a><a href="#conformal">Conformal prediction</a>
+  <a href="#method">Method</a><a href="#results">MuJoCo</a><a href="#carla">CARLA</a><a href="#limitations">Limitations</a>
+</nav>
+<main id="main">
+  <section class="section overview" id="problem" aria-labelledby="objective-title">
+    <div class="objective">
+      <h2 id="objective-title">Objective</h2>
+      <p>Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty.</p>
+    </div>
+    <div class="section-heading"><h2>Motivation</h2>
+      <p>A pedestrian near a crossing may enter the road and cause the lead car to brake. The following car must account for that possible event before the measured closing speed becomes large.</p>
+    </div>
+    <figure class="motivation-figure">
+      <svg viewBox="0 0 1100 275" role="img" aria-label="Two cars initially move at equal speed. A pedestrian may cross, prompting the lead car to brake and the following gap to shrink.">
+        <defs><g id="person"><circle cy="-20" r="7"/><path d="M0 -12v24m0-16L-12 7m12-11L12 7M0 12l-12 18M0 12l12 18" fill="none" stroke="currentColor" stroke-width="4"/></g>
+          <g id="car"><rect x="-32" y="-14" width="64" height="28" rx="6"/><rect x="10" y="-11" width="12" height="22" rx="2" fill="#e8f3f7"/><path d="M-22-17h12m20 0h12m-44 34h12m20 0h12" stroke="#16242e" stroke-width="5"/></g></defs>
+        <rect x="12" y="94" width="498" height="116" rx="4" fill="#edf2f5"/><rect x="590" y="94" width="498" height="116" rx="4" fill="#edf2f5"/>
+        <path d="M12 152h498M590 152h498" stroke="#c6b262" stroke-dasharray="17 12"/>
+        <path d="M445 101v103M1023 101v103" stroke="white" stroke-width="32" stroke-dasharray="10 8"/>
+        <g transform="translate(113,179)" fill="#087fa6"><use href="#car"/></g><g transform="translate(305,179)" fill="#cd932e"><use href="#car"/></g>
+        <g transform="translate(742,179)" fill="#087fa6"><use href="#car"/></g><g transform="translate(865,179)" fill="#cd932e"><use href="#car"/></g>
+        <g transform="translate(445,63)" color="#8653a2" fill="#8653a2"><use href="#person"/></g>
+        <g transform="translate(1023,139)" color="#8653a2" fill="#8653a2"><use href="#person"/></g>
+        <text x="24" y="29" class="svg-title">Current observation</text><text x="602" y="29" class="svg-title">Possible future</text>
+        <text x="79" y="135" fill="#087fa6">Our car</text><text x="260" y="135">Lead car</text><text x="24" y="252">Equal speeds; pedestrian at the curb.</text>
+        <text x="707" y="135" fill="#087fa6">Our car</text><text x="816" y="135" fill="#b94636">Braking</text><text x="602" y="252">Pedestrian crosses; the gap closes.</text>
+      </svg>
+      <figcaption>Motivating illustration. Constant-velocity time-to-collision does not predict the crossing or braking event. A VLM can use scene context, but its forecast still needs an uncertainty margin.</figcaption>
+    </figure>
+    <p class="summary-line">The method connects <strong>traffic-event predictions</strong>, <strong>calibrated occupied regions</strong>, and a <strong>checked backup maneuver</strong>.</p>
+  </section>
+
+  <section class="section" id="gatekeeper" aria-labelledby="gk-title">
+    <div class="section-heading"><p class="eyebrow">Preliminaries</p><h2 id="gk-title">Gatekeeper as safety filter</h2>
+      <p>Before accepting a driving plan, verify that it can switch to a backup controller and reach a state from which the backup remains safe.</p>
+    </div>
+    <dl class="definitions">
+      <div><dt>Nominal trajectory</dt><dd>The motion proposed to complete the driving task.</dd></div>
+      <div><dt>Backup controller</dt><dd>A prescribed recovery, such as braking to a safe stop.</dd></div>
+      <div><dt>Backup set \(\mathcal B\)</dt><dd>Full states that remain safe under backup control. Position alone is insufficient; speed matters too.</dd></div>
+    </dl>
+    <div class="teaching-demo" data-demo="gatekeeper" aria-label="Gatekeeper animation from the slides"></div>
+    <p class="caption">The six-step animation from the slides. It previews candidates; rejected motion is never executed. <span class="mobile-hint">Swipe the figure horizontally to inspect it.</span></p>
+    <div class="two-col explanation">
+      <div><h3>Candidate versus committed</h3><p>A <strong>candidate</strong> follows nominal motion until a tested switch time, then backup control. A <strong>committed plan</strong> is a candidate that passed all checks. Accept the latest valid tested switch; otherwise retain a valid previous plan.</p></div>
+      <div><h3>What the animation checks</h3><p>The point vehicle starts at 6 m/s and brakes at 3 m/s². Switching at 0.9 s stops too late. Switching at 0.6 s stops at 9.6 m, before the obstacle at 10 m. The backup set consists of stopped states before the obstacle.</p></div>
+    </div>
+    <details><summary>State, input and backup-set conditions</summary>
+      <p>Let \(x^\tau(s)\) and \(u^\tau(s)\) be the candidate state and input when switching at \(\tau\). Let \(\mathcal S(s)\) be the safe-state set, \(\mathcal U\) the allowed inputs, and \(T\) the verification horizon.</p>
+      <div class="equation">\[x^\tau(s)\in\mathcal S(s),\quad u^\tau(s)\in\mathcal U\quad\forall s\in[0,T],\qquad x^\tau(T)\in\mathcal B(T).\]</div>
+      <p>The backup set must be invariant under the backup controller. If \(x_B\) denotes a state trajectory under that controller:</p>
+      <div class="equation">\[x_B(t)\in\mathcal B(t)\ \Longrightarrow\ x_B(s)\in\mathcal B(s)\quad\forall s\ge t,\qquad \mathcal B(t)\subseteq\mathcal S(t).\]</div>
+      <p>In the animation, \(\mathcal B=\{(p,v):0\le p\le9.8,\ v=0\}\). It assumes exact point-vehicle dynamics and a static obstacle. Driving backups below use different terminal conditions. <a href="https://arxiv.org/abs/2211.14361">Gatekeeper paper</a>.</p>
+    </details>
+  </section>
+
+  <section class="section" id="conformal" aria-labelledby="cp-title">
+    <div class="section-heading"><p class="eyebrow">Preliminaries</p><h2 id="cp-title">Conformal prediction</h2>
+      <p>The objective is to turn position forecasts into regions with a chosen coverage level. The margin comes from prediction errors in separate calibration runs.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Measure past errors</h3><p>Use the fixed predictor on recorded runs. Compare each forecast with the position observed at the same future time.</p></li>
+      <li><h3>Keep one score per run</h3><p>\(R_i\) is run \(i\)'s largest scaled error across all actors, issued forecasts and sampled future times.</p></li>
+      <li><h3>Choose the margin</h3><p>Sort the calibration scores and select threshold \(q\) for the chosen coverage. Apply \(q\) to forecasts in a new run.</p></li>
+    </ol>
+    <div class="example-panel">
+      <div><p class="eyebrow">Worked example · illustrative values</p><h3>From an error to a region</h3>
+        <div class="button-group" id="cp-controls" aria-label="Conformal example stage">
+          <button type="button" data-cp="0" aria-pressed="true">Past prediction</button>
+          <button type="button" data-cp="1" aria-pressed="false">Measure error</button>
+          <button type="button" data-cp="2" aria-pressed="false">New prediction</button>
+        </div>
+        <p id="cp-explanation" aria-live="polite"></p>
+      </div>
+      <div id="cp-diagram" class="diagram"></div>
+    </div>
+    <p class="callout">Coverage concerns <strong>all indexed positions in a new run</strong>, under the calibration assumptions. It is not a collision-probability guarantee and does not imply success in every scene.</p>
+    <details><summary>Exact score, quantile and assumptions</summary>
+      <p>\(\mu\) is a predicted center, \(p\) its observed position, and \(\sigma>0\) coordinate scales fitted on training runs and then fixed. Division by \(\sigma\) is coordinatewise.</p>
+      <div class="equation">\[R_i=\max_{\substack{\text{actors, issued forecasts,}\\\text{future samples in run }i}}\left\|(p-\mu)/\sigma\right\|_2.\]</div>
+      <p>With \(n\) calibration runs and allowed miscoverage \(\alpha\), choose:</p>
+      <div class="equation">\[k=\lceil(n+1)(1-\alpha)\rceil,\qquad q=R_{(k)}.\]</div>
+      <p>\(R_{(k)}\) is the \(k\)-th smallest score. If \(k>n\), use \(q=\infty\); the data cannot support a finite threshold at that level. The rectangle \(\mu+[-q\sigma,q\sigma]\) contains the corresponding scaled Euclidean ball.</p>
+      <p>The predictor must remain fixed, and calibration and test runs must be exchangeable. The experiment uses independent seeds within each scenario family. Samples within a run may be dependent because the whole run contributes one maximum score. <a href="https://arxiv.org/abs/2107.07511">Conformal prediction reference</a>.</p>
+    </details>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <div class="section-heading"><h2 id="method-title">Method</h2><p>The same five stages as the poster. The VLM predicts surrounding traffic; Gatekeeper chooses which plan our car may execute.</p></div>
+    <div class="pipeline" aria-label="Method block diagram">
+      <a href="#vlm"><span class="step-number">1</span><strong>Observe</strong><span>Image, measurements<br>and motion history</span></a>
+      <a href="#vlm"><span class="step-number">2</span><strong>Predict</strong><span>Traffic action,<br>target speed and delay</span></a>
+      <a href="#motion"><span class="step-number">3</span><strong>Forecast</strong><span>Future centers<br>and their spread</span></a>
+      <a href="#occupancy"><span class="step-number">4</span><strong>Occupancy</strong><span>Occupied regions<br>at future times</span></a>
+      <a href="#execute"><span class="step-number">5</span><strong>Gatekeeper</strong><span>Check nominal motion<br>and its backup</span></a>
+    </div>
+    <div class="flow-footer"><span>Our state + goal supply nominal/backup candidates to Gatekeeper.</span><strong>Execute acceleration + steering; observe again.</strong></div>
+
+    <article class="method-part" id="vlm">
+      <h3>Observe and predict: what goes into the VLM?</h3>
+      <p>In MuJoCo, the input is a traffic-camera image, measured actor positions and velocities, recent position history, and known routes and speed bounds. The image excludes our controlled car. The model returns one JSON object per traffic car.</p>
+      <div class="two-col">
+        <div>
+          <h4>Possible choices</h4>
+          <dl class="compact-defs"><dt><code>continue</code></dt><dd>Estimate the speed if the observed motion continues.</dd><dt><code>brake</code></dt><dd>Predict a lower target speed; zero means stopping.</dd><dt><code>target_speed</code></dt><dd>The predicted speed to approach, in m/s.</dd><dt><code>delay</code></dt><dd>Seconds before the speed change begins.</dd></dl>
+          <p>The prompt supplies these choices because the motion model supports them. The VLM selects a behavior from the image and measurements; the scene is not supplied with its hidden future behavior.</p>
+        </div>
+        <div class="example-panel compact">
+          <p class="eyebrow">Illustrative prompt and response</p>
+          <p>“A car at 8 m/s approaches stopped traffic. Predict <code>continue</code> or <code>brake</code>, its target speed, and the delay before changing speed.”</p>
+          <pre><code>{"action": "brake",
+ "target_speed": 2,
+ "delay": 1}</code></pre>
+          <p>This predicts <strong>another car</strong>: hold 8 m/s for 1 s, then brake toward 2 m/s. It does not command our car to brake.</p>
+        </div>
+      </div>
+      <details><summary>Inspect one exact recorded VLM input and output</summary>
+        <p>Intersection, seed 23000, simulation time 8 s. The image, complete prompt and response below are from the same archived call.</p>
+        <div class="two-col record">
+          <figure><img src="assets/images/model-input.png" loading="lazy" width="640" height="384" alt="Actual traffic-camera input at 8 seconds, showing two cars on the priority road"><figcaption>Actual input image. Our controlled car is omitted.</figcaption></figure>
+          <div><h4>Actual model response</h4><pre id="record-response"><code>Loading recorded response…</code></pre><p>Both cars were predicted to continue at 7.8 m/s without delay.</p></div>
+        </div>
+        <h4>Complete text fed to the model</h4><pre class="long-code" id="record-input"><code>Loading recorded prompt…</code></pre>
+        <a href="data/input.txt">Download exact prompt</a> · <a href="data/output.txt">Download raw response</a>
+      </details>
+    </article>
+
+    <article class="method-part" id="motion">
+      <h3>Forecast: turn the event into motion</h3>
+      <p>Fixed motion code starts from the measured position and speed. It holds the speed during the predicted delay, then changes it at a bounded rate toward the target. Integrating that speed along the known route gives future car centers.</p>
+      <div class="example-panel motion-example">
+        <div><p class="eyebrow">Worked example · traffic car</p><h4>8 m/s, then brake toward 2 m/s</h4>
+          <label for="delay">Predicted delay: <output id="delay-value">1.0 s</output></label>
+          <input id="delay" type="range" min="0" max="3" step="0.2" value="1">
+          <p id="motion-caption" aria-live="polite"></p>
+          <p class="caption">Move the delay to see how the same event changes the forecast. This is a teaching example, not a recorded result.</p>
+        </div><div id="motion-diagram" class="diagram"></div>
+      </div>
+      <p>Three variants perturb target speed and delay to represent alternative futures. Their mean is \(\mu\); \(d\) is the largest coordinatewise deviation from that mean. This spread alone is not a calibrated uncertainty bound.</p>
+      <details><summary>Motion equations and the three variants</summary>
+        <p>After the delay, a forecast step of duration \(\Delta t\) uses:</p>
+        <div class="equation">\[v_{k+1}=v_k+\operatorname{clip}(v^*-v_k,-3\Delta t,2\Delta t),\qquad
+          s_{k+1}=s_k+\tfrac12(v_k+v_{k+1})\Delta t.\]</div>
+        <p>\(v^*\) is target speed and \(s\) is distance along the route. Before the delay, \(v_{k+1}=v_k\). Speed remains nonnegative and within the route bound. For <code>brake</code>, the target is also capped at the measured current speed.</p>
+        <p>The three MuJoCo variants use target-speed factors 0.95, 1.00 and 1.05, paired with added delays of 0, 0.2 and 0.4 s. They produce forecasts over 8 s. These are fixed numerical variants, not a probability distribution generated by the VLM.</p>
+      </details>
+    </article>
+
+    <article class="method-part" id="occupancy">
+      <h3>Occupancy: where could the whole car be?</h3>
+      <p>At each future time, first enclose the predicted centers, add the calibrated margin, and restrict the region to the known route and speed bounds. Then add the physical car body. Gatekeeper compares this occupied region with our car at the <strong>same future time</strong>.</p>
+      <div class="occupancy-build">
+        <div><strong>Center forecasts</strong><span>\(\mu,\ d\)</span><p>Mean and spread of the three variants.</p></div>
+        <div><strong>Center region</strong><span>\(C=\mu+[-r,r]\)<br>\(r=d+q\sigma\)</span><p>Add prediction error; apply route and speed bounds.</p></div>
+        <div><strong>Occupied region</strong><span>\(O=C\oplus F\)</span><p>Add the vehicle footprint \(F\) to every possible center.</p></div>
+      </div>
+      <div class="example-panel">
+        <div><p class="eyebrow">Recorded MuJoCo forecast</p><h4>One car, three future intervals</h4>
+          <p>Forecast issued at 8 s in the intersection run. Each shaded rectangle includes the car body and bounded travel during the selected 0.2 s interval.</p>
+          <div class="button-group" id="occupancy-controls" aria-label="Forecast time">
+            <button type="button" data-occupancy="0" aria-pressed="true">1 s ahead</button>
+            <button type="button" data-occupancy="1" aria-pressed="false">2 s ahead</button>
+            <button type="button" data-occupancy="2" aria-pressed="false">3 s ahead</button>
+          </div>
+          <p id="occupancy-caption" aria-live="polite"></p>
+        </div><div id="occupancy-diagram" class="diagram"></div>
+      </div>
+      <details><summary>Why does the region have width when the route is fixed?</summary>
+        <p>Center uncertainty and body size are different. On a fixed straight route, the possible lateral centers can collapse to a line. Adding the car's footprint turns that line into an occupied area. The shaded area in the figure is occupancy; it is not a center trajectory.</p>
+        <p>The verifier encloses adjacent occupied rectangles and adds a bounded-motion allowance between forecast knots. It also accounts for the swept footprint of our rotating car. It does not check only isolated snapshots.</p>
+      </details>
+    </article>
+
+    <article class="method-part" id="execute">
+      <h3>Gatekeeper: check and execute</h3>
+      <p>Our state and driving goal generate nominal motion. For each tested switching time, the controller simulates nominal tracking followed by a backup using the same bicycle model. It checks input and road limits, occupancy separation, and terminal entry into the backup set.</p>
+      <dl class="definitions">
+        <div><dt>Intersection</dt><dd>Stop in our lane, outside the crossing corridor.</dd></div>
+        <div><dt>Lane change</dt><dd>Stop in a verified lane position with clearance from traffic.</dd></div>
+        <div><dt>Overtaking</dt><dd>Stop behind the lead car, or return to our lane and cruise ahead faster than its known speed bound.</dd></div>
+      </dl>
+      <p>Execute the first control interval, then observe again. A new plan replaces the stored plan only after passing verification. If neither a retained plan nor a newly checked backup is valid, emergency braking is logged as <strong>uncertified</strong>.</p>
+      <details><summary>Our car's motion model and update rates</summary>
+        <p>MuJoCo executes a center-of-mass kinematic bicycle. The state is \(x=(p_x,p_y,\psi,v)\): position, heading and speed. Inputs are acceleration \(a\) and front steering angle \(\delta\).</p>
+        <div class="equation">\[\beta=\tan^{-1}\!\left(\frac{l_r}{L}\tan\delta\right),\quad
+        \dot p_x=v\cos(\psi+\beta),\quad\dot p_y=v\sin(\psi+\beta),\quad
+        \dot\psi=\frac{v\cos\beta}{L}\tan\delta,\quad\dot v=a.\]</div>
+        <p>\(L\) is wheelbase and \(l_r\) the distance from the center to the rear axle. Steering is instantaneous but bounded; the model has no tire-slip dynamics. The planner and MuJoCo use the same discrete integration.</p>
+        <p>Physics steps are 0.02 s; control and numerical forecasts update every 0.2 s. VLM event predictions refresh every 8 s. MuJoCo pauses while the VLM runs, and the videos omit those pauses.</p>
+        <p>Recorded fresh VLM generation averages 4.13 s across 36 calls. A separate CPU replay profile gives 0.78 ms for traffic rollouts, 0.05 ms for region construction, 5.38 ms per ego candidate, and 0.20 ms per candidate verification. These are per-call means from different profiling paths, not an end-to-end real-time guarantee. <a href="data/control-profile.json">CPU profile</a>.</p>
+      </details>
+    </article>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="section-heading"><p class="eyebrow">Recorded results</p><h2 id="results-title">MuJoCo: three driving maneuvers</h2>
+      <p>The cyan car is ours. Each recording shows the current MuJoCo scene alongside predicted future occupancy. Select a scenario and play the recording.</p>
+    </div>
+    <div class="button-group scenario-picker" aria-label="MuJoCo scenario">
+      <button type="button" data-scenario="intersection" aria-pressed="true">Intersection</button>
+      <button type="button" data-scenario="lane_change" aria-pressed="false">Lane change</button>
+      <button type="button" data-scenario="overtaking" aria-pressed="false">Overtaking</button>
+    </div>
+    <figure class="video-figure">
+      <video id="mujoco-video" controls playsinline preload="none" poster="assets/images/mujoco-intersection.jpg" aria-label="Recorded MuJoCo intersection simulation">
+        <source src="assets/videos/mujoco-intersection.mp4" type="video/mp4">Your browser does not support video. <a href="assets/videos/mujoco-intersection.mp4">Download recording</a>.
+      </video>
+      <figcaption><strong id="scenario-title">Intersection.</strong> <span id="scenario-description">Yield to cross traffic, then cross the priority road. This recorded run reaches the goal.</span> <span id="scenario-meta" class="record-meta">Seed 23000 · VLM + conformal + Gatekeeper</span></figcaption>
+    </figure>
+    <p>The three videos are the first test seed in each family. The overtaking recording reaches the time limit without a collision; it is included as a failure to complete the maneuver.</p>
+    <div class="table-wrap"><table><caption>MuJoCo outcomes · three held-out seeds per maneuver</caption>
+      <thead><tr><th scope="col">Controller</th><th scope="col">Goals / runs</th><th scope="col">Collisions</th></tr></thead>
+      <tbody><tr class="highlight"><th scope="row">VLM + conformal + Gatekeeper</th><td>7 / 9</td><td>0</td></tr>
+      <tr><th scope="row">Constant velocity + conformal + Gatekeeper</th><td>9 / 9</td><td>0</td></tr>
+      <tr><th scope="row">Nominal, no safety filter</th><td>0 / 9</td><td>9</td></tr></tbody>
+    </table></div>
+    <p class="caption">VLM failures: one lane-change deadlock and one overtaking timeout. All nine VLM test episodes satisfy the sampled-position coverage check. Traffic follows prescribed constant speeds, so these tests do not establish an advantage for VLM prediction over constant velocity. <a href="data/mujoco-summary.json">Run records</a>.</p>
+  </section>
+
+  <section class="section" id="carla" aria-labelledby="carla-title">
+    <div class="section-heading"><p class="eyebrow">Recorded results</p><h2 id="carla-title">CARLA: crossing and lead-car braking</h2>
+      <p>On Town15, a crossing pedestrian or a lead vehicle's response can block our route. The <strong>red car is ours</strong>. These videos replay the logged closed-loop trajectories: no safety filter on the left; VLM + conformal + Gatekeeper on the right.</p>
+    </div>
+    <figure class="video-figure">
+      <video controls playsinline preload="none" poster="assets/images/carla-10006.jpg" aria-label="CARLA seed 10006: pedestrian crossing, no filter compared with VLM and Gatekeeper">
+        <source src="assets/videos/carla-10006.mp4" type="video/mp4">Your browser does not support video. <a href="assets/videos/carla-10006.mp4">Download recording</a>.
+      </video>
+      <figcaption><strong>Pedestrian crosses ahead · seed 10006.</strong> The unfiltered run collides; the filtered run yields and reaches its goal.</figcaption>
+    </figure>
+    <figure class="video-figure">
+      <video controls playsinline preload="none" poster="assets/images/carla-10019.jpg" aria-label="CARLA seed 10019: lead vehicle braking for a pedestrian, no filter compared with VLM and Gatekeeper">
+        <source src="assets/videos/carla-10019.mp4" type="video/mp4">Your browser does not support video. <a href="assets/videos/carla-10019.mp4">Download recording</a>.
+      </video>
+      <figcaption><strong>Lead car brakes for a pedestrian · seed 10019.</strong> Our filtered car slows while retaining a checked backup.</figcaption>
+    </figure>
+    <p class="caption">The left view freezes on its final collision frame while the right run continues. The HUD reports simulation time and controller status. These are rendered replays of runs with a physics-controlled ego car, replayed traffic and cached VLM predictions.</p>
+    <details><summary>What changes in the CARLA prediction interface?</summary>
+      <p>The CARLA JSON adapter uses 16 annotated camera frames spanning 1.5 s, measured tracks and road context. The VLM predicts behavior for every tracked actor over 5 s.</p>
+      <dl class="compact-defs"><dt>Vehicles</dt><dd><code>proceed</code> or <code>yield</code>, with braking reaction delay, deceleration and a resumption time.</dd>
+      <dt>Pedestrians</dt><dd><code>cross</code>, <code>pause</code>, <code>sidewalk</code>, <code>along</code> or <code>stand</code>, with entry delay, walking speed and pause duration.</dd></dl>
+      <p>Fixed motion code converts those events into trajectories. The same episode-level calibration principle builds occupied regions. CARLA's Gatekeeper predicts longitudinal nominal-plus-braking plans, while a speed controller and lane-keeping controller execute them through vehicle physics. This differs from MuJoCo's lane-changing bicycle candidates.</p>
+      <p>The shown results use the <code>json_annot</code> variant. <a href="https://github.com/Vikia-Zhao/ROB535-proj/blob/madhu/src/carla_safety/vlm.py">CARLA prompt and fields</a> · <a href="https://github.com/Vikia-Zhao/ROB535-proj/blob/madhu/src/carla_safety/gatekeeper.py">CARLA Gatekeeper</a>.</p>
+    </details>
+    <div class="table-wrap"><table><caption>CARLA outcomes · 30 held-out seeds per controller</caption>
+      <thead><tr><th scope="col">Controller</th><th scope="col">Goals / runs</th><th scope="col">Collisions</th><th scope="col">Mean time to goal</th></tr></thead>
+      <tbody><tr class="highlight"><th scope="row">VLM + conformal + Gatekeeper</th><td>30 / 30</td><td>0</td><td>30.1 s</td></tr>
+      <tr><th scope="row">Constant velocity + Gatekeeper</th><td>30 / 30</td><td>0</td><td>27.3 s</td></tr>
+      <tr><th scope="row">Hand-written rules + Gatekeeper</th><td>30 / 30</td><td>0</td><td>26.5 s</td></tr>
+      <tr><th scope="row">True behaviors + Gatekeeper</th><td>30 / 30</td><td>0</td><td>25.4 s</td></tr>
+      <tr><th scope="row">Nominal, no safety filter</th><td>2 / 30</td><td>28</td><td>11.9 s</td></tr></tbody>
+    </table></div>
+    <p class="caption">Means use successful runs only: 30 runs for each filtered controller, but only two for the nominal controller. All four filtered variants avoid collisions in this test set; the table does not establish a VLM safety advantage. Values are recomputed from the CARLA branch's run logs. <a href="data/carla-results.json">Results and source commit</a>.</p>
+  </section>
+
+  <section class="section" id="limitations" aria-labelledby="limitations-title">
+    <div class="section-heading"><h2 id="limitations-title">What the experiments establish</h2></div>
+    <div class="two-col">
+      <div><h3>Demonstrated</h3><p>A complete path from visual traffic predictions to calibrated occupancy and checked driving plans. The recordings show intersection crossing, lane changes, overtaking, pedestrian crossing and lead-car braking.</p></div>
+      <div><h3>Remaining limits</h3><p>Small test sets, prescribed traffic, known motion bounds and empirical tracking margins limit the claims. Calibration may fail under distribution shift. MuJoCo inference pauses and CARLA caching mean these results do not establish real-time deployment.</p></div>
+    </div>
+    <p>Code-as-World-VL supplies structured event parameters to fixed motion code in these experiments. The method adapts Predictive Semantic Safety's event-to-occupancy pipeline and uses Gatekeeper for plan acceptance and retention.</p>
+    <details><summary>Reproduce the evidence and rebuild this page</summary>
+      <p>The MuJoCo implementation and archived evidence are on <code>kaleb</code>. CARLA recordings and run logs come from <code>madhu</code>; exact media provenance is saved with this page.</p>
+      <pre><code>git checkout kaleb
+cd pred-safety-autdrive
+uv sync --extra gpu
+uv run --extra gpu python scripts/run_maneuvers.py \
+  --checkpoint checkpoints/code-as-world-4b --render</code></pre>
+      <p>The pinned model checkpoint and host GPU setup are described in the <a href="https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/README.md">simulation README</a>. Rebuilding the webpage assets uses saved runs and does not rerun either simulator.</p>
+      <p><a href="data/media-provenance.json">Video source hashes</a> · <a href="https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/webpage">Webpage source and build instructions</a> · <a href="https://github.com/Vikia-Zhao/ROB535-proj/tree/madhu/poster_carla">Original CARLA media</a></p>
+    </details>
+  </section>
+
+  <section class="section references" aria-labelledby="references-title">
+    <h2 id="references-title">Related work</h2>
+    <p><a href="https://arxiv.org/abs/2211.14361">Agrawal, Chen &amp; Panagou. Gatekeeper.</a> Online verification of nominal motion together with a backup, with retention of a previously valid commitment.</p>
+    <p><a href="https://arxiv.org/abs/2107.07511">Angelopoulos &amp; Bates. A Gentle Introduction to Conformal Prediction.</a> Finite-sample calibration of prediction regions.</p>
+    <p><a href="https://arxiv.org/abs/2609.34356">Kim et al. Predictive Semantic Safety.</a> Visual event prediction, motion hypotheses and calibrated occupancy. Its backup-CBF filter is distinct from the Gatekeeper used here.</p>
+    <p><a href="https://arxiv.org/abs/2608.27549">Wang et al. Code as Worlds.</a> The pretrained model used for our event forecasts; these experiments use JSON parameters rather than generated simulation programs.</p>
+  </section>
+</main>
+<footer><p>University of Michigan · ROB 535 · Team 13</p><a href="#top">Back to top</a></footer>
+</body>
+</html>

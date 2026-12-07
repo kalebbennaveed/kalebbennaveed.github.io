@@ -1,0 +1,150 @@
+{
+  "mode": "CPU control replay with recorded VLM outputs; no GPU generation; rendering disabled",
+  "seed": 23000,
+  "families": [
+    "intersection",
+    "lane_change",
+    "overtaking"
+  ],
+  "model_reads": 7,
+  "timings": {
+    "traffic_rollouts": {
+      "calls": 250,
+      "mean_ms": 0.7838601877447218,
+      "total_s": 0.19596504693618044
+    },
+    "conformal_regions": {
+      "calls": 250,
+      "mean_ms": 0.051145512086804956,
+      "total_s": 0.012786378021701239
+    },
+    "ego_candidate": {
+      "calls": 2297,
+      "mean_ms": 5.375817124323347,
+      "total_s": 12.348251934570726
+    },
+    "candidate_verification": {
+      "calls": 2297,
+      "mean_ms": 0.19928042943599322,
+      "total_s": 0.45774714641447645
+    },
+    "retained_plan_check": {
+      "calls": 109,
+      "mean_ms": 0.03079116561262091,
+      "total_s": 0.003356237051775679
+    }
+  },
+  "runs": [
+    {
+      "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
+      "kind": "intersection",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": true,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 13.859999999999793,
+      "wall_seconds": 1.5506132099981187,
+      "minimum_aabb_clearance_m": 2.4212353467566303,
+      "final_x": 78.05651139502952,
+      "final_y": -2.25,
+      "maximum_y": -2.25,
+      "time_stopped": 0.86,
+      "statuses": {
+        "COMMIT": 58,
+        "RETAIN": 12
+      },
+      "module_times": {
+        "decision": {
+          "calls": 70,
+          "mean_ms": 20.29308575770951,
+          "total_s": 1.4205160030396655
+        },
+        "physics": {
+          "calls": 693,
+          "mean_ms": 0.05001123399661201,
+          "total_s": 0.03465778515965212
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    },
+    {
+      "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
+      "kind": "lane_change",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": true,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 11.819999999999837,
+      "wall_seconds": 2.4935509319911944,
+      "minimum_aabb_clearance_m": 0.5941904414771642,
+      "final_x": 78.08006693317134,
+      "final_y": 2.266680090451845,
+      "maximum_y": 2.3044317057513246,
+      "time_stopped": 0.0,
+      "statuses": {
+        "COMMIT": 49,
+        "RETAIN": 11
+      },
+      "module_times": {
+        "decision": {
+          "calls": 60,
+          "mean_ms": 39.74847478360365,
+          "total_s": 2.3849084870162187
+        },
+        "physics": {
+          "calls": 591,
+          "mean_ms": 0.05243281913998453,
+          "total_s": 0.03098779611173086
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    },
+    {
+      "ego_model": "CoM kinematic bicycle; ideal steering; MuJoCo force constraint",
+      "kind": "overtaking",
+      "seed": 23000,
+      "controller": "code-as-world",
+      "goal": false,
+      "collision": false,
+      "certificate_lost": false,
+      "simulated_seconds": 23.999999999999577,
+      "wall_seconds": 9.470565637006075,
+      "minimum_aabb_clearance_m": 2.161723342396753,
+      "final_x": 86.5420080717638,
+      "final_y": 2.3482928301509807,
+      "maximum_y": 2.4351727326866444,
+      "time_stopped": 0.08,
+      "statuses": {
+        "COMMIT": 34,
+        "RETAIN": 86
+      },
+      "module_times": {
+        "decision": {
+          "calls": 120,
+          "mean_ms": 76.99912915838163,
+          "total_s": 9.239895499005797
+        },
+        "physics": {
+          "calls": 1200,
+          "mean_ms": 0.05367511753623451,
+          "total_s": 0.06441014104348142
+        },
+        "render": {
+          "calls": 0,
+          "mean_ms": null,
+          "total_s": 0
+        }
+      }
+    }
+  ]
+}

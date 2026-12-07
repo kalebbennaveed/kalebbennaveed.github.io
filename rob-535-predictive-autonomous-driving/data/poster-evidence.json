@@ -1,0 +1,466 @@
+{
+  "size_inches": [
+    34,
+    56
+  ],
+  "pdf_points": [
+    2448,
+    4032
+  ],
+  "typography": {
+    "ordinary_text_scale_vs_cbfabf4": 1.2,
+    "latex_body_points": 38.4,
+    "previous_latex_body_points": 32,
+    "latex_title_points": 48,
+    "section_rail_title_points": 34.8,
+    "already_enlarged_titles_preserved": true
+  },
+  "objective": "Leverage the predictive capabilities of VLMs for autonomous driving while ensuring safety under prediction uncertainty",
+  "reference": "Eclares_Poster_ICRA_2024_Final.pdf",
+  "results_source": "data/maneuvers/summary.json",
+  "counts": {
+    "code-as-world": {
+      "goals": 7,
+      "collisions": 0,
+      "lost": 0,
+      "covered": 9
+    },
+    "constant-velocity": {
+      "goals": 9,
+      "collisions": 0,
+      "lost": 0,
+      "covered": 9
+    },
+    "nominal": {
+      "goals": 0,
+      "collisions": 9,
+      "lost": 0,
+      "covered": 0
+    }
+  },
+  "displayed_controllers": [
+    "code-as-world",
+    "nominal"
+  ],
+  "trajectory_evidence": [
+    {
+      "kind": "intersection",
+      "episode": "data/maneuvers/intersection/23000/code-as-world",
+      "forecast_issue_s": 6.6,
+      "occupancy_snapshot_s": 7.6,
+      "ego_trace_interval_s": [
+        6.6,
+        7.6
+      ],
+      "traffic_actor_index": 1,
+      "ego_states": [
+        {
+          "time": 6.599999999999947,
+          "x": 28.91651139503024,
+          "y": -2.25,
+          "yaw": 0.0
+        },
+        {
+          "time": 7.599999999999926,
+          "x": 31.936511395030237,
+          "y": -2.25,
+          "yaw": 0.0
+        }
+      ],
+      "occupancy_center_xy": [
+        37.25,
+        1.5503773007786552
+      ],
+      "occupancy_half_sizes_xy": [
+        0.86,
+        3.2497516566758
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ],
+      "display_limits_xy": [
+        [
+          5,
+          90
+        ],
+        [
+          -8.7,
+          5.05
+        ]
+      ],
+      "display_points_per_metre": 11.636363636363637,
+      "display_scale_vs_70e339d": 1.090909090909091
+    },
+    {
+      "kind": "lane_change",
+      "episode": "data/maneuvers/lane_change/23000/code-as-world",
+      "forecast_issue_s": 4.0,
+      "occupancy_snapshot_s": 6.0,
+      "ego_trace_interval_s": [
+        4.0,
+        6.0
+      ],
+      "traffic_actor_index": 1,
+      "ego_states": [
+        {
+          "time": 4.000000000000003,
+          "x": 21.52720187438096,
+          "y": -0.9298739455333508,
+          "yaw": -0.2535150184787573
+        },
+        {
+          "time": 5.99999999999996,
+          "x": 31.750558814423144,
+          "y": 1.394516761150784,
+          "yaw": 0.2926024812428829
+        }
+      ],
+      "occupancy_center_xy": [
+        43.811825190864454,
+        2.25
+      ],
+      "occupancy_half_sizes_xy": [
+        3.8486134937256806,
+        0.86
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ],
+      "display_limits_xy": [
+        [
+          10,
+          60
+        ],
+        [
+          -4.25,
+          4.25
+        ]
+      ],
+      "display_points_per_metre": 18.823529411764707,
+      "display_scale_vs_70e339d": 1.2
+    },
+    {
+      "kind": "overtaking",
+      "episode": "data/maneuvers/overtaking/23001/code-as-world",
+      "forecast_issue_s": 6.0,
+      "occupancy_snapshot_s": 12.0,
+      "ego_trace_interval_s": [
+        6.0,
+        12.0
+      ],
+      "traffic_actor_index": 0,
+      "ego_states": [
+        {
+          "time": 5.99999999999996,
+          "x": 30.385813353821064,
+          "y": 1.4443484830886977,
+          "yaw": 0.303239229420306
+        },
+        {
+          "time": 11.999999999999833,
+          "x": 77.45790367026217,
+          "y": -2.3413083567307624,
+          "yaw": -0.08144459870692494
+        }
+      ],
+      "occupancy_center_xy": [
+        52.35386168163873,
+        -2.25
+      ],
+      "occupancy_half_sizes_xy": [
+        8.498993816244107,
+        0.86
+      ],
+      "source_files": [
+        "trajectory.csv",
+        "forecasts.json.gz",
+        "metrics.json"
+      ],
+      "display_limits_xy": [
+        [
+          24,
+          82
+        ],
+        [
+          -4.25,
+          4.25
+        ]
+      ],
+      "display_points_per_metre": 18.823529411764707,
+      "display_scale_vs_70e339d": 1.2
+    }
+  ],
+  "fresh_vlm_calls": 36,
+  "mean_vlm_seconds": 4.126413908473397,
+  "mean_candidate_check_ms": 0.19928042943599322,
+  "carla_status": "supplied CARLA contact-sheet results; raw episode logs not supplied",
+  "carla_evidence": {
+    "source": "poster/sources/CARLA_CONTACT_SHEET.pdf",
+    "source_sha256": "29524207169f141968216ea07bc1349fd12a6404971faa761a6d3a8ca949cd3e",
+    "source_type": "User-supplied contact sheet; values transcribed from table_B_all_controllers.png on page 2",
+    "scenario_source": "schematic_K_scenario_family.png on page 1",
+    "town": "Town15",
+    "test_seeds": 30,
+    "conditions": [
+      "physics ego",
+      "replayed exogenous traffic",
+      "cached VLM answers"
+    ],
+    "controllers": [
+      {
+        "label": "VLM + conformal + Gatekeeper",
+        "goals": 30,
+        "collisions": 0,
+        "time_to_goal_s": 30.1
+      },
+      {
+        "label": "Constant velocity + Gatekeeper",
+        "goals": 30,
+        "collisions": 0,
+        "time_to_goal_s": 27.3
+      },
+      {
+        "label": "Hand-written rules + Gatekeeper",
+        "goals": 30,
+        "collisions": 0,
+        "time_to_goal_s": 26.5
+      },
+      {
+        "label": "True behaviors + Gatekeeper",
+        "goals": 30,
+        "collisions": 0,
+        "time_to_goal_s": 25.4
+      },
+      {
+        "label": "Nominal (no safety filter)",
+        "goals": 2,
+        "collisions": 28,
+        "time_to_goal_s": 11.9
+      }
+    ],
+    "examples": [
+      {
+        "title": "Pedestrian crosses ahead",
+        "seed": 10006,
+        "controller": "gk_vlm_json_annot",
+        "frames": [
+          {
+            "time_s": 4.0,
+            "file": "seed10006_t04.0_overview.png",
+            "page": 6,
+            "image_index": 30,
+            "pdf_object": 63,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                194,
+                55,
+                208,
+                74
+              ],
+              [
+                230,
+                79,
+                244,
+                102
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          },
+          {
+            "time_s": 8.5,
+            "file": "seed10006_t08.5_overview.png",
+            "page": 7,
+            "image_index": 38,
+            "pdf_object": 75,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                193,
+                56,
+                207,
+                74
+              ],
+              [
+                197,
+                102,
+                212,
+                125
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          },
+          {
+            "time_s": 27.5,
+            "file": "seed10006_t27.5_overview.png",
+            "page": 8,
+            "image_index": 46,
+            "pdf_object": 87,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                390,
+                167,
+                407,
+                198
+              ],
+              [
+                405,
+                161,
+                419,
+                194
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          }
+        ]
+      },
+      {
+        "title": "Lead car brakes for a pedestrian",
+        "seed": 10019,
+        "controller": "gk_vlm_json_annot",
+        "frames": [
+          {
+            "time_s": 4.0,
+            "file": "seed10019_t04.0_overview.png",
+            "page": 12,
+            "image_index": 70,
+            "pdf_object": 127,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                218,
+                82,
+                232,
+                103
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          },
+          {
+            "time_s": 6.0,
+            "file": "seed10019_t06.0_overview.png",
+            "page": 14,
+            "image_index": 78,
+            "pdf_object": 143,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                197,
+                95,
+                211,
+                116
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          },
+          {
+            "time_s": 28.0,
+            "file": "seed10019_t28.0_overview.png",
+            "page": 15,
+            "image_index": 86,
+            "pdf_object": 155,
+            "display_crop_px": [
+              40,
+              35,
+              420,
+              232.5
+            ],
+            "pedestrian_boxes_px": [
+              [
+                252,
+                80,
+                267,
+                103
+              ],
+              [
+                305,
+                111,
+                320,
+                140
+              ]
+            ],
+            "display_scale_vs_70e339d": 1.0,
+            "previous_display_points_per_pixel": 0.9473684210526315,
+            "display_points_per_pixel": 0.9473684210526315
+          }
+        ]
+      }
+    ],
+    "limitations": "Only the contact sheet was supplied, not raw CARLA trajectories or episode logs. Frames are unchanged embedded PDF images (420 pixels wide). The sequence shows motion at labeled times; it does not reconstruct a metric trajectory or assume a fixed camera. Time-to-goal values retain the source table's definition. The table alone does not establish a VLM safety advantage over the other Gatekeeper predictors.",
+    "figure_annotations": "Manually checked bounding boxes around visible foreground pedestrians; not detector output. Boxes use original-image coordinates. The display crops background while retaining the ego car and all boxed people. Original PNGs remain unchanged. No leader lines or overlaid text labels are drawn."
+  },
+  "scope": "PSS event-to-occupancy pipeline with Gatekeeper, not the PSS backup-CBF filter",
+  "method_input": {
+    "image": "assets/vlm-input-lane-change.png",
+    "record": "data/maneuvers/lane_change/23000/code-as-world/model-responses.json",
+    "cache_key": "e8c05297743f379679b7be3ee0c950c0fb4d64c38037af7dab6468570c99fba1"
+  },
+  "method_flow": [
+    "Observe",
+    "Predict",
+    "Forecast",
+    "Occupancy",
+    "Gatekeeper"
+  ],
+  "method_worked_example": {
+    "kind": "illustrative; not a recorded model response",
+    "scene": "Traffic car approaches stopped traffic at 8 m/s",
+    "action": "brake",
+    "target_speed_mps": 2,
+    "delay_seconds": 1,
+    "meaning": "Hold current speed during the delay, then decelerate toward the target",
+    "motion_model": "Bounded-rate speed update; distance = mean step speed times step duration"
+  },
+  "latex_sources": [
+    "panel_style.tex",
+    "motivation.tex",
+    "preliminaries.tex",
+    "method.tex"
+  ],
+  "illustrations": [
+    "motivation",
+    "Gatekeeper",
+    "conformal error and center region",
+    "method panels 2-5"
+  ]
+}
