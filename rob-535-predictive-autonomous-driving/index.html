@@ -31,7 +31,7 @@
 </header>
 <nav class="section-nav" aria-label="On this page">
   <a href="#problem">Problem</a><a href="#gatekeeper">Gatekeeper</a><a href="#conformal">Conformal prediction</a>
-  <a href="#method">Method</a><a href="#results">MuJoCo</a><a href="#carla">CARLA</a><a href="#limitations">Limitations</a>
+  <a href="#method">Method</a><a href="#results">MuJoCo</a><a href="#carla">CARLA</a>
 </nav>
 <main id="main">
   <section class="section overview" id="problem" aria-labelledby="objective-title">
@@ -282,25 +282,6 @@
       <tr><th scope="row">Nominal, no safety filter</th><td>2 / 30</td><td>28</td><td>11.9 s</td></tr></tbody>
     </table></div>
     <p class="caption">Means use successful runs only: 30 runs for each filtered controller, but only two for the nominal controller. All four filtered variants avoid collisions in this test set; the table does not establish a VLM safety advantage. Values are recomputed from the CARLA branch's run logs. <a href="data/carla-results.json">Results and source commit</a>.</p>
-  </section>
-
-  <section class="section" id="limitations" aria-labelledby="limitations-title">
-    <div class="section-heading"><h2 id="limitations-title">What the experiments establish</h2></div>
-    <div class="two-col">
-      <div><h3>Demonstrated</h3><p>A complete path from visual traffic predictions to calibrated occupancy and checked driving plans. The recordings show intersection crossing, lane changes, overtaking, pedestrian crossing and lead-car braking.</p></div>
-      <div><h3>Remaining limits</h3><p>Small test sets, prescribed traffic, known motion bounds and empirical tracking margins limit the claims. Calibration may fail under distribution shift. MuJoCo inference pauses and CARLA caching mean these results do not establish real-time deployment.</p></div>
-    </div>
-    <p>Code-as-World-VL supplies structured event parameters to fixed motion code in these experiments. The method adapts Predictive Semantic Safety's event-to-occupancy pipeline and uses Gatekeeper for plan acceptance and retention.</p>
-    <details><summary>Reproduce the evidence and rebuild this page</summary>
-      <p>The MuJoCo implementation and archived evidence are on <code>kaleb</code>. CARLA recordings and run logs come from <code>madhu</code>; exact media provenance is saved with this page.</p>
-      <pre><code>git checkout kaleb
-cd pred-safety-autdrive
-uv sync --extra gpu
-uv run --extra gpu python scripts/run_maneuvers.py \
-  --checkpoint checkpoints/code-as-world-4b --render</code></pre>
-      <p>The pinned model checkpoint and host GPU setup are described in the <a href="https://github.com/Vikia-Zhao/ROB535-proj/blob/kaleb/pred-safety-autdrive/README.md">simulation README</a>. Rebuilding the webpage assets uses saved runs and does not rerun either simulator.</p>
-      <p><a href="data/media-provenance.json">Video source hashes</a> · <a href="https://github.com/Vikia-Zhao/ROB535-proj/tree/kaleb/webpage">Webpage source and build instructions</a> · <a href="https://github.com/Vikia-Zhao/ROB535-proj/tree/madhu/poster_carla">Original CARLA media</a></p>
-    </details>
   </section>
 
   <section class="section references" aria-labelledby="references-title">
