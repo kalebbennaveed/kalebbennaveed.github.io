@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\noindent SafeMimic\par
+Displayed equations in presentation order.
+\begin{equation}
+x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
+\in \mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}.
+\end{equation}
+\begin{equation}
+g_{\min}(x_t)=\min_{i,j}g_{ij}(x_t),
+\qquad g_{\min}(x_t)\geq m,\qquad m=0.02\,\mathrm{m}.
+\end{equation}
+\begin{equation}
+\pi_\theta:\mathbb R^{10\times99}\times\mathbb R^{10\times73}\longrightarrow\mathbb R^{29},
+\qquad a_t=\pi_\theta(h_t,g_t).
+\end{equation}
+\begin{equation}
+a_{t,j}=\delta a_{t,j}+\frac{q^{\mathrm{ref}}_{t+1,j}-q^0_j}{s_j},
+\qquad q^{\mathrm{target}}_{t,j}=q^0_j+\varepsilon_j+s_j a_{t,j}.
+\end{equation}
+\begin{equation}
+\hat{x}_{t+1}=f_\phi(x_t,a_t,\xi).
+\end{equation}
+\begin{equation}
+a_k=\pi_\theta(o_k),\qquad \hat{x}_{k+1}=f_\phi(\hat{x}_k,a_k,\xi).
+\end{equation}
+\begin{equation}
+J(\theta)=\mathbb{E}\!\left[\sum_{k=0}^{H-1}\gamma^k c_k r_k + \gamma^H c_H V_H\right].
+\end{equation}
+\begin{equation}
+g_{ij}=\lVert c_i-c_j\rVert_2-b_i-b_j.
+\end{equation}
+\begin{equation}
+P_i =
+\begin{cases}
+\exp(-\alpha d_i), & d_i \geq 0,\\
+1-\alpha d_i, & d_i < 0,
+\end{cases}
+\qquad \alpha=2\,\mathrm{m}^{-1}.
+\end{equation}
+\begin{equation}
+D_t=\sum_{i,j}\max(0,m-g_{ij,t}),\qquad
+r_t=r_t^{\mathrm{track}}-wD_t\Delta t.
+\end{equation}
+\end{document}

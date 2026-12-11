@@ -9,7 +9,7 @@
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Geometry-based safe motion tracking for humanoid robots</title>
+  <title>SafeMimic</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +33,7 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-462ab805e12b835363ee07471e9d3c8e.css">
   <link rel="stylesheet" href="slides.css">
@@ -134,20 +135,16 @@
 
 
 <section id="opening" class="slide level2 talk-title">
-<h2>Geometry-based safe motion tracking for humanoid robots</h2>
+<h2>SafeMimic</h2>
 <div class="title-lockup">
 <p><img data-src="assets/brand/michigan-robotics.svg" alt="Michigan Robotics"></p>
 </div>
 <div class="title-university">
 <p><img data-src="assets/brand/university-of-michigan.png" alt="University of Michigan"></p>
 </div>
-<div class="presenters">
-<p>Kaleb Ben Naveed</p>
-<p>Research update · December 11, 2026</p>
-</div>
 <aside class="notes">
-<p>Open by pointing to the solid robot and the green motion it is asked to imitate. A reference can walk straight into an obstacle. This update follows how Xinyi Wang’s geometry-based branch teaches a Unitree G1 to handle that conflict, and tests which of three late checkpoints to keep. The clips and measurements come from one simulated ACES training run.</p>
-<p>Source: <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/docs/safe_tracking_design.md">Implementation and design</a>. Cover image taken from the 5,000-iteration policy, seed 0, running episode 103.</p>
+<p>SafeMimic is our research problem: learning safe whole-body motion tracking for a humanoid. This update documents XMimic, one published baseline, and our evaluation of Xinyi Wang’s geometry-conditioned implementation. We have not proposed a new SafeMimic algorithm. The paper experiments and the ACES obstacle experiments answer different questions.</p>
+<p>Kaleb Ben Naveed, University of Michigan, December 11, 2026. <a href="https://arxiv.org/abs/2611.20452">XMimic paper by Bohlinger and Peters</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -162,19 +159,66 @@
 </section>
 <section id="objective" class="slide level2">
 <h2>Problem statement</h2>
-<p>The reference is a human walk or run retargeted to a Unitree G1. The robot tracks the reference as it moves through a scene with known obstacle geometry.</p>
-<div class="fragment">
-<p><strong>Motion tracking.</strong> Given the reference poses and velocities, select joint commands that reproduce the body motion and keep the robot near the reference’s current position.</p>
-</div>
-<div class="fragment">
-<p><strong>Obstacle avoidance.</strong> Maintain clearance between the robot’s body and every obstacle. For this experiment, a trial succeeds if the robot stays upright for 10 s and every measured gap stays at least 2 cm.</p>
-</div>
-<div class="fragment">
-<p><strong>Implemented baseline.</strong> XMimic learns one feedback policy for both objectives. We evaluate the trade-off using episode success, tracking return, and horizontal distance from the reference.</p>
-</div>
+<p><strong>SafeMimic</strong> studies whether a humanoid can follow a reference motion and keep its body clear of obstacles. A reference can walk through a ball or leave a bounded room. A controller must then decide how much to deviate from the reference.</p>
+<ul>
+<li><strong>Inputs.</strong> A reference walk or run, the robot’s motion measurements, and known obstacle geometry.</li>
+<li><strong>Output.</strong> A sequence of joint commands for the simulated Unitree G1.</li>
+<li><strong>Scope of this update.</strong> We evaluate <strong>XMimic</strong>, a published baseline. A new SafeMimic method is still an open research question.</li>
+</ul>
 <aside class="notes">
-<p>A path can follow the gait faithfully yet pass through an obstacle. A large detour can avoid all obstacles yet leave the reference behind. We therefore report tracking and avoidance separately. The 2 cm threshold defines a successful test. In training the method encourages it through a penalty and an episode stop rule. The scope here is simulated, geometry-based whole-body motion tracking.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/docs/safe_tracking_design.md">Experiment design</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/evaluate_safety.py">Test definitions</a></p>
+<p>Point out that a successful controller must preserve gait and balance as well as clearance. We study a geometric obstacle benchmark in simulation. This experiment models obstacles through distance fields. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/docs/safe_tracking_design.md">Branch design</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="state-space" class="slide level2">
+<h2>G1 state space</h2>
+<p>The Unitree G1 has a floating pelvis and 29 actuated joints. At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, its mechanical state is</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/b8805a8cba7585b20d845f7f.svg" alt="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
+\in \mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." data-latex="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
+\in \mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." style="width:27.152646em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Independent coordinates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/ba357b14bbf70d549efb6556.svg" alt="p_t,\ R_t" data-latex="p_t,\ R_t" style="width:3.144025em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Pelvis position in meters and orientation in 3D</td>
+<td style="text-align: left;">3 + 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/c8f001c6b5a2403793bb45bd.svg" alt="v_t,\ \omega_t" data-latex="v_t,\ \omega_t" style="width:2.988786em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Pelvis linear and angular velocities in the world frame</td>
+<td style="text-align: left;">3 + 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/2ff142688a1cef413a1882f4.svg" alt="q_t,\ \dot q_t" data-latex="q_t,\ \dot q_t" style="width:2.774435em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">29 joint angles in radians and their velocities in rad/s</td>
+<td style="text-align: left;">29 + 29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>70 independent coordinates.</strong> <img class="latex-equation latex-inline" src="assets/equations/5f71470d1e9c9cca566164b7.svg" alt="\mathrm{SO}(3)" data-latex="\mathrm{SO}(3)" style="width:3.011119em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> is the space of 3D rotations. <img class="latex-equation latex-inline" src="assets/equations/82e910d47d5f5dd155d3cac3.svg" alt="\mathcal Q" data-latex="\mathcal Q" style="width:1.216670em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.297223em;margin:0 -0.200000em;"> is the set of allowed 29-joint configurations. The replay buffer stores a rotation as a four-number unit quaternion, giving <strong>71 stored numbers</strong> per robot state.</p>
+<aside class="notes">
+<p>A floating pelvis has three translational and three rotational degrees of freedom. Together with the 29 actuated joints this makes 35 configuration degrees of freedom. Adding 35 velocities gives a 70-dimensional mechanical state. The implementation represents orientation as a rotation matrix for kinematics and serializes it as a quaternion in replay. A unit quaternion has four components with one norm constraint. In MuJoCo the robot has 36 generalized-position entries and 35 generalized-velocity entries. The linear velocity is in m/s and angular velocity in rad/s. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/mdp.py#L29-L43">Robot state tuple and replay serialization</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/assets/g1/meta.json">G1 joint list</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -188,23 +232,19 @@
       }</style></aside>
 </section>
 <section id="robot-model" class="slide level2">
-<h2>Robot and obstacle model</h2>
-<div class="columns">
-<div class="column" style="width:57%;">
-<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mo>,</mo><msub><mi>R</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">p_t,R_t</annotation></semantics></math> be pelvis position and orientation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>,</mo><msub><mi>ω</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">v_t,\omega_t</annotation></semantics></math> the corresponding velocities, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>29</mn></msup></mrow><annotation encoding="application/x-tex">q_t\in\mathbb R^{29}</annotation></semantics></math> the joint angles. The simulator state is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo>,</mo><msub><mi>R</mi><mi>t</mi></msub><mo>,</mo><msub><mi>v</mi><mi>t</mi></msub><mo>,</mo><msub><mi>ω</mi><mi>t</mi></msub><mo>,</mo><msub><mi>q</mi><mi>t</mi></msub><mo>,</mo><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t).</annotation></semantics></math></p>
-<div class="fragment">
-<p><strong>Geometry.</strong> Ten spheres cover the pelvis, torso, feet, knees, hands, and elbows. For body sphere <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and obstacle ball <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, the surface gap is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>c</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msub><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">g_{ij}=\lVert c_i-c_j\rVert_2-r_i-r_j,</annotation></semantics></math></p>
-<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> are centers and radii.</p>
-</div>
-</div><div class="column" style="width:40%;">
-<p><img data-src="assets/method/task.svg" style="width:100.0%" alt="A schematic G1 trajectory and reference motion in a bounded room with three spherical obstacles."></p>
-<p>Three balls have radii of 0.10–0.35 m. A subset of scenes adds four walls.</p>
-</div></div>
+<h2>Tracking and clearance</h2>
+<p>At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, let <img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be the robot’s pose and velocity and <img class="latex-equation latex-inline" src="assets/equations/3c3202632fae235826b64c1e.svg" alt="x_t^{\mathrm{ref}}" data-latex="x_t^{\mathrm{ref}}" style="width:1.993408em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.447217em;margin:0 -0.200000em;"> the corresponding reference state. Let <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> index a body sphere and <img class="latex-equation latex-inline" src="assets/equations/95e7f2c70510d9a9493ed205.svg" alt="j" data-latex="j" style="width:0.869049em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> index an obstacle. Define <img class="latex-equation latex-inline" src="assets/equations/62d2cff1202a9c048f2079e0.svg" alt="g_{ij}(x_t)" data-latex="g_{ij}(x_t)" style="width:3.282645em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> as their signed surface gap in meters. A positive gap means separation.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/03f9a1284989181c29a3206b.svg" alt="
+g_{\min}(x_t)=\min_{i,j}g_{ij}(x_t),
+\qquad g_{\min}(x_t)\geq m,\qquad m=0.02\,\mathrm{m}.
+" data-latex="
+g_{\min}(x_t)=\min_{i,j}g_{ij}(x_t),
+\qquad g_{\min}(x_t)\geq m,\qquad m=0.02\,\mathrm{m}.
+" style="width:25.923148em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><strong>Tracking.</strong> Measure how closely the robot follows the reference pose and position over time.</p>
+<p><strong>Clearance.</strong> For this benchmark, a successful ten-second trial stays upright and satisfies the margin <img class="latex-equation latex-inline" src="assets/equations/8305bfdaa23e2499fe9f6379.svg" alt="m" data-latex="m" style="width:1.278014em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> at every control step.</p>
 <aside class="notes">
-<p>Every 20 ms the policy selects 29 joint targets. MuJoCo Warp integrates four 5 ms physics substeps. Contact with the ground is physical. Balls and walls are geometric distance fields and exert zero force. For a wall, the gap is the inward signed center-to-plane distance less the body sphere’s radius. A ball initially appears 1.5–3 s along the reference’s upcoming displacement relative to the robot. After the robot passes it, the sampler can place a replacement relative to the robot’s new pose. The figure is a schematic.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/proximity.py">Robot and obstacle geometry</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/configs/world/train_world.yaml">Training world</a></p>
+<p>The margin is an evaluation condition. Xinyi’s training implementation encourages it using a penalty and a probabilistic training stop. The test covers the ten training body spheres. An episode with a fall fails even if it has cleared every obstacle so far. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/evaluate_safety.py">Evaluator definitions</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -217,22 +257,13 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="geometry" class="slide level2">
-<h2>Clearance and safety observations</h2>
-<p>For body sphere <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, combine the gaps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">g_{ij}</annotation></semantics></math> to balls and walls into a smooth minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>. Convert distance in meters to proximity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>10</mn></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><mi>−</mi><mn>10</mn><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msub><mi>d</mi><mi>i</mi></msub></mrow></msup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>d</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>d</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">d_i=-\tfrac1{10}\log\sum_j e^{-10g_{ij}},\qquad
-P_i=\begin{cases}e^{-2d_i},&amp; d_i\geq 0,\\1-2d_i,&amp;d_i&lt;0.\end{cases}</annotation></semantics></math></p>
-<div class="fragment">
-<p><strong>Observation for one sphere.</strong> The policy receives seven values:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><msub><mover><mi>P</mi><mo accent="true">̇</mo></mover><mi>i</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><msubsup><mi>R</mi><mi>t</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>∇</mi><msub><mi>c</mi><mi>i</mi></msub></msub><msub><mi>P</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><msubsup><mi>P</mi><mi>i</mi><mrow><mi>+</mi><mn>0.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></msubsup><mo>,</mo><mspace width="0.278em"></mspace><msubsup><mi>P</mi><mi>i</mi><mrow><mi>+</mi><mn>1.0</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">h_i=\big(P_i,\;\dot P_i,\;R_t^\mathsf{T}\nabla_{c_i}P_i,\;P_i^{+0.5\,\mathrm{s}},\;P_i^{+1.0\,\mathrm{s}}\big).</annotation></semantics></math></p>
-<p>The three gradient components point toward increasing proximity in the pelvis frame. Future proximity follows the reference motion from the robot’s current pose.</p>
-</div>
-<div class="fragment">
-<p>Stacking the ten <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_i</annotation></semantics></math> gives a 70-dimensional safety observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>.</p>
-</div>
+<section id="xmimic" class="slide level2">
+<h2>XMimic in the control loop</h2>
+<p>XMimic learns a feedback controller that makes a simulated G1 follow a motion clip. At each 20 ms control step, the clip supplies the intended motion and the robot supplies measurements of how it actually moved.</p>
+<p><img data-src="assets/method/control-loop.svg" style="width:96.0%" alt="The next ten reference frames and ten recent observations enter the XMimic policy. Its 29 commands go to the joint controller. The simulated G1 moves, and new measurements feed back to the next policy call."></p>
+<p><strong>One step.</strong> If the reference lifts the left foot and the robot is leaning, the same policy reads both signals and adjusts joint targets. After the simulator advances, the policy reads the new measurements and acts again.</p>
 <aside class="notes">
-<p>The closing rate is the proximity gradient dotted with the body-sphere velocity. Future sphere centers use the reference poses after aligning the current reference to the robot in the horizontal plane. The nearest clearance is smoothed for the observation. The training penalty uses the actual gap to every obstacle. In empty scenes the safety features vanish.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/proximity.py">Proximity function, derivatives and observations</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py">Kinematic lookahead</a></p>
+<p>Start with a single robot in a single episode. The clip describes the desired motion. The world model and critic learn during training. Execution of the saved controller uses only observations, the reference and the policy. There is a low-level joint position controller between the policy and the physical simulation. The original paper uses obstacle-free motion tracking. Xinyi’s geometry-conditioned experiment comes after the original method and architecture. <a href="https://arxiv.org/html/2611.20452v1#S2">Paper, §II</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/sim.py#L320-L338">Simulator control step</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -245,15 +276,87 @@ P_i=\begin{cases}e^{-2d_i},&amp; d_i\geq 0,\\1-2d_i,&amp;d_i&lt;0.\end{cases}</a
           display:block!important;
       }</style></aside>
 </section>
-<section id="policy" class="slide level2">
-<h2>XMimic policy architecture</h2>
-<p><img data-src="assets/method/policy.svg" style="width:92.0%" alt="Reference frames pass through a motion encoder. The decoder combines the motion code with recent observations and safety features. It outputs a residual action that adds to the reference joint command."></p>
-<div class="fragment">
-<p>The decoder receives a 32-dimensional motion code, ten 99-dimensional observations and the 70 safety features. The 29 outputs adjust the next reference joint command.</p>
-</div>
+<section id="xmimic-training" class="slide level2">
+<h2>How XMimic trains the controller</h2>
+<p>Bohlinger and Peters train <strong>one controller to replay 40 human motion clips</strong> on a Unitree G1. The clip tells the robot how it should move. Physics simulation shows how it actually moves when the controller commands its joints.</p>
+<ol type="1">
+<li><strong>Simulate.</strong> The current controller moves robots in a physics simulator. Store the starting state, joint command, and resulting state.</li>
+<li><strong>Learn the dynamics.</strong> Train a neural network to predict the resulting robot motion. The physics simulator supplies its training targets.</li>
+<li><strong>Improve the controller.</strong> Let the controller act for 32 steps inside the learned model. Differentiate the motion-tracking reward through those steps and update the controller. Then collect fresh simulator data.</li>
+</ol>
+<p>The learning rule comes from SuperMimic and BlinkMimic. XMimic makes it fast by compiling the loop with JAX and overlapping work across GPUs. <a href="https://arxiv.org/html/2611.20452v1#S2">Bohlinger and Peters, §II</a></p>
 <aside class="notes">
-<p>The encoder maps 730 future-reference values through widths of 2,048, 1,024, 512 and 256 to a 32-dimensional code. The decoder uses the same four hidden widths. Its input dimension is 32 + 990 + 70 = 1,092. The 99 observation values are joint position, velocity, angular velocity, projected gravity, previous action and relative reference orientation. If the decoder emits residual action <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>t</mi></msub><annotation encoding="application/x-tex">b_t</annotation></semantics></math>, the position target is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msubsup><mo>+</mo><mi>α</mi><mo>⊙</mo><msub><mi>b</mi><mi>t</mi></msub><mo>+</mo><mi>δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">q^{\mathrm{ref}}_{t+1}+\alpha\odot b_t+\delta q</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\delta q</annotation></semantics></math> is the simulated joint-offset randomization and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> is the action scale. The controller runs at 50 Hz.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/nets.py">Policy and skip connection</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/sim.py">Conversion to joint targets</a></p>
+<p>The clip provides desired motion. The simulator supplies examples of how the actual G1 responds to joint commands. These are two different sources of information. XMimic implements the SuperMimic model-based approach used in BlinkMimic and accelerates its training loop. In the paper, keeping the robot close to the motion and upright are the goals of the benchmark.</p>
+<p><a href="https://nico-bohlinger.github.io/papers/2026_xmimic.pdf#page=1">Original XMimic report, §II</a> · <a href="https://arxiv.org/abs/2611.20452">Revised paper</a> · <a href="https://github.com/nico-bohlinger/xmimic">Authors’ implementation</a></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="policy-interface" class="slide level2">
+<h2>Policy inputs and output</h2>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/95651b8f495a710b4ec88862.svg" alt="h_t" data-latex="h_t" style="width:1.328242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be ten recent observation frames and <img class="latex-equation latex-inline" src="assets/equations/cf57edaf472f9225c8066b90.svg" alt="g_t" data-latex="g_t" style="width:1.229053em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> ten upcoming reference frames. The original policy <img class="latex-equation latex-inline" src="assets/equations/abd7505c83e40a77950c77f3.svg" alt="\pi_\theta" data-latex="\pi_\theta" style="width:1.422455em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, with learned weights <img class="latex-equation latex-inline" src="assets/equations/ef1221fecc716b6c68f03e43.svg" alt="\theta" data-latex="\theta" style="width:0.897223em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, maps these two arrays to a normalized joint command <img class="latex-equation latex-inline" src="assets/equations/fd33425c7a7ff0a1a06545ed.svg" alt="a_t" data-latex="a_t" style="width:1.280673em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/4ebd0c22946c3392510b3156.svg" alt="\pi_\theta:\mathbb R^{10\times99}\times\mathbb R^{10\times73}\longrightarrow\mathbb R^{29},
+\qquad a_t=\pi_\theta(h_t,g_t)." data-latex="\pi_\theta:\mathbb R^{10\times99}\times\mathbb R^{10\times73}\longrightarrow\mathbb R^{29},
+\qquad a_t=\pi_\theta(h_t,g_t)." style="width:22.135638em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Policy input</th>
+<th style="text-align: left;">Values in one frame</th>
+<th style="text-align: right;">Ten frames</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Measured history <img class="latex-equation latex-inline" src="assets/equations/95651b8f495a710b4ec88862.svg" alt="h_t" data-latex="h_t" style="width:1.328242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Joint angles (29), joint speeds (29), pelvis angular rate (3), gravity direction (3), previous action (29), orientation relative to reference (6)</td>
+<td style="text-align: right;">990</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reference preview <img class="latex-equation latex-inline" src="assets/equations/cf57edaf472f9225c8066b90.svg" alt="g_t" data-latex="g_t" style="width:1.229053em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Pelvis displacement (3), orientation (6), linear and angular velocity (3 each), joint angles (29), joint speeds (29)</td>
+<td style="text-align: right;">730</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output.</strong> One dimensionless command per joint. The pelvis moves through the resulting joint motion and ground contact.</p>
+<aside class="notes">
+<p>The two inputs contain 1,720 scalars per policy call. The encoder compresses the 730 reference values before the decoder sees them. The six-number orientation feature encodes two columns of a rotation matrix. The observations use joint angles relative to the default configuration with encoder offsets removed. Reference displacement and orientation use a heading-aligned frame. The reference frames are one through ten control steps ahead, up to 0.20 seconds at 50 Hz. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/mdp.py">Observation implementation</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/motion.py#L119-L138">Motion preview</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-command" class="slide level2">
+<h2>From policy output to joint angles</h2>
+<p>The decoder predicts a 29-component correction <img class="latex-equation latex-inline" src="assets/equations/c9af46ec58d31a377f9690ab.svg" alt="\delta a_t" data-latex="\delta a_t" style="width:1.762964em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> to the next reference pose. For joint <img class="latex-equation latex-inline" src="assets/equations/95e7f2c70510d9a9493ed205.svg" alt="j" data-latex="j" style="width:0.869049em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, the implemented command and target angle are</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/8c6932a2e43bc464efb30071.svg" alt="a_{t,j}=\delta a_{t,j}+\frac{q^{\mathrm{ref}}_{t+1,j}-q^0_j}{s_j},
+\qquad q^{\mathrm{target}}_{t,j}=q^0_j+\varepsilon_j+s_j a_{t,j}." data-latex="a_{t,j}=\delta a_{t,j}+\frac{q^{\mathrm{ref}}_{t+1,j}-q^0_j}{s_j},
+\qquad q^{\mathrm{target}}_{t,j}=q^0_j+\varepsilon_j+s_j a_{t,j}." style="width:24.550621em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/01f9d77a6929fa9f3ef1af19.svg" alt="q^{\mathrm{ref}}_{t+1,j}" data-latex="q^{\mathrm{ref}}_{t+1,j}" style="width:2.819858em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.596402em;margin:0 -0.200000em;"> is the next reference angle, <img class="latex-equation latex-inline" src="assets/equations/655f4b497173d5be19a91b01.svg" alt="q^0_j" data-latex="q^0_j" style="width:1.330904em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.596402em;margin:0 -0.200000em;"> the default joint angle, <img class="latex-equation latex-inline" src="assets/equations/4638fc271abf8a4ad335cb48.svg" alt="s_j" data-latex="s_j" style="width:1.290106em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> the joint’s action scale in radians per command unit, and <img class="latex-equation latex-inline" src="assets/equations/41f3310057cba4cdc1cacdd7.svg" alt="\varepsilon_j" data-latex="\varepsilon_j" style="width:1.287674em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> its simulated encoder offset in radians. The target is an angle in radians.</p>
+<p><strong>Example.</strong> At evaluation the offset is zero. If the decoder outputs zero correction at the knee, the knee target equals the next reference knee angle. The proportional–derivative joint controller drives toward that angle during four 5 ms physics substeps.</p>
+<aside class="notes">
+<p>This example describes the deterministic policy at evaluation. Data collection adds exploration noise and clips the applied normalized action. The action is a normalized position command and the simulator converts it into a joint position target. Each joint’s actuator computes the forces needed to track the target. The action scale on this slide is distinct from the decay coefficient in the later obstacle proximity function. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/nets.py">Policy and reference skip</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/sim.py#L320-L337">Target conversion</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -267,18 +370,15 @@ P_i=\begin{cases}e^{-2d_i},&amp; d_i\geq 0,\\1-2d_i,&amp;d_i&lt;0.\end{cases}</a
       }</style></aside>
 </section>
 <section id="dynamics-model" class="slide level2">
-<h2>Dynamics model</h2>
-<p>The model <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>ϕ</mi></msub><annotation encoding="application/x-tex">F_\phi</annotation></semantics></math> predicts the next robot state from the current state, joint action <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math> and simulation parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>. It predicts state increments in the root frame:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>F</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo>,</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat x_{t+1}=F_\phi(\hat x_t,a_t,\xi),\qquad \hat x_0=x_0.</annotation></semantics></math></p>
-<div class="fragment">
-<p><strong>Training loss.</strong> Sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>048</mn></mrow><annotation encoding="application/x-tex">B=2{,}048</annotation></semantics></math> windows from the simulator replay buffer. Roll the model forward eight steps using the recorded actions. Fit its predictions to the simulator states:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>B</mi></mfrac><munderover><mo>∑</mo><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><mi>B</mi></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>8</mn></munderover><msub><mi>m</mi><mrow><mi>b</mi><mi>k</mi></mrow></msub><mspace width="0.167em"></mspace><mfrac><mn>1</mn><mn>70</mn></mfrac><msubsup><mrow><mo stretchy="true" form="prefix">∥</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mrow><mi>b</mi><mi>k</mi></mrow></msub><mo>,</mo><msub><mi>x</mi><mrow><mi>b</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>⊘</mo><mi>σ</mi><mo stretchy="true" form="postfix">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal L_{\mathrm{dyn}}=\frac{1}{B}\sum_{b=1}^{B}\sum_{k=1}^{8}
-m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2^2.</annotation></semantics></math></p>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> is the root-frame state error, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> scales each component, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mrow><mi>b</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">m_{bk}</annotation></semantics></math> masks steps after an episode ends.</p>
-</div>
+<h2>Dynamics learning</h2>
+<p><strong>Collect experience.</strong> The policy controls 4,096 simulated G1s. MuJoCo Warp computes the motion and contacts. A replay buffer stores the state before and after each exploratory action.</p>
+<p><strong>Predict the outcome.</strong> At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, let <img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be the robot’s pose and velocities, <img class="latex-equation latex-inline" src="assets/equations/fd33425c7a7ff0a1a06545ed.svg" alt="a_t" data-latex="a_t" style="width:1.280673em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> its joint action, and <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> its simulation parameters. A neural network <img class="latex-equation latex-inline" src="assets/equations/c4d3dcb4997d734325cfca85.svg" alt="f_\phi" data-latex="f_\phi" style="width:1.420420em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> with weights <img class="latex-equation latex-inline" src="assets/equations/5ee1508c9b599f87bd0280d3.svg" alt="\phi" data-latex="\phi" style="width:0.995834em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> predicts the next state.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/a0be8a99ea5eb0c194e52f6a.svg" alt="\hat{x}_{t+1}=f_\phi(x_t,a_t,\xi)." data-latex="\hat{x}_{t+1}=f_\phi(x_t,a_t,\xi)." style="width:8.922092em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The hat marks a prediction. Internally, the network takes 133 values: 71 state features, 29 actions and 33 physics parameters. It predicts 70 changes in pose and velocity, which are integrated to obtain the next state.</p>
+<p><strong>Fit the model.</strong> Start at a recorded state, replay eight recorded actions, and adjust the model weights to reduce the difference between predicted and simulated motion.</p>
 <aside class="notes">
-<p>The 70 error components are differences in root position, orientation, linear and angular velocity and the 29 joint positions and velocities. The scale is the running standard deviation of state increments with per-component lower bounds. The network has three layers of 1,024 hidden units. It predicts residual increments for integration with the old and new velocities. The training loop makes five model updates per iteration and mirrors half of each minibatch. No obstacle coordinates enter the physical dynamics model because the obstacles exert no contact forces. The curve labeled model loss divides the objective on this slide by eight for logging.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/nets.py">Model inputs and integration</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py">Eight-step prediction loss</a></p>
+<p>One control step is 0.02 s. The state includes the pelvis position, orientation and velocities, plus the position and velocity of each joint. Simulator parameters can include friction and joint offsets. The model predicts changes in position, rotation and velocity. Eight consecutive predictions expose drift that a one-step comparison can hide. Prediction targets come from the physics simulator, including its contacts with the floor.</p>
+<p><a href="https://arxiv.org/html/2611.20452v1#S2">Revised paper, §II</a> · <a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/algorithm.py">Supervised world-model loss</a> · <a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/nets.py">State prediction and integration</a></p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -291,21 +391,14 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
           display:block!important;
       }</style></aside>
 </section>
-<section id="reward-termination" class="slide level2">
-<h2>Reward and termination</h2>
-<p>For clearance margin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">m=0.02</annotation></semantics></math> m, define the total clearance deficit at a state as</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>t</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>m</mi><mo>−</mo><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">D_t=\sum_{i,j}\max(0,m-g_{ij,t}).</annotation></semantics></math></p>
-<div class="fragment">
-<p><strong>Imagined step reward.</strong> With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">\Delta t=0.02</annotation></semantics></math> s, the policy optimizes</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>t</mi></msub><mo>−</mo><mn>0.1</mn><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>a</mi><mi>t</mi></msub><mo>−</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><msub><mi>L</mi><mi>t</mi></msub><mo>+</mo><mn>0.25</mn><msub><mi>C</mi><mi>t</mi></msub><mo>−</mo><mn>10</mn><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">r_t=\Delta t\left(T_t-0.1\lVert a_t-a_{t-1}\rVert^2-2L_t+0.25C_t-10D_t\right).</annotation></semantics></math></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>t</mi></msub><annotation encoding="application/x-tex">T_t</annotation></semantics></math> scores reference body and root motion, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>t</mi></msub><annotation encoding="application/x-tex">L_t</annotation></semantics></math> is joint-limit excess, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math> measures foot-contact agreement and slip.</p>
-</div>
-<div class="fragment">
-<p><strong>Safety stop.</strong> After a safe step followed by more than five successive violations in the final stage, each unsafe step ends with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>10</mn><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(1,10D_t)</annotation></semantics></math>. A fall can also end the episode.</p>
-</div>
+<section id="imagined-rollout" class="slide level2">
+<h2>A rollout in the learned model</h2>
+<p>Pick a recorded pose and velocity from the simulator. Call that state <img class="latex-equation latex-inline" src="assets/equations/a66c148837b9fa3b77299bf7.svg" alt="x_0" data-latex="x_0" style="width:1.420140em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. Start the prediction at <img class="latex-equation latex-inline" src="assets/equations/0293ab6c3e67ff83d82612f2.svg" alt="\hat{x}_0=x_0" data-latex="\hat{x}_0=x_0" style="width:3.773602em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. At each imagined step <img class="latex-equation latex-inline" src="assets/equations/b7d472cc2d831e36432fc4fa.svg" alt="k" data-latex="k" style="width:0.952084em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the controller chooses an action and the model predicts the next state.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/ed2c9a468eb01ffd5a98eb2a.svg" alt="a_k=\pi_\theta(o_k),\qquad \hat{x}_{k+1}=f_\phi(\hat{x}_k,a_k,\xi)." data-latex="a_k=\pi_\theta(o_k),\qquad \hat{x}_{k+1}=f_\phi(\hat{x}_k,a_k,\xi)." style="width:16.917232em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/7ededb6fd51e6b056d6ee5e7.svg" alt="o_k=(h_k,g_k)" data-latex="o_k=(h_k,g_k)" style="width:5.969443em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> pairs the ten-frame observation history <img class="latex-equation latex-inline" src="assets/equations/fbf7001a5e1c15d6cc7ce3d8.svg" alt="h_k" data-latex="h_k" style="width:1.468175em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> with the reference preview <img class="latex-equation latex-inline" src="assets/equations/72563604b574663d642612f0.svg" alt="g_k" data-latex="g_k" style="width:1.368985em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. The latest observation comes from the predicted robot state. The policy <img class="latex-equation latex-inline" src="assets/equations/abd7505c83e40a77950c77f3.svg" alt="\pi_\theta" data-latex="\pi_\theta" style="width:1.422455em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, with weights <img class="latex-equation latex-inline" src="assets/equations/ef1221fecc716b6c68f03e43.svg" alt="\theta" data-latex="\theta" style="width:0.897223em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, maps these inputs to the joint command <img class="latex-equation latex-inline" src="assets/equations/95708ed26580b866b0dddb19.svg" alt="a_k" data-latex="a_k" style="width:1.420605em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. The dynamics model <img class="latex-equation latex-inline" src="assets/equations/c4d3dcb4997d734325cfca85.svg" alt="f_\phi" data-latex="f_\phi" style="width:1.420420em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> keeps its learned weights <img class="latex-equation latex-inline" src="assets/equations/5ee1508c9b599f87bd0280d3.svg" alt="\phi" data-latex="\phi" style="width:0.995834em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> fixed and uses the sampled environment’s simulation parameters <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">.</p>
+<p><strong>Why use the model?</strong> A change to the first hip command affects the predicted foot position several steps later. Because each prediction is differentiable, the controller can learn from that later consequence.</p>
 <aside class="notes">
-<p>The tracking score contains four full-weight terms for body position, orientation, linear velocity and angular velocity and two half-weight root pose terms. Each term decays exponentially with squared tracking error. The safety deficit sums over all body-sphere and obstacle pairs, including walls. A 10 cm summed deficit subtracts 0.02 reward units for the control step. The foot-contact bonus is active in imagined policy optimization. The simulator’s recorded step reward omits that bonus. During evaluation, tracking return also removes the safety cost so that tracking and avoidance can be read separately. The evaluation turns off the probabilistic safety stop and keeps the fall termination.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/mdp.py">Tracking and contact terms</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py">Safety stop</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py">Imagined reward</a></p>
+<p>A rollout is a sequence of predicted actions and states. The model parameters are held fixed during the policy update. When the robot next acts in the physics simulator, fresh transitions replenish the data used to fit the model. <a href="https://arxiv.org/html/2611.20452v1#S2.E1">Paper, Eq. 1 and accompanying text</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -319,21 +412,264 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
       }</style></aside>
 </section>
 <section id="policy-optimization" class="slide level2">
-<h2>Policy optimization</h2>
-<p>Sample a replay state and hold its scene fixed. Unroll the policy through the learned dynamics for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">H=32</annotation></semantics></math> steps (0.64 s). Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>k</mi></msub><annotation encoding="application/x-tex">s_k</annotation></semantics></math> be the probability of reaching step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>d</mi><mi>k</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>d</mi><mi>k</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">s_0=1,\qquad s_{k+1}=s_k(1-d^{\mathrm{fall}}_k)(1-d^{\mathrm{safe}}_k).</annotation></semantics></math></p>
-<div class="fragment">
-<p><strong>Actor objective.</strong> Differentiate the discounted return through the imagined states and actions:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>γ</mi><mi>k</mi></msup><msub><mi>s</mi><mi>k</mi></msub><msub><mi>r</mi><mi>k</mi></msub><mo>+</mo><msup><mi>γ</mi><mi>H</mi></msup><msub><mi>s</mi><mi>H</mi></msub><msub><mi>V</mi><mi>ψ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>γ</mi><mo>=</mo><mn>0.99</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">J(\theta)=\mathbb E\!\left[\sum_{k=0}^{H-1}\gamma^k s_k r_k+
-\gamma^H s_H V_\psi(X_H)\right],\qquad \gamma=0.99.</annotation></semantics></math></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ψ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_\psi(X_H)</annotation></semantics></math> estimates the remaining return from the final imagined state using privileged tracking and scene features.</p>
-</div>
-<div class="fragment">
-<p><strong>Critic update.</strong> Fit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>ψ</mi></msub><annotation encoding="application/x-tex">V_\psi</annotation></semantics></math> by squared error to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>-return targets from the same trajectories, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\lambda=0.95</annotation></semantics></math>.</p>
-</div>
+<h2>Learning the tracking policy</h2>
+<p>The policy starts from a recorded state and acts in the dynamics model for <img class="latex-equation latex-inline" src="assets/equations/13154b93ba4d190baccc9204.svg" alt="H=32" data-latex="H=32" style="width:3.645822em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> steps (0.64 s). At imagined step <img class="latex-equation latex-inline" src="assets/equations/b7d472cc2d831e36432fc4fa.svg" alt="k" data-latex="k" style="width:0.952084em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, <img class="latex-equation latex-inline" src="assets/equations/cbd0d81e4cb2056d71a068a6.svg" alt="r_k" data-latex="r_k" style="width:1.343175em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> scores tracking and <img class="latex-equation latex-inline" src="assets/equations/efed0c472218aa69a72ee90e.svg" alt="c_k" data-latex="c_k" style="width:1.324773em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the probability of staying upright through the start of that step. A discount <img class="latex-equation latex-inline" src="assets/equations/53d87265c8fec1243f5fb7f4.svg" alt="\gamma=0.99" data-latex="\gamma=0.99" style="width:4.084390em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> weights future rewards.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/fa7c446f04cf85dfe91d4a91.svg" alt="J(\theta)=\mathbb{E}\!\left[\sum_{k=0}^{H-1}\gamma^k c_k r_k + \gamma^H c_H V_H\right]." data-latex="J(\theta)=\mathbb{E}\!\left[\sum_{k=0}^{H-1}\gamma^k c_k r_k + \gamma^H c_H V_H\right]." style="width:15.855807em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><img class="latex-equation latex-inline" src="assets/equations/7808699e82087225a0897d2c.svg" alt="J(\theta)" data-latex="J(\theta)" style="width:2.325697em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> is the objective for policy weights <img class="latex-equation latex-inline" src="assets/equations/ef1221fecc716b6c68f03e43.svg" alt="\theta" data-latex="\theta" style="width:0.897223em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. The expectation averages over sampled starting states and rollout noise. The critic supplies <img class="latex-equation latex-inline" src="assets/equations/90235b2e0e601c58f0d65577.svg" alt="V_H" data-latex="V_H" style="width:1.741806em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, the predicted return after the horizon.</p>
+<p><strong>Policy update.</strong> Backpropagation computes how changing the policy weights would change this score. The optimizer adjusts those weights to increase the expected return.</p>
 <aside class="notes">
-<p>The model and critic parameters are fixed during the actor gradient, so the policy learns to choose actions through the predicted consequences. The two per-step termination probabilities capture loss of upright tracking and the stage-dependent clearance rule. For the critic, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>d</mi><mi>k</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>d</mi><mi>k</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_k=1-(1-d^{\mathrm{fall}}_k)(1-d^{\mathrm{safe}}_k)</annotation></semantics></math>. The target recursion is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>H</mi></msub><mo>=</mo><msub><mi>V</mi><mi>ψ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_H=V_\psi(X_H)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>k</mi></msub><mo>=</mo><msub><mi>r</mi><mi>k</mi></msub><mo>+</mo><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>d</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>V</mi><mi>ψ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>λ</mi><msub><mi>Y</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">Y_k=r_k+\gamma(1-d_k)[(1-\lambda)V_\psi(X_{k+1})+\lambda Y_{k+1}]</annotation></semantics></math>. The target carries no gradient. A two-hidden-layer critic with widths 256 and 128 is fit for five epochs of four minibatches. Each actor update uses 2,048 replay starts. During safety training half are preferentially sampled near obstacles.</p>
-<p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py">Imagined return and critic targets</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/nets.py">Critic architecture</a></p>
+<p>In the swinging-foot example, a hip command alters the predicted foot placement. That changes the predicted tracking reward. The gradient follows these dependencies back to the hip command and policy weights. The critic learns by regression on imagined returns and estimates what happens after the last predicted state. Survival is differentiable and depends on pelvis height and tilt relative to the reference. The physics simulator generates fresh data for later updates. The actor gradient runs through the learned model. The paper’s Equation 1 is written here with the state arguments suppressed and the last value abbreviated as V sub H.</p>
+<p><a href="https://arxiv.org/html/2611.20452v1#S2.E1">Revised paper, Eq. 1</a> · <a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/algorithm.py">Authors’ actor and critic updates</a></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="paper-execution" class="slide level2">
+<h2>Training and inference</h2>
+<p><strong>Computational contribution.</strong> XMimic keeps BlinkMimic’s tracking algorithm and accelerates how one training iteration runs. JAX compiles the simulator and learning updates into GPU programs. The four-GPU configuration overlaps data collection, dynamics and critic fitting, policy updates, and a search for motions where the G1 falls.</p>
+<p><strong>Published benchmark.</strong> On four H100s, XMimic reached the 40-clip tracking target in <strong>0.86 min</strong> on average. The target required normalized return of at least 0.82 and zero failed clips at three consecutive evaluations. The reported clock excludes startup, compilation and checkpoint evaluation.</p>
+<p><strong>Inference.</strong> Every 20 ms, the trained policy reads the next reference frames and recent robot observations and produces 29 joint targets. The dynamics model and critic are training components.</p>
+<p><a href="https://arxiv.org/html/2611.20452v1#S3.SS1">Revised benchmark, Fig. 3 and §III-A</a></p>
+<aside class="notes">
+<p>The revised paper compares timings to the same tracking target on the same cluster. On one H100, XMimic reached it in 2.47 minutes, versus 3.19 for BlinkMimic. The earlier XMimic-only report gave 0.91 minutes on four GPUs. The slide uses the revised paper’s measurement. Its benchmark measures obstacle-free motion tracking. We will present the obstacle evaluation separately. The fourth GPU finds repeated failures and biases subsequent reset sampling toward those difficult motions.</p>
+<p><a href="https://nico-bohlinger.github.io/papers/2026_xmimic.pdf#page=2">Original study, timing comparison</a> · <a href="https://arxiv.org/abs/2611.20452">Revised study and protocol</a> · <a href="https://github.com/nico-bohlinger/xmimic#results">Retained upstream documentation</a></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="paper-architecture" class="slide level2">
+<h2>Original XMimic policy architecture</h2>
+<p>The <strong>motion encoder</strong> reads the next ten reference frames. The <strong>policy decoder</strong> combines their 32 learned features with a short history of what the G1 senses.</p>
+<p><img data-src="assets/method/paper-policy.svg" style="width:94.0%" alt="The original XMimic policy encodes ten future reference frames, combines 32 encoded values with 990 history values, and adds 29 learned corrections to reference joint commands."></p>
+<p>The history includes joint angles and speeds, body rotation rate, gravity direction, the previous action, and orientation relative to the reference. The decoder adjusts the next reference joint command using these observations.</p>
+<aside class="notes">
+<p>Each control frame contains 99 observation values. The history also includes relative reference orientation, so “observation history” is more precise than purely proprioceptive inputs. Each future-reference frame has 73 values from root displacement, orientation and velocity and joint angles and speeds. There are 730 input values to the encoder and 1,022 inputs to the original decoder. Both networks use hidden widths 2,048, 1,024, 512 and 256. The direct connection supplies the next reference joint command to which the decoder adds a residual. The resulting action maps to 29 joint position targets for the G1. The next section introduces the separate geometry input added for this project.</p>
+<p><a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/nets.py">Original network source</a> · <a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/mdp.py">Policy observation definition</a> · <a href="https://github.com/nico-bohlinger/xmimic/blob/main/xmimic/motion.py">Reference encoder inputs</a></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="policy" class="slide level2">
+<h2>Geometry-conditioned XMimic</h2>
+<p>For the SafeMimic experiment, <strong>Xinyi Wang</strong> added obstacle geometry to the XMimic policy and a clearance cost to training. The original motion encoder, learned dynamics, and actor–critic training loop remain the basis of this experiment.</p>
+<p><img data-src="assets/method/policy.svg" style="width:91.0%" alt="The obstacle experiment adds 70 geometry values to the original decoder. It still outputs 29 corrections to the reference joint command."></p>
+<p>The policy now reads <strong>990 history values, 730 reference values and 70 proximity values</strong> per control step. After the reference encoder, the decoder takes <strong>1,092 values</strong> and predicts <strong>29 joint corrections</strong>. It receives zeros for proximity in an empty scene.</p>
+<aside class="notes">
+<p>Compare the preceding diagram with this one. The new branch supplies geometry directly to the decoder. A reference-only walking command may put an elbow near a wall. The added features let the decoder change the elbow or stride. The learned dynamics model still predicts robot motion. The geometric obstacles exert no force. The geometry and stop rule draw on Safety-Conditioned Motion Tracking for Humanoid Robots. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/docs/safe_tracking_design.md">Safe tracking design</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="geometry" class="slide level2">
+<h2>Obstacle geometry</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p>Approximate the robot by ten spheres around the pelvis, torso, elbows, hands, knees, and feet. Let <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> index a body sphere and <img class="latex-equation latex-inline" src="assets/equations/95e7f2c70510d9a9493ed205.svg" alt="j" data-latex="j" style="width:0.869049em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> an obstacle ball.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/339173b4bb5429b7ebf986b7.svg" alt="g_{ij}=\lVert c_i-c_j\rVert_2-b_i-b_j." data-latex="g_{ij}=\lVert c_i-c_j\rVert_2-b_i-b_j." style="width:11.540024em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/f11b704a3df7bb0a091ebbd8.svg" alt="c_i,c_j" data-latex="c_i,c_j" style="width:2.464238em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> are the two centers, <img class="latex-equation latex-inline" src="assets/equations/96afba83c2460866cb0c6cae.svg" alt="b_i,b_j" data-latex="b_i,b_j" style="width:2.457057em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> their radii, and <img class="latex-equation latex-inline" src="assets/equations/3aca6afb4574b672c232ce5a.svg" alt="\lVert c_i-c_j\rVert_2" data-latex="\lVert c_i-c_j\rVert_2" style="width:4.690627em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> their center-to-center distance. All distances are in meters.</p>
+</div><div class="column" style="width:40%;">
+<p><img data-src="assets/method/task.svg" style="width:100.0%" alt="Schematic room with three obstacle balls, a reference trajectory, and a possible robot detour."></p>
+<p>Balls have radii of 0.10–0.35 m. In bounded scenes, each wall contributes a gap from the body sphere’s surface to the wall plane.</p>
+</div></div>
+<aside class="notes">
+<p>A positive surface gap means that two surfaces are separated. A negative value means overlap. Balls are sampled ahead using future reference displacement relative to the robot, stay until passed and may then be replaced. A geometric crossing is recorded without a physical impact force. The diagram is schematic. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py">Geometry and placement rules</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="safety-observation" class="slide level2">
+<h2>Obstacle proximity features</h2>
+<p>For sphere <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the simulator combines its gaps to balls and walls into a smooth nearest gap, <img class="latex-equation latex-inline" src="assets/equations/3773c05b089b4ae9c4b55ce5.svg" alt="d_i" data-latex="d_i" style="width:1.253415em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. It maps that gap to a proximity value, <img class="latex-equation latex-inline" src="assets/equations/26931c978f88d66183955d34.svg" alt="P_i" data-latex="P_i" style="width:1.374942em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. Higher proximity means less clearance.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/d204a31a770cd63d64b6c7d0.svg" alt="P_i =
+\begin{cases}
+\exp(-\alpha d_i), &amp; d_i \geq 0,\\
+1-\alpha d_i, &amp; d_i < 0,
+\end{cases}
+\qquad \alpha=2\,\mathrm{m}^{-1}." data-latex="P_i =
+\begin{cases}
+\exp(-\alpha d_i), &amp; d_i \geq 0,\\
+1-\alpha d_i, &amp; d_i < 0,
+\end{cases}
+\qquad \alpha=2\,\mathrm{m}^{-1}." style="width:19.451060em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The scale <img class="latex-equation latex-inline" src="assets/equations/00415a66465d141a5d5835eb.svg" alt="\alpha" data-latex="\alpha" style="width:1.043404em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> sets how quickly proximity decays with distance.</p>
+<p><strong>Seven values per sphere.</strong> Current proximity (1), its time derivative (1), the three components of the proximity gradient in the pelvis frame (3), and projected proximity at 0.5 and 1.0 seconds (2).</p>
+<p>The ten spheres produce <strong>70 values</strong>. The two forecasts use the future reference motion aligned to the current robot pose.</p>
+<aside class="notes">
+<p>The inverse-distance scale alpha sets how rapidly proximity decays with distance. The smooth nearest gap combines the actual signed gaps using a soft minimum with sharpness ten per meter. The direction components come from differentiating proximity with respect to the body sphere center and expressing the gradient in the pelvis frame. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/proximity.py">Proximity encoding</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reward-termination" class="slide level2">
+<h2>Tracking reward and clearance cost</h2>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/5c41ba3a82bb8b71e314a974.svg" alt="g_{ij,t}" data-latex="g_{ij,t}" style="width:2.077782em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> denote the surface gap for body sphere <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> and obstacle <img class="latex-equation latex-inline" src="assets/equations/95e7f2c70510d9a9493ed205.svg" alt="j" data-latex="j" style="width:0.869049em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> at step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. Let <img class="latex-equation latex-inline" src="assets/equations/cb3031cc1a4143c0ae87606a.svg" alt="m=0.02\,\mathrm{m}" data-latex="m=0.02\,\mathrm{m}" style="width:5.389117em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> be the clearance margin. The sum below accumulates the missing clearance across all sphere–obstacle pairs.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/4276be92dbeb5f2edf845233.svg" alt="D_t=\sum_{i,j}\max(0,m-g_{ij,t}),\qquad
+r_t=r_t^{\mathrm{track}}-wD_t\Delta t." data-latex="D_t=\sum_{i,j}\max(0,m-g_{ij,t}),\qquad
+r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/7396e2a440d56d936af64361.svg" alt="D_t" data-latex="D_t" style="width:1.580000em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is total clearance deficit in meters, <img class="latex-equation latex-inline" src="assets/equations/e7ba4ab91f39543999742d32.svg" alt="r_t^{\mathrm{track}}" data-latex="r_t^{\mathrm{track}}" style="width:2.706723em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.447217em;margin:0 -0.200000em;"> is the step’s tracking reward, <img class="latex-equation latex-inline" src="assets/equations/5d5cb81b528cc09202be9423.svg" alt="r_t" data-latex="r_t" style="width:1.203242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the resulting training reward, <img class="latex-equation latex-inline" src="assets/equations/6f1c49942aa52b8fa35d0eb5.svg" alt="w=10" data-latex="w=10" style="width:3.476150em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the penalty weight, and <img class="latex-equation latex-inline" src="assets/equations/9ea9c4e894306ce90ff5490f.svg" alt="\Delta t=0.02\,\mathrm{s}" data-latex="\Delta t=0.02\,\mathrm{s}" style="width:5.266660em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the control interval.</p>
+<p><strong>Final training stage.</strong> After a safe step and more than five consecutive unsafe steps, the stop probability per unsafe step is <img class="latex-equation latex-inline" src="assets/equations/1f7bffc84b1d912caaf7f5f4.svg" alt="\min(1,10D_t)" data-latex="\min(1,10D_t)" style="width:5.968898em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> with <img class="latex-equation latex-inline" src="assets/equations/7396e2a440d56d936af64361.svg" alt="D_t" data-latex="D_t" style="width:1.580000em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> expressed in meters. Evaluation disables that safety stop to measure the complete encounter.</p>
+<aside class="notes">
+<p>Tracking rewards body and pelvis pose and velocity agreement, and discourages abrupt actions and joint-limit violations. Foot contact contributes to the tracking term in imagined policy rollouts. A total deficit of ten centimeters subtracts 0.02 reward units from that control step. The successful-episode condition and the severity of a collision are distinct measures. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py">Reward code</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py">Termination rule</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="episode-state" class="slide level2">
+<h2>State of an obstacle episode</h2>
+<p>Two trials can have the same robot pose and velocity but different outcomes if one has a ball in front of the robot. An imagined trajectory starts with these five replay fields.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: right;">Stored values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Robot pose and velocities, using a unit quaternion</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/2dddda07d3eeb55b66010559.svg" alt="a_{t-1}" data-latex="a_{t-1}" style="width:2.304288em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.433333em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Previously applied command, one per joint</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Contact friction (1), joint encoder offsets (29), center-of-mass offset (3)</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/0a4c09d81fdb196d583b3e99.svg" alt="f_t" data-latex="f_t" style="width:1.241670em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Integer index of the current frame in the motion library</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><img class="latex-equation latex-inline" src="assets/equations/e07c01ee719c4ae6145f6ed4.svg" alt="e_t" data-latex="e_t" style="width:1.217711em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">Three ball slots (15), room geometry (8), flags and counter (4)</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>161 entries per sampled start.</strong> The learner also reconstructs the ten-frame observation history from earlier replay rows. The simulator keeps a separate flag that allows new balls to spawn. The policy receives 70 proximity features computed from the scene and robot.</p>
+<aside class="notes">
+<p>The 161 values describe the implementation’s sampled start record, not independent physical coordinates. Each ball slot stores its center (3), radius (1) and active mask (1). The room stores its planar anchor (2), cosine and sine of heading (2) and four wall distances (4). The four remaining entries store the room-on flag, the active-safety flag, whether the stop rule has been armed, and the consecutive unsafe-step count. The live scene has one further placement-enable flag, giving 28 scene entries. A complete replay transition also stores the next robot state (71), the applied action (29), episode step (1) and episode-cut flag (1), giving 263 stored entries. The simulator carries the reference clock, its physical solver data and reset bookkeeping, while the policy consumes history. The 70-dimensional mechanical state alone does not specify an obstacle trial. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/buffer.py">Replay fields and sampled start</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py#L174-L190">Scene packing</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="network-dimensions" class="slide level2">
+<h2>Network inputs and outputs</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Network</th>
+<th style="text-align: left;">Inputs for one robot</th>
+<th style="text-align: left;">Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Motion encoder</td>
+<td style="text-align: left;">730 reference values</td>
+<td style="text-align: left;">32 motion features</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Policy decoder</td>
+<td style="text-align: left;">32 motion features + 990 history values, plus 70 proximity values in Xinyi’s branch</td>
+<td style="text-align: left;">29 joint corrections</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dynamics model</td>
+<td style="text-align: left;">71 state features + 29 applied commands + 33 physics parameters</td>
+<td style="text-align: left;">70 state increments</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Critic</td>
+<td style="text-align: left;">914 state, tracking, reference and physics features, plus 70 proximity values in Xinyi’s branch</td>
+<td style="text-align: left;">One estimate of future return</td>
+</tr>
+</tbody>
+</table>
+<p><strong>During a rollout</strong> the encoder and decoder produce the next joint command. <strong>During training</strong> the dynamics model predicts the command’s consequences and the critic estimates the rewards beyond the 32-step prediction.</p>
+<aside class="notes">
+<p>The dynamics network’s 71 invariant features are height (1), yaw-removed tilt representation (6), pelvis-frame linear and angular velocities (3 each) and joint angles and velocities (29 each). Its 70 outputs have dimensions 3, 3, 3, 3, 29 and 29 for root displacement, rotation increment, linear velocity change, angular velocity change, joint displacement and joint speed change. Semi-implicit integration reconstructs the next pose and velocity. The critic inputs in the original configuration are 71 invariant features, 29 joint tracking errors, 42 body-position errors for 14 tracked bodies, 3 root-position errors, 6 relative-orientation features, 33 physics parameters and 730 reference values, totaling 914. The obstacle critic receives 984. The checkpoint weight shapes confirm a 730-input encoder and a 1,092-input decoder with 29 outputs. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py#L100-L145">Shape definitions and initialization</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/nets.py">Networks and state integration</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -347,11 +683,9 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
       }</style></aside>
 </section>
 <section id="learner" class="slide level2">
-<h2>XMimic training algorithm</h2>
+<h2>Training loop for the obstacle experiment</h2>
 <p><img data-src="assets/method/learner.svg" style="width:94.0%" alt="One XMimic iteration collects simulator transitions, fits a model on replay windows, then uses the model for imagined rollouts, the actor gradient and critic updates."></p>
-<div class="fragment">
 <p>Each iteration collects two or three control steps per simulated robot, fits the dynamics model on replay data, and updates the policy and critic using imagined trajectories.</p>
-</div>
 <aside class="notes">
 <p>Follow the upper path for the supervised dynamics update. Follow the lower path for policy optimization. The scene stored with a replay transition supplies exact geometry for the imagined rollout. In the physics simulation, the scene evolves as the robot passes balls. Training checkpoints store an exponential moving average of the policy with coefficient 0.995. The final benchmark executes this policy in MuJoCo Warp.</p>
 <p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py">Training iteration and model updates</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/args.json">Run configuration</a></p>
@@ -400,12 +734,8 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 </tr>
 </tbody>
 </table>
-<div class="fragment">
 <p><strong>Scene sampling after iteration 2,000.</strong> The sampler assigns 50% of resets to the obstacle condition. Of those, 10% are deliberately empty. Among the remaining obstacle scenes, 30% have walls.</p>
-</div>
-<div class="fragment">
 <p>Across all resets in these two stages, the expected mix is <strong>55% empty, 31.5% balls only, and 13.5% balls with walls</strong>.</p>
-</div>
 <aside class="notes">
 <p>Iterations in the table use the code’s zero-based update index. The checkpoint at 2,000 has completed 2,000 updates of the first stage. The checkpoint at 3,500 closes the second stage. The four room walls use randomized extents measured relative to the initial facing direction. In every safety-stage iteration, the learner preferentially draws half its imagined starts from robot positions within one meter of an obstacle.</p>
 <p><a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py">Stage logic and sampling</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/configs/world/train_world.yaml">Training world</a></p>
@@ -457,11 +787,9 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 </tr>
 </tbody>
 </table>
-<div class="fragment">
 <p>Each simulated robot restarts independently. The training log records mean episode length. The checkpoint test uses <strong>768 obstacle episodes and 768 empty controls per checkpoint</strong>.</p>
-</div>
 <aside class="notes">
-<p>The transition count is exact: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>096</mn><mo stretchy="false" form="prefix">(</mo><mn>64</mn><mo>+</mo><mn>5</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>2.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>51</mn><mo>,</mo><mn>462</mn><mo>,</mo><mn>144</mn></mrow><annotation encoding="application/x-tex">4{,}096(64+5{,}000\times2.5)=51{,}462{,}144</annotation></semantics></math>, including 64 warm-up steps per robot. Training did not fix or archive a cumulative episode count. The 1,000-step replay buffer is per world. Initial learning rates were 0.0004 for the dynamics model and critic and 0.0016 for the actor, ending near 0.0004. ACES job 2521227 included startup, compilation, evaluation and video rendering. The checkpoint records 13.14 minutes at save time, including 4.10 minutes of monitor pauses, and the trainer reported 15.10 minutes at exit. Periodic monitoring used 20 fixed eight-second episodes. The full benchmark uses 256 ten-second episodes for each of three evaluation seeds per condition.</p>
+<p>The transition count is exact: <img class="latex-equation latex-inline" src="assets/equations/b0cbabe80e00b7cd27469bb9.svg" alt="4{,}096(64+5{,}000\times2.5)=51{,}462{,}144" data-latex="4{,}096(64+5{,}000\times2.5)=51{,}462{,}144" style="width:16.344453em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">, including 64 warm-up steps per robot and an average of 2.5 new simulator steps per robot per update. Training did not fix or archive a cumulative episode count. The 1,000-step replay buffer is per world. Initial learning rates were 0.0004 for the dynamics model and critic and 0.0016 for the actor, ending near 0.0004. ACES job 2521227 included startup, compilation, evaluation and video rendering. The checkpoint records 13.14 minutes at save time, including 4.10 minutes of monitor pauses, and the trainer reported 15.10 minutes at exit. Periodic monitoring used 20 fixed eight-second episodes. The full benchmark uses 256 ten-second episodes for each of three evaluation seeds per condition.</p>
 <p><a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/args.json">Run settings</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/train_log.csv">Training log</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">Training console and evaluation logs</a></p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -503,7 +831,7 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 </tr>
 <tr class="even">
 <td style="text-align: left;">Value function</td>
-<td style="text-align: left;">5 epochs of 4 minibatches, discount 0.99, lambda 0.95</td>
+<td style="text-align: left;">5 epochs of 4 minibatches, discount 0.99, return-mixing parameter <img class="latex-equation latex-inline" src="assets/equations/bf39f893f8fbec1067a9d20a.svg" alt="\lambda=0.95" data-latex="\lambda=0.95" style="width:4.094441em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Initial learning rates</td>
@@ -516,7 +844,7 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 </tbody>
 </table>
 <aside class="notes">
-<p>The model predicts the consequences of 32 successive actions for the actor update. These predictions add learning signal without consuming 32 additional physics steps for every start. The actor learning rate decays toward 0.0004 over the logged run. The saved checkpoint is an averaged policy for evaluation. <a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/args.json">Run configuration</a>.</p>
+<p>For the critic, lambda controls the balance between a short prediction of future return and rewards accumulated over more imagined steps. The model predicts the consequences of 32 successive actions for the actor update. These predictions add learning signal without consuming 32 additional physics steps for every start. The actor learning rate decays toward 0.0004 over the logged run. The saved checkpoint is an averaged policy for evaluation. <a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/args.json">Run configuration</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -726,7 +1054,7 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 </tr>
 </tbody>
 </table>
-<p>Each row compares the outcome of the same start under two policies. The net gain subtracts new failures from new successes, then divides by 768.</p>
+<p>Each row compares the outcome of the same start under two policies. The net gain subtracts new failures from new successes, then divides by 768. The table reports percentage points (pp).</p>
 <p><strong>Replay at 5,000.</strong> The original test recorded 642/768 successes. The fresh replay recorded 640/768. Collision outcomes changed on 48 starts. All late comparisons use the fresh replay.</p>
 <aside class="notes">
 <p>The 95% interval uses 20,000 bootstrap samples of whole episode pairs within evaluation seed. It describes these sampled windows from one trained run. It does not account for run-to-run training variation. <a href="assets/data/paired_success.csv">Paired comparisons</a>.</p>
@@ -993,6 +1321,7 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
 <li><a href="assets/data/safety_eval.csv">Metrics by checkpoint, scene and evaluation seed</a></li>
 <li><a href="assets/data/safety_eval_episodes.csv">All matched obstacle episodes</a></li>
 <li><a href="assets/data/paired_success.csv">Paired changes in episode success</a></li>
+<li><a href="assets/equations/equations.tex">Equation source (LaTeX)</a> and <a href="https://arxiv.org/html/2611.20452v1#S2">XMimic paper, §II</a></li>
 <li><a href="https://github.com/Lawliet9666/safemimic/tree/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/checkpoint_comparison">Full comparison on the results branch</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">the original W&amp;B run</a> (project access).</li>
 </ul>
 </div>
@@ -1235,17 +1564,26 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
         if (!deck?.isReady()) { window.setTimeout(bindControls, 30); return; }
         const footer = document.getElementById("slide-controls");
         const slides = deck.getSlides();
-        const starts = [
-          ["Problem","opening"], ["Method","policy"], ["Training","curriculum"],
-          ["Evaluation","curriculum-results"], ["Rollouts","walking-example"], ["Discussion","decision"]
-        ].map(([name, id]) => ({name, id, index:slides.findIndex(s => s.id === id)})).filter(s => s.index >= 0);
         const nav = footer.querySelector("nav"), picker = footer.querySelector("select");
-        for (const group of starts) {
-          const link = document.createElement("a");
-          link.textContent = group.name;
-          link.href = "#/" + group.id;
-          link.onclick = e => { e.preventDefault(); deck.slide(group.index); };
-          nav.appendChild(link);
+        const pages = Object.fromEntries(slides.map((slide, index) => [slide.id, index]));
+        function jump(label, id, parent) {
+          const a = document.createElement("a");
+          a.textContent=label; a.href="#/" + id;
+          a.addEventListener("click", e => { e.preventDefault(); deck.slide(pages[id]); });
+          parent.appendChild(a);
+          return a;
+        }
+        const problem = jump("Problem", "objective", nav);
+        const family = document.createElement("div");
+        family.className="method-family"; nav.appendChild(family);
+        const xmimic = jump("XMimic", "xmimic", family);
+        const subnav = document.createElement("div");
+        subnav.className="method-subnav"; subnav.setAttribute("role","group");
+        subnav.setAttribute("aria-label","XMimic subsections"); family.appendChild(subnav);
+        const parts = [["Method","xmimic"], ["Architecture","paper-architecture"], ["Evaluation","learning-curves"]]
+          .map(([name,id]) => ({id,link:jump(name,id,subnav)}));
+        function mark(link, active) {
+          if(active) link.setAttribute("aria-current","location"); else link.removeAttribute("aria-current");
         }
         slides.forEach((slide,i) => {
           const opt = document.createElement("option");
@@ -1259,11 +1597,10 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
         }
         function update(){
           const i = slides.indexOf(deck.getCurrentSlide());
-          const group = starts.filter(g => g.index <= i).at(-1);
-          [...nav.children].forEach((link,j) => {
-            if (starts[j] === group) link.setAttribute("aria-current","location");
-            else link.removeAttribute("aria-current");
-          });
+          const inMethod = i >= pages.xmimic;
+          mark(problem, !inMethod); mark(xmimic, inMethod);
+          const part = parts.filter(p => pages[p.id] <= i).at(-1);
+          parts.forEach(p => mark(p.link, inMethod && part === p));
           picker.value = i;
           footer.querySelector(".picker span").textContent = (i+1) + " / " + slides.length;
           const fragments = deck.availableFragments();

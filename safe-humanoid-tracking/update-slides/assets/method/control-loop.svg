@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 242" role="img" aria-labelledby="title desc">
+<title id="title">One XMimic control cycle</title>
+<desc id="desc">Reference frames and recent robot observations enter the policy. The policy sends 29 normalized commands to a joint controller. The simulated G1 moves, and its new measurements return to the observation history for the next cycle.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#31516d"/></marker></defs>
+<g fill="none" stroke="#31516d" stroke-width="2.6" marker-end="url(#arrow)" stroke-linejoin="round">
+<path d="M287 46H326V75H360"/><path d="M287 141H326V105H360"/>
+<path d="M570 92H623"/><path d="M853 92H901"/><path d="M1026 127V214H148V180"/>
+</g>
+<g fill="#f0f5f8" stroke="#b8c9d6" stroke-width="1.6">
+<rect x="5" y="10" width="282" height="70" rx="5"/><rect x="5" y="104" width="282" height="74" rx="5"/>
+<rect x="630" y="54" width="223" height="74" rx="5"/><rect x="908" y="54" width="236" height="74" rx="5"/>
+</g>
+<rect x="367" y="46" width="203" height="90" rx="5" fill="#e6eef5" stroke="#00274c" stroke-width="2"/>
+<rect x="461" y="195" width="296" height="36" fill="white"/>
+<g fill="#00274c" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23">
+<text x="19" y="38">Reference clip</text><text x="19" y="133">Observation history</text><text x="384" y="81">XMimic policy</text>
+<text x="646" y="83">Joint controller</text><text x="924" y="83">Simulated G1</text></g>
+<g fill="#31516d" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<text x="19" y="63">10 upcoming motion frames</text><text x="19" y="158">10 recent robot readings</text><text x="384" y="110">29 normalized actions</text>
+<text x="646" y="109">Tracks target angles</text><text x="924" y="109">4 physics substeps</text>
+<text x="609" y="220" text-anchor="middle">New measurements every 20 ms</text></g>
+</svg>

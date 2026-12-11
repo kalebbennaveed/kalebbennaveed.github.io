@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="275" viewBox="0 0 1140 275" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Original XMimic tracking policy</title>
+<desc id="desc">Ten future reference frames go through a motion encoder. Its 32 outputs and ten recent 99-value observations go into the policy decoder. It predicts 29 joint corrections. The next reference pose supplies a direct command which combines with the corrections to produce the G1 joint targets.</desc>
+<defs><marker id="paper-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10z" fill="#31516d"/></marker></defs>
+<rect width="1140" height="275" fill="white"/>
+<g stroke="#31516d" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#paper-arr)">
+<path d="M111 84V37H893V119"/>
+<path d="M251 118H288"/>
+<path d="M520 118H554V137H581"/>
+<path d="M318 222H554V162H581"/>
+<path d="M824 145H866"/>
+<path d="M918 145H956"/>
+</g>
+<g fill="#f0f5f8" stroke="#b8c9d6" stroke-width="1.6">
+<rect x="6" y="85" width="245" height="70" rx="6"/>
+<rect x="293" y="85" width="227" height="70" rx="6"/>
+<rect x="6" y="186" width="312" height="71" rx="6"/>
+<rect x="959" y="105" width="173" height="82" rx="6"/>
+</g>
+<rect x="586" y="107" width="238" height="79" rx="6" fill="#e6eef5" stroke="#00274c" stroke-width="1.7"/>
+<circle cx="893" cy="145" r="21" stroke="#00274c" stroke-width="2" fill="#fff7d5"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#00274c">
+<g font-weight="700" font-size="22">
+<text x="22" y="113">Reference motion</text><text x="309" y="113">Motion encoder</text><text x="22" y="214">Observation history</text><text x="602" y="136">Policy decoder</text><text x="975" y="134">29 joint targets</text>
+</g>
+<g font-size="19"><text x="403" y="27">Direct command from the next reference pose</text>
+<text x="22" y="141">10 frames · 730 values</text><text x="309" y="141">32 motion features</text><text x="22" y="243">10 frames × 99 values</text><text x="602" y="165">29 joint corrections</text><text x="975" y="163">G1 joint controller</text></g>
+<text x="893" y="154" font-size="30" text-anchor="middle" font-weight="bold">+</text>
+</g>
+</svg>
