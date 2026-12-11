@@ -66,11 +66,14 @@ html, body { background:#fff; }
 .reveal .latex-display-wrap img {max-width:100%; max-height:none;}
 .reveal .slides .latex-inline {max-height:none;}
 
+.reveal #episode-state table {table-layout:fixed;}
+.reveal #episode-state :is(th,col):first-child {width:30% !important;}
+.reveal #episode-state :is(th,col):nth-child(2) {width:70% !important;}
 /* Give the definitions column the room it needs on the state and interface slides. */
-.reveal :is(#state-space, #policy-interface, #episode-state) table {table-layout:fixed;}
-.reveal :is(#state-space, #policy-interface, #episode-state) col:nth-child(1) {width:20% !important;}
-.reveal :is(#state-space, #policy-interface, #episode-state) col:nth-child(2) {width:62% !important;}
-.reveal :is(#state-space, #policy-interface, #episode-state) col:nth-child(3) {width:18% !important;}
-.reveal :is(#state-space, #policy-interface, #episode-state) th:nth-child(1) {width:20%;}
-.reveal :is(#state-space, #policy-interface, #episode-state) th:nth-child(2) {width:62%;}
-.reveal :is(#state-space, #policy-interface, #episode-state) th:nth-child(3) {width:18%;}
+.reveal :is(#state-space, #policy-interface, #replay-state) table {table-layout:fixed;}
+.reveal :is(#state-space, #policy-interface, #replay-state) col:nth-child(1) {width:20% !important;}
+.reveal :is(#state-space, #policy-interface, #replay-state) col:nth-child(2) {width:62% !important;}
+.reveal :is(#state-space, #policy-interface, #replay-state) col:nth-child(3) {width:18% !important;}
+.reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(1) {width:20%;}
+.reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(2) {width:62%;}
+.reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(3) {width:18%;}

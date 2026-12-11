@@ -181,10 +181,10 @@
 </section>
 <section id="state-space" class="slide level2">
 <h2>G1 state space</h2>
-<p>The Unitree G1 has a floating pelvis and 29 actuated joints. At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, its mechanical state is</p>
-<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/b8805a8cba7585b20d845f7f.svg" alt="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
-\in \mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." data-latex="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
-\in \mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." style="width:27.152646em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The Unitree G1 has a floating pelvis and 29 actuated joints. At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, its mechanical state <img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> belongs to the space <img class="latex-equation latex-inline" src="assets/equations/557a83eaaf868e314829f81d.svg" alt="\mathcal X" data-latex="\mathcal X" style="width:1.259724em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> defined below.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/3234f08cd1f496a31a96d16f.svg" alt="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
+\in\mathcal X=\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." data-latex="x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
+\in\mathcal X=\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}." style="width:29.345692em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -571,7 +571,54 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
       }</style></aside>
 </section>
 <section id="episode-state" class="slide level2">
-<h2>State of an obstacle episode</h2>
+<h2>Full state of one obstacle trial</h2>
+<p>Fix the motion library, policy weights and curriculum stage. Just before reading the next observation, one simulated world can be described at the control level by</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/03d36ac36113b8b8e173e913.svg" alt="z_t=(x_t,\xi,e_t^{\mathrm{live}},f_t,n_t,a_{t-1})
+\in\mathcal X\times\Xi\times\mathcal E\times\mathcal F\times\mathbb N_0\times\mathbb R^{29}." data-latex="z_t=(x_t,\xi,e_t^{\mathrm{live}},f_t,n_t,a_{t-1})
+\in\mathcal X\times\Xi\times\mathcal E\times\mathcal F\times\mathbb N_0\times\mathbb R^{29}." style="width:25.691426em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part of the state</th>
+<th style="text-align: left;">Representation for one world</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Robot <img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and physics <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">71 entries encoding the state in <img class="latex-equation latex-inline" src="assets/equations/557a83eaaf868e314829f81d.svg" alt="\mathcal X" data-latex="\mathcal X" style="width:1.259724em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> and 33 physics parameters in <img class="latex-equation latex-inline" src="assets/equations/191e4739b310315c54974af9.svg" alt="\Xi" data-latex="\Xi" style="width:1.066669em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> (friction, joint offsets, center-of-mass offset)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Live scene <img class="latex-equation latex-inline" src="assets/equations/ed6f8c89e6d32d61ad79ef36.svg" alt="e_t^{\mathrm{live}}" data-latex="e_t^{\mathrm{live}}" style="width:2.122577em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.447217em;margin:0 -0.200000em;"></td>
+<td style="text-align: left;">28 entries in <img class="latex-equation latex-inline" src="assets/equations/01849af20e2d5afa12166b1e.svg" alt="\mathcal E" data-latex="\mathcal E" style="width:1.017221em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> for balls, walls, placement flags and the safety counter</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clocks and command</td>
+<td style="text-align: left;">Motion-library frame <img class="latex-equation latex-inline" src="assets/equations/6e789091da26910ff0dc95f5.svg" alt="f_t\in\mathcal F" data-latex="f_t\in\mathcal F" style="width:3.281934em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, episode step <img class="latex-equation latex-inline" src="assets/equations/ebedd48521d7edf3bf2bd698.svg" alt="n_t\in\mathbb N_0" data-latex="n_t\in\mathbb N_0" style="width:3.745366em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, and 29 previous joint commands <img class="latex-equation latex-inline" src="assets/equations/2dddda07d3eeb55b66010559.svg" alt="a_{t-1}" data-latex="a_{t-1}" style="width:2.304288em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.433333em;margin:0 -0.200000em;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>163 entries across these fields.</strong> The controller also carries ten previous 99-value observations. Together these constitute <strong>1,153 stored entries</strong> for this closed-loop description. Flags, clocks and rotation constraints distinguish storage size from physical degrees of freedom.</p>
+<aside class="notes">
+<p>This is an explicit description of the running task before the next policy call. It counts fields once as the implementation stores them, including the separate previous command and policy-history array. The full state is a product of physical, parameter, scene and discrete spaces. <img class="latex-equation latex-inline" src="assets/equations/557a83eaaf868e314829f81d.svg" alt="\mathcal X" data-latex="\mathcal X" style="width:1.259724em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the G1 state space defined earlier. <img class="latex-equation latex-inline" src="assets/equations/9391947404bc50076c408ee1.svg" alt="\Xi\subseteq\mathbb R^{33}" data-latex="\Xi\subseteq\mathbb R^{33}" style="width:3.969440em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.335971em;margin:0 -0.200000em;"> contains the simulation parameters. <img class="latex-equation latex-inline" src="assets/equations/094d7702429eebc13d04bc70.svg" alt="\mathcal E\subseteq\mathbb R^{28}" data-latex="\mathcal E\subseteq\mathbb R^{28}" style="width:3.919992em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.335971em;margin:0 -0.200000em;"> is the set of valid encoded live scenes including Boolean-valued entries, the unit heading and an integer safety counter. <img class="latex-equation latex-inline" src="assets/equations/2da83442ac9985f40290b851.svg" alt="\mathcal F" data-latex="\mathcal F" style="width:1.218053em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the finite set of motion-library frame indices. <img class="latex-equation latex-inline" src="assets/equations/28247f4446d00704975b1abc.svg" alt="\mathbb N_0" data-latex="\mathbb N_0" style="width:1.570836em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> denotes the nonnegative integers. At each step the new measurement enters the history and the oldest one drops out. Sensor, placement and exploration draws are stochastic inputs. This accounting describes control within one episode. MuJoCo’s numerical solver workspace, the optimizer, cross-episode reset statistics and the random-number generator are outside this representation. The next slide identifies the smaller record that the implementation actually samples for model rollouts. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/sim.py">Simulation fields and step</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/algorithm.py#L172-L193">History update</a> · <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/safe_tracking.py#L174-L190">Live scene and replay packing</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="replay-state" class="slide level2">
+<h2>Starting an imagined obstacle episode</h2>
 <p>Two trials can have the same robot pose and velocity but different outcomes if one has a ball in front of the robot. An imagined trajectory starts with these five replay fields.</p>
 <table class="caption-top">
 <colgroup>
