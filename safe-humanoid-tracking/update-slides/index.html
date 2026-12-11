@@ -475,6 +475,60 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
           display:block!important;
       }</style></aside>
 </section>
+<section id="optimization-parameters" class="slide level2">
+<h2>Optimization parameters</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Value in the training run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Replay capacity</td>
+<td style="text-align: left;">1,000 control steps per simulated robot</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dynamics model</td>
+<td style="text-align: left;">5 minibatches of 2,048 sequences per iteration, 8 transitions per sequence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Actor</td>
+<td style="text-align: left;">2,048 initial states per update, 32 imagined transitions per state</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Value function</td>
+<td style="text-align: left;">5 epochs of 4 minibatches, discount 0.99, lambda 0.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Initial learning rates</td>
+<td style="text-align: left;">0.0004 for dynamics and critic, 0.0016 for the actor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exploration and checkpoint</td>
+<td style="text-align: left;">Action noise 0.1, actor exponential moving average 0.995</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The model predicts the consequences of 32 successive actions for the actor update. These predictions add learning signal without consuming 32 additional physics steps for every start. The actor learning rate decays toward 0.0004 over the logged run. The saved checkpoint is an averaged policy for evaluation. <a href="https://github.com/Lawliet9666/safemimic/blob/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/args.json">Run configuration</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="learning-curves" class="slide level2">
 <h2>Dynamics prediction and training reward</h2>
 <p>Every 50 iterations, we measure how accurately the learned dynamics predict eight simulator steps and how much reward the policy earns in completed training episodes.</p>
@@ -541,6 +595,269 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
           display:block!important;
       }</style></aside>
 </section>
+<section id="protocol" class="slide level2">
+<h2>Checkpoint evaluation protocol</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<h3 id="episode-initialization">Episode initialization</h3>
+<p>We replayed 256 ten-second windows for each of three evaluation seeds. Each checkpoint began on the same motion frame, in the same pose, with the same initial obstacles and walls.</p>
+</div><div class="column" style="width:48%;">
+<h3 id="two-conditions">Two conditions</h3>
+<p>Each start ran once with obstacles and once in an empty scene. Success required finishing without a fall or a breach of the 2 cm clearance margin.</p>
+</div></div>
+<p>The simulator can place replacement balls relative to each robot’s path. Later obstacles can diverge as policies choose different actions.</p>
+<aside class="notes">
+<p>Evaluation seeds were 0, 1 and 2. One training seed produced all three policies. The safety stop rule was disabled in evaluation, so we can observe a whole encounter unless the robot falls. All tests use the same training-world placement rules and motion library. <a href="https://github.com/Lawliet9666/safemimic/blob/4d3e67cd0c4008d7e0cbf25343a2371e582fe39c/xmimic/evaluate_safety.py">Evaluator</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="late-checkpoints" class="slide level2">
+<h2>Obstacle avoidance and motion tracking</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iterations</th>
+<th>Success</th>
+<th>Episodes with a collision</th>
+<th>Falls</th>
+<th>Tracking return</th>
+<th>Horizontal error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000</td>
+<td>652/768 (84.9%)</td>
+<td>116</td>
+<td>1</td>
+<td>0.8052</td>
+<td>1.089 m</td>
+</tr>
+<tr class="even">
+<td>4,500</td>
+<td>634/768 (82.6%)</td>
+<td>134</td>
+<td>1</td>
+<td>0.8104</td>
+<td>1.058 m</td>
+</tr>
+<tr class="odd">
+<td>5,000</td>
+<td>640/768 (83.3%)</td>
+<td>128</td>
+<td>2</td>
+<td>0.8122</td>
+<td>1.045 m</td>
+</tr>
+</tbody>
+</table>
+<p>Tracking return measures how closely the robot reproduced the reference motion. Horizontal error measures the distance between the robot and the reference at each instant.</p>
+<aside class="notes">
+<p>Success requires a collision-free finish without a fall. The collision and fall columns can count the same episode. Higher tracking return and smaller horizontal error are better. A fall contributes zero tracking reward for the remaining time. All rows use 768 ten-second starts. <a href="assets/data/safety_eval.json">Evaluation data</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="paired-outcomes" class="slide level2">
+<h2>Paired checkpoint differences</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Checkpoints</th>
+<th>New successes</th>
+<th>New failures</th>
+<th>Net gain (pp)</th>
+<th>95% paired interval (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000 to 4,500</td>
+<td>57</td>
+<td>75</td>
+<td>-2.34</td>
+<td>-5.21 to +0.65</td>
+</tr>
+<tr class="even">
+<td>4,500 to 5,000</td>
+<td>75</td>
+<td>69</td>
+<td>+0.78</td>
+<td>-2.21 to +3.78</td>
+</tr>
+<tr class="odd">
+<td>4,000 to 5,000</td>
+<td>67</td>
+<td>79</td>
+<td>-1.56</td>
+<td>-4.69 to +1.43</td>
+</tr>
+</tbody>
+</table>
+<p>Each row compares the outcome of the same start under two policies. The net gain subtracts new failures from new successes, then divides by 768.</p>
+<p><strong>Replay at 5,000.</strong> The original test recorded 642/768 successes. The fresh replay recorded 640/768. Collision outcomes changed on 48 starts. All late comparisons use the fresh replay.</p>
+<aside class="notes">
+<p>The 95% interval uses 20,000 bootstrap samples of whole episode pairs within evaluation seed. It describes these sampled windows from one trained run. It does not account for run-to-run training variation. <a href="assets/data/paired_success.csv">Paired comparisons</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bounded-rooms" class="slide level2">
+<h2>Bounded-room and open-space evaluation</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iterations</th>
+<th>Success with walls</th>
+<th>Success without walls</th>
+<th>Time inside margin¹</th>
+<th>Depth × time¹ (m·s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000</td>
+<td>206/236 (87.3%)</td>
+<td>446/532 (83.8%)</td>
+<td>0.77%</td>
+<td>0.0073</td>
+</tr>
+<tr class="even">
+<td>4,500</td>
+<td>202/236 (85.6%)</td>
+<td>432/532 (81.2%)</td>
+<td>0.83%</td>
+<td>0.0093</td>
+</tr>
+<tr class="odd">
+<td>5,000</td>
+<td>193/236 (81.8%)</td>
+<td>447/532 (84.0%)</td>
+<td>0.81%</td>
+<td>0.0044</td>
+</tr>
+</tbody>
+</table>
+<p>Both conditions contain three obstacle slots. The bounded-room trials also contain four walls. ¹Severity measures cover all obstacle trials, with integrated depth normalized to ten seconds of upright motion.</p>
+<aside class="notes">
+<p>The wall layout is aligned with the start pose. A reference path can move beyond a wall, creating a tradeoff between global position tracking and clearance. Values are stratified by the actual room flag in the episode CSV. <a href="assets/data/safety_eval_episodes.csv">Individual episodes</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="tracking-control" class="slide level2">
+<h2>Empty-scene control</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iterations</th>
+<th>Success</th>
+<th>Tracking return</th>
+<th>Horizontal error</th>
+<th>Body-position error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000</td>
+<td>768/768</td>
+<td>0.9214</td>
+<td>0.145 m</td>
+<td>3.54 cm</td>
+</tr>
+<tr class="even">
+<td>4,500</td>
+<td>768/768</td>
+<td>0.9246</td>
+<td>0.132 m</td>
+<td>3.38 cm</td>
+</tr>
+<tr class="odd">
+<td>5,000</td>
+<td>768/768</td>
+<td>0.9246</td>
+<td>0.132 m</td>
+<td>3.32 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Horizontal error measures displacement in the room. Body-position error measures jointed body positions relative to the robot’s own root. A robot can reproduce the pose while taking a different path.</p>
+<aside class="notes">
+<p>The empty scenes replay the same motion windows as the obstacle scenes. Keeping the condition separate helps distinguish basic motion imitation from how the policy behaves around obstacles. Body-position error is a root-relative RMS error. <a href="assets/data/safety_eval.csv">Condition-level measurements</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="walking-example" class="slide level2">
 <h2>Walking trajectory in a bounded room</h2>
 <p>Walking clip, seed 0, episode 155. Both policies start in the same bounded room.</p>
@@ -588,18 +905,99 @@ m_{bk}\,\frac{1}{70}\left\lVert e(\hat x_{bk},x_{bk})\oslash\sigma\right\rVert_2
           display:block!important;
       }</style></aside>
 </section>
+<section id="replay-clean" class="slide level2">
+<h2>Matched walking episode</h2>
+<p>Seed 0, episode 17. The reference is <strong>walk2 / subject3</strong>.</p>
+<div class="film-grid"><div><p><strong>4,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/4000-clean_1.jpg" aria-label="Checkpoint 4000, evaluation seed zero, episode 17"><source src="assets/late/4000-clean_1.mp4" type="video/mp4"></video>
+<p>0.08 s inside margin<br>0.80 m final tracking error</p></div><div><p><strong>4,500 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/4500-clean_1.jpg" aria-label="Checkpoint 4500, evaluation seed zero, episode 17"><source src="assets/late/4500-clean_1.mp4" type="video/mp4"></video>
+<p>0.06 s inside margin<br>1.05 m final tracking error</p></div><div><p><strong>5,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/5000-clean_1.jpg" aria-label="Checkpoint 5000, evaluation seed zero, episode 17"><source src="assets/late/5000-clean_1.mp4" type="video/mp4"></video>
+<p>0.00 s inside margin<br>1.03 m final tracking error</p></div></div>
+<div class="sync-tools"><button type="button" data-media="play">Play all from the start</button><button type="button" data-media="pause">Pause all</button></div>
+<p>Selection rule: smallest clearance among the successful seed-0 episodes at 5,000 iterations.</p>
+<aside class="notes">
+<p>All three start on frame 104,592 of the same motion. Watch how the white robot moves relative to the green reference. A red object indicates a clearance violation. The captions report measured collision time and the terminal horizontal tracking error for each run. You can pause all three or scrub one clip independently. These selected examples illustrate individual trajectories. Use the 768 starts to compare frequencies. <a href="assets/data/safety_eval_episodes.csv">Episode data</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="replay-worst" class="slide level2">
+<h2>Matched running episode</h2>
+<p>Seed 0, episode 251. The reference is <strong>run2 / subject4</strong>.</p>
+<div class="film-grid"><div><p><strong>4,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/4000-worst_1.jpg" aria-label="Checkpoint 4000, evaluation seed zero, episode 251"><source src="assets/late/4000-worst_1.mp4" type="video/mp4"></video>
+<p>0.30 s inside margin<br>5.81 m final tracking error</p></div><div><p><strong>4,500 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/4500-worst_1.jpg" aria-label="Checkpoint 4500, evaluation seed zero, episode 251"><source src="assets/late/4500-worst_1.mp4" type="video/mp4"></video>
+<p>0.00 s inside margin<br>0.37 m final tracking error</p></div><div><p><strong>5,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" poster="assets/late/5000-worst_1.jpg" aria-label="Checkpoint 5000, evaluation seed zero, episode 251"><source src="assets/late/5000-worst_1.mp4" type="video/mp4"></video>
+<p>1.78 s inside margin<br>6.30 m final tracking error</p></div></div>
+<div class="sync-tools"><button type="button" data-media="play">Play all from the start</button><button type="button" data-media="pause">Pause all</button></div>
+<p>Selection rule: deepest geometric penetration among the seed-0 episodes at 5,000 iterations.</p>
+<aside class="notes">
+<p>All three start on frame 46,219 of the same motion. Watch how the white robot moves relative to the green reference. A red object indicates a clearance violation. The captions report measured collision time and the terminal horizontal tracking error for each run. You can pause all three or scrub one clip independently. These selected examples illustrate individual trajectories. Use the 768 starts to compare frequencies. <a href="assets/data/safety_eval_episodes.csv">Episode data</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="decision" class="slide level2">
+<h2>Checkpoint selection</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><img data-src="assets/curves/late-tradeoff.svg" style="width:100.0%" alt="The 4,000 checkpoint had the highest obstacle success rate. The 5,000 checkpoint had the smallest horizontal tracking error."></p>
+<div class="source-caption">
+<p>768 matched obstacle starts per checkpoint. Higher success and smaller error are preferable.</p>
+</div>
+</div><div class="column" style="width:46%;">
+<p><strong>Bounded-room avoidance.</strong> Retain 4,000. It completed 206 of 236 room trials successfully, compared with 193 at 5,000.</p>
+<p><strong>Motion tracking.</strong> Retain 5,000 as the tracking comparison. Its mean horizontal error in obstacles was 1.045 m, down from 1.089 m at 4,000.</p>
+<p><strong>Training decision.</strong> Stop this run at 5,000. Compare the two policies on fresh room starts before increasing the training budget.</p>
+</div></div>
+<aside class="notes">
+<p>Checkpoint 4,000 had 652 successes overall and 5,000 had 640. In the matched comparison, 67 starts became successes and 79 became failures. The 95% interval for the change was −4.69 to +1.43 percentage points. In the bounded subset, 21 became successes and 34 became failures. Across the entire obstacle test the 5,000 checkpoint had the lowest integrated penetration. The evidence supports keeping both policies for distinct objectives. It cannot establish that training past 5,000 has converged. This experiment used one training seed and the same reference library as training.</p>
+<p>The original 5,000 evaluation had 642 successes. Its fresh replay had 640 successes, with 48 collision outcomes changing across the same 768 starts. Use the fresh replay for all three-way comparisons. <a href="assets/data/paired_success.csv">Paired differences</a> and <a href="assets/data/safety_eval_episodes.csv">per-episode results</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="data" class="slide level2">
 <h2>Experiment data and implementation</h2>
 <div class="resource-list">
 <ul>
 <li><a href="assets/data/train_log.csv">Training history at 50-iteration intervals</a></li>
 <li><a href="assets/data/safety_eval.csv">Metrics by checkpoint, scene and evaluation seed</a></li>
-<li><a href="assets/data/safety_eval_episodes.csv">All obstacle episodes from the curriculum test</a></li>
-<li><a href="https://github.com/Lawliet9666/safemimic/tree/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227">Original test on the results branch</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">the original W&amp;B run</a> (project access).</li>
+<li><a href="assets/data/safety_eval_episodes.csv">All matched obstacle episodes</a></li>
+<li><a href="assets/data/paired_success.csv">Paired changes in episode success</a></li>
+<li><a href="https://github.com/Lawliet9666/safemimic/tree/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/checkpoint_comparison">Full comparison on the results branch</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">the original W&amp;B run</a> (project access).</li>
 </ul>
 </div>
 <aside class="notes">
-<p>The first three links download the numbers behind the slides and are available to the audience. The project links provide source and run provenance for collaborators. Use the left and right arrows to move between slides. Press S to open speaker view.</p>
+<p>The first four links download the numbers behind the slides and are available to the audience. The project links provide source and run provenance for collaborators. Use the left and right arrows to move between slides. Press S to open speaker view.</p>
 <p>Slides use the <a href="https://quarto.org/docs/presentations/revealjs/">Quarto reveal.js format</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {

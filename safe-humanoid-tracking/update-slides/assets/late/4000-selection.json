@@ -1,0 +1,43 @@
+{
+  "iteration": 4000,
+  "test": "obstacles",
+  "safe_tracking": true,
+  "safety_margin": 0.02,
+  "clips": [
+    "walk2_subject3",
+    "run2_subject4"
+  ],
+  "episodes": [
+    {
+      "episode": 17,
+      "clip": "walk2_subject3",
+      "start_frame": 104592,
+      "steps": 500,
+      "seconds": 10.0,
+      "collision": true,
+      "max_depth": 0.011067885905504227,
+      "min_gap": 0.008932113647460938,
+      "failed": false
+    },
+    {
+      "episode": 251,
+      "clip": "run2_subject4",
+      "start_frame": 46219,
+      "steps": 500,
+      "seconds": 10.0,
+      "collision": true,
+      "max_depth": 0.04429200664162636,
+      "min_gap": -0.024292007088661194,
+      "failed": false
+    }
+  ],
+  "views": [
+    "third"
+  ],
+  "view_suffix": true,
+  "selected_demos": {
+    "clean_1": 0,
+    "worst_1": 1
+  },
+  "demo_selection": "clean: collision-free episodes closest to an obstacle; worst: deepest collisions; chosen with the last checkpoint and shown for every checkpoint"
+}
