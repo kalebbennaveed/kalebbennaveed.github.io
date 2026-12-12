@@ -77,3 +77,20 @@ html, body { background:#fff; }
 .reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(1) {width:20%;}
 .reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(2) {width:62%;}
 .reveal :is(#state-space, #policy-interface, #replay-state) th:nth-child(3) {width:18%;}
+
+/* Experiment navigation */
+#slide-controls nav {gap:clamp(8px,1.75vw,30px);min-width:0;}
+#slide-controls .method-family {flex-shrink:0;}
+#slide-controls .method-family:not(.active) .method-subnav,
+#slide-controls .method-subnav:empty {display:none;}
+@media(max-width:900px) {
+  :root {--footer-height:65px;}
+  #slide-controls nav {position:relative;padding-bottom:28px;}
+  #slide-controls .method-family {position:static;}
+  #slide-controls .method-subnav {position:absolute;bottom:3px;left:0;
+    height:22px; margin:0; padding:0; border:0; gap:12px;}
+}
+@media(max-width:500px) {
+  #slide-controls {font-size:clamp(8px,2.2vw,12px);}
+  #slide-controls nav {gap:clamp(3px,1.45vw,9px);}
+}

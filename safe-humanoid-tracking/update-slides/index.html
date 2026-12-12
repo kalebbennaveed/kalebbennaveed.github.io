@@ -1333,7 +1333,7 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
       }</style></aside>
 </section>
 <section id="decision" class="slide level2">
-<h2>Checkpoint selection</h2>
+<h2>Checkpoint selection at 5,000</h2>
 <div class="columns">
 <div class="column" style="width:52%;">
 <p><img data-src="assets/curves/late-tradeoff.svg" style="width:100.0%" alt="The 4,000 checkpoint had the highest obstacle success rate. The 5,000 checkpoint had the smallest horizontal tracking error."></p>
@@ -1360,6 +1360,254 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           display:block!important;
       }</style></aside>
 </section>
+<section id="aces-20k-method" class="slide level2">
+<h2>XMimic (20,000)</h2>
+<p>The first ACES run measured obstacle avoidance and tracking through 5,000 updates. This experiment extends the same XMimic configuration to <strong>20,000 updates</strong> with the original obstacle penalty.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">ACES run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Training</td>
+<td style="text-align: left;">4,096 simulated G1s, walk and run references, seed 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clearance cost</td>
+<td style="text-align: left;">Weight 10, applied inside the 2 cm margin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Curriculum</td>
+<td style="text-align: left;">Obstacle features and penalty at 2,000, probabilistic stop at 3,500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Compute</td>
+<td style="text-align: left;">One H100, 16 CPU cores, 64 GiB host memory</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The archived 5,000 policy is a deployment export. This run starts fresh at seed 0 and retains the design of Xinyi’s branch. It has 16,500 updates under the final safety curriculum. The scheduled training monitor is disabled for both 20,000-iteration runs. Checkpoints are saved every 500 updates. The next slides evaluate seven of those checkpoints.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aces-20k-architecture" class="slide level2">
+<h2>Fixed-penalty architecture</h2>
+<p><img data-src="assets/method/learner.svg" style="width:94.0%" alt="The fixed-penalty XMimic training loop collects simulator data, learns dynamics, scores 32 imagined steps using the tracking reward and clearance penalty, and updates the actor and critic."></p>
+<p><strong>Actor.</strong> A 730-value reference preview, 990 recent observation values and 70 geometry values feed the policy. Its 29 outputs set the joint targets.</p>
+<p><strong>Training.</strong> The actor improves tracking while paying the fixed clearance cost along a 32-step imagined trajectory. The same policy architecture runs at deployment.</p>
+<aside class="notes">
+<p>The reference encoder compresses its input to 32 features, giving the decoder 1,092 inputs. The dynamics network takes 133 features and predicts 70 state increments. This chapter measures the effect of adding iterations to the baseline described in the preceding chapter.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aces-20k" class="slide level2">
+<h2>Fixed-penalty checkpoint evaluation</h2>
+<p>The original 768 obstacle starts contain 236 bounded rooms and 532 open scenes. Each start also runs in an empty scene.</p>
+<p><img data-src="assets/curves/fixed-penalty-20k.svg" style="width:100.0%" alt="Fixed-penalty XMimic success in bounded rooms and in open space, and mean horizontal tracking error, through 20,000 iterations."></p>
+<p>Higher success and smaller tracking error are preferred. The run uses training seed 0.</p>
+<aside class="notes">
+<p>Each checkpoint starts from the archived evaluation’s reference windows, with the same evaluation seeds and initial scene choices. Later replacement obstacles can depend on the robot path. Success means finishing all ten seconds without a fall or crossing the two-centimeter clearance margin. <a href="assets/data/followup/checkpoints.csv">Checkpoint results</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aces-20k-outcomes" class="slide level2">
+<h2>Fixed-penalty results</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Iterations</th>
+<th>Success</th>
+<th>Room success</th>
+<th>Tracking return</th>
+<th>Horizontal error</th>
+<th>Depth × time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>4,000</td>
+<td>639/768</td>
+<td>207/236</td>
+<td>0.8088</td>
+<td>1.080 m</td>
+<td>0.00880</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty</td>
+<td>5,000</td>
+<td>657/768</td>
+<td>203/236</td>
+<td>0.8126</td>
+<td>1.032 m</td>
+<td>0.00398</td>
+</tr>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>10,000</td>
+<td>628/768</td>
+<td>199/236</td>
+<td>0.8235</td>
+<td>0.928 m</td>
+<td>0.00266</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty</td>
+<td>15,000</td>
+<td>638/768</td>
+<td>201/236</td>
+<td>0.8279</td>
+<td>0.894 m</td>
+<td>0.00266</td>
+</tr>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>20,000</td>
+<td>635/768</td>
+<td>201/236</td>
+<td>0.8331</td>
+<td>0.849 m</td>
+<td>0.00215</td>
+</tr>
+</tbody>
+</table>
+<p>The simulated clearance deficit is integrated over time and reported in meter-seconds. Tracking error is measured against the original motion.</p>
+<aside class="notes">
+<p>The tracking return excludes the obstacle penalty. A fall earns zero tracking return for the rest of the requested rollout. Horizontal error averages ground-plane distance while the robot is upright. The linked data also include no-obstacle tracking, falls, and time inside the margin.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aces-20k-paired" class="slide level2">
+<h2>Fixed-penalty outcomes at 5k and 20k</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Scenes</th>
+<th>Gained</th>
+<th>Lost</th>
+<th>Change (pp)</th>
+<th>95% interval (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty, 5k to 20k</td>
+<td>All</td>
+<td>73</td>
+<td>95</td>
+<td>-2.86</td>
+<td>-6.12 to +0.39</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty, 5k to 20k</td>
+<td>Bounded</td>
+<td>23</td>
+<td>25</td>
+<td>-0.85</td>
+<td>-6.36 to +4.66</td>
+</tr>
+</tbody>
+</table>
+<p>Gains and losses count trials that switched outcome on the same start. Change is in percentage points.</p>
+<aside class="notes">
+<p>The bootstrap uses 20,000 paired samples stratified by evaluation seed. It measures uncertainty from these evaluation starts for one training seed. The full table also compares 7,500, 10,000 and 15,000 against 5,000. <a href="assets/data/followup/paired_success.csv">Paired outcomes</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="replay-baseline-20k" class="slide level2">
+<h2>Fixed penalty replay</h2>
+<p>Evaluation seed 0, episode 207. Reference clip <strong>walk3_subject5</strong>, start frame <strong>177,890</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>5,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/late20k/baseline-5000.jpg" aria-label="Fixed penalty, 5,000 iterations"><source src="assets/late20k/baseline-5000.mp4" type="video/mp4"></video></div><div><p><strong>20,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/late20k/baseline-20000.jpg" aria-label="Fixed penalty, 20,000 iterations"><source src="assets/late20k/baseline-20000.mp4" type="video/mp4"></video></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The white robot tracks the green reference. Red indicates a breach of the clearance margin.</p>
+<aside class="notes">
+<p>These two clips share a start within the fixed penalty run. The evaluator chose this demonstration using the clearance results of its 20,000 checkpoint. Replacement obstacle positions can diverge after the start. The plots report all 768 starts. Use the checkpoint curves for the comparison across methods.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="data" class="slide level2">
 <h2>Experiment data and implementation</h2>
 <div class="resource-list">
@@ -1368,6 +1616,7 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
 <li><a href="assets/data/safety_eval.csv">Metrics by checkpoint, scene and evaluation seed</a></li>
 <li><a href="assets/data/safety_eval_episodes.csv">All matched obstacle episodes</a></li>
 <li><a href="assets/data/paired_success.csv">Paired changes in episode success</a></li>
+<li><a href="assets/data/followup/comparison.json">20,000-iteration comparison data</a>, <a href="assets/data/followup/checkpoints.csv">checkpoint scores</a>, <a href="assets/data/followup/paired_success.csv">paired episode changes</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvx">Fixed penalty W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvxeval">Fixed penalty W&amp;B evaluation</a>.</li>
 <li><a href="assets/equations/equations.tex">Equation source (LaTeX)</a> and <a href="https://arxiv.org/html/2611.20452v1#S2">XMimic paper, §II</a></li>
 <li><a href="https://github.com/Lawliet9666/safemimic/tree/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/checkpoint_comparison">Full comparison on the results branch</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">the original W&amp;B run</a> (project access).</li>
 </ul>
@@ -1620,15 +1869,28 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           parent.appendChild(a);
           return a;
         }
-        const problem = jump("Problem", "objective", nav);
-        const family = document.createElement("div");
-        family.className="method-family"; nav.appendChild(family);
-        const xmimic = jump("XMimic", "xmimic", family);
-        const subnav = document.createElement("div");
-        subnav.className="method-subnav"; subnav.setAttribute("role","group");
-        subnav.setAttribute("aria-label","XMimic subsections"); family.appendChild(subnav);
-        const parts = [["Method","xmimic"], ["Architecture","paper-architecture"], ["Evaluation","learning-curves"]]
-          .map(([name,id]) => ({id,link:jump(name,id,subnav)}));
+        deck.configure({scrollActivationWidth: 0});
+        if (deck.isScrollView() && new URLSearchParams(location.search).get("view") !== "scroll") {
+          deck.toggleScrollView(false);
+        }
+        const chapters = [
+          ["Problem", "objective", []],
+          ["XMimic (5,000)", "xmimic", [["Method", "xmimic"], ["Architecture", "paper-architecture"], ["Evaluation", "learning-curves"]]],
+          ["XMimic (20,000)", "aces-20k-method", [["Method", "aces-20k-method"], ["Architecture", "aces-20k-architecture"], ["Evaluation", "aces-20k"]]],
+          ["Constrained-risk XMimic", "constrained-risk", [["Method", "constrained-risk"], ["Architecture", "constrained-architecture"], ["Evaluation", "constrained-evaluation"]]]
+        ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
+          const family = document.createElement("div");
+          family.className = "method-family";
+          nav.appendChild(family);
+          const link = jump(name, id, family);
+          const subnav = document.createElement("div");
+          subnav.className = "method-subnav";
+          subnav.setAttribute("role", "group");
+          subnav.setAttribute("aria-label", name + " subsections");
+          family.appendChild(subnav);
+          return {id, family, link, parts: parts.map(([title, target]) =>
+            ({id: target, link: jump(title, target, subnav)}))};
+        });
         function mark(link, active) {
           if(active) link.setAttribute("aria-current","location"); else link.removeAttribute("aria-current");
         }
@@ -1644,10 +1906,14 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
         }
         function update(){
           const i = slides.indexOf(deck.getCurrentSlide());
-          const inMethod = i >= pages.xmimic;
-          mark(problem, !inMethod); mark(xmimic, inMethod);
-          const part = parts.filter(p => pages[p.id] <= i).at(-1);
-          parts.forEach(p => mark(p.link, inMethod && part === p));
+          const active = chapters.filter(ch => pages[ch.id] <= i).at(-1) || chapters[0];
+          for (const chapter of chapters) {
+            const focused = chapter === active;
+            chapter.family.classList.toggle("active", focused);
+            mark(chapter.link, focused);
+            const part = chapter.parts.filter(p => pages[p.id] <= i).at(-1);
+            chapter.parts.forEach(p => mark(p.link, focused && p === part));
+          }
           picker.value = i;
           footer.querySelector(".picker span").textContent = (i+1) + " / " + slides.length;
           const fragments = deck.availableFragments();
