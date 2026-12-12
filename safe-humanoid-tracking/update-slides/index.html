@@ -1608,6 +1608,256 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           display:block!important;
       }</style></aside>
 </section>
+<section id="constrained-risk" class="slide level2">
+<h2>Constrained-risk XMimic</h2>
+<p>The tracking objective uses the original motion. In bounded rooms, the actor learns under a budget on the probability of an episode failure.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/2ddf82e959aa4fef9d575a23.svg" alt="\max_{\pi}\ J_{\mathrm{track}}(\pi)
+\quad\text{subject to}\quad
+\Pr_{\pi}(F\mid \mathrm{bounded\ room})\leq\varepsilon,\qquad \varepsilon=0.10." data-latex="\max_{\pi}\ J_{\mathrm{track}}(\pi)
+\quad\text{subject to}\quad
+\Pr_{\pi}(F\mid \mathrm{bounded\ room})\leq\varepsilon,\qquad \varepsilon=0.10." style="width:30.932777em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/b4f157aa7a6799ed88a442a1.svg" alt="\pi" data-latex="\pi" style="width:1.005905em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the policy, <img class="latex-equation latex-inline" src="assets/equations/c81e5141378c1cd49f2a243e.svg" alt="J_{\mathrm{track}}" data-latex="J_{\mathrm{track}}" style="width:2.782300em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is its tracking return, <img class="latex-equation latex-inline" src="assets/equations/cff873471f8af9f600a581e4.svg" alt="F" data-latex="F" style="width:1.181946em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is a fall or any breach of the 2 cm margin before the episode ends, and <img class="latex-equation latex-inline" src="assets/equations/90148d106dcfc6624fde41df.svg" alt="\varepsilon" data-latex="\varepsilon" style="width:0.866318em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the training failure budget.</p>
+<p>A second critic estimates the chance of a future failure. Its targets come from physics simulation. The actor uses that estimate after 32 predicted steps. Training raises the safety weight when completed room episodes exceed the failure budget.</p>
+<aside class="notes">
+<p>The fixed depth penalty applies through the first 3,500 updates and continues on open scenes. From iteration 3,500 the constrained room actor uses the risk objective. Its imagined collision signal uses a smooth approximation to the minimum gap. The separate learned risk critic estimates first-event probability before the training episode ends. The ten-second benchmark is deterministic, uses the same initial conditions as the baseline and has its training stop disabled. <a href="https://github.com/Lawliet9666/safemimic/blob/kaleb-xmimic-geometry-constrained-risk/docs/constrained_risk.md">Method and implementation</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="constrained-architecture" class="slide level2">
+<h2>Constrained-risk architecture</h2>
+<p><img data-src="assets/method/constrained-learner.svg" style="width:97.0%" alt="The simulator sends replay transitions to the world model, failure labels to a risk critic and completed episode outcomes to the multiplier update. All three feed the actor update."></p>
+<p><strong>Risk critic.</strong> It reads 71 robot-state features, 33 physics parameters, 730 reference values, 70 geometry values and one time-remaining feature. It outputs one probability.</p>
+<p><strong>Policy.</strong> A completed unsafe episode counts once. When the room failure rate exceeds the target, training increases the weight of predicted risk in the actor update. The deployed policy produces the 29 joint commands.</p>
+<aside class="notes">
+<p>A transition that causes a fall or enters the margin has target one. A clean final transition has target zero. A continuing transition uses the estimate at the next simulator state and scene. The actor combines a smooth approximation to the failure event across 32 predicted control steps with the critic’s estimate of risk thereafter. Predicted risk can be inaccurate. The paired evaluation checks outcomes directly in the physics simulator. <a href="https://github.com/Lawliet9666/safemimic/blob/kaleb-xmimic-geometry-constrained-risk/xmimic/constrained_risk.py">Source code</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="constrained-evaluation" class="slide level2">
+<h2>Constrained-risk checkpoint evaluation</h2>
+<p>The two methods use the same training seed and evaluation starts. Each trial finishes successfully if the robot stays upright and clear for ten seconds.</p>
+<p><img data-src="assets/curves/long-run.svg" style="width:100.0%" alt="Fixed-penalty and constrained-risk XMimic compared through 20,000 updates on bounded-room success, open-space success and horizontal tracking error."></p>
+<p>The risk constraint applies to bounded rooms in training. The open scenes and empty scenes test how the resulting policy behaves elsewhere.</p>
+<aside class="notes">
+<p>The 10% target refers to collected training episodes with exploration active. Training episodes may end when the reference clip ends. Report the deterministic benchmark result separately. This is a single-seed comparison. <a href="assets/data/followup/checkpoints.csv">Checkpoint results</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="constrained-training" class="slide level2">
+<h2>Room failure rate during training</h2>
+<p><img data-src="assets/curves/risk-training.svg" style="width:98.0%" alt="A line plot of the smoothed failure rate in completed training room episodes against the ten percent budget, and a second plot of the evolving safety multiplier."></p>
+<p>A fall or clearance breach marks an episode as failed. When the smoothed failure rate exceeds 10%, the multiplier makes failure risk count more in the actor update.</p>
+<aside class="notes">
+<p>The exponential moving average updates when simulator worlds finish room episodes. These training samples include exploration and can finish at the end of the reference clip. The checkpoint evaluation uses fixed ten-second windows. <a href="assets/data/followup/constrained-train.csv">Training history</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="constrained-outcomes" class="slide level2">
+<h2>Tracking and clearance by method</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Iterations</th>
+<th>Success</th>
+<th>Room success</th>
+<th>Tracking return</th>
+<th>Horizontal error</th>
+<th>Depth × time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>5,000</td>
+<td>657/768</td>
+<td>203/236</td>
+<td>0.8126</td>
+<td>1.032 m</td>
+<td>0.00398</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty</td>
+<td>20,000</td>
+<td>635/768</td>
+<td>201/236</td>
+<td>0.8331</td>
+<td>0.849 m</td>
+<td>0.00215</td>
+</tr>
+<tr class="odd">
+<td>Constrained risk</td>
+<td>5,000</td>
+<td>687/768</td>
+<td>219/236</td>
+<td>0.8012</td>
+<td>1.196 m</td>
+<td>0.00622</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>20,000</td>
+<td>701/768</td>
+<td>224/236</td>
+<td>0.8121</td>
+<td>0.959 m</td>
+<td>0.00769</td>
+</tr>
+</tbody>
+</table>
+<p>At 20,000, the change with constrained risk was <strong>+66 successful obstacle trials</strong>, including <strong>+23 bounded-room successes</strong>. The change in mean horizontal error was <strong>+0.110 m</strong>.</p>
+<aside class="notes">
+<p>Compare the two 20,000 checkpoints at the same training budget. Use the 5,000 checkpoints to see what changed within each method. Depth multiplied by time summarizes cumulative clearance deficit and is sensitive to severe episodes. In evaluation seed 1, episode 4 (run1_subject2), both 20,000 policies fell in the same bounded room. The constrained policy stayed inside the margin for 2.12 s before falling, versus 0.80 s for the fixed penalty. The paired success rate and violation severity should both inform checkpoint selection.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="constrained-paired" class="slide level2">
+<h2>Paired changes by method</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Scenes</th>
+<th>Gained</th>
+<th>Lost</th>
+<th>Change (pp)</th>
+<th>95% interval (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Constrained risk, 5k to 20k</td>
+<td>All</td>
+<td>49</td>
+<td>35</td>
+<td>+1.82</td>
+<td>-0.52 to +4.17</td>
+</tr>
+<tr class="even">
+<td>Constrained risk, 5k to 20k</td>
+<td>Bounded</td>
+<td>13</td>
+<td>8</td>
+<td>+2.12</td>
+<td>-1.69 to +5.93</td>
+</tr>
+<tr class="odd">
+<td>Fixed penalty to constrained, 20k</td>
+<td>All</td>
+<td>103</td>
+<td>37</td>
+<td>+8.59</td>
+<td>+5.73 to +11.59</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty to constrained, 20k</td>
+<td>Bounded</td>
+<td>32</td>
+<td>9</td>
+<td>+9.75</td>
+<td>+4.66 to +14.83</td>
+</tr>
+</tbody>
+</table>
+<p>A positive change means more starts became successes than became failures. The intervals describe uncertainty across evaluation starts for training seed 0.</p>
+<aside class="notes">
+<p>The fixed-penalty to constrained comparison uses the same initial conditions at both 20,000 checkpoints. It gives a paired comparison for the single trained variant. A paired interval cannot describe variation across independently trained policies. <a href="assets/data/followup/paired_success.csv">Paired outcomes</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="replay-constrained-20k" class="slide level2">
+<h2>Constrained risk replay</h2>
+<p>Evaluation seed 0, episode 176. Reference clip <strong>run2_subject1</strong>, start frame <strong>35,167</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>5,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/late20k/constrained-5000.jpg" aria-label="Constrained risk, 5,000 iterations"><source src="assets/late20k/constrained-5000.mp4" type="video/mp4"></video></div><div><p><strong>20,000 iterations</strong></p>
+<video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/late20k/constrained-20000.jpg" aria-label="Constrained risk, 20,000 iterations"><source src="assets/late20k/constrained-20000.mp4" type="video/mp4"></video></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The white robot tracks the green reference. Red indicates a breach of the clearance margin.</p>
+<aside class="notes">
+<p>These two clips share a start within the constrained risk run. The evaluator chose this demonstration using the clearance results of its 20,000 checkpoint. Replacement obstacle positions can diverge after the start. The plots report all 768 starts. Use the checkpoint curves for the comparison across methods.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="data" class="slide level2">
 <h2>Experiment data and implementation</h2>
 <div class="resource-list">
@@ -1616,7 +1866,7 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
 <li><a href="assets/data/safety_eval.csv">Metrics by checkpoint, scene and evaluation seed</a></li>
 <li><a href="assets/data/safety_eval_episodes.csv">All matched obstacle episodes</a></li>
 <li><a href="assets/data/paired_success.csv">Paired changes in episode success</a></li>
-<li><a href="assets/data/followup/comparison.json">20,000-iteration comparison data</a>, <a href="assets/data/followup/checkpoints.csv">checkpoint scores</a>, <a href="assets/data/followup/paired_success.csv">paired episode changes</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvx">Fixed penalty W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvxeval">Fixed penalty W&amp;B evaluation</a>.</li>
+<li><a href="assets/data/followup/comparison.json">20,000-iteration comparison data</a>, <a href="assets/data/followup/checkpoints.csv">checkpoint scores</a>, <a href="assets/data/followup/paired_success.csv">paired episode changes</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvx">Fixed penalty W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lccnizvxeval">Fixed penalty W&amp;B evaluation</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lb6k8sp0">Constrained risk W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/lb6k8sp0eval">Constrained risk W&amp;B evaluation</a>.</li>
 <li><a href="assets/equations/equations.tex">Equation source (LaTeX)</a> and <a href="https://arxiv.org/html/2611.20452v1#S2">XMimic paper, §II</a></li>
 <li><a href="https://github.com/Lawliet9666/safemimic/tree/aces-h100-geometry-results-2521227/results/safe_ckpt/aces_train_s0_2521227/checkpoint_comparison">Full comparison on the results branch</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/q6juuddj">the original W&amp;B run</a> (project access).</li>
 </ul>

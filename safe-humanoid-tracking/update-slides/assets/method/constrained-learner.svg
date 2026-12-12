@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 367" role="img" aria-labelledby="t d">
+<title id="t">Training architecture for Constrained-risk XMimic</title>
+<desc id="d">MuJoCo rollouts provide replay states, actual failure labels and completed room episode counts. The risk critic learns from the labels. The actor uses tracking and predicted first-failure risk through 32 imagined steps. The room episode counts update the multiplier on risk.</desc>
+<defs>
+  <marker id="a" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 9 5 0 10Z" fill="#31516d"/></marker>
+</defs>
+<g fill="#f0f5f8" stroke="#b8c9d6" stroke-width="1.5">
+  <rect x="8" y="15" width="285" height="87" rx="6"/>
+  <rect x="378" y="15" width="383" height="87" rx="6"/>
+  <rect x="845" y="15" width="317" height="87" rx="6"/>
+  <rect x="8" y="146" width="285" height="79" rx="6"/>
+  <rect x="378" y="146" width="383" height="79" rx="6"/>
+  <rect x="845" y="146" width="317" height="79" rx="6"/>
+</g>
+<rect x="378" y="273" width="383" height="85" rx="6" fill="#e7f2f2" stroke="#007f83" stroke-width="2"/>
+<g fill="none" stroke="#31516d" stroke-width="2.7" stroke-linejoin="round" marker-end="url(#a)">
+  <path d="M150 102V140"/><path d="M569 102V140"/><path d="M1004 102V140"/>
+  <path d="M151 225V316H372"/><path d="M569 225V267"/><path d="M1004 225V316H767"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+  <g font-size="24" font-weight="700" fill="#00274c">
+    <text x="25" y="47">Simulator transitions</text>
+    <text x="395" y="47">Simulator failure labels</text>
+    <text x="862" y="47">Completed room episodes</text>
+    <text x="25" y="177">Learned dynamics rollouts</text>
+    <text x="395" y="177">Risk critic</text>
+    <text x="862" y="177">Safety multiplier</text>
+    <text x="395" y="306" fill="#007f83">Policy update</text>
+  </g>
+  <g font-size="19" fill="#526c80">
+    <text x="25" y="76">Replay pose, action, next pose</text>
+    <text x="395" y="76">First violation, fall, or clean finish</text>
+    <text x="862" y="76">Measured fraction that failed</text>
+    <text x="25" y="205">32 predicted control steps</text>
+    <text x="395" y="205">905 input features → 1 probability</text>
+    <text x="862" y="205">Increases above the failure budget</text>
+    <text x="395" y="335">Tracking return and first-failure risk</text>
+  </g>
+</g>
+</svg>
