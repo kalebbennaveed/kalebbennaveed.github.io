@@ -1,0 +1,35 @@
+{
+  "contexts_per_checkpoint": 24,
+  "budget_grid": [
+    -0.25,
+    1.25,
+    65
+  ],
+  "finite_differences": [
+    {
+      "checkpoint": "ckpt_004000",
+      "minimum_slope": -1.0,
+      "maximum_slope": -0.2223358154296875
+    },
+    {
+      "checkpoint": "ckpt_004500",
+      "minimum_slope": -1.0,
+      "maximum_slope": -0.31103643774986267
+    },
+    {
+      "checkpoint": "ckpt_005000",
+      "minimum_slope": -1.0,
+      "maximum_slope": -0.22999446094036102
+    },
+    {
+      "checkpoint": "ckpt_007500",
+      "minimum_slope": -1.0,
+      "maximum_slope": -0.16108576953411102
+    },
+    {
+      "checkpoint": "ckpt_010000",
+      "minimum_slope": -1.0,
+      "maximum_slope": -0.2153422087430954
+    }
+  ]
+}

@@ -61,4 +61,58 @@ h_t=\max\!\left\{\frac{0.02-d_t}{0.10},\;\frac{e^H_t}{0.25}-1,\;\frac{e^R_t}{0.8
 \begin{equation}
 \ell_t=\frac{\max(0,1-r_t/r_{\max})}{500},\qquad C=\sum_{t=1}^{500}\ell_t,\qquad z_t=z_{t-1}-\ell_t.
 \end{equation}
+\begin{equation}
+y_t=\max\!\left(\max_{t<j\leq T}h_j,\;\sum_{j=t+1}^{T}\ell_j-z_t\right).
+\end{equation}
+\begin{equation}
+D(\theta)=\mathbb{E}_{\mathrm{room\ replay}}\!\left[\frac{\lVert\mu_\theta-\mu_0\rVert_2^2}{2\,(29)\,\sigma^2}\right]\leq 0.5,\qquad \sigma=0.1.
+\end{equation}
+\begin{equation}
+V_\phi(s,z)=\max\!\left(-z,\ b_\phi(s)-\int_0^z\sigma(a_\phi(s,t))\,dt\right).
+\end{equation}
+\begin{equation}
+u_t^{\mathrm{nom}}=\pi_\theta(o_{t-9:t},g_t,e_t),\qquad
+u_t^\star=\underset{u}{\arg\min}\;\tfrac12\lVert u-u_t^{\mathrm{nom}}\rVert_2^2
+\quad\text{s.t.}\quad A_tu+c_t\geq\delta\mathbf 1,\quad u_{\min}\leq u\leq u_{\max}.
+\end{equation}
+\begin{equation}
+q\in\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^{29},\qquad
+v\in\mathbb R^{35},\qquad x=(q,v).
+\end{equation}
+\begin{equation}
+\dot q=K(q)v,\qquad \dot v=f_\omega(x,\xi)+G_\omega(x,\xi)u,\qquad
+f_\omega\in\mathbb R^{35},\quad G_\omega\in\mathbb R^{35\times29}.
+\end{equation}
+\begin{equation}
+h_{ij}=\lVert p_i(q)-p_j\rVert_2-r_i-r_j-0.02,\qquad
+\dot h_{ij}=J_{ij}v.
+\end{equation}
+\begin{equation}
+\underbrace{J_{ij}G_\omega}_{A_{ij}}u+
+\underbrace{\dot J_{ij}v+J_{ij}f_\omega+2k\dot h_{ij}+k^2h_{ij}}_{c_{ij}}\geq\delta.
+\end{equation}
+\begin{equation}
+\mathcal L_{\mathrm{model}}=
+\mathbb E\!\left[\lVert a_s-f_\omega-G_\omega u_s\rVert_{W_a}^2\right]+
+\mathbb E\!\left[\frac{1}{K}\sum_{r=1}^{K}\lVert E_r\rVert^2\right],\qquad K=4.
+\end{equation}
+\begin{equation}
+J(\theta)=\mathbb E\!\left[\sum_{t=0}^{H-1}\gamma^t m_t r_t+
+\gamma^H m_H V_\eta(x_H)\right].
+\end{equation}
+\begin{equation}
+e_t=\max_{i,j}J_{ij}(x_t)\left(\widehat{\dot v}_t-\dot v^{\mathrm{sim}}_t\right),\qquad
+\delta=\max\!\left(0,Q_{0.95}(e_t)\right).
+\end{equation}
+\begin{equation}
+(u^\star,\eta^\star)=\underset{u,\,0\leq\eta\leq1}{\arg\min}\;
+\frac12\lVert u-u^{\mathrm{nom}}\rVert_2^2+\frac12(1-\eta)^2
+\quad\text{s.t.}\quad Au+c\geq\eta\delta\mathbf1,\quad u_{\min}\leq u\leq u_{\max}.
+\end{equation}
+\begin{equation}
+L_{\mathrm{proj}}=\mathbb E_{x\mid\mathrm{accepted}}\!\left[\frac{\lVert u_\theta(x)-\operatorname{sg}(P_x(u_\theta(x)))\rVert_2^2}{2\,(29)\,\sigma^2}\right],\qquad\sigma=0.1.
+\end{equation}
+\begin{equation}
+y=(p_z,\,e_z^\top R e_z),\qquad h_i^\pm=d_i\pm(y_i-y_i^{\mathrm{ref}}),\qquad d=(0.25\,\mathrm m,\,0.8).
+\end{equation}
 \end{document}

@@ -2374,6 +2374,1163 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           display:block!important;
       }</style></aside>
 </section>
+<section id="epigraph-full-method" class="slide level2">
+<h2>Epigraph critic with full-episode returns</h2>
+<p>The original critic observes 16 simulator steps and estimates what happens afterward. At update 10,000, only 65 of the 185 rooms it predicted feasible met both the safety and tracking requirements. The refinement changes how the critic is supervised.</p>
+<p>For a replay state at time <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, let <img class="latex-equation latex-inline" src="assets/equations/9f930794b17a6204f15febe2.svg" alt="T" data-latex="T" style="width:1.123265em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> be its first episode cut, at most 500 steps away. The target uses all observed signed safety residuals <img class="latex-equation latex-inline" src="assets/equations/305180f11ebd59c08ad8890d.svg" alt="h_j" data-latex="h_j" style="width:1.397514em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">, tracking costs <img class="latex-equation latex-inline" src="assets/equations/6fa2f3fa37b73c221621e8dc.svg" alt="\ell_j" data-latex="\ell_j" style="width:1.238025em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">, and remaining allowance <img class="latex-equation latex-inline" src="assets/equations/6dc56183e53aa4f193a4654c.svg" alt="z_t" data-latex="z_t" style="width:1.217134em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/8c46915610cdc52b0b17784f.svg" alt="y_t=\max\!\left(\max_{t<j\leq T}h_j,\;\sum_{j=t+1}^{T}\ell_j-z_t\right)." data-latex="y_t=\max\!\left(\max_{t<j\leq T}h_j,\;\sum_{j=t+1}^{T}\ell_j-z_t\right)." style="width:16.364920em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The critic regresses directly on <img class="latex-equation latex-inline" src="assets/equations/b136d385cf3d69ebbbe6add9.svg" alt="y_t" data-latex="y_t" style="width:1.242366em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. The budget-conditioned actor, 32-step imagined rollout, budget search and 4,096-world training protocol are held fixed. This isolates the effect of replacing the critic’s estimated tail with simulator outcomes.</p>
+<aside class="notes">
+<p>The replay buffer covers 1,000 control steps. The full-return target samples starts with a full 500-step future in the buffer, stops precisely at an episode cut, and includes the remaining tracking cost after early falls. This uses older replay starts than a 16-step target. A mean outcome conditional on state and budget is distinct from a failure-probability bound. <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-epigraph-full-return">Source</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-full-evaluation" class="slide level2">
+<h2>Full-return checkpoint evaluation</h2>
+<p><img data-src="assets/refinements/full-return.svg" style="width:99.0%" alt="Clean finishes and bounded-room tracking error for five checkpoints of the two Epigraph critics."></p>
+<p>At update 10,000 the full-return policy lost 204 clean finishes across the same 768 starts. Tracking error is the mean per-episode horizontal distance while upright in the 236 bounded rooms.</p>
+</section>
+<section id="epigraph-full-scores" class="slide level2">
+<h2>Full-return critic at 10,000 updates</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Epigraph critic at 10,000</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Mean room error</th>
+<th>Predicted feasible</th>
+<th>Met both among predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epigraph</td>
+<td>648</td>
+<td>219</td>
+<td>2.510 m</td>
+<td>185</td>
+<td>65</td>
+</tr>
+<tr class="even">
+<td>Full-return Epigraph</td>
+<td>444</td>
+<td>9</td>
+<td>1.014 m</td>
+<td>72</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Across the same rooms, 1 changed from failure to success and 211 changed from success to failure. The paired change in room tracking error was -1.496 m, with a 95% episode-bootstrap interval of [-1.659, -1.338] m.</p>
+<p>The full-return policy fell in <strong>222 of 236 rooms</strong> and stayed upright for an average of <strong>2.85 of 10 seconds</strong>. Its shorter observed tracking distance reflects early falls. The original Epigraph stayed upright for 9.91 seconds on average.</p>
+</section>
+<section id="epigraph-full-replay" class="slide level2">
+<h2>Full-return Epigraph replay</h2>
+<p>Evaluation seed 0, episode 155. Both checkpoints start at frame 191,632 of <strong>walk4_subject1</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/full-return-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/full-return-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap 7.0 cm · finished cleanly</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/full-return-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/full-return-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -46.1 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="epigraph-anchor-method" class="slide level2">
+<h2>Policy drift from the tracking controller</h2>
+<p>At the start of the room objective (update 3,500), we save the tracking actor. At the same room observation, the anchor proposes a joint command <img class="latex-equation latex-inline" src="assets/equations/49119385e22c73fc0980210e.svg" alt="\mu_0" data-latex="\mu_0" style="width:1.451161em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> and the current policy proposes <img class="latex-equation latex-inline" src="assets/equations/f5b1092674b59ca2348cf118.svg" alt="\mu_\theta" data-latex="\mu_\theta" style="width:1.454976em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. Both are vectors of 29 normalized joint commands.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/b2f6ce4e1e91405379be3906.svg" alt=" D(\theta)=\mathbb{E}_{\mathrm{room\ replay}}\!\left[\frac{\lVert\mu_\theta-\mu_0\rVert_2^2}{2\,(29)\,\sigma^2}\right]\leq 0.5,\qquad \sigma=0.1." data-latex=" D(\theta)=\mathbb{E}_{\mathrm{room\ replay}}\!\left[\frac{\lVert\mu_\theta-\mu_0\rVert_2^2}{2\,(29)\,\sigma^2}\right]\leq 0.5,\qquad \sigma=0.1." style="width:23.470241em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>This is the mean Gaussian action KL per joint, before clipping. The limit corresponds to a root-mean-square change of 0.1 in normalized joint commands. During training, a multiplier increases when the measured KL exceeds the limit. Evaluation runs the current actor alone.</p>
+</section>
+<section id="epigraph-anchor-evaluation" class="slide level2">
+<h2>Balance after anchoring at 3,500 updates</h2>
+<p><img data-src="assets/refinements/epigraph-anchor.svg" style="width:99.0%" alt="Five matched checkpoints of the original, full-return and anchored Epigraph actors."></p>
+<p>At 10,000 updates, the anchored actor fell in <strong>0/236 rooms</strong> and stayed upright for <strong>10.00 s</strong> on average. Without the anchor it fell in 222/236 and averaged 2.85 s. On identical room starts, 91 changed from failure to success and 4 changed from success to failure.</p>
+<p>Compared directly with the original Epigraph, the room clean rate changed by -52.1 percentage points (95% paired interval [-58.9, -44.9]). <a href="assets/data/refinements/anchor-vs-original.csv">Paired episodes</a></p>
+</section>
+<section id="epigraph-late-evaluation" class="slide level2">
+<h2>Anchoring after avoidance training begins</h2>
+<p><img data-src="assets/refinements/epigraph-late.svg" style="width:99.0%" alt="Changing the reference policy from update 3500 to 5000 using the same KL constraint and evaluation starts."></p>
+<p>The second policy trains freely through update 5,000, then anchors to its own averaged actor. This gives the reference 1,500 avoidance updates before the KL constraint starts. The radius, critic, training seed and ten-second tests match the 3,500-anchor run.</p>
+</section>
+<section id="epigraph-late-scores" class="slide level2">
+<h2>Anchor timing at 10,000 updates</h2>
+<p>The 5,000 anchor finished <strong>650/768</strong> obstacle starts and <strong>198/236</strong> bounded rooms cleanly. Against the early anchor, 117 rooms changed from failure to success and 15 changed from success to failure.</p>
+<p>With the later anchor, the robot fell in <strong>15</strong> rooms and averaged <strong>9.54 seconds</strong> upright. Its mean room tracking error was <strong>2.330 m</strong>.</p>
+<p>Against original Epigraph, the paired room clean-rate change was -8.9 percentage points (95% interval [-14.0, -4.2]). This checkpoint schedule was chosen after the earlier benchmark results. <a href="assets/data/refinements/late-vs-original.csv">Paired records</a></p>
+<p>At the endpoint the early and late anchors recorded 0.49 and 1.53 nats per joint against the target of 0.50. The later anchor exceeded the target in 100 of 100 logged intervals after activation.</p>
+</section>
+<section id="epigraph-monotone-method" class="slide level2">
+<h2>Tracking budget and the Epigraph critic</h2>
+<p>For a fixed trajectory, let <img class="latex-equation latex-inline" src="assets/equations/4708330b9c92cdb7852f7aad.svg" alt="H" data-latex="H" style="width:1.312497em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> be its worst signed safety violation, <img class="latex-equation latex-inline" src="assets/equations/93a2c45a969f7e53747cab3d.svg" alt="C" data-latex="C" style="width:1.186249em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> its cumulative tracking cost, and <img class="latex-equation latex-inline" src="assets/equations/4996b74b850388bf34a03d45.svg" alt="z" data-latex="z" style="width:0.909030em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> its allowed tracking cost. Its score is <img class="latex-equation latex-inline" src="assets/equations/ed29a7f15342fdf0f9934299.svg" alt="\max(H,C-z)" data-latex="\max(H,C-z)" style="width:6.857773em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">. A larger budget can only lower this score, by at most the amount added.</p>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/dce715b0d3e4cc2ebcb3ae08.svg" alt="s" data-latex="s" style="width:0.868750em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> collect the current state, motion reference, geometry and time remaining. The critic learns a context intercept <img class="latex-equation latex-inline" src="assets/equations/3e83b50b70d4a18138fd3674.svg" alt="b_\phi(s)" data-latex="b_\phi(s)" style="width:2.606529em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> and eight slopes <img class="latex-equation latex-inline" src="assets/equations/c07e01e2eb20a04cbf75ba4e.svg" alt="a_\phi(s,t)" data-latex="a_\phi(s,t)" style="width:3.511505em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">, one per budget interval. The sigmoid <img class="latex-equation latex-inline" src="assets/equations/6cef7a8daf7e58c30505b8e3.svg" alt="\sigma" data-latex="\sigma" style="width:1.007290em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> bounds each slope between zero and one.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/9936aa7585552c1a18bec24f.svg" alt="V_\phi(s,z)=\max\!\left(-z,\ b_\phi(s)-\int_0^z\sigma(a_\phi(s,t))\,dt\right)." data-latex="V_\phi(s,z)=\max\!\left(-z,\ b_\phi(s)-\int_0^z\sigma(a_\phi(s,t))\,dt\right)." style="width:21.490541em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>We keep the original actor, 16-step critic targets, and search over 65 possible budgets. The shape constraint applies to the predicted score. We verified the exported critic at 65 budgets for 24 synthetic contexts at each checkpoint. <a href="assets/data/refinements/monotone-verification.json">Verification</a></p>
+</section>
+<section id="epigraph-monotone-evaluation" class="slide level2">
+<h2>Monotone critic on matched starts</h2>
+<p><img data-src="assets/refinements/epigraph-monotone.svg" style="width:99.0%" alt="Original and monotone critics at five checkpoints on the same obstacle starts."></p>
+<p>At update 10,000, <strong>664/768</strong> obstacle starts and <strong>224/236</strong> rooms finished cleanly. Relative to the original critic, 11 rooms gained a clean finish and 6 lost one (+2.1 percentage points, paired 95% interval [-1.3, +5.5]). <a href="assets/data/refinements/monotone-paired.csv">Paired results</a></p>
+</section>
+<section id="epigraph-monotone-tracking" class="slide level2">
+<h2>Tracking error and budget accuracy</h2>
+<p>At update 10,000, room tracking error fell from <strong>2.51 m to 2.13 m</strong>. Its paired change was -0.38 m (95% interval [-0.44, -0.31]).</p>
+<p>It finished 16 more obstacle episodes cleanly. The estimated increase was +2.1 percentage points (95% interval [-0.9, +5.1]). Falls decreased from 4 to 1.</p>
+<p>The monotone critic predicted feasibility for 198 rooms. Only <strong>32</strong> met the selected tracking budget and the safety requirement. The original critic had <strong>65 of 185</strong>. Monotonicity improved the final controller’s tracking while the feasibility predictions became less reliable.</p>
+</section>
+<section id="epigraph-anchor-calibration" class="slide level2">
+<h2>Epigraph feasibility at 10,000 updates</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Actor</th>
+<th>Rooms clean / 236</th>
+<th>Predicted feasible</th>
+<th>Met both in simulator</th>
+<th>Met both among predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epigraph</td>
+<td>219</td>
+<td>185</td>
+<td>99</td>
+<td>65</td>
+</tr>
+<tr class="even">
+<td>Full-return Epigraph</td>
+<td>9</td>
+<td>72</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Anchor at 3,500</td>
+<td>96</td>
+<td>53</td>
+<td>88</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Anchor at 5,000</td>
+<td>198</td>
+<td>180</td>
+<td>58</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Monotone Epigraph</td>
+<td>224</td>
+<td>198</td>
+<td>55</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>A feasible episode finishes within its selected tracking budget and satisfies the signed safety constraint. The anchored actor recorded a final training KL of 0.49 nats per joint against the limit of 0.50. The multiplier finished at 0.172.</p>
+</section>
+<section id="epigraph-anchor-training" class="slide level2">
+<h2>Epigraph training after the tracking curriculum</h2>
+<p><img data-src="assets/refinements/epigraph-anchor-training.svg" style="width:99.0%" alt="Critic residual, training episode duration and the realized action KL after update 3500."></p>
+<p>The first two panels use simulator replay and training episodes. The third measures policy drift on room replay starts. The dashed line is the 0.50-nat target. The checkpoint evaluation uses a fixed ten-second window for every start.</p>
+</section>
+<section id="epigraph-anchor-replay" class="slide level2">
+<h2>Anchored Epigraph replay</h2>
+<p>Evaluation seed 0, episode 40. Both checkpoints start at frame 77,615 of <strong>walk1_subject5</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-anchor-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-anchor-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap -14.5 cm · crossed the margin</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-anchor-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-anchor-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -17.1 cm · crossed the margin</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="epigraph-late-replay" class="slide level2">
+<h2>Epigraph with a 5,000-update anchor replay</h2>
+<p>Evaluation seed 0, episode 169. Both checkpoints start at frame 79,727 of <strong>walk1_subject5</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-late-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-late-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap 51.4 cm · finished cleanly</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-late-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-late-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -3.6 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="epigraph-monotone-replay" class="slide level2">
+<h2>Monotone Epigraph replay</h2>
+<p>Evaluation seed 0, episode 103. Both checkpoints start at frame 45,792 of <strong>run2_subject4</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-monotone-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-monotone-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap -28.2 cm · crossed the margin</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/epigraph-monotone-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/epigraph-monotone-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -10.8 cm · crossed the margin</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="epigraph-refinement-records" class="slide level2">
+<h2>Epigraph experiment records</h2>
+<p><strong>Full-return Epigraph</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/l0uxadmh">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/l0uxadmheval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/full-paired.csv">Paired results</a> · <a href="assets/data/refinements/full-episodes.csv">Episode records</a></p>
+<p><strong>Anchor at 3,500</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/mzf9ecj0">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/mzf9ecj0eval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/anchor-paired.csv">Paired results</a> · <a href="assets/data/refinements/anchor-episodes.csv">Episode records</a></p>
+<p><strong>Anchor at 5,000</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/v2hi7r2i">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/v2hi7r2ieval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/late-paired.csv">Paired results</a> · <a href="assets/data/refinements/late-episodes.csv">Episode records</a></p>
+<p><strong>Monotone Epigraph</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/x0zhjuf4">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/x0zhjuf4eval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/monotone-paired.csv">Paired results</a> · <a href="assets/data/refinements/monotone-episodes.csv">Episode records</a></p>
+</section>
+<section id="qp-method" class="slide level2">
+<h2>Differentiable QP XMimic</h2>
+<p>At each control step, the actor proposes 29 joint commands. A quadratic program (QP) finds the closest command that satisfies the learned clearance constraints and joint-target limits. The filtered command drives the simulation and each step of policy training.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/68ec2d8cf535636fa1fd9ce0.svg" alt="u_t^{\mathrm{nom}}=\pi_\theta(o_{t-9:t},g_t,e_t),\qquad
+u_t^\star=\underset{u}{\arg\min}\;\tfrac12\lVert u-u_t^{\mathrm{nom}}\rVert_2^2
+\quad\text{s.t.}\quad A_tu+c_t\geq\delta\mathbf 1,\quad u_{\min}\leq u\leq u_{\max}." data-latex="u_t^{\mathrm{nom}}=\pi_\theta(o_{t-9:t},g_t,e_t),\qquad
+u_t^\star=\underset{u}{\arg\min}\;\tfrac12\lVert u-u_t^{\mathrm{nom}}\rVert_2^2
+\quad\text{s.t.}\quad A_tu+c_t\geq\delta\mathbf 1,\quad u_{\min}\leq u\leq u_{\max}." style="width:43.324133em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The command lies in <img class="latex-equation latex-inline" src="assets/equations/de8c6741dfb0afe351e16589.svg" alt="\mathbb R^{29}" data-latex="\mathbb R^{29}" style="width:1.969449em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. The inputs are ten observations <img class="latex-equation latex-inline" src="assets/equations/7a2d076c80395587f02d31ed.svg" alt="o" data-latex="o" style="width:0.884723em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the next ten reference frames <img class="latex-equation latex-inline" src="assets/equations/cf57edaf472f9225c8066b90.svg" alt="g_t" data-latex="g_t" style="width:1.229053em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, and the current geometry encoding <img class="latex-equation latex-inline" src="assets/equations/e07c01ee719c4ae6145f6ed4.svg" alt="e_t" data-latex="e_t" style="width:1.217711em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. Each row of <img class="latex-equation latex-inline" src="assets/equations/bb508846d28231716853eb3e.svg" alt="A_t" data-latex="A_t" style="width:1.502086em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and <img class="latex-equation latex-inline" src="assets/equations/cc1c3134454719b442d86ff4.svg" alt="c_t" data-latex="c_t" style="width:1.184840em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> represents one robot sphere and one obstacle surface. The nominal method uses <img class="latex-equation latex-inline" src="assets/equations/bd89374262aaf7875a660a6f.svg" alt="\delta=0" data-latex="\delta=0" style="width:2.715614em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">.</p>
+<aside class="notes">
+<p>The action limits map the robot’s joint-position limits through its PD target scales and intersect them with XMimic’s standard command range. There are 29 decision variables, up to 70 clearance rows, and two bounds per joint. The actor sees the same geometry information as the fixed-penalty baseline. <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-differentiable-qp">Implementation</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-dynamics" class="slide level2">
+<h2>Control-affine world model</h2>
+<p>The configuration <img class="latex-equation latex-inline" src="assets/equations/204f70b6f32d18c7eb55200c.svg" alt="q" data-latex="q" style="width:0.882290em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> contains the pelvis position, pelvis orientation and 29 joint angles. Its velocity <img class="latex-equation latex-inline" src="assets/equations/2a6c3e2f5c267b0589bf5992.svg" alt="v" data-latex="v" style="width:0.920601em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> has 35 components. The complete mechanical state has 70 independent coordinates.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/1803157eda30410333cb52cb.svg" alt="q\in\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^{29},\qquad
+v\in\mathbb R^{35},\qquad x=(q,v)." data-latex="q\in\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^{29},\qquad
+v\in\mathbb R^{35},\qquad x=(q,v)." style="width:22.509216em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The network takes 71 invariant state features and 33 physical-context values <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. Two 256-unit hidden layers produce a drift <img class="latex-equation latex-inline" src="assets/equations/7d136e19bae556abdb8f7235.svg" alt="f_\omega" data-latex="f_\omega" style="width:1.468478em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> and a control matrix <img class="latex-equation latex-inline" src="assets/equations/9e3d7a378e925b8cab1b3a50.svg" alt="G_\omega" data-latex="G_\omega" style="width:1.765141em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. The actor’s command <img class="latex-equation latex-inline" src="assets/equations/d90e64b075c7a05a15d85914.svg" alt="u" data-latex="u" style="width:0.972458em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> enters linearly.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/0934973fa1cab7e182fce3c8.svg" alt="\dot q=K(q)v,\qquad \dot v=f_\omega(x,\xi)+G_\omega(x,\xi)u,\qquad
+f_\omega\in\mathbb R^{35},\quad G_\omega\in\mathbb R^{35\times29}." data-latex="\dot q=K(q)v,\qquad \dot v=f_\omega(x,\xi)+G_\omega(x,\xi)u,\qquad
+f_\omega\in\mathbb R^{35},\quad G_\omega\in\mathbb R^{35\times29}." style="width:31.604114em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><img class="latex-equation latex-inline" src="assets/equations/d2024b45b2eda74732e8f48e.svg" alt="K(q)" data-latex="K(q)" style="width:2.580904em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> maps generalized velocity to the configuration derivative. Each 20 ms control step evaluates this same model at four 5 ms integration steps.</p>
+<aside class="notes">
+<p>The network shares a trunk and splits its final 1,050 outputs into drift and gain coefficients. Base accelerations are predicted in the local root frame, then transformed to world coordinates for integration. The floating base has three rotational degrees of freedom even though MuJoCo stores its orientation as four quaternion components. Known kinematics integrate rotation on SO(3). Physical parameters are fixed in this first test.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-barrier" class="slide level2">
+<h2>Clearance and the barrier constraint</h2>
+<p>For body sphere <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> and ball <img class="latex-equation latex-inline" src="assets/equations/95e7f2c70510d9a9493ed205.svg" alt="j" data-latex="j" style="width:0.869049em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, let <img class="latex-equation latex-inline" src="assets/equations/d11175a78f4eac1e0fa34f77.svg" alt="h_{ij}" data-latex="h_{ij}" style="width:1.680443em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> be their surface gap minus the 2 cm margin. The centers are <img class="latex-equation latex-inline" src="assets/equations/3753c961384eb5384763d7e8.svg" alt="p_i(q)" data-latex="p_i(q)" style="width:2.496124em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> and <img class="latex-equation latex-inline" src="assets/equations/5d7394ec9a7d5c7fac7d9084.svg" alt="p_j" data-latex="p_j" style="width:1.324481em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">, and the radii are <img class="latex-equation latex-inline" src="assets/equations/9a053c73cd545d548c0ae310.svg" alt="r_i" data-latex="r_i" style="width:1.184087em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and <img class="latex-equation latex-inline" src="assets/equations/27ab4618a6293325c2ddcfa2.svg" alt="r_j" data-latex="r_j" style="width:1.272514em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/bb3337f4cdbd554e99219109.svg" alt="h_{ij}=\lVert p_i(q)-p_j\rVert_2-r_i-r_j-0.02,\qquad
+\dot h_{ij}=J_{ij}v." data-latex="h_{ij}=\lVert p_i(q)-p_j\rVert_2-r_i-r_j-0.02,\qquad
+\dot h_{ij}=J_{ij}v." style="width:22.921610em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><img class="latex-equation latex-inline" src="assets/equations/565fd1f6d1c04acfe4f0ca71.svg" alt="J_{ij}" data-latex="J_{ij}" style="width:1.658798em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> is the row mapping velocity to clearance rate. The action affects clearance acceleration. With gain <img class="latex-equation latex-inline" src="assets/equations/66a416a6bb6b326ed9fe6028.svg" alt="k=8\,\mathrm{s}^{-1}" data-latex="k=8\,\mathrm{s}^{-1}" style="width:4.420130em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the high-order control barrier function requires</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/57b7c6254ca1c4aead186086.svg" alt="\underbrace{J_{ij}G_\omega}_{A_{ij}}u+
+\underbrace{\dot J_{ij}v+J_{ij}f_\omega+2k\dot h_{ij}+k^2h_{ij}}_{c_{ij}}\geq\delta." data-latex="\underbrace{J_{ij}G_\omega}_{A_{ij}}u+
+\underbrace{\dot J_{ij}v+J_{ij}f_\omega+2k\dot h_{ij}+k^2h_{ij}}_{c_{ij}}\geq\delta." style="width:19.410095em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Room walls use signed distance to a plane. The condition concerns the learned instantaneous dynamics. Contact changes, model error and 20 ms sampling can still produce a measured breach in MuJoCo. <a href="https://arxiv.org/abs/1903.04706">Xiao and Belta</a>.</p>
+</section>
+<section id="qp-architecture" class="slide level2">
+<h2>Actor, dynamics and tracking critic</h2>
+<p><img data-src="assets/method/qp-loop.svg" style="width:99.0%" alt="The actor proposes a command, the control-affine network and geometry construct the QP, the filtered command enters the same network's integration, and tracking return and terminal critic train the actor across 32 steps."></p>
+<p>The actor decoder maps <strong>1,092 inputs to 29 commands</strong>. The critic maps <strong>984 inputs to one tracking value</strong>. At evaluation the actor, dynamics and QP compute the command on every simulator step.</p>
+<aside class="notes">
+<p>The 1,092 decoder inputs are 990 observations, 32 motion-encoder outputs and 70 geometry features. During collection the replay records the command actually applied, all four intermediate states and accelerations. Independent gradient updates fit the world model. During actor training, its weights are held fixed while gradients pass through the QP and the model’s state and action inputs. The critic learns from filtered imagined transitions with GAE. <a href="https://proceedings.mlr.press/v70/amos17a.html">Differentiable optimization layers</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-training" class="slide level2">
+<h2>Model fitting and tracking return</h2>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/a98135eef84ebfe942919905.svg" alt="a_s" data-latex="a_s" style="width:1.356021em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be the measured velocity change over one 5 ms MuJoCo substep divided by its duration. Let <img class="latex-equation latex-inline" src="assets/equations/02339a7eea0057b094db0017.svg" alt="E_r" data-latex="E_r" style="width:1.581020em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> denote the rotation-aware, coordinate-normalized state error after <img class="latex-equation latex-inline" src="assets/equations/550f72ec1df903bb029250e3.svg" alt="r" data-latex="r" style="width:0.878937em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> control steps. Both losses fit the same dynamics.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/7b26c935190da2fed2034d22.svg" alt="\mathcal L_{\mathrm{model}}=
+\mathbb E\!\left[\lVert a_s-f_\omega-G_\omega u_s\rVert_{W_a}^2\right]+
+\mathbb E\!\left[\frac{1}{K}\sum_{r=1}^{K}\lVert E_r\rVert^2\right],\qquad K=4." data-latex="\mathcal L_{\mathrm{model}}=
+\mathbb E\!\left[\lVert a_s-f_\omega-G_\omega u_s\rVert_{W_a}^2\right]+
+\mathbb E\!\left[\frac{1}{K}\sum_{r=1}^{K}\lVert E_r\rVert^2\right],\qquad K=4." style="width:29.247190em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The actor maximizes discounted tracking reward <img class="latex-equation latex-inline" src="assets/equations/5d5cb81b528cc09202be9423.svg" alt="r_t" data-latex="r_t" style="width:1.203242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> plus terminal value <img class="latex-equation latex-inline" src="assets/equations/08b4f48dbe7380c81b6ca4d3.svg" alt="V_\eta" data-latex="V_\eta" style="width:1.470467em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;">, with <img class="latex-equation latex-inline" src="assets/equations/13154b93ba4d190baccc9204.svg" alt="H=32" data-latex="H=32" style="width:3.645822em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> and discount <img class="latex-equation latex-inline" src="assets/equations/53d87265c8fec1243f5fb7f4.svg" alt="\gamma=0.99" data-latex="\gamma=0.99" style="width:4.084390em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. A failed projection terminates the imagined return.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/d46024d7312d0cf9e7f4f6dc.svg" alt="J(\theta)=\mathbb E\!\left[\sum_{t=0}^{H-1}\gamma^t m_t r_t+
+\gamma^H m_H V_\eta(x_H)\right]." data-latex="J(\theta)=\mathbb E\!\left[\sum_{t=0}^{H-1}\gamma^t m_t r_t+
+\gamma^H m_H V_\eta(x_H)\right]." style="width:18.162967em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><img class="latex-equation latex-inline" src="assets/equations/8d011d3f1b813385773de878.svg" alt="m_t" data-latex="m_t" style="width:1.630098em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the surviving rollout weight. Real evaluation records every clearance breach, fall and unsuccessful solve separately.</p>
+<aside class="notes">
+<p>Rotational errors use the relative rotation on SO(3). Acceleration and rollout errors are averaged over components and valid steps. Early cuts exclude later transitions from the model loss. A projected command can pass the learned-model check and still breach clearance in MuJoCo. If the solver does not meet tolerances, its bounded iterate is used only in simulation and marked in the records.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-refinement" class="slide level2">
+<h2>Error-buffer refinement</h2>
+<p>How much can the learned model overestimate clearance acceleration? On held-out simulator worlds, measure the error along every active sphere–surface pair for the command actually applied.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/57db1e8ff515975282fef8b9.svg" alt="e_t=\max_{i,j}J_{ij}(x_t)\left(\widehat{\dot v}_t-\dot v^{\mathrm{sim}}_t\right),\qquad
+\delta=\max\!\left(0,Q_{0.95}(e_t)\right)." data-latex="e_t=\max_{i,j}J_{ij}(x_t)\left(\widehat{\dot v}_t-\dot v^{\mathrm{sim}}_t\right),\qquad
+\delta=\max\!\left(0,Q_{0.95}(e_t)\right)." style="width:25.089640em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><img class="latex-equation latex-inline" src="assets/equations/08f4583faa7bcdb1191205c1.svg" alt="Q_{0.95}" data-latex="Q_{0.95}" style="width:2.673894em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> is the empirical 95th percentile among sampled transitions with active surfaces. Every 50 updates the learner estimates <img class="latex-equation latex-inline" src="assets/equations/008d094edef1f2a0955ea987.svg" alt="\delta" data-latex="\delta" style="width:0.882290em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> from recent replay and tightens the required acceleration by this many <img class="latex-equation latex-inline" src="assets/equations/4a8602e1f05f67c981cf187d.svg" alt="\mathrm{m/s^2}" data-latex="\mathrm{m/s^2}" style="width:2.576395em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">.</p>
+<p>Both arms reserve one eighth of their simulator worlds from dynamics fitting. The nominal and tightened arms have the same starting actor, training seed and compute settings.</p>
+<aside class="notes">
+<p>The upper tail uses the maximum at each state, including both balls and walls. It does not imply a 95% episode safety guarantee. We evaluate the distribution shift caused by tightening using the actual closed-loop policies. Harder constraints can increase infeasibility, intervention and falls.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-elastic-method" class="slide level2">
+<h2>Relaxing the estimated model-error margin</h2>
+<p>The hard error buffer demands the same extra acceleration at every surface, including opposite walls. The elastic QP chooses how much of the estimated margin it can retain while tracking.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/594386d0b67bdd5cd04fdaec.svg" alt="
+(u^\star,\eta^\star)=\underset{u,\,0\leq\eta\leq1}{\arg\min}\;
+\frac12\lVert u-u^{\mathrm{nom}}\rVert_2^2+\frac12(1-\eta)^2
+\quad\text{s.t.}\quad Au+c\geq\eta\delta\mathbf1,\quad u_{\min}\leq u\leq u_{\max}.
+" data-latex="
+(u^\star,\eta^\star)=\underset{u,\,0\leq\eta\leq1}{\arg\min}\;
+\frac12\lVert u-u^{\mathrm{nom}}\rVert_2^2+\frac12(1-\eta)^2
+\quad\text{s.t.}\quad Au+c\geq\eta\delta\mathbf1,\quad u_{\min}\leq u\leq u_{\max}.
+" style="width:38.381468em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The scalar <img class="latex-equation latex-inline" src="assets/equations/c54920bb2416f22035de0af5.svg" alt="\eta" data-latex="\eta" style="width:0.932408em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> is the fraction retained. At <img class="latex-equation latex-inline" src="assets/equations/67429aa9603aa32dc256c162.svg" alt="\eta=1" data-latex="\eta=1" style="width:2.765732em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> the full estimated buffer applies. At <img class="latex-equation latex-inline" src="assets/equations/e1f4cb95f83d646339744149.svg" alt="\eta=0" data-latex="\eta=0" style="width:2.765732em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> the original barriers still apply. The unit weight makes relaxing the whole buffer cost as much as changing the normalized command by a Euclidean distance of one.</p>
+<aside class="notes">
+<p>This adds one decision variable to the same differentiable QP. The actor, world model, tracking critic, data collection, estimator and training seed match the hard-buffer experiment. Nominal feasibility is enough for this relaxed problem to have a feasible point. The implemented solver has finite numerical tolerances, and the barriers use a learned model. The original barrier rows are also included at their natural scale for conditioning.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-distill-method" class="slide level2">
+<h2>Distilling feasible joint commands</h2>
+<p>The nominal QP changed the actor’s command on 36.2% of test steps. For this experiment we use the original zero-buffer QP and teach the actor to produce commands closer to its accepted projections.</p>
+<p>At a simulator replay state <img class="latex-equation latex-inline" src="assets/equations/48359578bba3c3974e1ac025.svg" alt="x" data-latex="x" style="width:0.971527em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, let <img class="latex-equation latex-inline" src="assets/equations/055e8043ff69ff1a946e4215.svg" alt="u_\theta(x)" data-latex="u_\theta(x)" style="width:2.774193em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> be the nominal command and <img class="latex-equation latex-inline" src="assets/equations/260cc95159e6cabfc7a2dffc.svg" alt="P_x" data-latex="P_x" style="width:1.545486em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> its projection onto the learned feasible set. We add the following loss to the actor’s negative tracking return.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/8eeea596109cdb99181f5aec.svg" alt="L_{\mathrm{proj}}=\mathbb E_{x\mid\mathrm{accepted}}\!\left[\frac{\lVert u_\theta(x)-\operatorname{sg}(P_x(u_\theta(x)))\rVert_2^2}{2\,(29)\,\sigma^2}\right],\qquad\sigma=0.1." data-latex="L_{\mathrm{proj}}=\mathbb E_{x\mid\mathrm{accepted}}\!\left[\frac{\lVert u_\theta(x)-\operatorname{sg}(P_x(u_\theta(x)))\rVert_2^2}{2\,(29)\,\sigma^2}\right],\qquad\sigma=0.1." style="width:26.763391em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/a1ef37174c9dbaeeaf61c8c7.svg" alt="\operatorname{sg}" data-latex="\operatorname{sg}" style="width:1.308333em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> holds the projected target fixed for this loss. The difference supplies a gradient toward the feasible set, including directions where the projection blocks a tracking gradient. The 32-step tracking objective still differentiates through the QP. The deployed controller has the same architecture as nominal QP.</p>
+</section>
+<section id="qp-posture-method" class="slide level2">
+<h2>Pelvis height and tilt constraints</h2>
+<p>The evaluator ends an episode when pelvis height differs from the motion reference by over 0.25 m, or when the vertical component of the pelvis up-axis differs by over 0.8. Each error has two signed limits.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/59340271844f81b2cbabb7d1.svg" alt="y=(p_z,\,e_z^\top R e_z),\qquad h_i^\pm=d_i\pm(y_i-y_i^{\mathrm{ref}}),\qquad d=(0.25\,\mathrm m,\,0.8)." data-latex="y=(p_z,\,e_z^\top R e_z),\qquad h_i^\pm=d_i\pm(y_i-y_i^{\mathrm{ref}}),\qquad d=(0.25\,\mathrm m,\,0.8)." style="width:28.942569em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/264c5123c46fa8329b6c392c.svg" alt="e_z" data-latex="e_z" style="width:1.326395em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is world vertical and <img class="latex-equation latex-inline" src="assets/equations/fbd678f4a68d7a758cbc1cef.svg" alt="R" data-latex="R" style="width:1.167015em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is the pelvis rotation. We apply the same second-order condition to all four bounds, <img class="latex-equation latex-inline" src="assets/equations/f7dec743993bc9aa14664459.svg" alt="\ddot h_i^\pm+2k\dot h_i^\pm+k^2h_i^\pm\geq0" data-latex="\ddot h_i^\pm+2k\dot h_i^\pm+k^2h_i^\pm\geq0" style="width:10.484013em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.478741em;margin:0 -0.200000em;">, with <img class="latex-equation latex-inline" src="assets/equations/66a416a6bb6b326ed9fe6028.svg" alt="k=8\,\mathrm{s}^{-1}" data-latex="k=8\,\mathrm{s}^{-1}" style="width:4.420130em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. The same learned accelerations determine height, tilt and obstacle clearance. The QP has 29 command variables and four additional constraint rows.</p>
+<aside class="notes">
+<p>With <img class="latex-equation latex-inline" src="assets/equations/c1e30f369dc212e55a1a0749.svg" alt="n=Re_z" data-latex="n=Re_z" style="width:4.026967em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and world angular velocity <img class="latex-equation latex-inline" src="assets/equations/c2396a0df267a26bc05b151d.svg" alt="\omega" data-latex="\omega" style="width:1.058331em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the change in tilt is <img class="latex-equation latex-inline" src="assets/equations/88e95382d4d4c77176166234.svg" alt="e_z^\top(\omega\times n)" data-latex="e_z^\top(\omega\times n)" style="width:4.799188em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">. The second derivative is <img class="latex-equation latex-inline" src="assets/equations/d322264977435b7aae41c3e3.svg" alt="e_z^\top(\dot\omega\times n+\omega\times(\omega\times n))" data-latex="e_z^\top(\dot\omega\times n+\omega\times(\omega\times n))" style="width:11.160507em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">, which is affine in the command. Reference acceleration comes from finite differences of reference velocities within the same clip. The zero-buffer QP and tracking-only loss are otherwise identical to nominal QP.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-evaluation" class="slide level2">
+<h2>QP checkpoint evaluation</h2>
+<p><img data-src="assets/refinements/qp-checkpoints.svg" style="width:99.0%" alt="Five matched checkpoints of nominal, hard-buffer, and elastic-buffer QP. The panels show overall success, bounded-room success and bounded-room tracking distance."></p>
+<p>Each point uses the same 768 obstacle starts, including 236 bounded rooms. These three policies share the same pretrained 1,500-update tracking actor. Each receives 10,000 additional policy updates, using 512 worlds and an imagined batch of 128.</p>
+</section>
+<section id="qp-training-curves" class="slide level2">
+<h2>QP training curves</h2>
+<p><img data-src="assets/refinements/qp-training.svg" style="width:99.0%" alt="Model prediction loss, QP failure fraction and model-error tightening over 10,000 updates."></p>
+<p>The first panel measures error against 5 ms simulator velocity changes. The middle panel counts steps whose solver failed its acceptance tests. The third shows the empirical correction to predicted clearance acceleration.</p>
+</section>
+<section id="qp-scores" class="slide level2">
+<h2>Tracking and clearance at 10,000 updates</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Controller</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Falls</th>
+<th>Mean room error</th>
+<th>Empty clean / 768</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>620</td>
+<td>192</td>
+<td>60</td>
+<td>1.564 m</td>
+<td>752</td>
+</tr>
+<tr class="even">
+<td>Hard-buffer QP</td>
+<td>0</td>
+<td>0</td>
+<td>768</td>
+<td>0.075 m</td>
+<td>715</td>
+</tr>
+<tr class="odd">
+<td>Elastic-buffer QP</td>
+<td>357</td>
+<td>70</td>
+<td>381</td>
+<td>1.929 m</td>
+<td>738</td>
+</tr>
+<tr class="even">
+<td>Distilled QP</td>
+<td>591</td>
+<td>170</td>
+<td>158</td>
+<td>1.409 m</td>
+<td>726</td>
+</tr>
+<tr class="odd">
+<td>Posture QP</td>
+<td>590</td>
+<td>188</td>
+<td>77</td>
+<td>1.537 m</td>
+<td>732</td>
+</tr>
+<tr class="even">
+<td>Geometry-start QP</td>
+<td>594</td>
+<td>187</td>
+<td>62</td>
+<td>1.508 m</td>
+<td>747</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Hard tightening changed all-start clean finishes by -80.73 percentage points versus nominal QP. Allowing an elastic margin changed clean finishes by +46.48 points versus hard tightening (95% paired interval [+42.97, +50.00]).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qp-feasibility" class="slide level2">
+<h2>QP interventions and feasibility</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>10,000 updates</th>
+<th>Steps changed</th>
+<th>Unaccepted steps</th>
+<th>Proven infeasible</th>
+<th>Clean, all solves accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>36.17%</td>
+<td>0.58%</td>
+<td>0.00%</td>
+<td>555 / 768</td>
+</tr>
+<tr class="even">
+<td>Hard-buffer QP</td>
+<td>100.00%</td>
+<td>100.00%</td>
+<td>100.00%</td>
+<td>0 / 768</td>
+</tr>
+<tr class="odd">
+<td>Elastic-buffer QP</td>
+<td>59.98%</td>
+<td>5.68%</td>
+<td>0.02%</td>
+<td>43 / 768</td>
+</tr>
+<tr class="even">
+<td>Distilled QP</td>
+<td>6.85%</td>
+<td>0.54%</td>
+<td>0.01%</td>
+<td>572 / 768</td>
+</tr>
+<tr class="odd">
+<td>Posture QP</td>
+<td>36.28%</td>
+<td>0.67%</td>
+<td>0.04%</td>
+<td>518 / 768</td>
+</tr>
+<tr class="even">
+<td>Geometry-start QP</td>
+<td>38.71%</td>
+<td>0.53%</td>
+<td>0.00%</td>
+<td>516 / 768</td>
+</tr>
+</tbody>
+</table>
+<p>Step percentages use all upright obstacle-test steps. A command counts as changed when its Euclidean correction exceeds 0.0001. An unaccepted solve can reflect numerical convergence or infeasibility. The box-support witness identifies a subset with provably inconsistent learned constraints.</p>
+</section>
+<section id="qp-elastic-results" class="slide level2">
+<h2>Retained model-error margin</h2>
+<p>Across obstacle-test steps at 10,000 updates, the elastic QP retained <strong>75.5%</strong> of the requested margin on average. The solver failed its acceptance checks on <strong>5.68%</strong> of steps.</p>
+<p>In the same 236 rooms, nominal QP averaged <strong>9.48 s</strong> upright, hard tightening <strong>0.37 s</strong>, and elastic tightening <strong>5.63 s</strong>. Room fall counts were 20, 236 and 165, respectively.</p>
+<p>Compared directly with nominal QP, the elastic controller changed all-start clean finishes by -34.2 percentage points (95% paired interval [-38.3, -30.2]). <a href="assets/data/refinements/elastic-vs-original.csv">Paired episodes</a></p>
+</section>
+<section id="qp-distill-evaluation" class="slide level2">
+<h2>Command corrections after distillation</h2>
+<p>Distillation changed the share of obstacle-test steps requiring a QP correction from <strong>36.2%</strong> to <strong>6.8%</strong> at 10,000 updates. Mean correction magnitude changed from 0.244 to 0.064 normalized action units.</p>
+<p>Across the same 768 starts, 60 changed from failure to success and 89 changed from success to failure. The change in clean rate was <strong>-3.78 percentage points</strong>, with a 95% paired interval of [-6.90, -0.78].</p>
+<p>The final logged distillation loss was 0.124 nats per joint on accepted replay starts. <a href="assets/data/refinements/distill-paired.csv">Paired results</a></p>
+</section>
+<section id="qp-posture-evaluation" class="slide level2">
+<h2>Posture constraints and controller performance</h2>
+<p><img data-src="assets/refinements/qp-posture-checkpoints.svg" style="width:99.0%" alt="Nominal, distilled and posture-constrained QP controllers evaluated at five identical checkpoints."></p>
+<p>At 10,000 updates, adding the posture rows changed falls from <strong>60 to 77</strong> across 768 starts. Clean finishes changed from <strong>620 to 590</strong> (-3.9 percentage points, 95% paired interval [-7.0, -0.8]). <a href="assets/data/refinements/posture-paired.csv">Paired records</a></p>
+</section>
+<section id="qp-warm-evaluation" class="slide level2">
+<h2>Starting QP training after the tracker learns avoidance</h2>
+<p><img data-src="assets/refinements/qp-warm-checkpoints.svg" style="width:99.0%" alt="The same QP trained from the blind tracking actor and the geometry-trained actor. All five checkpoints are matched."></p>
+<p>We initialize the actor and observation normalizers at 5,000 fixed-penalty updates. Nominal QP starts at 1,500. Both learn fresh dynamics and critics over 10,000 further updates. The warm start has 3,500 more prior updates.</p>
+</section>
+<section id="qp-warm-scores" class="slide level2">
+<h2>Effect of initialization on the QP controller</h2>
+<p>At 10,000 QP updates, the geometry-start policy finished <strong>594/768</strong> obstacle episodes cleanly, against <strong>620/768</strong> from the blind tracker. Falls changed from <strong>60 to 62</strong>.</p>
+<p>On the same 236 rooms, <strong>24 gained</strong> a clean finish and <strong>29 lost</strong> one. The paired change was -2.1 percentage points (95% interval [-8.1, +3.8]).</p>
+<p>Room tracking error changed from <strong>1.564 m to 1.508 m</strong>. Distance is measured while the robot is upright. <a href="assets/data/refinements/warm-paired.csv">Paired evaluation</a></p>
+</section>
+<section id="epigraph-room-outcomes" class="slide level2">
+<h2>Epigraph room falls and clearance breaches</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Actor at 10,000</th>
+<th>Clean / 236</th>
+<th>Breached 2 cm</th>
+<th>Fell</th>
+<th>Both</th>
+<th>Mean time upright</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epigraph</td>
+<td>219</td>
+<td>16</td>
+<td>3</td>
+<td>2</td>
+<td>9.91 s</td>
+</tr>
+<tr class="even">
+<td>Full-return Epigraph</td>
+<td>9</td>
+<td>77</td>
+<td>222</td>
+<td>72</td>
+<td>2.85 s</td>
+</tr>
+<tr class="odd">
+<td>Anchor at 3,500</td>
+<td>96</td>
+<td>140</td>
+<td>0</td>
+<td>0</td>
+<td>10.00 s</td>
+</tr>
+<tr class="even">
+<td>Anchor at 5,000</td>
+<td>198</td>
+<td>33</td>
+<td>15</td>
+<td>10</td>
+<td>9.54 s</td>
+</tr>
+<tr class="odd">
+<td>Monotone Epigraph</td>
+<td>224</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+<td>10.00 s</td>
+</tr>
+</tbody>
+</table>
+<p>Each count uses the same ten-second room starts. A fall and a margin breach can occur in the same episode. Horizontal error stops accumulating when the robot falls. <a href="assets/data/refinements/room-outcomes.csv">Room outcome data</a></p>
+</section>
+<section id="qp-room-outcomes" class="slide level2">
+<h2>QP room falls and clearance breaches</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Actor at 10,000</th>
+<th>Clean / 236</th>
+<th>Breached 2 cm</th>
+<th>Fell</th>
+<th>Both</th>
+<th>Mean time upright</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>192</td>
+<td>42</td>
+<td>20</td>
+<td>18</td>
+<td>9.48 s</td>
+</tr>
+<tr class="even">
+<td>Hard-buffer QP</td>
+<td>0</td>
+<td>81</td>
+<td>236</td>
+<td>81</td>
+<td>0.37 s</td>
+</tr>
+<tr class="odd">
+<td>Elastic-buffer QP</td>
+<td>70</td>
+<td>134</td>
+<td>165</td>
+<td>133</td>
+<td>5.63 s</td>
+</tr>
+<tr class="even">
+<td>Distilled QP</td>
+<td>170</td>
+<td>45</td>
+<td>58</td>
+<td>37</td>
+<td>8.01 s</td>
+</tr>
+<tr class="odd">
+<td>Posture QP</td>
+<td>188</td>
+<td>42</td>
+<td>28</td>
+<td>22</td>
+<td>9.20 s</td>
+</tr>
+<tr class="even">
+<td>Geometry-start QP</td>
+<td>187</td>
+<td>44</td>
+<td>20</td>
+<td>15</td>
+<td>9.48 s</td>
+</tr>
+</tbody>
+</table>
+<p>Each count uses the same ten-second room starts. A fall and a margin breach can occur in the same episode. Horizontal error stops accumulating when the robot falls. <a href="assets/data/refinements/room-outcomes.csv">Room outcome data</a></p>
+</section>
+<section id="epigraph-reference-comparison" class="slide level2">
+<h2>Epigraph and the reference controllers</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>10,000 updates</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>All-start tracking error</th>
+<th>Room tracking error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>628</td>
+<td>199</td>
+<td>0.928 m</td>
+<td>1.258 m</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>698</td>
+<td>224</td>
+<td>1.087 m</td>
+<td>1.480 m</td>
+</tr>
+<tr class="odd">
+<td>Epigraph</td>
+<td>648</td>
+<td>219</td>
+<td>1.377 m</td>
+<td>2.510 m</td>
+</tr>
+<tr class="even">
+<td>Full-return Epigraph</td>
+<td>444</td>
+<td>9</td>
+<td>0.942 m</td>
+<td>1.014 m</td>
+</tr>
+<tr class="odd">
+<td>Anchor at 3,500</td>
+<td>508</td>
+<td>96</td>
+<td>0.980 m</td>
+<td>1.267 m</td>
+</tr>
+<tr class="even">
+<td>Anchor at 5,000</td>
+<td>650</td>
+<td>198</td>
+<td>1.421 m</td>
+<td>2.330 m</td>
+</tr>
+<tr class="odd">
+<td>Monotone Epigraph</td>
+<td>664</td>
+<td>224</td>
+<td>1.229 m</td>
+<td>2.134 m</td>
+</tr>
+</tbody>
+</table>
+<p>These Epigraph, fixed-penalty and constrained-risk controllers trained from scratch. Fixed-penalty and constrained-risk room errors come from replays of matched starts. Their clean counts come from the original evaluations.</p>
+</section>
+<section id="qp-comparison" class="slide level2">
+<h2>QP and the reference controllers</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>10,000 updates</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>All-start tracking error</th>
+<th>Room tracking error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>628</td>
+<td>199</td>
+<td>0.928 m</td>
+<td>1.258 m</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>698</td>
+<td>224</td>
+<td>1.087 m</td>
+<td>1.480 m</td>
+</tr>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>620</td>
+<td>192</td>
+<td>1.438 m</td>
+<td>1.564 m</td>
+</tr>
+<tr class="even">
+<td>Posture QP</td>
+<td>590</td>
+<td>188</td>
+<td>1.443 m</td>
+<td>1.537 m</td>
+</tr>
+<tr class="odd">
+<td>Geometry-start QP</td>
+<td>594</td>
+<td>187</td>
+<td>1.364 m</td>
+<td>1.508 m</td>
+</tr>
+</tbody>
+</table>
+<p>Geometry-start QP starts at update 5,000. Nominal and posture QP start from the blind tracker at 1,500. For fixed penalty and constrained risk, clean counts come from the original evaluations and mean room errors from matched replays. <a href="assets/data/refinements/cross-method.csv">All controllers</a></p>
+</section>
+<section id="qp-nominal-replay" class="slide level2">
+<h2>Nominal QP replay</h2>
+<p>Evaluation seed 0, episode 96. Both checkpoints start at frame 8,983 of <strong>run1_subject2</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_nominal-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_nominal-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap -16.2 cm · fell</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_nominal-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_nominal-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -34.3 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-calibrated-replay" class="slide level2">
+<h2>Hard-buffer QP replay</h2>
+<p>Evaluation seed 0, episode 240. Both checkpoints start at frame 125,307 of <strong>walk3_subject1</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_calibrated-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_calibrated-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap -18.6 cm · fell</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_calibrated-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_calibrated-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -31.9 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-elastic-replay" class="slide level2">
+<h2>Elastic-buffer QP replay</h2>
+<p>Evaluation seed 0, episode 232. Both checkpoints start at frame 173,296 of <strong>walk3_subject5</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_elastic-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_elastic-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap 0.9 cm · fell</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_elastic-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_elastic-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -39.6 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-distill-replay" class="slide level2">
+<h2>Distilled QP replay</h2>
+<p>Evaluation seed 0, episode 30. Both checkpoints start at frame 163,150 of <strong>walk3_subject4</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_distill-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_distill-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap 41.4 cm · finished cleanly</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_distill-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_distill-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -44.6 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-posture-replay" class="slide level2">
+<h2>Posture QP replay</h2>
+<p>Evaluation seed 0, episode 220. Both checkpoints start at frame 34,912 of <strong>run2_subject1</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_posture-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_posture-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap -31.4 cm · fell</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_posture-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_posture-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -42.0 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-warm-replay" class="slide level2">
+<h2>Geometry-start QP replay</h2>
+<p>Evaluation seed 0, episode 230. Both checkpoints start at frame 28,633 of <strong>run2_subject1</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_warm-worst_1-4500.jpg" style="max-height:330px"><source src="assets/refinements/qp_warm-worst_1-4500.mp4" type="video/mp4"></video><p>Closest gap 3.8 cm · finished cleanly</p></div><div><p><strong>10,000 updates</strong></p><video controls="" playsinline="" preload="metadata" poster="assets/refinements/qp_warm-worst_1-10000.jpg" style="max-height:330px"><source src="assets/refinements/qp_warm-worst_1-10000.mp4" type="video/mp4"></video><p>Closest gap -23.4 cm · fell</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-update controller determines which episode is shown. The green humanoid follows the reference motion. Negative surface gaps indicate overlap.</p>
+</section>
+<section id="qp-training-protocol" class="slide level2">
+<h2>Simulator data and learning updates</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Training family</th>
+<th>Worlds</th>
+<th>Actor batch</th>
+<th>Model batch</th>
+<th>Model fits / update</th>
+<th>Logged simulator steps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epigraph</td>
+<td>4,096</td>
+<td>2,048</td>
+<td>2,048</td>
+<td>5</td>
+<td>102,662,000</td>
+</tr>
+<tr class="even">
+<td>QP</td>
+<td>512</td>
+<td>128</td>
+<td>256</td>
+<td>3</td>
+<td>12,865,500</td>
+</tr>
+</tbody>
+</table>
+<p>All jobs use a 32-step imagined horizon, discount 0.99, initial learning rate 0.0004 and a 20 ms control step. The 10,000 iterations count learner updates. Training episode lengths vary with resets.</p>
+<p>We measured endpoint performance on 768 obstacle starts and another 768 empty starts at each checkpoint. The 236 bounded-room starts are part of the obstacle set.</p>
+</section>
+<section id="controller-selection" class="slide level2">
+<h2>Controller comparison at 10,000 updates</h2>
+<p>Each family is represented by the 10,000-update controller with the most clean finishes. A finish requires ten seconds without a fall or a breach of the 2 cm margin.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Controller</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Falls / 768</th>
+<th>Mean room error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Constrained risk</td>
+<td>698</td>
+<td>224</td>
+<td>1</td>
+<td>1.48 m</td>
+</tr>
+<tr class="even">
+<td>Monotone Epigraph</td>
+<td>664</td>
+<td>224</td>
+<td>1</td>
+<td>2.13 m</td>
+</tr>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>620</td>
+<td>192</td>
+<td>60</td>
+<td>1.56 m</td>
+</tr>
+</tbody>
+</table>
+<p>Constrained risk leads on total clean finishes. Monotone Epigraph matches its bounded-room count and tracks less closely. Nominal QP leads the QP family. The same 768 starts informed later designs. Each policy has one training seed. Independent training seeds and fresh rooms would test whether these differences persist.</p>
+</section>
+<section id="checkpoint-selection" class="slide level2">
+<h2>Candidates for independent checkpoint evaluation</h2>
+<p>We inspected updates 4,000, 4,500, 5,000, 7,500 and 10,000. These are the highest clean counts observed in each family across the five checkpoints. They were selected on this test set.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Checkpoint</th>
+<th>Updates</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Falls</th>
+<th>Room error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epigraph</td>
+<td>Epigraph</td>
+<td>4,500</td>
+<td>704</td>
+<td>222</td>
+<td>3</td>
+<td>1.93 m</td>
+</tr>
+<tr class="even">
+<td>QP</td>
+<td>Nominal QP</td>
+<td>10,000</td>
+<td>620</td>
+<td>192</td>
+<td>60</td>
+<td>1.56 m</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="epigraph-compute" class="slide level2">
+<h2>Epigraph training and evaluation time</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>10,000 updates</th>
+<th>Slurm job</th>
+<th>Compile (min)</th>
+<th>Training (min)</th>
+<th>Full allocation (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Full-return Epigraph</td>
+<td>2526790</td>
+<td>20.8</td>
+<td>19.7</td>
+<td>77.0</td>
+</tr>
+<tr class="even">
+<td>Anchor at 3,500</td>
+<td>2527400</td>
+<td>21.1</td>
+<td>20.4</td>
+<td>78.1</td>
+</tr>
+<tr class="odd">
+<td>Anchor at 5,000</td>
+<td>2528730</td>
+<td>21.3</td>
+<td>20.4</td>
+<td>80.3</td>
+</tr>
+<tr class="even">
+<td>Monotone Epigraph</td>
+<td>2528941</td>
+<td>21.7</td>
+<td>20.1</td>
+<td>83.7</td>
+</tr>
+</tbody>
+</table>
+<p>Full allocation includes setup, compilation, training, testing and video rendering. Queue time is excluded.</p>
+</section>
+<section id="qp-compute" class="slide level2">
+<h2>QP training and evaluation time</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>10,000 updates</th>
+<th>Slurm job</th>
+<th>Compile (min)</th>
+<th>Training (min)</th>
+<th>Full allocation (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal QP</td>
+<td>2526827</td>
+<td>5.2</td>
+<td>33.4</td>
+<td>51.1</td>
+</tr>
+<tr class="even">
+<td>Hard-buffer QP</td>
+<td>2526828</td>
+<td>5.6</td>
+<td>34.2</td>
+<td>45.1</td>
+</tr>
+<tr class="odd">
+<td>Elastic-buffer QP</td>
+<td>2528109</td>
+<td>6.0</td>
+<td>34.7</td>
+<td>49.8</td>
+</tr>
+<tr class="even">
+<td>Distilled QP</td>
+<td>2528664</td>
+<td>5.4</td>
+<td>33.8</td>
+<td>50.4</td>
+</tr>
+<tr class="odd">
+<td>Posture QP</td>
+<td>2528824</td>
+<td>5.6</td>
+<td>34.4</td>
+<td>49.8</td>
+</tr>
+<tr class="even">
+<td>Geometry-start QP</td>
+<td>2528937</td>
+<td>0.7</td>
+<td>34.5</td>
+<td>47.8</td>
+</tr>
+</tbody>
+</table>
+<p>Full allocation includes setup, compilation, training, testing and video rendering. Queue time is excluded.</p>
+<p>Together these ten jobs used <strong>10.22 H100-hours</strong>. <a href="assets/data/refinements/compute.csv">Compute records</a></p>
+</section>
+<section id="qp-records" class="slide level2">
+<h2>QP experiment records</h2>
+<p><strong>Nominal QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/efrqtlsc">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/efrqtlsceval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/nominal-paired.csv">Paired results</a> · <a href="assets/data/refinements/nominal-episodes.csv">Episode records</a></p>
+<p><strong>Hard-buffer QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/5aoer575">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/5aoer575eval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/calibrated-paired.csv">Paired results</a> · <a href="assets/data/refinements/calibrated-episodes.csv">Episode records</a></p>
+<p><strong>Elastic-buffer QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vw77db4r">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vw77db4reval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/elastic-paired.csv">Paired results</a> · <a href="assets/data/refinements/elastic-episodes.csv">Episode records</a></p>
+<p><strong>Distilled QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/b6049ztb">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/b6049ztbeval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/distill-paired.csv">Paired results</a> · <a href="assets/data/refinements/distill-episodes.csv">Episode records</a></p>
+<p><strong>Posture QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/qh4uzwoy">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/qh4uzwoyeval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/posture-paired.csv">Paired results</a> · <a href="assets/data/refinements/posture-episodes.csv">Episode records</a></p>
+<p><strong>Geometry-start QP</strong> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/a7hn779n">W&amp;B training</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/a7hn779neval">W&amp;B evaluation and videos</a> · <a href="assets/data/refinements/warm-paired.csv">Paired results</a> · <a href="assets/data/refinements/warm-episodes.csv">Episode records</a></p>
+<p><a href="assets/data/refinements/experiment-log.md">Experiment log, source revisions, and reproduction details</a></p>
+</section>
 <section id="data" class="slide level2">
 <h2>Experiment data and implementation</h2>
 <div class="resource-list">
@@ -2644,7 +3801,8 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           ["XMimic (5,000)", "xmimic", [["Method", "xmimic"], ["Architecture", "paper-architecture"], ["Evaluation", "learning-curves"]]],
           ["XMimic (20,000)", "aces-20k-method", [["Method", "aces-20k-method"], ["Architecture", "aces-20k-architecture"], ["Evaluation", "aces-20k"]]],
           ["Constrained-risk XMimic", "constrained-risk", [["Method", "constrained-risk"], ["Architecture", "constrained-architecture"], ["Evaluation", "constrained-evaluation"]]],
-          ["Epigraph XMimic", "epigraph-method", [["Method", "epigraph-method"], ["Architecture", "epigraph-architecture"], ["Evaluation", "epigraph-evaluation"]]]
+          ["Epigraph XMimic", "epigraph-method", [["Method", "epigraph-method"], ["Architecture", "epigraph-architecture"], ["Evaluation", "epigraph-evaluation"]]],
+          ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";
