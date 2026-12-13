@@ -1,0 +1,4 @@
+method,room_n,room_error_m,epigraph_minus_method_m,ci_low_m,ci_high_m,replay_room_success,archived_room_success,changed_room_outcome,replay_all_success,archived_all_success,changed_all_outcome
+baseline,236,1.2582719926643422,1.2520038907147817,1.1647262365229711,1.3435588652646895,200,199,17,641,628,63
+constrained,236,1.4801538461440449,1.0301220372350792,0.9462345402952188,1.1172196553779323,226,224,6,694,698,42
+epigraph,236,2.510275883379124,0.0,0.0,0.0,219,219,0,648,648,0

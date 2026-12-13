@@ -52,4 +52,13 @@ z_t=(x_t,\xi,e_t^{\mathrm{live}},f_t,n_t,a_{t-1})
 \quad\text{subject to}\quad
 \Pr_{\pi}(F\mid \mathrm{bounded\ room})\leq\varepsilon,\qquad \varepsilon=0.10.
 \end{equation}
+\begin{equation}
+S=\max\!\left\{\max_{1\leq t\leq 500} h_t,\; C-z_0\right\}.
+\end{equation}
+\begin{equation}
+h_t=\max\!\left\{\frac{0.02-d_t}{0.10},\;\frac{e^H_t}{0.25}-1,\;\frac{e^R_t}{0.8}-1\right\}.
+\end{equation}
+\begin{equation}
+\ell_t=\frac{\max(0,1-r_t/r_{\max})}{500},\qquad C=\sum_{t=1}^{500}\ell_t,\qquad z_t=z_{t-1}-\ell_t.
+\end{equation}
 \end{document}

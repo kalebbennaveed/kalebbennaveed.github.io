@@ -143,7 +143,7 @@
 <p><img data-src="assets/brand/university-of-michigan.png" alt="University of Michigan"></p>
 </div>
 <aside class="notes">
-<p>SafeMimic is our research problem: learning safe whole-body motion tracking for a humanoid. This update documents XMimic, one published baseline, and our evaluation of Xinyi Wang’s geometry-conditioned implementation. We have not proposed a new SafeMimic algorithm. The paper experiments and the ACES obstacle experiments answer different questions.</p>
+<p>SafeMimic is our research problem: learning safe whole-body motion tracking for a humanoid. This update introduces the published XMimic baseline, then compares Xinyi Wang’s geometry-conditioned tracker with two experimental training objectives on ACES. All three controllers follow the same recorded motion.</p>
 <p>Kaleb Ben Naveed, University of Michigan, December 11, 2026. <a href="https://arxiv.org/abs/2611.20452">XMimic paper by Bohlinger and Peters</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1858,6 +1858,522 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           display:block!important;
       }</style></aside>
 </section>
+<section id="epigraph-method" class="slide level2">
+<h2>Epigraph XMimic</h2>
+<p>How closely can the G1 follow a motion clip while it stays upright and keeps 2 cm of clearance at every step?</p>
+<p>For a ten-second trajectory, <img class="latex-equation latex-inline" src="assets/equations/93a2c45a969f7e53747cab3d.svg" alt="C" data-latex="C" style="width:1.186249em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is its total tracking cost, <img class="latex-equation latex-inline" src="assets/equations/eeb6d50fcfcea414813591c8.svg" alt="z_0" data-latex="z_0" style="width:1.313663em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the allowed tracking cost, and <img class="latex-equation latex-inline" src="assets/equations/95651b8f495a710b4ec88862.svg" alt="h_t" data-latex="h_t" style="width:1.328242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the largest signed safety margin at control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. A positive margin means the robot has crossed a safety threshold.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/490cf623e1f05603ec5fb05f.svg" alt="S=\max\!\left\{\max_{1\leq t\leq 500} h_t,\; C-z_0\right\}." data-latex="S=\max\!\left\{\max_{1\leq t\leq 500} h_t,\; C-z_0\right\}." style="width:14.095497em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>A trajectory with <img class="latex-equation latex-inline" src="assets/equations/1a8d790dc8d59d5746fb9ddb.svg" alt="S\leq 0" data-latex="S\leq 0" style="width:2.904155em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.335971em;margin:0 -0.200000em;"> satisfies both requirements. At the start of a room, the controller searches for the smallest tracking allowance its critic predicts will work.</p>
+<aside class="notes">
+<p>So and Fan formulate infinite-horizon stabilize-avoid control in epigraph form. Their EFPPO algorithm uses PPO and learns a mapping from state to budget. Here the task is finite-horizon motion tracking. We optimize the actor through XMimic’s differentiable world model and search directly over 65 budget values at evaluation. <a href="https://arxiv.org/abs/2305.14154">So and Fan, RSS 2023</a>. <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-epigraph">Implementation</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-cost" class="slide level2">
+<h2>Tracking cost and safety margins</h2>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/744d46eb7fff889aa23015d9.svg" alt="d_t" data-latex="d_t" style="width:1.272571em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be the minimum distance in metres between a body sphere and an active obstacle surface. Let <img class="latex-equation latex-inline" src="assets/equations/4b810bb5f8985589470720ac.svg" alt="e^H_t" data-latex="e^H_t" style="width:1.624100em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.447217em;margin:0 -0.200000em;"> be the absolute pelvis-height error and <img class="latex-equation latex-inline" src="assets/equations/a8b7f31aadab308996777a09.svg" alt="e^R_t" data-latex="e^R_t" style="width:1.521635em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.447217em;margin:0 -0.200000em;"> the absolute difference in the vertical components of the pelvis up axis and its reference.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/4ad71fb747054fad835fbfb4.svg" alt="h_t=\max\!\left\{\frac{0.02-d_t}{0.10},\;\frac{e^H_t}{0.25}-1,\;\frac{e^R_t}{0.8}-1\right\}." data-latex="h_t=\max\!\left\{\frac{0.02-d_t}{0.10},\;\frac{e^H_t}{0.25}-1,\;\frac{e^R_t}{0.8}-1\right\}." style="width:19.004112em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The per-step reward <img class="latex-equation latex-inline" src="assets/equations/5d5cb81b528cc09202be9423.svg" alt="r_t" data-latex="r_t" style="width:1.203242em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> scores tracking and joint regularization. Its ideal value is <img class="latex-equation latex-inline" src="assets/equations/3bc13b202cdf20d2e64e7aa6.svg" alt="r_{\max}=0.1" data-latex="r_{\max}=0.1" style="width:4.987964em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. The remaining tracking allowance decreases after each action.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/bd95beb5c768fa97c3207082.svg" alt="\ell_t=\frac{\max(0,1-r_t/r_{\max})}{500},\qquad C=\sum_{t=1}^{500}\ell_t,\qquad z_t=z_{t-1}-\ell_t." data-latex="\ell_t=\frac{\max(0,1-r_t/r_{\max})}{500},\qquad C=\sum_{t=1}^{500}\ell_t,\qquad z_t=z_{t-1}-\ell_t." style="width:26.976001em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<aside class="notes">
+<p>The first denominator is a 10 cm scale used to compare a clearance breach with a fall margin. The clearance threshold is 2 cm. The other denominators are the simulator’s fall thresholds. A full deficit applies for remaining steps after a fall. Clip boundaries can shorten exploratory training episodes. Only active obstacle geometry contributes a clearance margin. <a href="https://github.com/Lawliet9666/safemimic/blob/kaleb-xmimic-epigraph/xmimic/epigraph.py">Safety and cost definitions</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-architecture" class="slide level2">
+<h2>Epigraph architecture</h2>
+<p><img data-src="assets/method/epigraph-loop.svg" style="width:98.0%" alt="MuJoCo records transitions and signed safety margins. Real transitions fit the dynamics model and epigraph critic. A 32-step actor rollout uses both. At evaluation the critic selects an initial budget and the actor returns 29 joint corrections."></p>
+<p>The G1 has 70 independent mechanical coordinates. The augmented task state adds the remaining budget <img class="latex-equation latex-inline" src="assets/equations/1acd68393bac5032285729a6.svg" alt="z_t\in\mathbb R" data-latex="z_t\in\mathbb R" style="width:3.161568em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and the number of control steps left to the existing robot, motion and scene state.</p>
+<p>The actor takes <strong>990 history values, 32 encoded reference values, 70 geometry values, budget and time</strong>. Its 1,094 inputs produce 29 joint corrections. The critic takes 986 inputs and predicts one trajectory score.</p>
+<aside class="notes">
+<p>The actor decoder receives 990 observation-history values, 32 values encoding 730 future-reference components, 70 geometry features, the remaining budget and the remaining time fraction. The critic receives 984 geometry-conditioned tracking features including privileged simulator parameters, plus time and budget. The world model reads 133 features and predicts 70 state increments. The simulator supplies a new observation every 20 ms. The outer budget search uses simulator features at reset. The critic is trained with 16-step simulator targets and a slowly updated bootstrap network. It estimates the remaining cost and safety beyond the 32 imagined steps. <a href="https://github.com/Lawliet9666/safemimic/blob/kaleb-xmimic-epigraph/xmimic/epigraph.py">Epigraph implementation</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-protocol" class="slide level2">
+<h2>Training and budget selection</h2>
+<p><strong>Training.</strong> One H100, training seed 0, 4,096 parallel worlds and 10,000 updates. Each room starts with a uniformly sampled allowance between 0 and 1. Geometry enters at update 2,000. The room objective switches to the epigraph score at 3,500. Open scenes keep the fixed penalty.</p>
+<p><strong>Evaluation.</strong> At each bounded-room start, the critic scores 65 budgets. The controller takes the smallest one predicted feasible. If all scores are positive, it takes the budget with the lowest predicted score. Every start counts in the comparison.</p>
+<p><strong>Matched trials.</strong> Each checkpoint uses the same 236 bounded rooms, 532 open scenes and 768 corresponding empty controls. Each trial lasts up to ten seconds.</p>
+<aside class="notes">
+<p>Bounded-room collection continues after a clearance breach so the episode records its worst margin. A fall still terminates the episode. Consequently the objective and the treatment of post-breach training data both differ from the constrained-risk experiment. The actor uses 32 imagined steps and the critic supplies the tail. All three policies have one matched training seed. Initial scenes and motion windows match, but replacement obstacles can depend on the subsequent path.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-evaluation" class="slide level2">
+<h2>Epigraph checkpoint evaluation</h2>
+<p><img data-src="assets/curves/epigraph-checkpoints.svg" style="width:100.0%" alt="Three methods evaluated at the same five training checkpoints. The first two charts show room and open-scene success, and the third shows mean horizontal tracking error."></p>
+<p>Epigraph peaked at 704/768 clean finishes at 4,500 updates. By 10,000 it finished 648/768. Horizontal error measures pelvis displacement from the reference while upright.</p>
+<aside class="notes">
+<p>The fixed-penalty and constrained-risk lines use their original 20,000-iteration trajectories, evaluated here at matched budgets through 10,000. Each uses training seed 0. <a href="assets/data/epigraph/checkpoints.csv">Checkpoint scores</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-training" class="slide level2">
+<h2>Epigraph training curves</h2>
+<p><img data-src="assets/curves/epigraph-training.svg" style="width:100.0%" alt="Critic regression error on simulator replay and predicted actor score in bounded-room imagination across training."></p>
+<p>The critic fits 16-step simulator targets. The actor scores 32 imagined steps and a critic estimate for the remaining time. The right panel shows the average predicted score over room starts in training batches.</p>
+<aside class="notes">
+<p>The final logging interval has critic MSE 0.0140 and mean imagined score 0.2210. Training skipped 0 actor updates with nonfinite gradients. Zero is the threshold for both constraints on a single realized trajectory. The batch mean alone cannot establish a success rate. <a href="assets/data/epigraph/train.csv">Training history</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-scores" class="slide level2">
+<h2>Tracking and avoidance across checkpoints</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iterations</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Open / 532</th>
+<th>Tracking return</th>
+<th>Horizontal error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000</td>
+<td>678</td>
+<td>227</td>
+<td>451</td>
+<td>0.7746</td>
+<td>1.196 m</td>
+</tr>
+<tr class="even">
+<td>4,500</td>
+<td>704</td>
+<td>222</td>
+<td>482</td>
+<td>0.6973</td>
+<td>1.360 m</td>
+</tr>
+<tr class="odd">
+<td>5,000</td>
+<td>672</td>
+<td>226</td>
+<td>446</td>
+<td>0.7011</td>
+<td>1.293 m</td>
+</tr>
+<tr class="even">
+<td>7,500</td>
+<td>659</td>
+<td>227</td>
+<td>432</td>
+<td>0.6859</td>
+<td>1.264 m</td>
+</tr>
+<tr class="odd">
+<td>10,000</td>
+<td>648</td>
+<td>219</td>
+<td>429</td>
+<td>0.6565</td>
+<td>1.377 m</td>
+</tr>
+</tbody>
+</table>
+<p>The highest observed number of clean finishes was <strong>704/768 at 4,500 iterations</strong>. At 10,000 the policy fell in 4 obstacle trials. It finished 768/768 matched empty scenes cleanly.</p>
+<aside class="notes">
+<p>Select 4,500 as the epigraph comparison checkpoint if the criterion is the number of successful obstacle episodes. Its lead was observed on this benchmark using one training seed. A clean finish requires ten seconds upright without crossing the 2 cm margin. The tracking return excludes the obstacle penalty and assigns zero reward after a fall. One training seed limits conclusions about differences between learning algorithms.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-endpoints" class="slide level2">
+<h2>Three methods at 10,000 iterations</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Clean / 768</th>
+<th>Rooms / 236</th>
+<th>Room end error</th>
+<th>Worst deficit</th>
+<th>Depth × time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>628</td>
+<td>199</td>
+<td>1.934 m</td>
+<td>50.0 cm</td>
+<td>0.00266</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>698</td>
+<td>224</td>
+<td>2.251 m</td>
+<td>44.0 cm</td>
+<td>0.00332</td>
+</tr>
+<tr class="odd">
+<td>Epigraph</td>
+<td>648</td>
+<td>219</td>
+<td>3.295 m</td>
+<td>38.3 cm</td>
+<td>0.00259</td>
+</tr>
+</tbody>
+</table>
+<p>The deepest breach of the 2 cm margin was <strong>38.3 cm</strong> with Epigraph and <strong>44.0 cm</strong> with constrained risk. Epigraph also ended farther from the reference in the average room.</p>
+<aside class="notes">
+<p>Room end error averages the final active frame in each of 236 bounded rooms. The worst deficit is the single most severe breach across all 768 episodes. Depth × time reports the episode-average integral of the summed clearance deficit over all body–obstacle pairs in metre-seconds. It can differ from worst deficit, which uses only one pair at one instant. The all-scene horizontal tracking error averages active steps, while the room end error compares aligned episode starts using the final active frame. <a href="assets/data/epigraph/checkpoints.csv">Full metrics</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-room-tracking" class="slide level2">
+<h2>Tracking throughout the bounded-room motion</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Policy at 10,000</th>
+<th>Clean rooms / 236</th>
+<th>Mean room error</th>
+<th>Epigraph minus policy</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>200</td>
+<td>1.258 m</td>
+<td>+1.252 m</td>
+<td>+1.165 to +1.344 m</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>226</td>
+<td>1.480 m</td>
+<td>+1.030 m</td>
+<td>+0.946 to +1.117 m</td>
+</tr>
+<tr class="odd">
+<td>Epigraph</td>
+<td>219</td>
+<td>2.510 m</td>
+<td>Reference</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each room contributes its mean horizontal error while upright. Fresh comparator replays gave 200 and 226 clean rooms. The archived evaluations had 199 and 224.</p>
+<aside class="notes">
+<p>The earlier experiments archived tracking distance at the final frame. For this comparison, we replayed their 10,000-iteration policies and recorded distance at every active frame on the original room starts. The paired interval resamples bounded-room starts within each evaluation seed. On fresh replay, 17 fixed-penalty and 6 constrained-risk room outcomes changed relative to their archives. <a href="assets/data/epigraph/room_tracking.csv">Replay comparison</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-paired" class="slide level2">
+<h2>Paired changes in clean finishes</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparator</th>
+<th>Scenes</th>
+<th>Gained</th>
+<th>Lost</th>
+<th>Difference (pp)</th>
+<th>95% interval (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed penalty</td>
+<td>All</td>
+<td>90</td>
+<td>70</td>
+<td>+2.60</td>
+<td>-0.65 to +5.86</td>
+</tr>
+<tr class="even">
+<td>Fixed penalty</td>
+<td>Bounded</td>
+<td>33</td>
+<td>13</td>
+<td>+8.47</td>
+<td>+2.97 to +13.98</td>
+</tr>
+<tr class="odd">
+<td>Constrained risk</td>
+<td>All</td>
+<td>40</td>
+<td>90</td>
+<td>-6.51</td>
+<td>-9.38 to -3.65</td>
+</tr>
+<tr class="even">
+<td>Constrained risk</td>
+<td>Bounded</td>
+<td>8</td>
+<td>13</td>
+<td>-2.12</td>
+<td>-5.93 to +1.69</td>
+</tr>
+</tbody>
+</table>
+<p>At 10,000 updates Epigraph finished +20 clean trials relative to fixed penalty and -50 relative to constrained risk. Gained and lost count individual starts that switched outcome.</p>
+<aside class="notes">
+<p>The percentage-point change is (gained minus lost) divided by the number of starts. The interval resamples starts in pairs within each evaluation seed, using 20,000 bootstrap replicates. Training-to-training variation needs independent training seeds. <a href="assets/data/epigraph/paired.csv">All five checkpoints and open-scene results</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-feasibility" class="slide level2">
+<h2>Budget predictions in bounded rooms</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iterations</th>
+<th>Predicted feasible</th>
+<th>Met both</th>
+<th>Predicted feasible, breached or fell</th>
+<th>Median budget</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4,000</td>
+<td>178</td>
+<td>219</td>
+<td>5</td>
+<td>0.719</td>
+</tr>
+<tr class="even">
+<td>4,500</td>
+<td>211</td>
+<td>49</td>
+<td>8</td>
+<td>0.336</td>
+</tr>
+<tr class="odd">
+<td>5,000</td>
+<td>217</td>
+<td>32</td>
+<td>7</td>
+<td>0.242</td>
+</tr>
+<tr class="even">
+<td>7,500</td>
+<td>203</td>
+<td>43</td>
+<td>3</td>
+<td>0.336</td>
+</tr>
+<tr class="odd">
+<td>10,000</td>
+<td>185</td>
+<td>99</td>
+<td>9</td>
+<td>0.656</td>
+</tr>
+</tbody>
+</table>
+<p>At 10,000 updates, <strong>65 of 185</strong> rooms predicted feasible met both requirements. Another <strong>111</strong> stayed safe but exceeded the selected tracking allowance.</p>
+<aside class="notes">
+<p>All columns refer to 236 bounded rooms. “Met both” counts all rooms whose realized maximum signed safety margin and tracking-budget residual were nonpositive. If every tested budget was predicted infeasible, we still executed the least-violating predicted budget. In 34 such rooms the executed policy met both requirements. The median realized tracking cost was 0.660. <a href="assets/data/epigraph/feasibility.csv">Budget diagnostics</a> and <a href="assets/data/epigraph/episodes.csv">per-start outcomes</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-replay-clean" class="slide level2">
+<h2>Epigraph replay, closest clean pass</h2>
+<p>Evaluation seed 0, episode 128. Both policies start from frame 173,340 of <strong>walk3_subject5</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 iterations</strong></p><video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/epigraph/epigraph-clean_1-4500.jpg" aria-label="Epigraph 4500"><source src="assets/epigraph/epigraph-clean_1-4500.mp4" type="video/mp4"></video><p>Margin breach · closest gap -0.7 cm</p></div><div><p><strong>10,000 iterations</strong></p><video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/epigraph/epigraph-clean_1-10000.jpg" aria-label="Epigraph 10000"><source src="assets/epigraph/epigraph-clean_1-10000.mp4" type="video/mp4"></video><p>Clean finish · closest gap 2.0 cm</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-iteration result determines which example appears here. The green robot shows the reference motion.</p>
+<aside class="notes">
+<p>The selection uses only evaluation seed 0. The clean example minimizes clearance among successful trials. The failure example maximizes the sum of simultaneous body-sphere deficits in a frame. Individual closest-surface gaps appear under the videos. A negative gap indicates overlap. Replacement obstacles can diverge as policies move.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-replay-worst" class="slide level2">
+<h2>Epigraph replay, deepest clearance breach</h2>
+<p>Evaluation seed 0, episode 28. Both policies start from frame 147,035 of <strong>walk3_subject2</strong>.</p>
+<div class="film-grid" style="grid-template-columns:1fr 1fr;max-width:1060px"><div><p><strong>4,500 iterations</strong></p><video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/epigraph/epigraph-worst_1-4500.jpg" aria-label="Epigraph 4500"><source src="assets/epigraph/epigraph-worst_1-4500.mp4" type="video/mp4"></video><p>Clean finish · closest gap 4.0 cm</p></div><div><p><strong>10,000 iterations</strong></p><video controls="" playsinline="" preload="metadata" style="max-height:330px" poster="assets/epigraph/epigraph-worst_1-10000.jpg" aria-label="Epigraph 10000"><source src="assets/epigraph/epigraph-worst_1-10000.mp4" type="video/mp4"></video><p>Fall · closest gap -26.5 cm</p></div></div>
+<div class="sync-tools"><button data-media="play" type="button">Play both from the start</button><button data-media="pause" type="button">Pause both</button></div>
+<p>The 10,000-iteration result determines which example appears here. The green robot shows the reference motion.</p>
+<aside class="notes">
+<p>The selection uses only evaluation seed 0. The clean example minimizes clearance among successful trials. The failure example maximizes the sum of simultaneous body-sphere deficits in a frame. Individual closest-surface gaps appear under the videos. A negative gap indicates overlap. Replacement obstacles can diverge as policies move.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="epigraph-records" class="slide level2">
+<h2>Epigraph experiment records</h2>
+<p><a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/022es7a7">Training curves and saved checkpoints</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/022es7a7eval">W&amp;B checkpoint evaluation</a></p>
+<p><a href="assets/data/epigraph/checkpoints.csv">All checkpoint metrics</a> · <a href="assets/data/epigraph/paired.csv">Paired comparisons</a> · <a href="assets/data/epigraph/episodes.csv">Per-episode results</a> · <a href="assets/data/epigraph/feasibility.csv">Budget predictions</a></p>
+<p><a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-epigraph">Epigraph XMimic implementation</a> · <a href="https://arxiv.org/abs/2305.14154">So and Fan, RSS 2023</a></p>
+<aside class="notes">
+<p>W&amp;B contains the 200 logged training intervals, policies with their budget-selection critics, evaluation metrics and replay videos. The downloadable CSV files are public with this deck. The GitHub research branch and W&amp;B project follow their own access settings.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="data" class="slide level2">
 <h2>Experiment data and implementation</h2>
 <div class="resource-list">
@@ -2127,7 +2643,8 @@ r_t=r_t^{\mathrm{track}}-wD_t\Delta t." style="width:23.390776em;height:auto;max
           ["Problem", "objective", []],
           ["XMimic (5,000)", "xmimic", [["Method", "xmimic"], ["Architecture", "paper-architecture"], ["Evaluation", "learning-curves"]]],
           ["XMimic (20,000)", "aces-20k-method", [["Method", "aces-20k-method"], ["Architecture", "aces-20k-architecture"], ["Evaluation", "aces-20k"]]],
-          ["Constrained-risk XMimic", "constrained-risk", [["Method", "constrained-risk"], ["Architecture", "constrained-architecture"], ["Evaluation", "constrained-evaluation"]]]
+          ["Constrained-risk XMimic", "constrained-risk", [["Method", "constrained-risk"], ["Architecture", "constrained-architecture"], ["Evaluation", "constrained-evaluation"]]],
+          ["Epigraph XMimic", "epigraph-method", [["Method", "epigraph-method"], ["Architecture", "epigraph-architecture"], ["Evaluation", "epigraph-evaluation"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";

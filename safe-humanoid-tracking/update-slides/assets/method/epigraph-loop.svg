@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 290" role="img" aria-label="Epigraph XMimic training and evaluation">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#526c80"/></marker></defs>
+<style>text{font:20px Arial,sans-serif;fill:#15324f} .head{font-weight:bold;font-size:23px}.label{font-size:16px}.box{fill:#f0f5f8;stroke:#7491a3;stroke-width:1.8}.link{stroke:#526c80;stroke-width:2;fill:none;marker-end:url(#arr)}</style>
+<text x="14" y="25" class="head">Training</text>
+<g class="box"><rect x="14" y="77" width="260" height="76" rx="5"/><rect x="361" y="43" width="273" height="63" rx="5"/><rect x="361" y="135" width="273" height="63" rx="5"/><rect x="744" y="75" width="398" height="80" rx="5"/></g>
+<g class="link"><path d="M274 115H310V74H356"/><path d="M310 115V166H356"/><path d="M634 74H679V103H739"/><path d="M634 166H679V131H739"/></g>
+<g text-anchor="middle"><text x="144" y="106" class="head">MuJoCo replay</text><text x="144" y="134" class="label">motions, budgets, costs, margins</text><text x="498" y="70" class="head">World model</text><text x="498" y="93" class="label">predict the next robot state</text><text x="498" y="163" class="head">Epigraph critic</text><text x="498" y="186" class="label">estimate the remaining score</text><text x="943" y="106" class="head">Actor update</text><text x="943" y="134" class="label">differentiate through 32 predicted steps</text></g>
+<path d="M14 215H1144" stroke="#c6d2da"/>
+<text x="14" y="247" class="head">Evaluation</text><text x="167" y="247">Initial scene</text><path class="link" d="M286 240H342"/><text x="354" y="247">Critic selects budget</text><path class="link" d="M552 240H612"/><text x="625" y="247">Policy reads budget and observations</text><path class="link" d="M970 240H1000"/><text x="1011" y="247">29 targets</text>
+</svg>
