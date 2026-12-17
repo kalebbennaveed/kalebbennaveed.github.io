@@ -1,0 +1,57 @@
+{
+  "kind": "ball",
+  "world": 106,
+  "motion": "sprint1_subject2",
+  "seed": 2031,
+  "encounter": 1,
+  "aim": "followed",
+  "iteration": 128,
+  "measured_hz": 50,
+  "samples": 167,
+  "freeze_seconds": 0.9,
+  "selection": "Illustrative first attack chosen for differing outcomes between controllers.",
+  "measurement": "Signed surface gap to the nearest body sphere. Negative means overlap. The first interval includes the launch check. Obstacles exert no force.",
+  "controllers": [
+    {
+      "label": "Direct",
+      "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 0.88,
+      "min_gap_cm": 1.1422261595726013,
+      "closest_link": "left_wrist_yaw_link",
+      "sphere_index": 5,
+      "overlap": false,
+      "fell": false,
+      "gap_at_freeze_cm": 1.6107290983200073
+    },
+    {
+      "label": "Nonlinear barrier",
+      "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 0.9,
+      "min_gap_cm": -0.7308781147003174,
+      "closest_link": "left_wrist_yaw_link",
+      "sphere_index": 5,
+      "overlap": true,
+      "fell": false,
+      "gap_at_freeze_cm": -0.7308781147003174
+    },
+    {
+      "label": "Affine barrier",
+      "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 0.9,
+      "min_gap_cm": -5.69203794002533,
+      "closest_link": "left_wrist_yaw_link",
+      "sphere_index": 5,
+      "overlap": true,
+      "fell": false,
+      "gap_at_freeze_cm": -5.69203794002533
+    }
+  ],
+  "video_frames": 322,
+  "fps": 25,
+  "freeze_video_seconds": 8.48,
+  "freeze_duration_seconds": 2.6,
+  "video_seconds": 12.88
+}

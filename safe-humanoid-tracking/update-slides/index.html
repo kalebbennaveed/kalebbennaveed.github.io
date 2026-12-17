@@ -4534,7 +4534,7 @@ Pause
 <td style="text-align: left;">29 normalized commands</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">World model</td>
+<td style="text-align: left;">Nonlinear model</td>
 <td style="text-align: left;">71 state features, 29 commands, 33 physical parameters</td>
 <td style="text-align: left;">70 state increments</td>
 </tr>
@@ -4546,7 +4546,7 @@ Pause
 </tbody>
 </table>
 <aside class="notes">
-<p>The actor sees ten 99-value proprioceptive frames. Its two marker positions and their separation supply seven numbers per frame. Input widths are 1,092 for Ball and 1,125 for Stick. Both the reference encoder and actor decoder use hidden widths 2,048, 1,024, 512 and 256 with ELU activations. The model uses three hidden layers of 1,024. The critic uses 256 and 128. Its input width is 984 for Ball or 1,017 for Ground Stick. The physical context contains friction, 29 joint offsets and three center-of-mass offsets. The actor adds its residual to the reference joint target before command clipping.</p>
+<p>Each of ten 99-value history frames combines 29 joint offsets, 29 rates, three angular velocities, three gravity coordinates, 29 previous commands and six relative reference-orientation coordinates. Static scenes supply 70 proximity features in place of the moving markers. Its two marker positions and their separation supply seven numbers per frame. Input widths are 1,092 for Ball and 1,125 for Stick. Both the reference encoder and actor decoder use hidden widths 2,048, 1,024, 512 and 256 with ELU activations. The model uses three hidden layers of 1,024. The critic uses 256 and 128. Its input width is 984 for Ball or 1,017 for Ground Stick. The physical context contains friction, 29 joint offsets and three center-of-mass offsets. The actor adds its residual to the reference joint target before command clipping.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -4669,7 +4669,7 @@ u_0 &amp;=\bar u_0+d, &amp;u_k &amp;=\bar u_k\quad (1\le k<H),\\
 <li><img class="latex-equation latex-inline" src="assets/equations/67743493dd7e84f3b7625adc.svg" alt="L_{\rm prior}" data-latex="L_{\rm prior}" style="width:2.822232em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> discourages departures from the starting actor on replay states.</li>
 <li><img class="latex-equation latex-inline" src="assets/equations/eec9afc787941166978a3f21.svg" alt="L_{\rm change}" data-latex="L_{\rm change}" style="width:3.500706em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.486108em;margin:0 -0.200000em;"> averages the squared correction <img class="latex-equation latex-inline" src="assets/equations/5c71b15e6848e794731fbcdb.svg" alt="\lVert d\rVert_2^2" data-latex="\lVert d\rVert_2^2" style="width:2.369102em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> over the rollout, weighted by survival.</li>
 </ul>
-<p>The actor and model start from the 5,000-update Ground Stick checkpoint. The new head starts with equal weights. The critic and optimizers start fresh.</p>
+<p>The direct QP actor and model start from the 5,000-update Ground Stick checkpoint. The new head starts with equal weights. The critic and optimizers start fresh.</p>
 <aside class="notes">
 <p>The prior compares equal-variance command distributions using mean per-joint KL. The intervention weights use stop-gradient on survival so the policy cannot reduce this term by ending early. The QP and evaluation always use the actual moving rod. The training envelope affects only the peak loss.</p>
 <style type="text/css">
@@ -5080,7 +5080,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." data-latex="H_i=h_i(\tau_i)-m_i(R_i
 m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
 <p>For a positive peak, <img class="latex-equation latex-inline" src="assets/equations/9392613024670476c4527b44.svg" alt="R_i" data-latex="R_i" style="width:1.492218em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the preceding entry into danger. For a safe peak, <img class="latex-equation latex-inline" src="assets/equations/520dd9c0ae79917fc17baddf.svg" alt="R_i=\tau_i" data-latex="R_i=\tau_i" style="width:3.595622em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. The bound <img class="latex-equation latex-inline" src="assets/equations/370eb80ff9cd922b63033a47.svg" alt="b_i" data-latex="b_i" style="width:1.162094em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> is the sum of the radii and the margin. As the crossing approaches, the time allowance shrinks.</p>
 <aside class="notes">
-<p>The implementation samples the nominal feedback path every 20 ms. It includes both endpoints, takes the left edge of a peak plateau, linearly interpolates an entry and uses zero lead for an existing violation. The same logic applies to sphere–capsule gaps. The balance and wall margins have zero time allowance. Gradients are piecewise and can change when the selected peak switches. This is a sampled implementation inspired by equations 6–13, with no invariance claim.</p>
+<p>The implementation samples the nominal feedback path every 20 ms. It includes both endpoints, takes the left edge of a peak plateau, linearly interpolates an entry and uses zero lead for an existing violation. For a rod we use the gap to the corresponding capsule. The balance and wall margins have zero time allowance. Gradients are piecewise and can change when the selected peak switches. This is a sampled implementation inspired by equations 6–13, with no invariance claim.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5100,10 +5100,129 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <p>A new network predicts a drift <img class="latex-equation latex-inline" src="assets/equations/980f49e08364d63fa84fb8e0.svg" alt="f" data-latex="f" style="width:0.997226em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> and a control matrix <img class="latex-equation latex-inline" src="assets/equations/bf0eed79c46ba789a71862d2.svg" alt="G" data-latex="G" style="width:1.186249em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. For the physical state <img class="latex-equation latex-inline" src="assets/equations/48359578bba3c3974e1ac025.svg" alt="x" data-latex="x" style="width:0.971527em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, dynamics <img class="latex-equation latex-inline" src="assets/equations/b54653e31ec69cd6eba8b7ea.svg" alt="\dot x=f+Gu" data-latex="\dot x=f+Gu" style="width:5.482996em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> give a barrier rate that is affine in <img class="latex-equation latex-inline" src="assets/equations/d90e64b075c7a05a15d85914.svg" alt="u" data-latex="u" style="width:0.972458em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">.</p>
 <p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/5c41493d1d62c3a03cd656d4.svg" alt="\partial_t H_i+\nabla_x H_i^\top(f+Gu)\le-H_i/T." data-latex="\partial_t H_i+\nabla_x H_i^\top(f+Gu)\le-H_i/T." style="width:15.270384em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
 <h3 id="nonlinear-dynamics">Nonlinear dynamics</h3>
-<p>The existing model <img class="latex-equation latex-inline" src="assets/equations/cff873471f8af9f600a581e4.svg" alt="F" data-latex="F" style="width:1.181946em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> predicts the next state and updated history. Let <img class="latex-equation latex-inline" src="assets/equations/61418a5aeecfb03fb6f246c2.svg" alt="\Phi_i(u)" data-latex="\Phi_i(u)" style="width:2.805390em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> be the next barrier after this step. We linearize at the nominal command <img class="latex-equation latex-inline" src="assets/equations/511133818bf4c43fbfaf6b1b.svg" alt="\bar u" data-latex="\bar u" style="width:0.972458em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">.</p>
+<p>The model <img class="latex-equation latex-inline" src="assets/equations/cff873471f8af9f600a581e4.svg" alt="F" data-latex="F" style="width:1.181946em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> predicts the next state. The controller updates history. Let <img class="latex-equation latex-inline" src="assets/equations/61418a5aeecfb03fb6f246c2.svg" alt="\Phi_i(u)" data-latex="\Phi_i(u)" style="width:2.805390em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> be the next barrier after this step. We linearize at the nominal command <img class="latex-equation latex-inline" src="assets/equations/511133818bf4c43fbfaf6b1b.svg" alt="\bar u" data-latex="\bar u" style="width:0.972458em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">.</p>
 <p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/9571f7ffeffc6ffc7916ac89.svg" alt="\Phi_i(\bar u)+D_u\Phi_i(\bar u)d\le e^{-\Delta t/T}H_i,\qquad \Delta t=0.02\,\mathrm s." data-latex="\Phi_i(\bar u)+D_u\Phi_i(\bar u)d\le e^{-\Delta t/T}H_i,\qquad \Delta t=0.02\,\mathrm s." style="width:21.479929em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
 <aside class="notes">
-<p>The augmented discrete state includes past observations, reference index, obstacle geometry and physical context. The continuous branch holds historical samples and the reference tap fixed between updates, refreshes current proprioception and includes obstacle translation in the time derivative. Its predictor integrates four 5 ms substeps. The affine network outputs 35 acceleration drifts and a 35 by 29 input matrix. Both controllers differentiate through feedback and the weighted solver. Learned dynamics, sampled peaks, bounds and slack preclude importing the original paper’s continuous-time guarantee.</p>
+<p>The nonlinear barrier uses nine transitions to form two overlapping eight-step forecasts, starting one step apart. The augmented discrete state includes past observations, reference index, obstacle geometry and physical context. The continuous branch holds historical samples and the reference tap fixed between updates, refreshes current proprioception and includes obstacle translation in the time derivative. Its predictor integrates four 5 ms substeps. The affine network outputs 35 acceleration drifts and a 35 by 29 input matrix. Both controllers differentiate through feedback and the weighted solver. Learned dynamics, sampled peaks, bounds and slack preclude importing the original paper’s continuous-time guarantee.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-architecture" class="slide level2 predict">
+<h2>Controller architecture</h2>
+<p><img data-src="assets/predictive/trio/architecture.svg" class="pred-block" alt="The same XMimic actor supplies a command and joint weights. Each controller uses one of three constraint rules before a shared weighted QP."></p>
+<p>Each column is a separate controller. Only the outer loop corrects the command. Inside the preview, the actor responds to predicted states without calling another QP.</p>
+<aside class="notes">
+<p>All three variants receive the same measurements for a task. The actor uses a motion encoder and a decoder with an additional linear head for joint weights. The weights and current nominal command go directly to the solver. At training time a second, longer rollout uses the corrected commands and allows gradients to pass through the projection. At simulation time MuJoCo advances the state.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-dynamics" class="slide level2 predict">
+<h2>Dynamics models</h2>
+<p>The physical state has 70 degrees of freedom in state space and 71 stored values. Both predictors use 71 motion features and 33 physical parameters. They differ in where the 29 joint commands enter.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Direct QP and nonlinear barrier</th>
+<th style="text-align: left;">Affine barrier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Network input</td>
+<td style="text-align: left;">133 values including the command</td>
+<td style="text-align: left;">104 values without the command</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hidden layers</td>
+<td style="text-align: left;">Three layers of width 1,024</td>
+<td style="text-align: left;">Two layers of width 256</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Output</td>
+<td style="text-align: left;">70 state increments</td>
+<td style="text-align: left;">35 drift terms and 1,015 control gains</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Integration</td>
+<td style="text-align: left;">One 20 ms transition</td>
+<td style="text-align: left;">Four 5 ms substeps</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Initialization</td>
+<td style="text-align: left;">Trained tracking model</td>
+<td style="text-align: left;">New model fitted to replay</td>
+</tr>
+</tbody>
+</table>
+<p>For the affine model, <img class="latex-equation latex-inline" src="assets/equations/2a6c3e2f5c267b0589bf5992.svg" alt="v" data-latex="v" style="width:0.920601em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> contains six floating-base and 29 joint velocities. Each control column describes how one command changes those accelerations.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/f5edb199051bdfa73f4fac8e.svg" alt="\dot v=f_\omega(x,\xi)+G_\omega(x,\xi)u,\quad f_\omega\in\mathbb R^{35},\quad G_\omega\in\mathbb R^{35\times29}." data-latex="\dot v=f_\omega(x,\xi)+G_\omega(x,\xi)u,\quad f_\omega\in\mathbb R^{35},\quad G_\omega\in\mathbb R^{35\times29}." style="width:23.642555em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<aside class="notes">
+<p>The dimensions refer to a G1 simulated in MuJoCo. The base state uses a unit quaternion for storage. Invariant features remove global position and heading information from the dynamics input. The actor also needs the current tracking history and future motion. We use all 33 physical features for the learned model, including contact friction and joint offsets.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-training" class="slide level2 predict">
+<h2>Training procedure</h2>
+<p>Three starting actors cover static obstacles, Ball and Ground Stick. Within each task, all methods start from the same actor and use seed 7. Each continuation lasts <strong>128 iterations</strong>.</p>
+<ol type="1">
+<li><strong>Collect.</strong> Run 32 MuJoCo worlds with noisy commands. Store the corrected action and measured transition. Warm-up and training provide 13,312 transitions per run.</li>
+<li><strong>Fit dynamics.</strong> Sample eight-step windows from replay. The nonlinear model gets one batch of 16 per iteration. The affine model gets 512 initial fitting steps, then three batches of 64 per iteration.</li>
+<li><strong>Update the actor.</strong> Freeze the model weights. Roll out 32 corrected steps, using a 160 ms feedback preview at each step. Differentiate the tracking return, peak clearance cost, tracking prior and intervention cost through the QP.</li>
+<li><strong>Update the critic.</strong> Fit future tracking return on the imagined trajectories. Evaluation uses the actor, world model and QP.</li>
+</ol>
+<aside class="notes">
+<p>The starting actors come from swept runs at 10,000 iterations for the static tasks, 30,000 for Ball and 5,000 for Stick. Each batch of 16 imagined trajectories spans 640 ms. The model learning rate is 0.00004 and the actor learning rate is 0.00001. The peak loss coefficient is 8 for static scenes and 64 for moving obstacles. The prior coefficient is 0.08 and the intervention coefficient is 0.1. The initial affine fit uses 0.0004. The nonlinear model receives one initial fit update. A model comparison changes architecture, initialization and update budget at once.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-fit" class="slide level2 predict">
+<h2>Prediction error during training</h2>
+<p><img data-src="assets/predictive/trio/training.svg" class="pred-block" alt="Eight-step normalized state errors on training batches by iteration. The new affine model has consistently larger error than the two initialized nonlinear predictors."></p>
+<p>Each point measures the normalized squared error at the eighth predicted step on a training batch. The vertical axis is logarithmic. <strong>The affine predictor fits these batches less accurately.</strong></p>
+<aside class="notes">
+<p>The plotted quantity is wm8. Training minibatches and normalization statistics can differ by method. These curves diagnose optimization. A controlled prediction benchmark would replay identical held-out states and actions under each model. In the first affine Ball run the gradient norm became nonfinite at four actor steps. The learner skipped those updates, leaving 124 accepted updates. The other eight original pilots accepted all 128.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5117,9 +5236,8 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
       }</style></aside>
 </section>
 <section id="breeden-protocol" class="slide level2 predict">
-<h2>Matched training and evaluation</h2>
-<p>All three controllers start from the same actor <strong>within each task</strong>. Each pilot uses 128 policy updates, a 32-step training rollout, an eight-step prediction and the same random seed.</p>
-<p>The nonlinear controllers reuse trained dynamics. The affine branch first fits a new model for 512 updates using substep acceleration and rollout errors. It then uses three model batches per policy update. The model training budgets differ.</p>
+<h2>Evaluation across five scenarios</h2>
+<p>The static trials use walk and run recordings. Three balls with radii of 10–35 cm are placed along the path. The bounded room also has four walls. The robot tracks the original recording even if it leaves the room.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -5175,17 +5293,136 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
-<section id="breeden-results" class="slide level2 predict">
-<h2>Three trained controllers on Ground Stick</h2>
-<p>Each controller trained for 128 updates from the same actor. We scored the same 400 starts with six scheduled attacks each. A clean sequence means six dodges and no fall.</p>
-<table class="caption-top">
+<section id="breeden-static" class="slide level2 predict">
+<h2>Static scenes and the clearance threshold</h2>
+<p><strong>Initial run diagnostic.</strong> A reset bug left most training episodes without obstacles. The evaluation used the correct scenes. These scores measure how the controllers behaved before we corrected training.</p>
+<table class="caption-top" style="width:100%;">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Open / 532</th>
+<th style="text-align: right;">Room / 236</th>
+<th style="text-align: right;">Clean / 768</th>
+<th style="text-align: right;">Overlaps</th>
+<th style="text-align: right;">Falls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting controller</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">216</td>
+<td style="text-align: right;">626</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear barrier</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">217</td>
+<td style="text-align: right;">675</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine barrier</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">625</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Clean</strong> requires no fall and at least 2 cm of clearance throughout ten seconds. <strong>Overlap</strong> means the signed surface gap went below zero. The nonlinear barrier kept the margin more often, but the direct QP had 11 fewer overlaps.</p>
+<aside class="notes">
+<p>All three cleared 768 paired empty controls. The initial reset forced the curriculum to stage zero even when the requested activation iteration was zero. Later resets used the configured curriculum. The maximum logged active fraction was 3.125%. The measurements remain available in the <a href="assets/predictive/static_stage0.json">diagnostic report</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/z0o2kcr3">W&amp;B</a>. The following comparisons concern moving objects. The moving generator always launches its first attack, independently of the curriculum.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-single" class="slide level2 predict">
+<h2>One attack per motion start</h2>
+<p>Each task has 400 starts spread evenly over 40 recordings. Each controller faces the same first attack in each start. No controller fell during this test.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Ball dodges / 400</th>
+<th style="text-align: right;">Stick dodges / 400</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Swept QP, starting actor</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: right;">385</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frozen actor, 16-step prediction</td>
+<td style="text-align: right;"><strong>383</strong></td>
+<td style="text-align: right;"><strong>400</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct QP, trained</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">399</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear barrier, trained</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">398</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine barrier, trained</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">368</td>
+</tr>
+</tbody>
+</table>
+<p>The two trained nonlinear controllers differ by only one dodge on each task. Repeated attacks let us test whether a successful dodge leaves the robot ready for the next one.</p>
+<aside class="notes">
+<p>Seed 2029. Each run lasts 167 control steps or 3.34 seconds. A zero gap counts as a moving dodge. The repeated experiment uses a fresh seed. Ten launches on each motion share a reference, so they should not be treated as independent motion clips.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-ball" class="slide level2 predict">
+<h2>Six consecutive Ball attacks</h2>
+<p>Each of 400 trials has six scheduled attacks. A clean trial requires six dodges and no fall. Body error averages the position error of 13 links relative to the pelvis over all observed steps.</p>
+<table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Controller</th>
@@ -5197,9 +5434,89 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Direct predictive QP</td>
-<td style="text-align: right;"><strong>2,138 (89.08%)</strong></td>
-<td style="text-align: right;"><strong>262</strong></td>
+<td style="text-align: left;">Starting controller</td>
+<td style="text-align: right;">1,951 (81.29%)</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.16 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frozen actor, 16 steps</td>
+<td style="text-align: right;"><strong>2,109 (87.88%)</strong></td>
+<td style="text-align: right;"><strong>206</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.18 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">2,021 (84.21%)</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.29 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear barrier</td>
+<td style="text-align: right;">2,005 (83.54%)</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4.33 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine barrier</td>
+<td style="text-align: right;">1,927 (80.29%)</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.22 cm</td>
+</tr>
+</tbody>
+</table>
+<p>The direct QP gained <strong>70 dodges</strong> over its starting controller. Its 16-dodge lead over the nonlinear barrier is uncertain across motions. The affine Ball run skipped four actor updates.</p>
+<aside class="notes">
+<p>Seed 2031. The motion-clustered 95% interval for nonlinear minus direct spans −1.62 to +0.21 percentage points. The interval for direct minus the starting controller spans +1.83 to +3.96 points. A fall ends the rollout. All remaining scheduled attacks count as failures. Subsequent targets use each controller’s actual pelvis, so the matched random draws need not produce identical world coordinates.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-results" class="slide level2 predict">
+<h2>Six consecutive Ground Stick attacks</h2>
+<p>The trained controllers use eight predicted steps. The frozen controller keeps the starting actor and uses 16 steps. We compare both against the starting actor with its original swept filter.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodges / 2,400</th>
+<th style="text-align: right;">Clean / 400</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Body error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting controller</td>
+<td style="text-align: right;">1,929 (80.38%)</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.57 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frozen actor, 16 steps</td>
+<td style="text-align: right;"><strong>2,161 (90.04%)</strong></td>
+<td style="text-align: right;"><strong>275</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.55 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">2,138 (89.08%)</td>
+<td style="text-align: right;">262</td>
 <td style="text-align: right;"><strong>0</strong></td>
 <td style="text-align: right;">3.57 cm</td>
 </tr>
@@ -5219,7 +5536,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </tr>
 </tbody>
 </table>
-<p>Compared with direct prediction, the nonlinear barrier lost <strong>37 dodges</strong> and the affine barrier lost <strong>221</strong>. The affine model started from scratch, so these results cannot separate model quality from barrier design.</p>
+<p>The direct QP gained <strong>209 dodges</strong> over the starting controller and had no falls. It trailed the frozen 16-step filter by <strong>23 dodges</strong>.</p>
 <p><a href="assets/predictive/three.json">Paired measurements</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/gg1cagan">All three training histories</a></p>
 <aside class="notes">
 <p>Seed 2031 with followed aiming. Paired bootstrap intervals for the change relative to direct prediction were −2.33 to −0.79 percentage points for nonlinear and −10.83 to −7.71 for affine. These describe variation across recorded motions for one training seed. The affine branch missed four scheduled encounters after falls. The primary denominator retains them. This table covers only Ground Stick.</p>
@@ -5235,14 +5552,55 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
-<section id="predictive-data" class="slide level2 predict">
-<h2>Evaluation status and research data</h2>
-<p><strong>Completed</strong> — Paired MuJoCo sensitivity checks, the frozen horizon comparison on both moving tasks and all three trained Ground Stick pilots.</p>
-<p><strong>In progress</strong> — The ACES queue includes the original static episodes, Ball training and the full motion clips for both moving tasks. The shorter tests on the preceding slides are separate experiments.</p>
-<p><a href="assets/predictive/comparison.json">Paired results and uncertainty intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vr4uj92d">Training metrics and replay videos on W&amp;B</a></p>
-<p><a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-qp">Predictive QP</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-affine-wm">Control-affine barrier</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-nonlinear-wm">Nonlinear barrier</a></p>
+<section id="breeden-ball-video" class="slide level2 predict trio-video">
+<h2>Ball clearance at the left wrist</h2>
+<video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/ball-poster.jpg" src="assets/predictive/trio/ball.mp4" aria-label="Sprint, world 106. Three controllers face the same moving ball. The direct QP clears the wrist. The other two overlap it.">
+</video>
+<p>The direct QP leaves <strong>1.14 cm</strong> at the wrist. The nonlinear and affine barriers overlap the ball by <strong>0.73 cm</strong> and <strong>5.69 cm</strong>. This dodge would fail the static 2 cm rule.</p>
 <aside class="notes">
-<p>The implementation and W&amp;B project may require project access. The public measurement file contains paired comparisons for the pilot and the frozen controls. No early experiment is a substitute for a comparison against SuperSafe in the authors’ own simulator.</p>
+<p>Selected first encounter from seed 2031, world 106, sprint1_subject2. The closest approach occurs at 0.88 s for the direct QP and 0.90 s for the two barriers. The video pauses at 0.90 s. The displayed current distance and the minimum over the whole encounter can differ. Body approximations determine the score. All three stayed upright. <a href="assets/predictive/trio/ball.json">Trace measurements</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-stick-video" class="slide level2 predict trio-video">
+<h2>Ground Stick clearance at the left ankle</h2>
+<video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/stick-poster.jpg" src="assets/predictive/trio/stick.mp4" aria-label="Dance, world 245. The direct QP and nonlinear barrier lift the ankle above the rod. The affine barrier overlaps it.">
+</video>
+<p>At 1.08 s, the direct QP clears the rod by <strong>2.17 cm</strong> and the nonlinear barrier by <strong>4.21 cm</strong>. The affine barrier overlaps the rod by <strong>3.92 cm</strong>. All three stay upright.</p>
+<aside class="notes">
+<p>Selected first encounter from seed 2031, world 245, dance2_subject3. Each video shows a measured trial at half speed followed by a slowed view. We selected the examples to show different outcomes. The aggregate tables show how often those outcomes occurred. <a href="assets/predictive/trio/stick.json">Trace measurements</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="predictive-data" class="slide level2 predict">
+<h2>Results and run records</h2>
+<p>The <strong>16-step frozen controller</strong> leads on the repeated attacks in this test. Among the three trained eight-step controllers, the direct QP has the most dodges on both tasks.</p>
+<p>The initial room runs had too little obstacle exposure. Corrected room training and evaluation over the complete moving motion clips are pending.</p>
+<h3 id="measurements">Measurements</h3>
+<p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/tvcbvhbt">W&amp;B training histories and replays</a></p>
+<p><a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controller comparisons</a></p>
+<h3 id="implementation">Implementation</h3>
+<p><a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-qp">Direct QP</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-nonlinear-wm">Nonlinear barrier</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-affine-wm">Affine barrier</a></p>
+<aside class="notes">
+<p>These intervals use 10,000 paired draws of the 40 motion clips and describe motion-to-motion variation for one training seed. Our MuJoCo tests reconstruct the SuperSafe tasks. A direct leaderboard comparison requires the same policy interface, simulator, placement and scoring conventions. W&amp;B and the source repository may require sign-in. The JSON files are available alongside this public deck.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5528,7 +5886,8 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           ["Epigraph XMimic", "epigraph-method", [["Method", "epigraph-method"], ["Architecture", "epigraph-architecture"], ["Evaluation", "epigraph-evaluation"]]],
           ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]],
           ["Moving obstacles", "supersafe", [["Method", "swept-method"], ["Architecture", "swept-architecture"], ["Evaluation", "moving-evaluation"]]],
-          ["Predictive QP", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"], ["PCBF", "breeden"]]]
+          ["Predictive QP", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
+          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Moving", "breeden-single"], ["Video", "breeden-ball-video"], ["Data", "predictive-data"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";

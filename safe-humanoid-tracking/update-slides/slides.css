@@ -166,3 +166,19 @@ html, body { background:#fff; }
 .reveal .slides .predict img.pred-block {display:block;width:100%;margin:0 auto;}
 .reveal .slides .predict video {display:block;width:995px;max-height:467px;margin:0 auto 12px;}
 .reveal .slides .predict .foot p {font-size:21px;color:#526c80;}
+
+/* The two predictive approaches have independent navigation. */
+.reveal .slides .trio-video video {width:860px;max-height:484px;}
+@media (min-width:851px) and (max-width:1470px) {
+  #slide-controls {font-size:clamp(9px,1.04vw,15px);}
+  #slide-controls nav {gap:clamp(5px,.92vw,15px);}
+}
+@media (max-width:850px) {
+  :root {--footer-height:101px;}
+  #slide-controls nav {grid-template-columns:repeat(3,max-content);grid-template-rows:repeat(3,22px);}
+}
+@media (max-width:560px) {
+  :root {--footer-height:125px;}
+  #slide-controls nav {padding-bottom:46px;}
+  #slide-controls .method-subnav {bottom:24px;width:100%;justify-content:space-between;gap:4px;font-size:clamp(8px,2.4vw,12px);}
+}

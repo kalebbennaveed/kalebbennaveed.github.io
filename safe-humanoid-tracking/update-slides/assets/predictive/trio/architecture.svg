@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 438" role="img" aria-labelledby="title desc">
+<title id="title">One nominal actor with three alternatives for computing the safety constraints</title>
+<desc id="desc">The actor reads sensor history, a motion preview and geometry and proposes a command and costs. Choose a single model and constraint rule. The resulting rows, costs and nominal command reach one common solver. Only the correction at the current step is executed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#355d78"/></marker></defs>
+<style>
+text{font-family:Arial,sans-serif;font-size:21px;fill:#15324f;text-anchor:middle}
+.head{font-size:24px;font-weight:bold;fill:#00274c}
+.white{fill:white;font-weight:bold;font-size:23px}
+.line{stroke:#355d78;fill:none;stroke-width:2.6;marker-end:url(#arrow)}
+</style>
+<rect x="5" y="6" width="356" height="102" fill="#edf3fa" rx="5"/>
+<text x="183" y="38" class="head">Current observation</text>
+<text x="183" y="69">History, reference motion,</text><text x="183" y="94">obstacle features</text>
+<path d="M361 57H425" class="line"/>
+<rect x="430" y="6" width="379" height="102" fill="#edf3fa" rx="5"/>
+<text x="619" y="38" class="head">XMimic actor</text><text x="619" y="69">29 proposed commands</text><text x="619" y="94">29 joint correction costs</text>
+<path d="M809 57H869" class="line"/>
+<rect x="873" y="6" width="362" height="102" fill="#edf3fa" rx="5"/>
+<text x="1054" y="38" class="head">Nominal preview</text><text x="1054" y="69">Predict motion and reapply</text><text x="1054" y="94">the actor every 20 ms</text>
+<path d="M1054 108V135H198V159 M619 135V159 M1054 135V159" class="line"/>
+<path d="M198 135V159" class="line"/><path d="M619 135V159" class="line"/>
+<g>
+<rect x="5" y="164" width="385" height="146" rx="5" fill="#e7f5f2"/>
+<text x="198" y="200" class="head" style="fill:#006d72">Direct QP</text>
+<text x="198" y="232">Nonlinear model</text><text x="198" y="264">Linearize every predicted</text><text x="198" y="290">clearance and balance margin</text>
+<rect x="426" y="164" width="386" height="146" rx="5" fill="#edf3ff"/>
+<text x="619" y="200" class="head" style="fill:#254e9c">Nonlinear barrier</text>
+<text x="619" y="232">Nonlinear model</text><text x="619" y="264">Linearize the change in</text><text x="619" y="290">the first predicted peak</text>
+<rect x="849" y="164" width="386" height="146" rx="5" fill="#fdf0e5"/>
+<text x="1042" y="200" class="head" style="fill:#994109">Affine barrier</text>
+<text x="1042" y="232">Control-affine accelerations</text><text x="1042" y="264">Differentiate the peak barrier</text><text x="1042" y="290">along the current dynamics</text>
+</g>
+<path d="M198 310V338H1042V310" fill="none" stroke="#355d78" stroke-width="2.6"/>
+<path d="M619 310V357" class="line"/>
+<rect x="148" y="361" width="941" height="66" rx="5" fill="#00274c"/>
+<text x="618" y="403" class="white">One weighted QP corrects the current command. MuJoCo executes it for 20 ms.</text>
+</svg>

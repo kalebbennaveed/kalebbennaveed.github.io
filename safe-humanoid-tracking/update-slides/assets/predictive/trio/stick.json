@@ -1,0 +1,57 @@
+{
+  "kind": "stick",
+  "world": 245,
+  "motion": "dance2_subject3",
+  "seed": 2031,
+  "encounter": 1,
+  "aim": "followed",
+  "iteration": 128,
+  "measured_hz": 50,
+  "samples": 167,
+  "freeze_seconds": 1.08,
+  "selection": "Illustrative first attack chosen for differing outcomes between controllers.",
+  "measurement": "Signed surface gap to the nearest body sphere. Negative means overlap. The first interval includes the launch check. Obstacles exert no force.",
+  "controllers": [
+    {
+      "label": "Direct",
+      "checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 1.08,
+      "min_gap_cm": 2.1685123443603516,
+      "closest_link": "left_ankle_roll_link",
+      "sphere_index": 10,
+      "overlap": false,
+      "fell": false,
+      "gap_at_freeze_cm": 2.1685123443603516
+    },
+    {
+      "label": "Nonlinear barrier",
+      "checkpoint_sha256": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 1.08,
+      "min_gap_cm": 4.206528514623642,
+      "closest_link": "left_ankle_roll_link",
+      "sphere_index": 10,
+      "overlap": false,
+      "fell": false,
+      "gap_at_freeze_cm": 4.206528514623642
+    },
+    {
+      "label": "Affine barrier",
+      "checkpoint_sha256": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
+      "policy": "xmimic.predictive:policy",
+      "closest_seconds": 1.08,
+      "min_gap_cm": -3.9176657795906067,
+      "closest_link": "left_ankle_roll_link",
+      "sphere_index": 10,
+      "overlap": true,
+      "fell": false,
+      "gap_at_freeze_cm": -3.9176657795906067
+    }
+  ],
+  "video_frames": 322,
+  "fps": 25,
+  "freeze_video_seconds": 8.48,
+  "freeze_duration_seconds": 2.6,
+  "video_seconds": 12.88
+}
