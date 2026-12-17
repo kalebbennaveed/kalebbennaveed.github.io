@@ -1,0 +1,39 @@
+{
+  "task": "Ground Stick",
+  "world": 394,
+  "motion": "walk3_subject1",
+  "seed": 2029,
+  "aim": "followed",
+  "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
+  "iteration": 5000,
+  "freeze_seconds": 1.02,
+  "controllers": [
+    {
+      "label": "Swept QP",
+      "policy": "xmimic.moving_scene:policy",
+      "closest_seconds": 1.02,
+      "min_cm": -2.0500826835632324,
+      "link": "left_ankle_roll_link",
+      "sphere_index": 10,
+      "gap_at_freeze_cm": -2.0500826835632324,
+      "strike": true,
+      "fell": false,
+      "fall_seconds": null
+    },
+    {
+      "label": "Predictive QP",
+      "policy": "xmimic.predictive:fixed8",
+      "closest_seconds": 0.98,
+      "min_cm": 1.800765037536621,
+      "link": "left_ankle_roll_link",
+      "sphere_index": 8,
+      "gap_at_freeze_cm": 2.3991146087646484,
+      "strike": false,
+      "fell": false,
+      "fall_seconds": null
+    }
+  ],
+  "video_frames": 352,
+  "video_fps": 25,
+  "freeze_video_seconds": 9.08
+}

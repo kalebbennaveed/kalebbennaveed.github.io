@@ -144,4 +144,42 @@ w_k\,\tau\log\!\left(1+\exp\frac{m-g_k}{\tau}\right)\right]-0.08\,D_{\mathrm{pri
 \begin{equation}
 \text{Dodge rate}=\frac{\text{encounters completed without overlap}}{\text{scheduled encounters}}\times100\%.
 \end{equation}
+\begin{equation}
+\mathcal X=\mathbb R^3\times SO(3)\times\mathbb R^6\times\mathbb R^{29}\times\mathbb R^{29},
+\qquad\dim\mathcal X=70.
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\hat x_0 &= x_t, &\bar u_k &=\pi_\theta(o_k,g_k,e_k),\\
+u_0 &=\bar u_0+d, &u_k &=\bar u_k\quad (1\le k<H),\\
+\hat x_{k+1}&=F_\omega(\hat x_k,u_k,\xi), &d&\in\mathbb R^{29}.
+\end{aligned}
+\end{equation}
+\begin{equation}
+h_{ik}(d)=\operatorname{sdist}(p_i(\hat x_k(d)),\mathcal O_k)-r_i-m,
+\qquad A_{ik}=\left.\frac{\partial h_{ik}}{\partial d}\right|_{d=0}.
+\end{equation}
+\begin{equation}
+|z-z^{\rm ref}|\le0.25\,\mathrm m,\qquad |R_{33}-R_{33}^{\rm ref}|\le0.8.
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\min_{d,s}\quad &\tfrac12 d^\top Wd+\tfrac{\rho}{2}\lVert s\rVert_2^2\\
+\text{subject to}\quad &h+Ad+s\ge0,\qquad s\ge0,\\
+&\lVert d\rVert_\infty\le0.1,\qquad -20\le\bar u_0+d\le20.
+\end{aligned}
+\end{equation}
+\begin{equation}
+\mathcal L=-J_{\rm track}+64L_{\rm gap}+0.08L_{\rm prior}+0.1L_{\rm change}.
+\end{equation}
+\begin{equation}
+H_i=h_i(\tau_i)-m_i(R_i-t),\qquad
+m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s.
+\end{equation}
+\begin{equation}
+\partial_t H_i+\nabla_x H_i^\top(f+Gu)\le-H_i/T.
+\end{equation}
+\begin{equation}
+\Phi_i(\bar u)+D_u\Phi_i(\bar u)d\le e^{-\Delta t/T}H_i,\qquad \Delta t=0.02\,\mathrm s.
+\end{equation}
 \end{document}

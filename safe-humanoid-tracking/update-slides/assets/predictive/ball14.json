@@ -1,0 +1,39 @@
+{
+  "task": "Ball",
+  "world": 14,
+  "motion": "fight1_subject2",
+  "seed": 2029,
+  "aim": "followed",
+  "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+  "iteration": 30000,
+  "freeze_seconds": 0.9,
+  "controllers": [
+    {
+      "label": "Swept QP",
+      "policy": "xmimic.moving_scene:policy",
+      "closest_seconds": 0.92,
+      "min_cm": 1.5909864902496338,
+      "link": "right_shoulder_roll_link",
+      "sphere_index": 9,
+      "gap_at_freeze_cm": 1.8199533224105835,
+      "strike": false,
+      "fell": false,
+      "fall_seconds": null
+    },
+    {
+      "label": "Predictive QP",
+      "policy": "xmimic.predictive:fixed8",
+      "closest_seconds": 0.9,
+      "min_cm": -0.9733691811561584,
+      "link": "right_shoulder_roll_link",
+      "sphere_index": 9,
+      "gap_at_freeze_cm": -0.9733691811561584,
+      "strike": true,
+      "fell": false,
+      "fall_seconds": null
+    }
+  ],
+  "video_frames": 352,
+  "video_fps": 25,
+  "freeze_video_seconds": 9.08
+}

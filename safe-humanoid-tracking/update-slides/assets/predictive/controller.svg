@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 422" role="img" aria-labelledby="title desc">
+<title id="title">One step of predictive control on the G1</title>
+<desc id="desc">The actor takes sensor history, a motion preview and obstacle markers. Its nominal action starts a feedback rollout in the world model. The QP uses sensitivities and joint costs to correct only the present action. MuJoCo returns the next observation.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#355d78"/></marker></defs>
+<style>
+text{font-family:Arial,sans-serif;font-size:21px;fill:#15324f;text-anchor:middle}
+.h{font-size:24px;font-weight:bold;fill:#00274c}
+.g{fill:#006f69;font-weight:bold}
+.w{fill:white}
+.line{fill:none;stroke:#355d78;stroke-width:2.6;marker-end:url(#arrow)}
+</style>
+<rect x="3" y="12" width="233" height="153" rx="5" fill="#edf3fa"/>
+<text x="119" y="46" class="h">Observations</text>
+<text x="119" y="80">Robot history</text><text x="119" y="109">Reference preview</text><text x="119" y="138">Obstacle markers</text>
+<path d="M236 88H274" class="line"/>
+<rect x="278" y="12" width="239" height="153" rx="5" fill="#00274c"/>
+<text x="398" y="46" class="h w">XMimic actor</text>
+<text x="398" y="82" class="w">29 joint commands</text>
+<text x="398" y="113" class="w">Optional cost head</text>
+<text x="398" y="140" class="w">29 joint weights</text>
+<path d="M517 88H557" class="line"/>
+<rect x="560" y="12" width="357" height="153" rx="5" fill="#e0f4f0" stroke="#00776d" stroke-width="2"/>
+<text x="738" y="46" class="h g">Feedback prediction</text>
+<text x="738" y="80">World model advances pose</text>
+<text x="738" y="109">Update history and markers</text><text x="738" y="138">Actor proposes next command</text>
+<path d="M917 88 H939 V202 H540 V88 H556" class="line"/>
+<rect x="614" y="184" width="251" height="37" fill="white"/><text x="740" y="209" class="g">Repeat for 4, 8 or 16 steps</text>
+<path d="M917 57H965" class="line"/>
+<rect x="970" y="12" width="266" height="153" rx="5" fill="#edf3fa"/>
+<text x="1103" y="46" class="h">Linearization</text>
+<text x="1103" y="79">Clearance and balance</text><text x="1103" y="108">Sensitivity to the</text><text x="1103" y="137">first command</text>
+<path d="M1103 165 V254" class="line"/>
+<rect x="970" y="259" width="266" height="150" rx="5" fill="#fff4ca" stroke="#c99905" stroke-width="2"/>
+<text x="1103" y="295" class="h">Differentiable QP</text>
+<text x="1103" y="330">Find a small change</text><text x="1103" y="359">to the current</text><text x="1103" y="388">29 commands</text>
+<path d="M397 165 V232 H985 V255" class="line"/>
+<rect x="450" y="217" width="392" height="32" fill="white"/><text x="646" y="240">Nominal command and joint weights</text>
+<path d="M969 330 H538" class="line"/>
+<text x="754" y="312" class="h">Apply one corrected command</text>
+<text x="754" y="363">Recompute after 20 ms</text>
+<rect x="278" y="259" width="255" height="150" rx="5" fill="#edf3fa"/>
+<text x="405" y="294" class="h">MuJoCo</text>
+<text x="405" y="329">Joint position targets</text><text x="405" y="358">Four physics steps</text><text x="405" y="387">of 5 ms each</text>
+<path d="M278 331H119V169" class="line"/>
+<text x="119" y="368" class="h">New state</text>
+</svg>

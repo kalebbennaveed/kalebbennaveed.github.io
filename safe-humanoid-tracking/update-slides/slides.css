@@ -147,3 +147,22 @@ html, body { background:#fff; }
 .reveal .slides #ball-results table {table-layout:auto;}
 .reveal .slides .moving-data table :is(td,th) {padding-block:.39em;}
 .reveal .slides #moving-training col {width:auto!important;}
+
+/* Give the eight chapters and their local links independent rows. */
+@media (min-width:851px) {
+  :root {--footer-height:68px;}
+  #slide-controls {padding-inline:12px;gap:8px;font-size:clamp(10px,1.12vw,16px);}
+  #slide-controls nav {position:relative;padding-bottom:28px;gap:clamp(7px,1.15vw,25px);}
+  #slide-controls .method-family {position:static;}
+  #slide-controls .method-subnav {position:absolute;bottom:3px;left:0;height:22px;margin:0;padding:0;border:0;gap:18px;}
+}
+@media (max-width:530px) {
+  #slide-controls .method-subnav {gap:8px;font-size:clamp(8px,2.42vw,12px);}
+}
+.reveal .slides .predict p, .reveal .slides .predict li {font-size:26px;line-height:1.3;}
+.reveal .slides .predict :is(td,th) {font-size:24px;line-height:1.2;padding:.42em .52em;}
+.reveal .slides .predict table {margin:17px 0 22px;table-layout:auto;width:100%;}
+.reveal .slides .predict col {width:auto!important;}
+.reveal .slides .predict img.pred-block {display:block;width:100%;margin:0 auto;}
+.reveal .slides .predict video {display:block;width:995px;max-height:467px;margin:0 auto 12px;}
+.reveal .slides .predict .foot p {font-size:21px;color:#526c80;}
