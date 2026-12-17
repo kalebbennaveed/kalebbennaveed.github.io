@@ -5175,10 +5175,70 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-results" class="slide level2 predict">
+<h2>Three trained controllers on Ground Stick</h2>
+<p>Each controller trained for 128 updates from the same actor. We scored the same 400 starts with six scheduled attacks each. A clean sequence means six dodges and no fall.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodges / 2,400</th>
+<th style="text-align: right;">Clean / 400</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Body error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct predictive QP</td>
+<td style="text-align: right;"><strong>2,138 (89.08%)</strong></td>
+<td style="text-align: right;"><strong>262</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">3.57 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear predictive barrier</td>
+<td style="text-align: right;">2,101 (87.54%)</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.60 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine predictive barrier</td>
+<td style="text-align: right;">1,917 (79.88%)</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.56 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Compared with direct prediction, the nonlinear barrier lost <strong>37 dodges</strong> and the affine barrier lost <strong>221</strong>. The affine model started from scratch, so these results cannot separate model quality from barrier design.</p>
+<p><a href="assets/predictive/three.json">Paired measurements</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/gg1cagan">All three training histories</a></p>
+<aside class="notes">
+<p>Seed 2031 with followed aiming. Paired bootstrap intervals for the change relative to direct prediction were −2.33 to −0.79 percentage points for nonlinear and −10.83 to −7.71 for affine. These describe variation across recorded motions for one training seed. The affine branch missed four scheduled encounters after falls. The primary denominator retains them. This table covers only Ground Stick.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="predictive-data" class="slide level2 predict">
 <h2>Evaluation status and research data</h2>
-<p><strong>Completed</strong> — Paired MuJoCo sensitivity checks, the frozen horizon comparison on both moving tasks and the Ground Stick continuation with learned joint weights.</p>
-<p><strong>In progress</strong> — The two predictive barrier controllers and the expanded evaluation on the original static episodes and full motion clips. The shorter tests on the preceding slides are separate experiments.</p>
+<p><strong>Completed</strong> — Paired MuJoCo sensitivity checks, the frozen horizon comparison on both moving tasks and all three trained Ground Stick pilots.</p>
+<p><strong>In progress</strong> — The ACES queue includes the original static episodes, Ball training and the full motion clips for both moving tasks. The shorter tests on the preceding slides are separate experiments.</p>
 <p><a href="assets/predictive/comparison.json">Paired results and uncertainty intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vr4uj92d">Training metrics and replay videos on W&amp;B</a></p>
 <p><a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-qp">Predictive QP</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-affine-wm">Control-affine barrier</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-nonlinear-wm">Nonlinear barrier</a></p>
 <aside class="notes">

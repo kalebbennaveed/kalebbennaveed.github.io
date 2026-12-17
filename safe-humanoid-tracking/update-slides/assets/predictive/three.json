@@ -1,0 +1,47 @@
+{
+  "Direct": {
+    "checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
+    "dodged": 2138,
+    "dodge_pct": 89.08333333333333,
+    "fell": 0,
+    "body_cm": 3.572462579345703,
+    "diag_active": 0.0243425,
+    "diag_optimality": 4.883362625087102e-06,
+    "clean": 262,
+    "ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "seconds": 208.83547711372375
+  },
+  "Nonlinear": {
+    "checkpoint_sha256": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
+    "dodged": 2101,
+    "dodge_pct": 87.54166666666667,
+    "fell": 2,
+    "body_cm": 3.599963999423221,
+    "diag_active": 0.12256639054619689,
+    "diag_optimality": 4.397572809531558e-05,
+    "clean": 232,
+    "ci95_pp": [
+      -2.3333333333333335,
+      -0.7916666666666666
+    ],
+    "seconds": 306.37198519706726
+  },
+  "Affine": {
+    "checkpoint_sha256": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
+    "dodged": 1917,
+    "dodge_pct": 79.875,
+    "fell": 2,
+    "body_cm": 3.5634104754274794,
+    "diag_active": 0.11624667055884498,
+    "diag_optimality": 6.125279150759337e-06,
+    "clean": 132,
+    "ci95_pp": [
+      -10.833333333333334,
+      -7.708333333333333
+    ],
+    "seconds": 569.5987513065338
+  }
+}
