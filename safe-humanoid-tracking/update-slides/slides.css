@@ -110,3 +110,40 @@ html, body { background:#fff; }
   #slide-controls .method-subnav {bottom:2px;height:23px;gap:14px;}
   #slide-controls a[aria-current]::after {bottom:0;}
 }
+
+/* Keep method links visible below the seven chapter titles on smaller screens. */
+@media (min-width:701px) and (max-width:1600px) {
+  :root {--footer-height:68px;}
+  #slide-controls {padding-inline:12px;gap:8px;font-size:clamp(11px,1.25vw,15px);}
+  #slide-controls nav {position:relative;padding-bottom:28px;gap:clamp(8px,1.25vw,18px);}
+  #slide-controls .method-family {position:static;}
+  #slide-controls .method-subnav {position:absolute;bottom:3px;left:0;height:22px;margin:0;padding:0;border:0;gap:15px;}
+}
+@media (max-width:850px) {
+  :root {--footer-height:81px;}
+  #slide-controls {padding:0 8px;font-size:clamp(9px,2.6vw,13px);align-items:flex-end;}
+  #slide-controls nav {flex:1;display:grid;grid-template-columns:repeat(4,max-content);
+    grid-template-rows:23px 23px;justify-content:space-between;align-content:start;gap:1px 5px;padding:3px 0 25px;}
+  #slide-controls .paging {position:absolute;right:7px;bottom:2px;height:23px;}
+  #slide-controls .method-subnav {bottom:2px;height:23px;gap:10px;font-size:inherit;}
+  #slide-controls a[aria-current]::after {bottom:0;}
+}
+@media (max-width:530px) {
+  :root {--footer-height:100px;}
+  #slide-controls nav {grid-template-columns:repeat(3,max-content);grid-template-rows:repeat(3,22px);}
+}
+.reveal .slides .moving-pair {display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.reveal .slides .moving-pair video {width:100%;display:block;margin:0;}
+.reveal .slides .moving-pair p {font-size:24px;margin:10px 0;}
+.reveal .slides .moving-pair h3 {font-size:26px;margin-bottom:12px;}
+.reveal .slides .moving-replay video {display:block;width:1010px;max-height:434px;margin:0 auto;}
+.reveal .slides .moving-data table {margin-block:12px 20px;}
+.reveal .slides .moving-data p {font-size:26px;}
+#slide-controls .picker {white-space:nowrap;min-width:68px;}
+#slide-controls .paging {flex-shrink:0;}
+.reveal .slides #moving-training :is(th,td):first-child {width:28%;}
+.reveal .slides #ball-results :is(th,td) {padding-inline:.36em;white-space:nowrap;}
+.reveal .slides #ball-results col {width:auto!important;}
+.reveal .slides #ball-results table {table-layout:auto;}
+.reveal .slides .moving-data table :is(td,th) {padding-block:.39em;}
+.reveal .slides #moving-training col {width:auto!important;}

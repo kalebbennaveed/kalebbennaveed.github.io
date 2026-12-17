@@ -115,4 +115,33 @@ L_{\mathrm{proj}}=\mathbb E_{x\mid\mathrm{accepted}}\!\left[\frac{\lVert u_\thet
 \begin{equation}
 y=(p_z,\,e_z^\top R e_z),\qquad h_i^\pm=d_i\pm(y_i-y_i^{\mathrm{ref}}),\qquad d=(0.25\,\mathrm m,\,0.8).
 \end{equation}
+\begin{equation}
+\widehat p_i(u)=p_i+Tv_i+\Delta(T-\Delta/2)\,a_i(u),
+\qquad T=0.32\,\mathrm{s},\quad\Delta=0.02\,\mathrm{s}.
+\end{equation}
+\begin{equation}
+n_i^\top\widehat p_i(u)\ge R_i,\qquad R_i=r_i+r_{\mathrm{obs}}+0.02\,\mathrm m.
+\end{equation}
+\begin{equation}
+A_i=\left.\frac{\partial(n_i^\top\widehat p_i)}{\partial u}\right|_{u_0},\qquad
+b_i=R_i-n_i^\top\widehat p_i(u_0),\qquad D_{ii}=\sqrt{\lVert A_i\rVert_2^2+10^{-6}}.
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\min_{d,s}\quad &\tfrac12\lVert d\rVert_2^2+\tfrac{\rho}{2}\lVert s\rVert_2^2\\
+\text{subject to}\quad & Ad+Ds\ge b,\quad s\ge0,\quad \lVert d\rVert_\infty\le r,\quad
+-20\le u_0+d\le20 .
+\end{aligned}
+\end{equation}
+\begin{equation}
+b=m_0-m_{-1},\qquad \widehat k=-\frac{m_0^\top b}{b^\top b},\qquad
+\phi_j=\exp\!\left[-\frac{(\widehat k-j)^2}{8}\right],\quad j=0,\ldots,32.
+\end{equation}
+\begin{equation}
+J=J_{\mathrm{track}}-64\,\mathbb E\!\left[\max_{0\le k<32}
+w_k\,\tau\log\!\left(1+\exp\frac{m-g_k}{\tau}\right)\right]-0.08\,D_{\mathrm{prior}}.
+\end{equation}
+\begin{equation}
+\text{Dodge rate}=\frac{\text{encounters completed without overlap}}{\text{scheduled encounters}}\times100\%.
+\end{equation}
 \end{document}

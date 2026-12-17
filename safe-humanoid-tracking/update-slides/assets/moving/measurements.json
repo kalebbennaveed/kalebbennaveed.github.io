@@ -1,0 +1,2240 @@
+{
+  "aces": {
+    "stick/lift-off": {
+      "wandb": "bj5egypo",
+      "train_seed": 0,
+      "selection": 7500,
+      "train_radius": 0.0,
+      "execution_radius": 0.0,
+      "development": {
+        "2500": {
+          "dodge_pct": 1.4583333333333333,
+          "fall_pct": 0.0,
+          "body_cm": 2.3486709429931643,
+          "root_m": 0.15169785276889802,
+          "reward_proxy_full_clip": 0.09336082956314087,
+          "dodged": 35,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 2365,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 1.25,
+          "fall_pct": 0.0,
+          "body_cm": 2.396487932434082,
+          "root_m": 0.15727946588993072,
+          "reward_proxy_full_clip": 0.0932122162437439,
+          "dodged": 30,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 2370,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 1.7916666666666667,
+          "fall_pct": 0.0,
+          "body_cm": 2.3306603884887696,
+          "root_m": 0.15543553483963013,
+          "reward_proxy_full_clip": 0.09294566650390625,
+          "dodged": 43,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 2357,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 1.75,
+          "fall_pct": 0.0,
+          "body_cm": 2.4219859463500977,
+          "root_m": 0.178169751329422,
+          "reward_proxy_full_clip": 0.09268256994247437,
+          "dodged": 42,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 2358,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 4.431443055883046,
+        "fall_pct": 0.634765625,
+        "body_cm": 2.594643301996011,
+        "root_m": 1.313556659315925,
+        "reward_proxy_full_clip": 0.08547014241055602,
+        "dodged": 6014,
+        "planned": 135712,
+        "launched": 135609,
+        "fell": 13,
+        "collisions": 129585,
+        "live_steps": 22553402,
+        "planned_steps": 22572234
+      },
+      "followed": {
+        "dodge_pct": 2.03224475359585,
+        "fall_pct": 0.29296875,
+        "body_cm": 2.56711618524817,
+        "root_m": 0.9422774141279441,
+        "reward_proxy_full_clip": 0.08585211048094751,
+        "dodged": 2758,
+        "planned": 135712,
+        "launched": 135632,
+        "fell": 6,
+        "collisions": 132870,
+        "live_steps": 22558232,
+        "planned_steps": 22572234
+      }
+    },
+    "stick/phase-off": {
+      "wandb": "2bvicul9",
+      "train_seed": 0,
+      "selection": 2500,
+      "train_radius": 0.0,
+      "execution_radius": 0.0,
+      "development": {
+        "2500": {
+          "dodge_pct": 71.83333333333333,
+          "fall_pct": 0.0,
+          "body_cm": 3.6313176513671874,
+          "root_m": 0.4717479898071289,
+          "reward_proxy_full_clip": 0.08377920349121094,
+          "dodged": 1724,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 676,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 31.458333333333332,
+          "fall_pct": 0.75,
+          "body_cm": 3.3360153717660403,
+          "root_m": 0.3462338965097375,
+          "reward_proxy_full_clip": 0.08555222640037537,
+          "dodged": 755,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 3,
+          "collisions": 1642,
+          "live_steps": 399288,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 7.375,
+          "fall_pct": 0.75,
+          "body_cm": 3.343224142312707,
+          "root_m": 0.3306836301827226,
+          "reward_proxy_full_clip": 0.08661816618919373,
+          "dodged": 177,
+          "planned": 2400,
+          "launched": 2391,
+          "fell": 3,
+          "collisions": 2214,
+          "live_steps": 398215,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 9.708333333333334,
+          "fall_pct": 0.75,
+          "body_cm": 3.3372436451186256,
+          "root_m": 0.26617652187736607,
+          "reward_proxy_full_clip": 0.08743756137371063,
+          "dodged": 233,
+          "planned": 2400,
+          "launched": 2394,
+          "fell": 3,
+          "collisions": 2160,
+          "live_steps": 398728,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 64.11002711624617,
+        "fall_pct": 2.24609375,
+        "body_cm": 3.8844044025374385,
+        "root_m": 1.8715162442811883,
+        "reward_proxy_full_clip": 0.07783251782541052,
+        "dodged": 87005,
+        "planned": 135712,
+        "launched": 134320,
+        "fell": 46,
+        "collisions": 47289,
+        "live_steps": 22339530,
+        "planned_steps": 22572234
+      },
+      "followed": {
+        "dodge_pct": 66.30585357227069,
+        "fall_pct": 1.07421875,
+        "body_cm": 3.8716035649350125,
+        "root_m": 2.6088121207440325,
+        "reward_proxy_full_clip": 0.07828318432862594,
+        "dodged": 89985,
+        "planned": 135712,
+        "launched": 135381,
+        "fell": 22,
+        "collisions": 45383,
+        "live_steps": 22516741,
+        "planned_steps": 22572234
+      }
+    },
+    "stick/phase-sweep": {
+      "wandb": "wges6maw",
+      "train_seed": 0,
+      "selection": 5000,
+      "train_radius": 0.1,
+      "execution_radius": 0.1,
+      "development": {
+        "2500": {
+          "dodge_pct": 1.9166666666666667,
+          "fall_pct": 0.25,
+          "body_cm": 2.565020401254964,
+          "root_m": 0.20025158235648224,
+          "reward_proxy_full_clip": 0.09198522743225097,
+          "dodged": 46,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 1,
+          "collisions": 2353,
+          "live_steps": 399872,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 79.875,
+          "fall_pct": 0.25,
+          "body_cm": 3.5482133143987413,
+          "root_m": 0.4525211044611075,
+          "reward_proxy_full_clip": 0.08407587144851685,
+          "dodged": 1917,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 1,
+          "collisions": 479,
+          "live_steps": 399360,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 53.791666666666664,
+          "fall_pct": 0.25,
+          "body_cm": 3.3123403912829588,
+          "root_m": 0.3603799182110728,
+          "reward_proxy_full_clip": 0.08625030602455139,
+          "dodged": 1291,
+          "planned": 2400,
+          "launched": 2398,
+          "fell": 1,
+          "collisions": 1107,
+          "live_steps": 399555,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 32.083333333333336,
+          "fall_pct": 0.5,
+          "body_cm": 3.4111132556124613,
+          "root_m": 0.3323263978413158,
+          "reward_proxy_full_clip": 0.0861476914691925,
+          "dodged": 770,
+          "planned": 2400,
+          "launched": 2394,
+          "fell": 2,
+          "collisions": 1624,
+          "live_steps": 398814,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 71.85584178259845,
+        "fall_pct": 2.63671875,
+        "body_cm": 3.877601578855924,
+        "root_m": 1.738954591993904,
+        "reward_proxy_full_clip": 0.07802378164188727,
+        "dodged": 97517,
+        "planned": 135712,
+        "launched": 134608,
+        "fell": 54,
+        "collisions": 37062,
+        "live_steps": 22386886,
+        "planned_steps": 22572234,
+        "diag_converged": 0.8878935641160633,
+        "diag_correction": 0.058025144196536024,
+        "diag_deficit": 4.3446580410480395,
+        "diag_intervention": 0.13156894621252818,
+        "diag_kkt": 0.01268386777789817,
+        "diag_slack": 0.5408870140775572
+      },
+      "followed": {
+        "dodge_pct": 74.77673308182032,
+        "fall_pct": 2.197265625,
+        "body_cm": 3.845536764293901,
+        "root_m": 2.3533782998903647,
+        "reward_proxy_full_clip": 0.07805394276346889,
+        "dodged": 101481,
+        "planned": 135712,
+        "launched": 134802,
+        "fell": 45,
+        "collisions": 33299,
+        "live_steps": 22418445,
+        "planned_steps": 22572234,
+        "diag_converged": 0.8808056044921938,
+        "diag_correction": 0.06173197492194993,
+        "diag_deficit": 4.539815195980363,
+        "diag_intervention": 0.14055314719642686,
+        "diag_kkt": 0.013117952096172631,
+        "diag_slack": 0.5701560401170656
+      }
+    },
+    "stick/phase-off-posthoc": {
+      "wandb": "2bvicul9",
+      "train_seed": 0,
+      "selection": 2500,
+      "train_radius": 0.0,
+      "execution_radius": 0.1,
+      "development": {
+        "2500": {
+          "dodge_pct": 71.83333333333333,
+          "fall_pct": 0.0,
+          "body_cm": 3.6313176513671874,
+          "root_m": 0.4717479898071289,
+          "reward_proxy_full_clip": 0.08377920349121094,
+          "dodged": 1724,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 676,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 31.458333333333332,
+          "fall_pct": 0.75,
+          "body_cm": 3.3360153717660403,
+          "root_m": 0.3462338965097375,
+          "reward_proxy_full_clip": 0.08555222640037537,
+          "dodged": 755,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 3,
+          "collisions": 1642,
+          "live_steps": 399288,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 7.375,
+          "fall_pct": 0.75,
+          "body_cm": 3.343224142312707,
+          "root_m": 0.3306836301827226,
+          "reward_proxy_full_clip": 0.08661816618919373,
+          "dodged": 177,
+          "planned": 2400,
+          "launched": 2391,
+          "fell": 3,
+          "collisions": 2214,
+          "live_steps": 398215,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 9.708333333333334,
+          "fall_pct": 0.75,
+          "body_cm": 3.3372436451186256,
+          "root_m": 0.26617652187736607,
+          "reward_proxy_full_clip": 0.08743756137371063,
+          "dodged": 233,
+          "planned": 2400,
+          "launched": 2394,
+          "fell": 3,
+          "collisions": 2160,
+          "live_steps": 398728,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 65.50710327752888,
+        "fall_pct": 1.953125,
+        "body_cm": 3.892531151791925,
+        "root_m": 1.8732692731939955,
+        "reward_proxy_full_clip": 0.0779180810759948,
+        "dodged": 88901,
+        "planned": 135712,
+        "launched": 134534,
+        "fell": 40,
+        "collisions": 45609,
+        "live_steps": 22374628,
+        "planned_steps": 22572234,
+        "diag_converged": 0.8898481351287717,
+        "diag_correction": 0.05752896916175922,
+        "diag_deficit": 4.499315090360891,
+        "diag_intervention": 0.13023608705360376,
+        "diag_kkt": 0.013112868246582868,
+        "diag_slack": 0.5406432774735903
+      },
+      "followed": {
+        "dodge_pct": 67.21881631690638,
+        "fall_pct": 1.26953125,
+        "body_cm": 3.8794251793821135,
+        "root_m": 2.568191056425369,
+        "reward_proxy_full_clip": 0.07802671602897528,
+        "dodged": 91224,
+        "planned": 135712,
+        "launched": 135015,
+        "fell": 26,
+        "collisions": 43779,
+        "live_steps": 22455623,
+        "planned_steps": 22572234,
+        "diag_converged": 0.881446887490051,
+        "diag_correction": 0.06189769932765161,
+        "diag_deficit": 4.777100175715524,
+        "diag_intervention": 0.14084450028396006,
+        "diag_kkt": 0.013429560002445476,
+        "diag_slack": 0.5729082144240213
+      }
+    },
+    "ball/strong-off": {
+      "wandb": "cdq7zwgh",
+      "train_seed": 0,
+      "selection": 10000,
+      "train_radius": 0.0,
+      "execution_radius": 0.0,
+      "development": {
+        "2500": {
+          "dodge_pct": 33.833333333333336,
+          "fall_pct": 0.0,
+          "body_cm": 3.852473969116211,
+          "root_m": 2.1732958238983153,
+          "reward_proxy_full_clip": 0.0809942547607422,
+          "dodged": 812,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 1588,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 34.416666666666664,
+          "fall_pct": 0.25,
+          "body_cm": 4.419968156025355,
+          "root_m": 1.7068454316404393,
+          "reward_proxy_full_clip": 0.0803034982585907,
+          "dodged": 826,
+          "planned": 2400,
+          "launched": 2398,
+          "fell": 1,
+          "collisions": 1571,
+          "live_steps": 399658,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 40.333333333333336,
+          "fall_pct": 0.75,
+          "body_cm": 4.358828109570731,
+          "root_m": 1.747879095670295,
+          "reward_proxy_full_clip": 0.07956212724685668,
+          "dodged": 968,
+          "planned": 2400,
+          "launched": 2394,
+          "fell": 3,
+          "collisions": 1425,
+          "live_steps": 398745,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 51.541666666666664,
+          "fall_pct": 0.5,
+          "body_cm": 4.400279082802213,
+          "root_m": 1.9091397031472588,
+          "reward_proxy_full_clip": 0.07898863986968994,
+          "dodged": 1237,
+          "planned": 2400,
+          "launched": 2396,
+          "fell": 2,
+          "collisions": 1157,
+          "live_steps": 399333,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 54.0379627446357,
+        "fall_pct": 78.076171875,
+        "body_cm": 4.911722045206968,
+        "root_m": 4.927786018137946,
+        "reward_proxy_full_clip": 0.04302107982527333,
+        "dodged": 73336,
+        "planned": 135712,
+        "launched": 77975,
+        "fell": 1599,
+        "collisions": 3045,
+        "live_steps": 12868359,
+        "planned_steps": 22572234
+      },
+      "followed": {
+        "dodge_pct": 44.845702664465925,
+        "fall_pct": 4.296875,
+        "body_cm": 4.283848122116328,
+        "root_m": 7.678563805038807,
+        "reward_proxy_full_clip": 0.07660720621870608,
+        "dodged": 60861,
+        "planned": 135712,
+        "launched": 133752,
+        "fell": 88,
+        "collisions": 72833,
+        "live_steps": 22240193,
+        "planned_steps": 22572234
+      }
+    },
+    "ball/strong-sweep": {
+      "wandb": "edw1r280",
+      "train_seed": 0,
+      "selection": 10000,
+      "train_radius": 0.1,
+      "execution_radius": 0.1,
+      "development": {
+        "2500": {
+          "dodge_pct": 31.208333333333332,
+          "fall_pct": 0.75,
+          "body_cm": 3.997802210062401,
+          "root_m": 1.7415440209970543,
+          "reward_proxy_full_clip": 0.08099123032569885,
+          "dodged": 749,
+          "planned": 2400,
+          "launched": 2396,
+          "fell": 3,
+          "collisions": 1645,
+          "live_steps": 399053,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 36.083333333333336,
+          "fall_pct": 0.0,
+          "body_cm": 4.379546616821289,
+          "root_m": 1.651886286087036,
+          "reward_proxy_full_clip": 0.08010532182693482,
+          "dodged": 866,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 1534,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 44.708333333333336,
+          "fall_pct": 0.25,
+          "body_cm": 4.523402218997549,
+          "root_m": 1.8421458892758085,
+          "reward_proxy_full_clip": 0.07883744200229646,
+          "dodged": 1073,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 1,
+          "collisions": 1323,
+          "live_steps": 399416,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 50.625,
+          "fall_pct": 0.5,
+          "body_cm": 4.658549766378711,
+          "root_m": 1.8003667159933558,
+          "reward_proxy_full_clip": 0.07841350380897522,
+          "dodged": 1215,
+          "planned": 2400,
+          "launched": 2398,
+          "fell": 2,
+          "collisions": 1182,
+          "live_steps": 399585,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 61.81251473709031,
+        "fall_pct": 66.40625,
+        "body_cm": 4.873968226777621,
+        "root_m": 4.792411007396016,
+        "reward_proxy_full_clip": 0.04902763345097697,
+        "dodged": 83887,
+        "planned": 135712,
+        "launched": 88585,
+        "fell": 1360,
+        "collisions": 3342,
+        "live_steps": 14649767,
+        "planned_steps": 22572234,
+        "diag_converged": 0.9959348158916111,
+        "diag_correction": 0.0025110406624515476,
+        "diag_deficit": 0.22010859489839857,
+        "diag_intervention": 0.006067741555206987,
+        "diag_kkt": 0.00031462631121359106,
+        "diag_slack": 0.023277216668104624
+      },
+      "followed": {
+        "dodge_pct": 43.99905682622023,
+        "fall_pct": 1.806640625,
+        "body_cm": 4.444817637890279,
+        "root_m": 7.14698391010952,
+        "reward_proxy_full_clip": 0.0767928472828543,
+        "dodged": 59712,
+        "planned": 135712,
+        "launched": 134944,
+        "fell": 37,
+        "collisions": 75204,
+        "live_steps": 22442496,
+        "planned_steps": 22572234,
+        "diag_converged": 0.9303052565989095,
+        "diag_correction": 0.04192593222256606,
+        "diag_deficit": 3.739645740665118,
+        "diag_intervention": 0.09946233253199645,
+        "diag_kkt": 0.005695742860144844,
+        "diag_slack": 0.398783663463982
+      }
+    },
+    "ball/strong-sweep-calibrated": {
+      "wandb": "edw1r280",
+      "train_seed": 0,
+      "selection": 10000,
+      "train_radius": 0.1,
+      "execution_radius": 0.4,
+      "development": {
+        "2500": {
+          "dodge_pct": 31.208333333333332,
+          "fall_pct": 0.75,
+          "body_cm": 3.997802210062401,
+          "root_m": 1.7415440209970543,
+          "reward_proxy_full_clip": 0.08099123032569885,
+          "dodged": 749,
+          "planned": 2400,
+          "launched": 2396,
+          "fell": 3,
+          "collisions": 1645,
+          "live_steps": 399053,
+          "planned_steps": 400000
+        },
+        "5000": {
+          "dodge_pct": 36.083333333333336,
+          "fall_pct": 0.0,
+          "body_cm": 4.379546616821289,
+          "root_m": 1.651886286087036,
+          "reward_proxy_full_clip": 0.08010532182693482,
+          "dodged": 866,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 1534,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "7500": {
+          "dodge_pct": 44.708333333333336,
+          "fall_pct": 0.25,
+          "body_cm": 4.523402218997549,
+          "root_m": 1.8421458892758085,
+          "reward_proxy_full_clip": 0.07883744200229646,
+          "dodged": 1073,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 1,
+          "collisions": 1323,
+          "live_steps": 399416,
+          "planned_steps": 400000
+        },
+        "10000": {
+          "dodge_pct": 50.625,
+          "fall_pct": 0.5,
+          "body_cm": 4.658549766378711,
+          "root_m": 1.8003667159933558,
+          "reward_proxy_full_clip": 0.07841350380897522,
+          "dodged": 1215,
+          "planned": 2400,
+          "launched": 2398,
+          "fell": 2,
+          "collisions": 1182,
+          "live_steps": 399585,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 60.36312190521104,
+        "fall_pct": 69.091796875,
+        "body_cm": 4.867940329877832,
+        "root_m": 4.757535276903513,
+        "reward_proxy_full_clip": 0.04762783117648518,
+        "dodged": 81920,
+        "planned": 135712,
+        "launched": 86099,
+        "fell": 1415,
+        "collisions": 2767,
+        "live_steps": 14227470,
+        "planned_steps": 22572234,
+        "diag_converged": 0.9964808219592098,
+        "diag_correction": 0.006927941480273415,
+        "diag_deficit": 0.17014934597627407,
+        "diag_intervention": 0.006206163147769772,
+        "diag_kkt": 0.0003908322222771146,
+        "diag_slack": 0.017007249823572414
+      },
+      "followed": {
+        "dodge_pct": 51.34623319971705,
+        "fall_pct": 2.44140625,
+        "body_cm": 4.581497257982029,
+        "root_m": 7.292205546575753,
+        "reward_proxy_full_clip": 0.07559649512672344,
+        "dodged": 69683,
+        "planned": 135712,
+        "launched": 134397,
+        "fell": 50,
+        "collisions": 64685,
+        "live_steps": 22351369,
+        "planned_steps": 22572234,
+        "diag_converged": 0.9397925021952794,
+        "diag_correction": 0.11563425514826378,
+        "diag_deficit": 2.8507321113135577,
+        "diag_intervention": 0.0994734148051513,
+        "diag_kkt": 0.006603647730699536,
+        "diag_slack": 0.2848102244188923
+      }
+    },
+    "ball/long-off": {
+      "wandb": "adu1u2ir",
+      "train_seed": 0,
+      "selection": 30000,
+      "train_radius": 0.0,
+      "execution_radius": 0.0,
+      "development": {
+        "7500": {
+          "dodge_pct": 48.708333333333336,
+          "fall_pct": 0.5,
+          "body_cm": 4.546464996338273,
+          "root_m": 1.9756874796196493,
+          "reward_proxy_full_clip": 0.07883898206710815,
+          "dodged": 1169,
+          "planned": 2400,
+          "launched": 2397,
+          "fell": 2,
+          "collisions": 1226,
+          "live_steps": 399423,
+          "planned_steps": 400000
+        },
+        "15000": {
+          "dodge_pct": 68.25,
+          "fall_pct": 0.0,
+          "body_cm": 4.465133361206055,
+          "root_m": 1.5940184123229981,
+          "reward_proxy_full_clip": 0.07884810445785523,
+          "dodged": 1638,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 762,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        },
+        "22500": {
+          "dodge_pct": 78.20833333333333,
+          "fall_pct": 1.25,
+          "body_cm": 4.150494512096878,
+          "root_m": 1.199654523011136,
+          "reward_proxy_full_clip": 0.07925031296253204,
+          "dodged": 1877,
+          "planned": 2400,
+          "launched": 2391,
+          "fell": 5,
+          "collisions": 513,
+          "live_steps": 398189,
+          "planned_steps": 400000
+        },
+        "30000": {
+          "dodge_pct": 84.29166666666667,
+          "fall_pct": 0.0,
+          "body_cm": 4.038719931030274,
+          "root_m": 1.005648264465332,
+          "reward_proxy_full_clip": 0.08033864082336425,
+          "dodged": 2023,
+          "planned": 2400,
+          "launched": 2400,
+          "fell": 0,
+          "collisions": 377,
+          "live_steps": 400000,
+          "planned_steps": 400000
+        }
+      },
+      "reference": {
+        "dodge_pct": 87.73947771751945,
+        "fall_pct": 20.751953125,
+        "body_cm": 3.7378884384969076,
+        "root_m": 3.4307991139577863,
+        "reward_proxy_full_clip": 0.07433201242195273,
+        "dodged": 119073,
+        "planned": 135712,
+        "launched": 126165,
+        "fell": 425,
+        "collisions": 6673,
+        "live_steps": 20966631,
+        "planned_steps": 22572234
+      },
+      "followed": {
+        "dodge_pct": 78.04026173072388,
+        "fall_pct": 2.9296875,
+        "body_cm": 4.1060940435969,
+        "root_m": 4.930718609232197,
+        "reward_proxy_full_clip": 0.07672993205416,
+        "dodged": 105910,
+        "planned": 135712,
+        "launched": 133966,
+        "fell": 60,
+        "collisions": 28022,
+        "live_steps": 22278034,
+        "planned_steps": 22572234
+      }
+    }
+  },
+  "local": {
+    "ball": {
+      "seed": 314159,
+      "worlds": 400,
+      "draws": 4000,
+      "scores": {
+        "off": {
+          "dodge_pct": {
+            "full": 78.19381598793363,
+            "short": 83.5
+          },
+          "root_m": {
+            "full": 4.981168322596318,
+            "short": 1.0141074918958495
+          },
+          "body_cm": {
+            "full": 4.091524655964274,
+            "short": 4.037887399382247
+          },
+          "fall_pct": {
+            "full": 2.75,
+            "short": 0.25
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07682476643709552,
+            "short": 0.08024890262126923
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26199,
+            "short": 2396
+          },
+          "dodged": {
+            "full": 20737,
+            "short": 2004
+          },
+          "fell": {
+            "full": 11,
+            "short": 1
+          }
+        },
+        "sweep": {
+          "dodge_pct": {
+            "full": 74.2156862745098,
+            "short": 81.70833333333333
+          },
+          "root_m": {
+            "full": 4.687036627329477,
+            "short": 1.0677323065960476
+          },
+          "body_cm": {
+            "full": 4.195214896725053,
+            "short": 4.156267382655076
+          },
+          "fall_pct": {
+            "full": 3.25,
+            "short": 0.25
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07646990991444091,
+            "short": 0.0800038561153412
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26116,
+            "short": 2397
+          },
+          "dodged": {
+            "full": 19682,
+            "short": 1961
+          },
+          "fell": {
+            "full": 13,
+            "short": 1
+          }
+        },
+        "nominal": {
+          "dodge_pct": {
+            "full": 71.39894419306184,
+            "short": 77.29166666666667
+          },
+          "root_m": {
+            "full": 4.605029217520266,
+            "short": 1.0595044196914294
+          },
+          "body_cm": {
+            "full": 4.176484451059688,
+            "short": 4.137343665953253
+          },
+          "fall_pct": {
+            "full": 1.75,
+            "short": 0.5
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07735982726863981,
+            "short": 0.08003540570259095
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26382,
+            "short": 2395
+          },
+          "dodged": {
+            "full": 18935,
+            "short": 1855
+          },
+          "fell": {
+            "full": 7,
+            "short": 2
+          }
+        },
+        "integrated": {
+          "dodge_pct": {
+            "full": 74.44947209653093
+          },
+          "root_m": {
+            "full": 4.654128351743181
+          },
+          "body_cm": {
+            "full": 4.197084592282929
+          },
+          "fall_pct": {
+            "full": 3.5
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07680300541395396
+          },
+          "planned": {
+            "full": 26520
+          },
+          "launched": {
+            "full": 26235
+          },
+          "dodged": {
+            "full": 19744
+          },
+          "fell": {
+            "full": 14
+          }
+        },
+        "calibrated": {
+          "dodge_pct": {
+            "full": 78.12594268476622
+          },
+          "root_m": {
+            "full": 4.701931247547784
+          },
+          "body_cm": {
+            "full": 4.2331187044966505
+          },
+          "fall_pct": {
+            "full": 3.0
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07629567167791913
+          },
+          "planned": {
+            "full": 26520
+          },
+          "launched": {
+            "full": 26161
+          },
+          "dodged": {
+            "full": 20719
+          },
+          "fell": {
+            "full": 12
+          }
+        },
+        "posthoc": {
+          "dodge_pct": {
+            "full": 79.05731523378583
+          },
+          "root_m": {
+            "full": 5.008480621532701
+          },
+          "body_cm": {
+            "full": 4.110026816840218
+          },
+          "fall_pct": {
+            "full": 3.5
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07648479613704331
+          },
+          "planned": {
+            "full": 26520
+          },
+          "launched": {
+            "full": 26098
+          },
+          "dodged": {
+            "full": 20966
+          },
+          "fell": {
+            "full": 14
+          }
+        },
+        "posthoc_wide": {
+          "dodge_pct": {
+            "full": 79.91704374057315
+          },
+          "root_m": {
+            "full": 4.89325979316418
+          },
+          "body_cm": {
+            "full": 4.128980325549691
+          },
+          "fall_pct": {
+            "full": 2.75
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07662278854622644
+          },
+          "planned": {
+            "full": 26520
+          },
+          "launched": {
+            "full": 26202
+          },
+          "dodged": {
+            "full": 21194
+          },
+          "fell": {
+            "full": 11
+          }
+        }
+      },
+      "paired": {
+        "sweep-minus-off": {
+          "dodge_pct": {
+            "baseline": 78.19381598793363,
+            "candidate": 74.2156862745098,
+            "difference": -3.978129713423826,
+            "ci95": [
+              -5.00754147812971,
+              -2.9034690799396685
+            ]
+          },
+          "fall_pct": {
+            "baseline": 2.75,
+            "candidate": 3.25,
+            "difference": 0.5,
+            "ci95": [
+              -1.75,
+              2.75
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.091524655964274,
+            "candidate": 4.195214896725053,
+            "difference": 0.1036902407607796,
+            "ci95": [
+              0.08658303215546148,
+              0.12109734964201245
+            ]
+          },
+          "root_m": {
+            "baseline": 4.981168322596318,
+            "candidate": 4.687036627329477,
+            "difference": -0.2941316952668407,
+            "ci95": [
+              -0.43548557080296674,
+              -0.14831264983093675
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07682476643709552,
+            "candidate": 0.07646990991444091,
+            "difference": -0.00035485652265460077,
+            "ci95": [
+              -0.0013130068604947792,
+              0.0006451596543946257
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.98789592760181,
+            "candidate": 0.9847662141779789,
+            "difference": -0.0031297134238310598,
+            "ci95": [
+              -0.01546097285067879,
+              0.00961632730015091
+            ]
+          }
+        },
+        "sweep-minus-nominal": {
+          "dodge_pct": {
+            "baseline": 71.39894419306184,
+            "candidate": 74.2156862745098,
+            "difference": 2.81674208144797,
+            "ci95": [
+              2.141779788838619,
+              3.4728506787330247
+            ]
+          },
+          "fall_pct": {
+            "baseline": 1.75,
+            "candidate": 3.25,
+            "difference": 1.5,
+            "ci95": [
+              0.0,
+              3.0
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.176484451059688,
+            "candidate": 4.195214896725053,
+            "difference": 0.018730445665365636,
+            "ci95": [
+              0.007526073394778532,
+              0.0283926357992925
+            ]
+          },
+          "root_m": {
+            "baseline": 4.605029217520266,
+            "candidate": 4.687036627329477,
+            "difference": 0.0820074098092114,
+            "ci95": [
+              0.013778593898327035,
+              0.14732729021868277
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07735982726863981,
+            "candidate": 0.07646990991444091,
+            "difference": -0.0008899173541988964,
+            "ci95": [
+              -0.0016029226730751391,
+              -0.0002400991586837816
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9947963800904978,
+            "candidate": 0.9847662141779789,
+            "difference": -0.010030165912518818,
+            "ci95": [
+              -0.01926847662141784,
+              -0.0015082956259426794
+            ]
+          }
+        },
+        "integrated-minus-off": {
+          "dodge_pct": {
+            "baseline": 78.19381598793363,
+            "candidate": 74.44947209653093,
+            "difference": -3.744343891402707,
+            "ci95": [
+              -4.668269230769232,
+              -2.7714932126696823
+            ]
+          },
+          "fall_pct": {
+            "baseline": 2.75,
+            "candidate": 3.5,
+            "difference": 0.75,
+            "ci95": [
+              -1.75,
+              3.25
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.091524655964274,
+            "candidate": 4.197084592282929,
+            "difference": 0.10555993631865501,
+            "ci95": [
+              0.08899018385518445,
+              0.12280423438224956
+            ]
+          },
+          "root_m": {
+            "baseline": 4.981168322596318,
+            "candidate": 4.654128351743181,
+            "difference": -0.32703997085313663,
+            "ci95": [
+              -0.4687072157541087,
+              -0.1838513068808713
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07682476643709552,
+            "candidate": 0.07680300541395396,
+            "difference": -2.176102314155326e-05,
+            "ci95": [
+              -0.0008346039180716656,
+              0.00086341290853375
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.98789592760181,
+            "candidate": 0.9892533936651584,
+            "difference": 0.0013574660633484115,
+            "ci95": [
+              -0.0091638386123681,
+              0.012631975867270051
+            ]
+          }
+        },
+        "calibrated-minus-off": {
+          "dodge_pct": {
+            "baseline": 78.19381598793363,
+            "candidate": 78.12594268476622,
+            "difference": -0.06787330316741702,
+            "ci95": [
+              -0.9125188536953317,
+              0.7542420814479754
+            ]
+          },
+          "fall_pct": {
+            "baseline": 2.75,
+            "candidate": 3.0,
+            "difference": 0.25,
+            "ci95": [
+              -1.75,
+              2.25
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.091524655964274,
+            "candidate": 4.2331187044966505,
+            "difference": 0.14159404853237678,
+            "ci95": [
+              0.12602728139336694,
+              0.15748173771282317
+            ]
+          },
+          "root_m": {
+            "baseline": 4.981168322596318,
+            "candidate": 4.701931247547784,
+            "difference": -0.2792370750485338,
+            "ci95": [
+              -0.4200819780822087,
+              -0.1367004541941201
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07682476643709552,
+            "candidate": 0.07629567167791913,
+            "difference": -0.0005290947591763823,
+            "ci95": [
+              -0.0012908717879955042,
+              0.0002556416264414811
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.98789592760181,
+            "candidate": 0.9864630467571645,
+            "difference": -0.0014328808446455454,
+            "ci95": [
+              -0.011162330316742153,
+              0.008522812971342464
+            ]
+          }
+        },
+        "posthoc-minus-off": {
+          "dodge_pct": {
+            "baseline": 78.19381598793363,
+            "candidate": 79.05731523378583,
+            "difference": 0.8634992458521964,
+            "ci95": [
+              0.04524886877828749,
+              1.610199849170434
+            ]
+          },
+          "fall_pct": {
+            "baseline": 2.75,
+            "candidate": 3.5,
+            "difference": 0.75,
+            "ci95": [
+              -1.25,
+              2.75
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.091524655964274,
+            "candidate": 4.110026816840218,
+            "difference": 0.018502160875944362,
+            "ci95": [
+              0.005818325880744379,
+              0.0314499834925855
+            ]
+          },
+          "root_m": {
+            "baseline": 4.981168322596318,
+            "candidate": 5.008480621532701,
+            "difference": 0.027312298936383428,
+            "ci95": [
+              -0.04817265824890604,
+              0.1043964318465823
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07682476643709552,
+            "candidate": 0.07648479613704331,
+            "difference": -0.0003399703000522003,
+            "ci95": [
+              -0.0010930057955447635,
+              0.0003754125666007625
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.98789592760181,
+            "candidate": 0.9840874811463046,
+            "difference": -0.0038084464555053765,
+            "ci95": [
+              -0.013613310708899007,
+              0.005543929110105672
+            ]
+          }
+        },
+        "posthoc_wide-minus-off": {
+          "dodge_pct": {
+            "baseline": 78.19381598793363,
+            "candidate": 79.91704374057315,
+            "difference": 1.7232277526395166,
+            "ci95": [
+              1.1463046757164501,
+              2.2549019607843093
+            ]
+          },
+          "fall_pct": {
+            "baseline": 2.75,
+            "candidate": 2.75,
+            "difference": 0.0,
+            "ci95": [
+              -1.75,
+              1.75
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.091524655964274,
+            "candidate": 4.128980325549691,
+            "difference": 0.037455669585416906,
+            "ci95": [
+              0.025148225519711142,
+              0.05005156451117247
+            ]
+          },
+          "root_m": {
+            "baseline": 4.981168322596318,
+            "candidate": 4.89325979316418,
+            "difference": -0.08790852943213778,
+            "ci95": [
+              -0.17227211633223388,
+              -0.0026337911840582286
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07682476643709552,
+            "candidate": 0.07662278854622644,
+            "difference": -0.0002019778908690789,
+            "ci95": [
+              -0.0006662476801866963,
+              0.0002637131832159943
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.98789592760181,
+            "candidate": 0.9880090497737557,
+            "difference": 0.00011312217194570096,
+            "ci95": [
+              -0.005806938159879318,
+              0.006033182503770718
+            ]
+          }
+        },
+        "integrated-minus-sweep": {
+          "dodge_pct": {
+            "baseline": 74.2156862745098,
+            "candidate": 74.44947209653093,
+            "difference": 0.23378582202111886,
+            "ci95": [
+              -0.2677224736048345,
+              0.7805429864253455
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.25,
+            "candidate": 3.5,
+            "difference": 0.25,
+            "ci95": [
+              -1.5,
+              2.0
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.195214896725053,
+            "candidate": 4.197084592282929,
+            "difference": 0.001869695557875417,
+            "ci95": [
+              -0.007355862204467333,
+              0.011893729414538746
+            ]
+          },
+          "root_m": {
+            "baseline": 4.687036627329477,
+            "candidate": 4.654128351743181,
+            "difference": -0.03290827558629594,
+            "ci95": [
+              -0.09249902975114356,
+              0.02775295964821254
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07646990991444091,
+            "candidate": 0.07680300541395396,
+            "difference": 0.0003330954995130475,
+            "ci95": [
+              -0.00020657400858966888,
+              0.0009559470491705483
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9847662141779789,
+            "candidate": 0.9892533936651584,
+            "difference": 0.004487179487179471,
+            "ci95": [
+              -0.002526395173453988,
+              0.012632918552036269
+            ]
+          }
+        },
+        "calibrated-minus-sweep": {
+          "dodge_pct": {
+            "baseline": 74.2156862745098,
+            "candidate": 78.12594268476622,
+            "difference": 3.910256410256409,
+            "ci95": [
+              3.1146304675716436,
+              4.724736048265456
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.25,
+            "candidate": 3.0,
+            "difference": -0.25,
+            "ci95": [
+              -2.25,
+              1.75
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.195214896725053,
+            "candidate": 4.2331187044966505,
+            "difference": 0.03790380777159719,
+            "ci95": [
+              0.026190630986634413,
+              0.04851837436111606
+            ]
+          },
+          "root_m": {
+            "baseline": 4.687036627329477,
+            "candidate": 4.701931247547784,
+            "difference": 0.014894620218306898,
+            "ci95": [
+              -0.062408837131183524,
+              0.09475925917714717
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07646990991444091,
+            "candidate": 0.07629567167791913,
+            "difference": -0.0001742382365217815,
+            "ci95": [
+              -0.0009630765302412025,
+              0.0006430921743311246
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9847662141779789,
+            "candidate": 0.9864630467571645,
+            "difference": 0.0016968325791855143,
+            "ci95": [
+              -0.00852187028657625,
+              0.012330316742081515
+            ]
+          }
+        },
+        "posthoc-minus-sweep": {
+          "dodge_pct": {
+            "baseline": 74.2156862745098,
+            "candidate": 79.05731523378583,
+            "difference": 4.841628959276022,
+            "ci95": [
+              3.653751885369525,
+              6.033371040723989
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.25,
+            "candidate": 3.5,
+            "difference": 0.25,
+            "ci95": [
+              -2.25,
+              2.5062500000000227
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.195214896725053,
+            "candidate": 4.110026816840218,
+            "difference": -0.08518807988483523,
+            "ci95": [
+              -0.1030461952117592,
+              -0.06725503335351149
+            ]
+          },
+          "root_m": {
+            "baseline": 4.687036627329477,
+            "candidate": 5.008480621532701,
+            "difference": 0.3214439942032241,
+            "ci95": [
+              0.17875625790892213,
+              0.46615060689184623
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07646990991444091,
+            "candidate": 0.07648479613704331,
+            "difference": 1.4886222602400467e-05,
+            "ci95": [
+              -0.0010805186461710556,
+              0.0011331280545727829
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9847662141779789,
+            "candidate": 0.9840874811463046,
+            "difference": -0.0006787330316743168,
+            "ci95": [
+              -0.01481994720965315,
+              0.013726432880844712
+            ]
+          }
+        },
+        "posthoc_wide-minus-sweep": {
+          "dodge_pct": {
+            "baseline": 74.2156862745098,
+            "candidate": 79.91704374057315,
+            "difference": 5.701357466063342,
+            "ci95": [
+              4.611613876319751,
+              6.7459464555052815
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.25,
+            "candidate": 2.75,
+            "difference": -0.5,
+            "ci95": [
+              -2.5,
+              1.75
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.195214896725053,
+            "candidate": 4.128980325549691,
+            "difference": -0.06623457117536269,
+            "ci95": [
+              -0.08457702807728666,
+              -0.048469820333043055
+            ]
+          },
+          "root_m": {
+            "baseline": 4.687036627329477,
+            "candidate": 4.89325979316418,
+            "difference": 0.2062231658347029,
+            "ci95": [
+              0.06192411870369208,
+              0.3474913088401971
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07646990991444091,
+            "candidate": 0.07662278854622644,
+            "difference": 0.00015287863178552186,
+            "ci95": [
+              -0.0008339913911112412,
+              0.0010992858608464655
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9847662141779789,
+            "candidate": 0.9880090497737557,
+            "difference": 0.0032428355957767607,
+            "ci95": [
+              -0.009577677224736125,
+              0.015460972850678793
+            ]
+          }
+        },
+        "posthoc_wide-minus-posthoc": {
+          "dodge_pct": {
+            "baseline": 79.05731523378583,
+            "candidate": 79.91704374057315,
+            "difference": 0.8597285067873202,
+            "ci95": [
+              0.060331825037707176,
+              1.6930618401206634
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.5,
+            "candidate": 2.75,
+            "difference": -0.75,
+            "ci95": [
+              -2.75,
+              1.25
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.110026816840218,
+            "candidate": 4.128980325549691,
+            "difference": 0.018953508709472544,
+            "ci95": [
+              0.00495018307963151,
+              0.032470040991672076
+            ]
+          },
+          "root_m": {
+            "baseline": 5.008480621532701,
+            "candidate": 4.89325979316418,
+            "difference": -0.11522082836852121,
+            "ci95": [
+              -0.19913190702406713,
+              -0.03416253429350486
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07648479613704331,
+            "candidate": 0.07662278854622644,
+            "difference": 0.0001379924091831214,
+            "ci95": [
+              -0.0005658992202177655,
+              0.0008884695569395017
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9840874811463046,
+            "candidate": 0.9880090497737557,
+            "difference": 0.0039215686274510775,
+            "ci95": [
+              -0.005206447963800886,
+              0.013500188536953306
+            ]
+          }
+        },
+        "posthoc_wide-minus-calibrated": {
+          "dodge_pct": {
+            "baseline": 78.12594268476622,
+            "candidate": 79.91704374057315,
+            "difference": 1.7911010558069336,
+            "ci95": [
+              0.8484162895927622,
+              2.7565045248868842
+            ]
+          },
+          "fall_pct": {
+            "baseline": 3.0,
+            "candidate": 2.75,
+            "difference": -0.25,
+            "ci95": [
+              -2.5,
+              2.0
+            ]
+          },
+          "body_cm": {
+            "baseline": 4.2331187044966505,
+            "candidate": 4.128980325549691,
+            "difference": -0.10413837894695988,
+            "ci95": [
+              -0.12156818215717582,
+              -0.08662241830321757
+            ]
+          },
+          "root_m": {
+            "baseline": 4.701931247547784,
+            "candidate": 4.89325979316418,
+            "difference": 0.191328545616396,
+            "ci95": [
+              0.04311132596244314,
+              0.3308767982009508
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07629567167791913,
+            "candidate": 0.07662278854622644,
+            "difference": 0.00032711686830730335,
+            "ci95": [
+              -0.0004860090541990894,
+              0.0011517753492539882
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9864630467571645,
+            "candidate": 0.9880090497737557,
+            "difference": 0.0015460030165912464,
+            "ci95": [
+              -0.009051659125188613,
+              0.012292609351432948
+            ]
+          }
+        }
+      }
+    },
+    "stick": {
+      "seed": 314159,
+      "worlds": 400,
+      "draws": 4000,
+      "scores": {
+        "off": {
+          "dodge_pct": {
+            "full": 65.91251885369532,
+            "short": 71.83333333333333
+          },
+          "root_m": {
+            "full": 2.544978485582125,
+            "short": 0.4723621163368225
+          },
+          "body_cm": {
+            "full": 3.869422898053206,
+            "short": 3.6396380554199217
+          },
+          "fall_pct": {
+            "full": 1.25,
+            "short": 0.0
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07825354804378658,
+            "short": 0.0837334203529358
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26432,
+            "short": 2400
+          },
+          "dodged": {
+            "full": 17480,
+            "short": 1724
+          },
+          "fell": {
+            "full": 5,
+            "short": 0
+          }
+        },
+        "sweep": {
+          "dodge_pct": {
+            "full": 74.73227752639518,
+            "short": 79.70833333333333
+          },
+          "root_m": {
+            "full": 2.366607482423744,
+            "short": 0.43326453477859495
+          },
+          "body_cm": {
+            "full": 3.8429542450129306,
+            "short": 3.5719112231445314
+          },
+          "fall_pct": {
+            "full": 2.0,
+            "short": 0.0
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.07806388473943149,
+            "short": 0.08428502937316895
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26349,
+            "short": 2400
+          },
+          "dodged": {
+            "full": 19819,
+            "short": 1913
+          },
+          "fell": {
+            "full": 8,
+            "short": 0
+          }
+        },
+        "nominal": {
+          "dodge_pct": {
+            "full": 72.50754147812971,
+            "short": 76.75
+          },
+          "root_m": {
+            "full": 2.3203373316777074,
+            "short": 0.42847222276687624
+          },
+          "body_cm": {
+            "full": 3.822900663836916,
+            "short": 3.543500510864258
+          },
+          "fall_pct": {
+            "full": 0.75,
+            "short": 0.0
+          },
+          "reward_proxy_full_clip": {
+            "full": 0.0785305944808998,
+            "short": 0.084565139503479
+          },
+          "planned": {
+            "full": 26520,
+            "short": 2400
+          },
+          "launched": {
+            "full": 26450,
+            "short": 2400
+          },
+          "dodged": {
+            "full": 19229,
+            "short": 1842
+          },
+          "fell": {
+            "full": 3,
+            "short": 0
+          }
+        }
+      },
+      "paired": {
+        "sweep-minus-off": {
+          "dodge_pct": {
+            "baseline": 65.91251885369532,
+            "candidate": 74.73227752639518,
+            "difference": 8.819758672699862,
+            "ci95": [
+              8.197586726998495,
+              9.39291101055808
+            ]
+          },
+          "fall_pct": {
+            "baseline": 1.25,
+            "candidate": 2.0,
+            "difference": 0.75,
+            "ci95": [
+              -0.75,
+              2.25
+            ]
+          },
+          "body_cm": {
+            "baseline": 3.869422898053206,
+            "candidate": 3.8429542450129306,
+            "difference": -0.02646865304027557,
+            "ci95": [
+              -0.03586988252844593,
+              -0.01739388958996377
+            ]
+          },
+          "root_m": {
+            "baseline": 2.544978485582125,
+            "candidate": 2.366607482423744,
+            "difference": -0.17837100315838095,
+            "ci95": [
+              -0.27585208994147503,
+              -0.08055374174056017
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.07825354804378658,
+            "candidate": 0.07806388473943149,
+            "difference": -0.00018966330435508938,
+            "ci95": [
+              -0.000753749099131263,
+              0.00033466821046568317
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9966817496229261,
+            "candidate": 0.993552036199095,
+            "difference": -0.0031297134238310598,
+            "ci95": [
+              -0.010331825037707354,
+              0.003545437405731514
+            ]
+          }
+        },
+        "sweep-minus-nominal": {
+          "dodge_pct": {
+            "baseline": 72.50754147812971,
+            "candidate": 74.73227752639518,
+            "difference": 2.22473604826547,
+            "ci95": [
+              1.7005090497737516,
+              2.6735482654600333
+            ]
+          },
+          "fall_pct": {
+            "baseline": 0.75,
+            "candidate": 2.0,
+            "difference": 1.25,
+            "ci95": [
+              0.25,
+              2.25
+            ]
+          },
+          "body_cm": {
+            "baseline": 3.822900663836916,
+            "candidate": 3.8429542450129306,
+            "difference": 0.020053581176014745,
+            "ci95": [
+              0.013712149895149706,
+              0.026496290659758726
+            ]
+          },
+          "root_m": {
+            "baseline": 2.3203373316777074,
+            "candidate": 2.366607482423744,
+            "difference": 0.0462701507460368,
+            "ci95": [
+              -0.02567773415671749,
+              0.11735460562334966
+            ]
+          },
+          "reward_proxy_full_clip": {
+            "baseline": 0.0785305944808998,
+            "candidate": 0.07806388473943149,
+            "difference": -0.000466709741468313,
+            "ci95": [
+              -0.0008995117792870242,
+              -0.00018297941302581784
+            ]
+          },
+          "exposure_fraction": {
+            "baseline": 0.9973604826546003,
+            "candidate": 0.993552036199095,
+            "difference": -0.0038084464555052655,
+            "ci95": [
+              -0.009390082956259394,
+              -0.00018853695324283493
+            ]
+          }
+        }
+      }
+    }
+  },
+  "stick_contrast": {
+    "reference": {
+      "dodge_pct": {
+        "baseline": 64.11002711624617,
+        "candidate": 71.85584178259845,
+        "difference": 7.745814666352274,
+        "ci95": [
+          7.360402912049044,
+          8.130507987502945
+        ]
+      },
+      "fall_pct": {
+        "baseline": 2.24609375,
+        "candidate": 2.63671875,
+        "difference": 0.390625,
+        "ci95": [
+          -0.537109375,
+          1.26953125
+        ]
+      },
+      "body_cm": {
+        "baseline": 3.8844044025374385,
+        "candidate": 3.877601578855924,
+        "difference": -0.006802823681514525,
+        "ci95": [
+          -0.012496641005734933,
+          -0.001074128437192611
+        ]
+      },
+      "root_m": {
+        "baseline": 1.8715162442811883,
+        "candidate": 1.738954591993904,
+        "difference": -0.13256165228728434,
+        "ci95": [
+          -0.16105359439241967,
+          -0.1043310786060126
+        ]
+      },
+      "reward_proxy_full_clip": {
+        "baseline": 0.07783251782541051,
+        "candidate": 0.07802378164188727,
+        "difference": 0.00019126381647675827,
+        "ci95": [
+          -0.00014415309157582502,
+          0.0005425544418707078
+        ]
+      },
+      "exposure_fraction": {
+        "baseline": 0.989742985145013,
+        "candidate": 0.9918651261494931,
+        "difference": 0.0021221410044800493,
+        "ci95": [
+          -0.002225484850271142,
+          0.006595400554114541
+        ]
+      }
+    },
+    "followed": {
+      "dodge_pct": {
+        "baseline": 66.30585357227069,
+        "candidate": 74.77673308182032,
+        "difference": 8.470879509549633,
+        "ci95": [
+          8.188627387408635,
+          8.746463098325862
+        ]
+      },
+      "fall_pct": {
+        "baseline": 1.07421875,
+        "candidate": 2.197265625,
+        "difference": 1.123046875,
+        "ci95": [
+          0.390625,
+          1.85546875
+        ]
+      },
+      "body_cm": {
+        "baseline": 3.8716035649350125,
+        "candidate": 3.845536764293901,
+        "difference": -0.026066800641111332,
+        "ci95": [
+          -0.030885193344169892,
+          -0.021301523114465128
+        ]
+      },
+      "root_m": {
+        "baseline": 2.6088121207440325,
+        "candidate": 2.3533782998903647,
+        "difference": -0.2554338208536677,
+        "ci95": [
+          -0.299929380034528,
+          -0.21261652124219646
+        ]
+      },
+      "reward_proxy_full_clip": {
+        "baseline": 0.07828318432862594,
+        "candidate": 0.07805394276346889,
+        "difference": -0.00022924156515705119,
+        "ci95": [
+          -0.00046260780331223474,
+          -5.151430326809935e-06
+        ]
+      },
+      "exposure_fraction": {
+        "baseline": 0.9975610115538788,
+        "candidate": 0.9932946239094553,
+        "difference": -0.004266387644423442,
+        "ci95": [
+          -0.007243464100447916,
+          -0.0014587877269512267
+        ]
+      }
+    }
+  },
+  "rooms": {
+    "ss-room-r0-p8-rho2-local-prior0.08-s0-2567038": {
+      "wandb": "kwesfdgy",
+      "versus": "frozen12/risk",
+      "checkpoints": {
+        "2500": {
+          "iteration": 2500,
+          "clean": 620,
+          "room_clean": 202,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8224839369455973,
+          "mean_xy_m": 1.0021771589914958,
+          "body_error": 0.04890097305178642,
+          "wins": 22,
+          "losses": 101,
+          "exact_p": 2.7383052309526826e-13,
+          "delta_pp": -10.286458333333332,
+          "delta_pp_ci95": [
+            -13.020833333333334,
+            -7.552083333333333
+          ]
+        },
+        "5000": {
+          "iteration": 5000,
+          "clean": 634,
+          "room_clean": 213,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8245861132939657,
+          "mean_xy_m": 0.985469917456309,
+          "body_error": 0.04880585273106893,
+          "wins": 25,
+          "losses": 90,
+          "exact_p": 8.369029836303408e-10,
+          "delta_pp": -8.463541666666668,
+          "delta_pp_ci95": [
+            -11.197916666666666,
+            -5.859375
+          ]
+        },
+        "7500": {
+          "iteration": 7500,
+          "clean": 611,
+          "room_clean": 204,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8259661197662354,
+          "mean_xy_m": 0.9561066230138143,
+          "body_error": 0.048570522417624794,
+          "wins": 22,
+          "losses": 110,
+          "exact_p": 2.8607361972411896e-15,
+          "delta_pp": -11.458333333333332,
+          "delta_pp_ci95": [
+            -14.322916666666666,
+            -8.723958333333334
+          ]
+        },
+        "10000": {
+          "iteration": 10000,
+          "clean": 596,
+          "room_clean": 202,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8252383271853129,
+          "mean_xy_m": 0.9644034306208292,
+          "body_error": 0.04869959130883217,
+          "wins": 24,
+          "losses": 127,
+          "exact_p": 3.9700083416655554e-18,
+          "delta_pp": -13.411458333333334,
+          "delta_pp_ci95": [
+            -16.40625,
+            -10.416666666666666
+          ]
+        }
+      }
+    },
+    "ss-room-r0.05-p8-rho2-local-prior0.08-s0-2567039": {
+      "wandb": "h9sdqhco",
+      "versus": "frozen12/risk",
+      "checkpoints": {
+        "2500": {
+          "iteration": 2500,
+          "clean": 628,
+          "room_clean": 207,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8228929241498312,
+          "mean_xy_m": 1.0021451314290364,
+          "body_error": 0.048620615154504776,
+          "wins": 27,
+          "losses": 98,
+          "exact_p": 1.178445298472636e-10,
+          "delta_pp": -9.244791666666668,
+          "delta_pp_ci95": [
+            -11.979166666666666,
+            -6.510416666666667
+          ],
+          "qp_intervention": 0.08058072916666667,
+          "qp_correction": 0.00990036599021308,
+          "qp_uncertified": 0.08060677083333333,
+          "qp_nonconverged": 0.011848958333333333,
+          "qp_kkt": 0.00018746576113752884,
+          "qp_buffer_relaxed": 0.025727382102141445
+        },
+        "5000": {
+          "iteration": 5000,
+          "clean": 622,
+          "room_clean": 208,
+          "falls": 1,
+          "empty_clean": 768,
+          "tracking_return": 0.8233125805854797,
+          "mean_xy_m": 0.9782477021217346,
+          "body_error": 0.04887963210542997,
+          "wins": 26,
+          "losses": 103,
+          "exact_p": 4.855987785091932e-12,
+          "delta_pp": -10.026041666666668,
+          "delta_pp_ci95": [
+            -12.760416666666666,
+            -7.161458333333333
+          ],
+          "qp_intervention": 0.08816743443949976,
+          "qp_correction": 0.010721915918598623,
+          "qp_uncertified": 0.0882039329782547,
+          "qp_nonconverged": 0.012850092680218052,
+          "qp_kkt": 0.00021531044773881835,
+          "qp_buffer_relaxed": 0.028086162776504598
+        },
+        "7500": {
+          "iteration": 7500,
+          "clean": 628,
+          "room_clean": 213,
+          "falls": 0,
+          "empty_clean": 768,
+          "tracking_return": 0.8248080015182495,
+          "mean_xy_m": 0.9733524123827616,
+          "body_error": 0.049113710721333824,
+          "wins": 23,
+          "losses": 94,
+          "exact_p": 2.231381481598947e-11,
+          "delta_pp": -9.244791666666668,
+          "delta_pp_ci95": [
+            -11.979166666666666,
+            -6.510416666666667
+          ],
+          "qp_intervention": 0.08595572916666666,
+          "qp_correction": 0.010454352905770672,
+          "qp_uncertified": 0.08601302083333333,
+          "qp_nonconverged": 0.0123671875,
+          "qp_kkt": 0.000140192992246232,
+          "qp_buffer_relaxed": 0.026467096507526246
+        },
+        "10000": {
+          "iteration": 10000,
+          "clean": 633,
+          "room_clean": 215,
+          "falls": 1,
+          "empty_clean": 768,
+          "tracking_return": 0.8250596125920614,
+          "mean_xy_m": 0.9734064936637878,
+          "body_error": 0.04906774188081423,
+          "wins": 28,
+          "losses": 94,
+          "exact_p": 1.576805868495512e-09,
+          "delta_pp": -8.59375,
+          "delta_pp_ci95": [
+            -11.328125,
+            -5.859375
+          ],
+          "qp_intervention": 0.08637724824011113,
+          "qp_correction": 0.010645558031544758,
+          "qp_uncertified": 0.08640591729239046,
+          "qp_nonconverged": 0.01308351294928966,
+          "qp_kkt": 0.00029514523285028074,
+          "qp_buffer_relaxed": 0.028480362939760074
+        }
+      }
+    }
+  }
+}
