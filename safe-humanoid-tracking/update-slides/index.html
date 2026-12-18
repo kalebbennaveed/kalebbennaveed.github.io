@@ -5725,6 +5725,78 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-full-ball" class="slide level2 predict">
+<h2>Ball avoidance over complete motions</h2>
+<p>The ball aims at the robot’s current pelvis plus the reference displacement. Across <strong>2,048 trials</strong> on 40 recordings, the simulator schedules <strong>135,712 attacks</strong>. A fall ends the trial. Remaining attacks count as misses.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodge rate</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Clean trials</th>
+<th style="text-align: right;">Body error</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting controller</td>
+<td style="text-align: right;">74.74%</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.20 cm</td>
+<td style="text-align: right;">4.63 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;"><strong>77.99%</strong></td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.28 cm</td>
+<td style="text-align: right;">4.80 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear barrier</td>
+<td style="text-align: right;">77.33%</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.32 cm</td>
+<td style="text-align: right;">4.88 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine barrier</td>
+<td style="text-align: right;">74.13%</td>
+<td style="text-align: right;"><strong>47</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.23 cm</td>
+<td style="text-align: right;">4.87 m</td>
+</tr>
+</tbody>
+</table>
+<p>Direct QP avoided <strong>4,412 more attacks</strong> than the starting controller. It fell five more times and tracked the path less closely. Just one trial across the three new controllers finished without a fall or overlap.</p>
+<aside class="notes">
+<p><a href="assets/predictive/full_motion_ball-followed.json">Paired results</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/9dt6b54x">W&amp;B</a>. Body error averages 13 link position errors relative to the pelvis. Pelvis error is the global three-dimensional distance to the reference. Both average live steps. Clean requires every scheduled attack and no fall. The direct advantage over nonlinear is 904 dodges or 0.67 points, with an interval of +0.37 to +0.94 points from resampling the 40 motions. The original affine run is used here. Seed 0, 128 updates, no time cap. Two local batches of 1,024 worlds preserve world IDs, physical initial conditions and keyed attack draws. The starting controller ran on ACES in one batch of 2,048. Small numerical differences are possible.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden-open-video" class="slide level2 predict trio-video">
 <h2>Running past three balls</h2>
 <video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/open-poster.jpg" src="assets/predictive/trio/open.mp4" aria-label="Three controllers running past the same ball. Minimum gaps of plus 2.50, minus 0.82 and plus 1.75 centimetres.">
@@ -5804,8 +5876,9 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <section id="predictive-data" class="slide level2 predict">
 <h2>Results and run records</h2>
 <p>The <strong>16-step frozen controller</strong> leads on the repeated attacks in this test. Among the three trained eight-step controllers, the direct QP has the most dodges on both tasks.</p>
-<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. Full-length moving trials are in progress.</p>
+<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. Full-motion Ball scores are available for robot-relative aim. The remaining full-motion tests are running.</p>
 <h3 id="measurements">Measurements</h3>
+<p><a href="assets/predictive/full_motion_ball-followed.json">Full-motion Ball</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/9dt6b54x">W&amp;B full-motion Ball</a></p>
 <p><a href="assets/predictive/static_paired.json">Static scores and intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/swolpfwf">W&amp;B static training and replays</a></p>
 <p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vdplmb70">W&amp;B training histories and replays</a></p>
 <p><a href="assets/predictive/paired_world_models.json">World model errors</a> · <a href="assets/predictive/moving_breakdown.json">Misses by motion</a> · <a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controllers</a></p>
