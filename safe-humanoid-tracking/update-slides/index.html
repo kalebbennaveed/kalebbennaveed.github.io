@@ -5222,7 +5222,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <p><img data-src="assets/predictive/trio/training.svg" class="pred-block" alt="Eight-step normalized state errors on training batches by iteration. The new affine model has consistently larger error than the two initialized nonlinear predictors."></p>
 <p>Each point measures the normalized squared error at the eighth predicted step on a training batch. The vertical axis is logarithmic. <strong>The affine predictor fits these batches less accurately.</strong></p>
 <aside class="notes">
-<p>The plotted quantity is wm8. Training minibatches and normalization statistics can differ by method. These curves diagnose optimization. A controlled prediction benchmark would replay identical held-out states and actions under each model. In the first affine Ball run the gradient norm became nonfinite at four actor steps. The learner skipped those updates, leaving 124 accepted updates. The other eight original pilots accepted all 128.</p>
+<p>The plotted quantity is wm8. Training minibatches and normalization statistics can differ by method. These curves diagnose optimization. The paired replay test below uses the same states and commands for all three models. In the first affine Ball run the gradient norm became nonfinite at four actor steps. The learner skipped those updates, leaving 124 accepted updates. The other eight original pilots accepted all 128.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5365,6 +5365,65 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-replay" class="slide level2 predict">
+<h2>Clearance prediction on identical commands</h2>
+<p>We replayed <strong>8,000 eight-step windows per task</strong> from the direct controller. Each model received the same initial robot state and eight recorded commands. We measured the absolute error in the closest body-to-obstacle gap against MuJoCo.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">World model</th>
+<th style="text-align: right;">Ball, 20 ms</th>
+<th style="text-align: right;">Ball, 160 ms</th>
+<th style="text-align: right;">Stick, 20 ms</th>
+<th style="text-align: right;">Stick, 160 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">0.020 cm</td>
+<td style="text-align: right;">0.294 cm</td>
+<td style="text-align: right;">0.025 cm</td>
+<td style="text-align: right;">0.277 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear barrier</td>
+<td style="text-align: right;">0.018 cm</td>
+<td style="text-align: right;">0.305 cm</td>
+<td style="text-align: right;">0.026 cm</td>
+<td style="text-align: right;">0.278 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine barrier</td>
+<td style="text-align: right;">0.214 cm</td>
+<td style="text-align: right;"><strong>3.650 cm</strong></td>
+<td style="text-align: right;">0.210 cm</td>
+<td style="text-align: right;"><strong>3.060 cm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>At 160 ms, the affine model’s mean error exceeds the <strong>2 cm safety margin</strong> on both tasks. The nonlinear models stay near 3 mm. The affine model started from scratch, so this comparison cannot isolate the effect of its architecture.</p>
+<aside class="notes">
+<p><a href="assets/predictive/paired_world_models.json">Paired forecast measurements</a>. Seed 2029, 400 complete first attacks per task, 20 disjoint windows per attack. The model gets no measured intermediate states. The test measures open-loop accuracy on states visited by the direct controller. Among windows with a measured gap of at most 10 cm, the 160 ms Ball errors were 0.404, 0.412 and 4.340 cm. The corresponding Stick errors were 0.374, 0.447 and 3.613 cm. The near-obstacle labels are applied only when scoring.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden-single" class="slide level2 predict">
 <h2>One attack per motion start</h2>
 <p>Each task has 400 starts spread evenly over 40 recordings. Each controller faces the same first attack in each start. No controller fell during this test.</p>
@@ -5470,9 +5529,9 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </tr>
 </tbody>
 </table>
-<p>The direct QP gained <strong>70 dodges</strong> over its starting controller. Its 16-dodge lead over the nonlinear barrier is uncertain across motions. The affine Ball run skipped four actor updates.</p>
+<p>The direct QP gained <strong>70 dodges</strong> over its starting controller. Its 16-dodge lead over the nonlinear barrier is uncertain across motions. Repeating the affine run with all 128 updates gave <strong>1,945 dodges (81.04%)</strong> and two falls.</p>
 <aside class="notes">
-<p>Seed 2031. The motion-clustered 95% interval for nonlinear minus direct spans −1.62 to +0.21 percentage points. The interval for direct minus the starting controller spans +1.83 to +3.96 points. A fall ends the rollout. All remaining scheduled attacks count as failures. Subsequent targets use each controller’s actual pelvis, so the matched random draws need not produce identical world coordinates.</p>
+<p>The table preserves the original affine run, which skipped four actor updates. We repeated it using a rescaled norm when the ordinary norm overflowed. The repeat cleared 129 complete sequences and reached 4.23 cm body error. Its deficit relative to direct was 3.17 points, with a paired interval of 2.21 to 4.08 points. Numerical divergence can occur before the guard is triggered, so we cannot attribute the change to the guard alone. Seed 2031. The motion-clustered 95% interval for nonlinear minus direct spans −1.62 to +0.21 percentage points. The interval for direct minus the starting controller spans +1.83 to +3.96 points. A fall ends the rollout. All remaining scheduled attacks count as failures. Subsequent targets use each controller’s actual pelvis, so the matched random draws need not produce identical world coordinates.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5552,6 +5611,24 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-by-attack" class="slide level2 predict">
+<h2>Dodge rate across six attacks</h2>
+<p><img data-src="assets/predictive/trio/breakdown.svg" class="pred-block" alt="All four controllers lose dodges during later attacks. The third attack is especially difficult for the direct controller."></p>
+<p>For the direct QP, dodge rates fell from <strong>94% to 79%</strong> on Ball and <strong>99% to 84%</strong> on Stick when comparing attacks 1–2 with attacks 3–6. Six fall-and-recovery recordings accounted for <strong>156 of 262</strong> missed Stick attacks.</p>
+<aside class="notes">
+<p><a href="assets/predictive/moving_breakdown.json">Breakdown by attack and motion</a>. The six fall-and-recovery clips represent 15% of the scheduled attacks. All 262 Stick and 379 Ball misses for the direct QP were measured overlaps. No later attack went unreached in either case. All points use the same seed-2031 sequences. At later attacks the reference pose and obstacle draw also change. This pattern alone cannot distinguish recovery from motion difficulty or accumulated drift.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden-ball-video" class="slide level2 predict trio-video">
 <h2>Ball clearance at the left wrist</h2>
 <video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/ball-poster.jpg" src="assets/predictive/trio/ball.mp4" aria-label="Sprint, world 106. Three controllers face the same moving ball. The direct QP clears the wrist. The other two overlap it.">
@@ -5595,8 +5672,8 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <p>The <strong>16-step frozen controller</strong> leads on the repeated attacks in this test. Among the three trained eight-step controllers, the direct QP has the most dodges on both tasks.</p>
 <p>The initial room runs had too little obstacle exposure. Corrected room training and evaluation over the complete moving motion clips are pending.</p>
 <h3 id="measurements">Measurements</h3>
-<p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/tvcbvhbt">W&amp;B training histories and replays</a></p>
-<p><a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controller comparisons</a></p>
+<p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vdplmb70">W&amp;B training histories and replays</a></p>
+<p><a href="assets/predictive/paired_world_models.json">World model errors</a> · <a href="assets/predictive/moving_breakdown.json">Misses by motion</a> · <a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controllers</a></p>
 <h3 id="implementation">Implementation</h3>
 <p><a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-qp">Direct QP</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-nonlinear-wm">Nonlinear barrier</a> · <a href="https://github.com/Lawliet9666/safemimic/tree/kaleb-xmimic-predictive-breeden-affine-wm">Affine barrier</a></p>
 <aside class="notes">
@@ -5887,7 +5964,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]],
           ["Moving obstacles", "supersafe", [["Method", "swept-method"], ["Architecture", "swept-architecture"], ["Evaluation", "moving-evaluation"]]],
           ["Predictive QP", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
-          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Moving", "breeden-single"], ["Video", "breeden-ball-video"], ["Data", "predictive-data"]]]
+          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Forecast error", "breeden-replay"], ["Moving", "breeden-single"], ["Video", "breeden-ball-video"], ["Data", "predictive-data"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";

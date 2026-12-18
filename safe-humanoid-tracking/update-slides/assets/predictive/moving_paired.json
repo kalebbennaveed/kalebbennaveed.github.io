@@ -47,11 +47,26 @@
           "model_batches": 3,
           "model_batch_size": 64,
           "simulated_steps": 13312
+        },
+        "overflowcheck": {
+          "initial_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+          "checkpoint_sha256": "eb52dce06f6daae873f6cad87e1e03941eaf09ebed903275a17674657251aa36",
+          "iterations": 128,
+          "actor_skips": 0,
+          "training_seed": 7,
+          "compile_s": 58.036155700683594,
+          "training_s": 659.7139894962311,
+          "model_prefit": 512,
+          "model_batches": 3,
+          "model_batch_size": 64,
+          "simulated_steps": 13312
         }
       },
       "scores": {
         "single": {
           "swept": {
+            "policy": "xmimic.moving_scene:policy",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -70,6 +85,8 @@
             "unlaunched": 0
           },
           "fixed8": {
+            "policy": "xmimic.predictive:fixed8",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -91,6 +108,8 @@
             "unlaunched": 0
           },
           "fixed16": {
+            "policy": "xmimic.predictive:fixed16",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -112,6 +131,8 @@
             "unlaunched": 0
           },
           "direct": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
             "iteration": 128,
             "worlds": 400,
@@ -133,6 +154,8 @@
             "unlaunched": 0
           },
           "nonlinear": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
             "iteration": 128,
             "worlds": 400,
@@ -154,6 +177,8 @@
             "unlaunched": 0
           },
           "affine": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
             "iteration": 128,
             "worlds": 400,
@@ -177,6 +202,8 @@
         },
         "repeat": {
           "swept": {
+            "policy": "xmimic.moving_scene:policy",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -195,6 +222,8 @@
             "unlaunched": 0
           },
           "fixed8": {
+            "policy": "xmimic.predictive:fixed8",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -216,6 +245,8 @@
             "unlaunched": 3
           },
           "fixed16": {
+            "policy": "xmimic.predictive:fixed16",
+            "batch": 400,
             "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
             "iteration": 30000,
             "worlds": 400,
@@ -237,6 +268,8 @@
             "unlaunched": 3
           },
           "direct": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
             "iteration": 128,
             "worlds": 400,
@@ -258,6 +291,8 @@
             "unlaunched": 0
           },
           "nonlinear": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
             "iteration": 128,
             "worlds": 400,
@@ -279,6 +314,8 @@
             "unlaunched": 5
           },
           "affine": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
             "iteration": 128,
             "worlds": 400,
@@ -298,6 +335,29 @@
             "diag_weight_spread": 0.0024421023387874146,
             "clean": 120,
             "unlaunched": 1
+          },
+          "overflowcheck": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
+            "checkpoint_sha256": "eb52dce06f6daae873f6cad87e1e03941eaf09ebed903275a17674657251aa36",
+            "iteration": 128,
+            "worlds": 400,
+            "planned": 2400,
+            "launched": 2397,
+            "dodged": 1945,
+            "collisions": 450,
+            "fell": 2,
+            "dodge_pct": 81.04166666666667,
+            "body_cm": 4.22836009521411,
+            "root_m": 1.1373738349385567,
+            "live_steps": 399336,
+            "planned_steps": 400000,
+            "diag_active": 0.042908728489292225,
+            "diag_slack": 0.0010187515086257284,
+            "diag_optimality": 4.920872465112085e-06,
+            "diag_weight_spread": 0.002606041316748033,
+            "clean": 129,
+            "unlaunched": 3
           }
         }
       },
@@ -497,6 +557,18 @@
             "change_body_cm": 0.05850904891409758,
             "change_root_m": 0.03987261220330063
           },
+          "overflowcheck_vs_swept": {
+            "extra_dodges": -6,
+            "delta_pp": -0.25,
+            "ci95_pp": [
+              -1.1666666666666667,
+              0.625
+            ],
+            "change_clean": -3,
+            "change_falls": 2,
+            "change_body_cm": 0.06393548583911013,
+            "change_root_m": 0.051340363029987346
+          },
           "direct_vs_fixed8": {
             "extra_dodges": 16,
             "delta_pp": 0.6666666666666667,
@@ -532,6 +604,18 @@
             "change_falls": -1,
             "change_body_cm": 0.03519330852135649,
             "change_root_m": 0.043648047750405095
+          },
+          "overflowcheck_vs_fixed8": {
+            "extra_dodges": -60,
+            "delta_pp": -2.5,
+            "ci95_pp": [
+              -3.5416666666666665,
+              -1.4166666666666667
+            ],
+            "change_clean": -26,
+            "change_falls": 0,
+            "change_body_cm": 0.04061974544636904,
+            "change_root_m": 0.05511579857709181
           },
           "direct_vs_fixed16": {
             "extra_dodges": -88,
@@ -569,6 +653,18 @@
             "change_body_cm": 0.038201043523667266,
             "change_root_m": 0.0405323809440854
           },
+          "overflowcheck_vs_fixed16": {
+            "extra_dodges": -164,
+            "delta_pp": -6.833333333333333,
+            "ci95_pp": [
+              -8.125,
+              -5.583333333333333
+            ],
+            "change_clean": -77,
+            "change_falls": 1,
+            "change_body_cm": 0.04362748044867981,
+            "change_root_m": 0.05200013177077212
+          },
           "nonlinear_vs_direct": {
             "extra_dodges": -16,
             "delta_pp": -0.6666666666666667,
@@ -593,6 +689,18 @@
             "change_body_cm": -0.06333609790992334,
             "change_root_m": -0.010170195005231308
           },
+          "overflowcheck_vs_direct": {
+            "extra_dodges": -76,
+            "delta_pp": -3.166666666666667,
+            "ci95_pp": [
+              -4.083333333333333,
+              -2.2083333333333335
+            ],
+            "change_clean": -29,
+            "change_falls": 1,
+            "change_body_cm": -0.057909660984910794,
+            "change_root_m": 0.0012975558214554095
+          },
           "direct_vs_nonlinear": {
             "extra_dodges": 16,
             "delta_pp": 0.6666666666666667,
@@ -616,6 +724,18 @@
             "change_falls": -3,
             "change_body_cm": -0.1036048636006841,
             "change_root_m": -0.02058057489233933
+          },
+          "overflowcheck_vs_nonlinear": {
+            "extra_dodges": -60,
+            "delta_pp": -2.5,
+            "ci95_pp": [
+              -3.5416666666666665,
+              -1.4989583333333485
+            ],
+            "change_clean": -26,
+            "change_falls": -2,
+            "change_body_cm": -0.09817842667567156,
+            "change_root_m": -0.009112824065652614
           }
         }
       }
@@ -665,6 +785,8 @@
       "scores": {
         "single": {
           "swept": {
+            "policy": "xmimic.moving_scene:policy",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -683,6 +805,8 @@
             "unlaunched": 0
           },
           "fixed8": {
+            "policy": "xmimic.predictive:fixed8",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -704,6 +828,8 @@
             "unlaunched": 0
           },
           "fixed16": {
+            "policy": "xmimic.predictive:fixed16",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -725,6 +851,8 @@
             "unlaunched": 0
           },
           "direct": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
             "iteration": 128,
             "worlds": 400,
@@ -746,6 +874,8 @@
             "unlaunched": 0
           },
           "nonlinear": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
             "iteration": 128,
             "worlds": 400,
@@ -767,6 +897,8 @@
             "unlaunched": 0
           },
           "affine": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
             "iteration": 128,
             "worlds": 400,
@@ -790,6 +922,8 @@
         },
         "repeat": {
           "swept": {
+            "policy": "xmimic.moving_scene:policy",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -808,6 +942,8 @@
             "unlaunched": 5
           },
           "fixed8": {
+            "policy": "xmimic.predictive:fixed8",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -829,6 +965,8 @@
             "unlaunched": 0
           },
           "fixed16": {
+            "policy": "xmimic.predictive:fixed16",
+            "batch": 400,
             "checkpoint_sha256": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee",
             "iteration": 5000,
             "worlds": 400,
@@ -850,6 +988,8 @@
             "unlaunched": 3
           },
           "direct": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
             "iteration": 128,
             "worlds": 400,
@@ -871,6 +1011,8 @@
             "unlaunched": 0
           },
           "nonlinear": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
             "iteration": 128,
             "worlds": 400,
@@ -892,6 +1034,8 @@
             "unlaunched": 6
           },
           "affine": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 400,
             "checkpoint_sha256": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
             "iteration": 128,
             "worlds": 400,

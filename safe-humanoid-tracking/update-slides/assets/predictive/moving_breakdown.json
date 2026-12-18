@@ -1,0 +1,3429 @@
+{
+  "definitions": {
+    "matching": "World and attack IDs, clip assignments and settings match within task and protocol. Followed aim uses the current pelvis, so absolute targets can diverge. No cross-protocol pairing.",
+    "outcomes": "Planned attacks partition into dodged, overlaps (gap < 0 m), fall_only and unreached after earlier falls. Falls with overlap count under overlaps. Rates use planned attacks.",
+    "order": "by_attack lists attack 1 onward, 400 scheduled per attack. Each clip has ten replicas. Clip names refer to reference motion, not a simulated fall.",
+    "pairs": "First method minus second in dodge counts. Clip deltas rank by absolute net change. Descriptive results for one evaluation seed per protocol."
+  },
+  "ball": {
+    "single": {
+      "seed": 2029,
+      "steps": 167,
+      "attacks": 1,
+      "methods": {
+        "direct": {
+          "total": {
+            "planned": 400,
+            "dodged": 375,
+            "dodge_pct": 93.75,
+            "overlaps": 25,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 375,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 375,
+              "dodge_pct": 93.75,
+              "overlaps": 25,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 15,
+          "top_miss_clips": {
+            "dance1_subject3": 3,
+            "jumps1_subject5": 3,
+            "walk2_subject4": 3,
+            "fallAndGetUp1_subject4": 2,
+            "fallAndGetUp1_subject5": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 56,
+            "dodge_pct": 93.33333333333333,
+            "overlaps": 4,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 319,
+            "dodge_pct": 93.82352941176471,
+            "overlaps": 21,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "nonlinear": {
+          "total": {
+            "planned": 400,
+            "dodged": 376,
+            "dodge_pct": 94.0,
+            "overlaps": 24,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 376,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 376,
+              "dodge_pct": 94.0,
+              "overlaps": 24,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 18,
+          "top_miss_clips": {
+            "dance1_subject3": 3,
+            "fallAndGetUp1_subject4": 2,
+            "fallAndGetUp1_subject5": 2,
+            "jumps1_subject1": 2,
+            "walk2_subject4": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 55,
+            "dodge_pct": 91.66666666666666,
+            "overlaps": 5,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 321,
+            "dodge_pct": 94.41176470588235,
+            "overlaps": 19,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "affine": {
+          "total": {
+            "planned": 400,
+            "dodged": 361,
+            "dodge_pct": 90.25,
+            "overlaps": 39,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 361,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 361,
+              "dodge_pct": 90.25,
+              "overlaps": 39,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 23,
+          "top_miss_clips": {
+            "dance1_subject3": 4,
+            "fallAndGetUp1_subject4": 3,
+            "jumps1_subject5": 3,
+            "walk2_subject4": 3,
+            "dance2_subject3": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 53,
+            "dodge_pct": 88.33333333333333,
+            "overlaps": 7,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 308,
+            "dodge_pct": 90.58823529411765,
+            "overlaps": 32,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed16": {
+          "total": {
+            "planned": 400,
+            "dodged": 383,
+            "dodge_pct": 95.75,
+            "overlaps": 17,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 383,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 383,
+              "dodge_pct": 95.75,
+              "overlaps": 17,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 13,
+          "top_miss_clips": {
+            "walk2_subject4": 3,
+            "dance1_subject3": 2,
+            "jumps1_subject1": 2,
+            "dance1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 58,
+            "dodge_pct": 96.66666666666667,
+            "overlaps": 2,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 325,
+            "dodge_pct": 95.58823529411765,
+            "overlaps": 15,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed8": {
+          "total": {
+            "planned": 400,
+            "dodged": 373,
+            "dodge_pct": 93.25,
+            "overlaps": 27,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 373,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 373,
+              "dodge_pct": 93.25,
+              "overlaps": 27,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 19,
+          "top_miss_clips": {
+            "dance1_subject3": 3,
+            "jumps1_subject5": 3,
+            "walk2_subject4": 3,
+            "fallAndGetUp1_subject5": 2,
+            "jumps1_subject1": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 56,
+            "dodge_pct": 93.33333333333333,
+            "overlaps": 4,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 317,
+            "dodge_pct": 93.23529411764706,
+            "overlaps": 23,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "swept": {
+          "total": {
+            "planned": 400,
+            "dodged": 362,
+            "dodge_pct": 90.5,
+            "overlaps": 38,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 362,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 362,
+              "dodge_pct": 90.5,
+              "overlaps": 38,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 24,
+          "top_miss_clips": {
+            "dance1_subject3": 4,
+            "jumps1_subject5": 3,
+            "walk2_subject4": 3,
+            "fallAndGetUp1_subject4": 2,
+            "fallAndGetUp1_subject5": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 54,
+            "dodge_pct": 90.0,
+            "overlaps": 6,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 308,
+            "dodge_pct": 90.58823529411765,
+            "overlaps": 32,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        }
+      },
+      "paired": {
+        "direct_vs_nonlinear": {
+          "gains": 3,
+          "losses": 4,
+          "net_by_attack": [
+            -1
+          ],
+          "net": -1,
+          "clips_ahead": 3,
+          "clips_behind": 3,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": -2,
+            "dance2_subject3": 1,
+            "fallAndGetUp1_subject1": 1,
+            "walk2_subject3": -1,
+            "walk2_subject4": -1
+          }
+        },
+        "direct_vs_affine": {
+          "gains": 14,
+          "losses": 0,
+          "net_by_attack": [
+            14
+          ],
+          "net": 14,
+          "clips_ahead": 12,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "dance2_subject3": 2,
+            "walk4_subject1": 2,
+            "dance1_subject3": 1,
+            "dance2_subject5": 1,
+            "fallAndGetUp1_subject1": 1
+          }
+        },
+        "direct_vs_fixed16": {
+          "gains": 0,
+          "losses": 8,
+          "net_by_attack": [
+            -8
+          ],
+          "net": -8,
+          "clips_ahead": 0,
+          "clips_behind": 7,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": -2,
+            "dance1_subject3": -1,
+            "fallAndGetUp1_subject4": -1,
+            "fallAndGetUp1_subject5": -1,
+            "run2_subject1": -1
+          }
+        },
+        "direct_vs_fixed8": {
+          "gains": 4,
+          "losses": 2,
+          "net_by_attack": [
+            2
+          ],
+          "net": 2,
+          "clips_ahead": 4,
+          "clips_behind": 2,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject4": -1,
+            "fallAndGetUp3_subject1": 1,
+            "fight1_subject2": 1,
+            "fight1_subject5": 1,
+            "walk1_subject1": 1
+          }
+        },
+        "direct_vs_swept": {
+          "gains": 13,
+          "losses": 0,
+          "net_by_attack": [
+            13
+          ],
+          "net": 13,
+          "clips_ahead": 13,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": 1,
+            "dance2_subject3": 1,
+            "dance2_subject5": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp3_subject1": 1
+          }
+        },
+        "nonlinear_vs_affine": {
+          "gains": 15,
+          "losses": 0,
+          "net_by_attack": [
+            15
+          ],
+          "net": 15,
+          "clips_ahead": 14,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": 2,
+            "dance1_subject3": 1,
+            "dance2_subject3": 1,
+            "dance2_subject5": 1,
+            "fallAndGetUp1_subject4": 1
+          }
+        },
+        "nonlinear_vs_fixed16": {
+          "gains": 1,
+          "losses": 8,
+          "net_by_attack": [
+            -7
+          ],
+          "net": -7,
+          "clips_ahead": 1,
+          "clips_behind": 8,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": -1,
+            "dance2_subject3": -1,
+            "fallAndGetUp1_subject1": -1,
+            "fallAndGetUp1_subject4": -1,
+            "fallAndGetUp1_subject5": -1
+          }
+        },
+        "nonlinear_vs_fixed8": {
+          "gains": 7,
+          "losses": 4,
+          "net_by_attack": [
+            3
+          ],
+          "net": 3,
+          "clips_ahead": 6,
+          "clips_behind": 4,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": 2,
+            "dance2_subject3": -1,
+            "fallAndGetUp1_subject1": -1,
+            "fallAndGetUp1_subject4": -1,
+            "fallAndGetUp3_subject1": 1
+          }
+        },
+        "nonlinear_vs_swept": {
+          "gains": 15,
+          "losses": 1,
+          "net_by_attack": [
+            14
+          ],
+          "net": 14,
+          "clips_ahead": 13,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": 2,
+            "dance1_subject3": 1,
+            "dance2_subject5": 1,
+            "fallAndGetUp3_subject1": 1,
+            "fight1_subject5": 1
+          }
+        },
+        "affine_vs_fixed16": {
+          "gains": 0,
+          "losses": 22,
+          "net_by_attack": [
+            -22
+          ],
+          "net": -22,
+          "clips_ahead": 0,
+          "clips_behind": 16,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": -2,
+            "dance2_subject3": -2,
+            "fallAndGetUp1_subject4": -2,
+            "jumps1_subject5": -2,
+            "walk3_subject2": -2
+          }
+        },
+        "affine_vs_fixed8": {
+          "gains": 2,
+          "losses": 14,
+          "net_by_attack": [
+            -12
+          ],
+          "net": -12,
+          "clips_ahead": 2,
+          "clips_behind": 11,
+          "top_absolute_clip_deltas": {
+            "dance2_subject3": -2,
+            "fallAndGetUp1_subject4": -2,
+            "walk4_subject1": -2,
+            "dance1_subject3": -1,
+            "dance2_subject5": -1
+          }
+        },
+        "affine_vs_swept": {
+          "gains": 2,
+          "losses": 3,
+          "net_by_attack": [
+            -1
+          ],
+          "net": -1,
+          "clips_ahead": 2,
+          "clips_behind": 3,
+          "top_absolute_clip_deltas": {
+            "dance2_subject3": -1,
+            "fallAndGetUp1_subject4": -1,
+            "sprint1_subject2": 1,
+            "walk1_subject1": 1,
+            "walk4_subject1": -1
+          }
+        },
+        "fixed16_vs_fixed8": {
+          "gains": 10,
+          "losses": 0,
+          "net_by_attack": [
+            10
+          ],
+          "net": 10,
+          "clips_ahead": 9,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject5": 2,
+            "dance1_subject3": 1,
+            "fallAndGetUp1_subject5": 1,
+            "fallAndGetUp3_subject1": 1,
+            "fight1_subject2": 1
+          }
+        },
+        "fixed16_vs_swept": {
+          "gains": 21,
+          "losses": 0,
+          "net_by_attack": [
+            21
+          ],
+          "net": 21,
+          "clips_ahead": 18,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": 2,
+            "jumps1_subject5": 2,
+            "walk3_subject2": 2,
+            "dance2_subject3": 1,
+            "dance2_subject5": 1
+          }
+        },
+        "fixed8_vs_swept": {
+          "gains": 12,
+          "losses": 1,
+          "net_by_attack": [
+            11
+          ],
+          "net": 11,
+          "clips_ahead": 12,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": 1,
+            "dance2_subject3": 1,
+            "dance2_subject5": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          }
+        }
+      }
+    },
+    "repeat": {
+      "seed": 2031,
+      "steps": 1000,
+      "attacks": 6,
+      "methods": {
+        "direct": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2021,
+            "dodge_pct": 84.20833333333333,
+            "overlaps": 379,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "all_dodged_worlds": 158,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 373,
+              "dodge_pct": 93.25,
+              "overlaps": 27,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 381,
+              "dodge_pct": 95.25,
+              "overlaps": 19,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 303,
+              "dodge_pct": 75.75,
+              "overlaps": 97,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 330,
+              "dodge_pct": 82.5,
+              "overlaps": 70,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 319,
+              "dodge_pct": 79.75,
+              "overlaps": 81,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 315,
+              "dodge_pct": 78.75,
+              "overlaps": 85,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 1
+            }
+          ],
+          "clips_with_misses": 40,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject1": 25,
+            "fallAndGetUp2_subject2": 22,
+            "fallAndGetUp2_subject3": 22,
+            "fightAndSports1_subject4": 20,
+            "fallAndGetUp1_subject5": 19
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 245,
+            "dodge_pct": 68.05555555555556,
+            "overlaps": 115,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1776,
+            "dodge_pct": 87.05882352941177,
+            "overlaps": 264,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 754,
+            "dodge_pct": 94.25,
+            "overlaps": 46,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1267,
+            "dodge_pct": 79.1875,
+            "overlaps": 333,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 130,
+            "dodge_pct": 54.166666666666664,
+            "overlaps": 110,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 1
+          }
+        },
+        "nonlinear": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2005,
+            "dodge_pct": 83.54166666666667,
+            "overlaps": 387,
+            "fall_only": 3,
+            "unreached": 5,
+            "falls": 4,
+            "falls_with_overlap": 1
+          },
+          "all_dodged_worlds": 155,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 371,
+              "dodge_pct": 92.75,
+              "overlaps": 29,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 380,
+              "dodge_pct": 95.0,
+              "overlaps": 20,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 303,
+              "dodge_pct": 75.75,
+              "overlaps": 97,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 1
+            },
+            {
+              "planned": 400,
+              "dodged": 328,
+              "dodge_pct": 82.0,
+              "overlaps": 71,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 313,
+              "dodge_pct": 78.25,
+              "overlaps": 84,
+              "fall_only": 2,
+              "unreached": 1,
+              "falls": 2,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 310,
+              "dodge_pct": 77.5,
+              "overlaps": 86,
+              "fall_only": 1,
+              "unreached": 3,
+              "falls": 1,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 39,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject1": 25,
+            "fallAndGetUp2_subject3": 23,
+            "fallAndGetUp2_subject2": 22,
+            "fightAndSports1_subject1": 22,
+            "fallAndGetUp1_subject5": 20
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 244,
+            "dodge_pct": 67.77777777777779,
+            "overlaps": 113,
+            "fall_only": 2,
+            "unreached": 1,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1761,
+            "dodge_pct": 86.32352941176471,
+            "overlaps": 274,
+            "fall_only": 1,
+            "unreached": 4,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 751,
+            "dodge_pct": 93.875,
+            "overlaps": 49,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1254,
+            "dodge_pct": 78.375,
+            "overlaps": 338,
+            "fall_only": 3,
+            "unreached": 5,
+            "falls": 4,
+            "falls_with_overlap": 1
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 129,
+            "dodge_pct": 53.75,
+            "overlaps": 108,
+            "fall_only": 2,
+            "unreached": 1,
+            "falls": 2,
+            "falls_with_overlap": 0
+          }
+        },
+        "affine": {
+          "total": {
+            "planned": 2400,
+            "dodged": 1927,
+            "dodge_pct": 80.29166666666666,
+            "overlaps": 471,
+            "fall_only": 1,
+            "unreached": 1,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 120,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 353,
+              "dodge_pct": 88.25,
+              "overlaps": 47,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 374,
+              "dodge_pct": 93.5,
+              "overlaps": 26,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 288,
+              "dodge_pct": 72.0,
+              "overlaps": 112,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 308,
+              "dodge_pct": 77.0,
+              "overlaps": 92,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 300,
+              "dodge_pct": 75.0,
+              "overlaps": 99,
+              "fall_only": 1,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 304,
+              "dodge_pct": 76.0,
+              "overlaps": 95,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 40,
+          "top_miss_clips": {
+            "fightAndSports1_subject4": 25,
+            "fallAndGetUp1_subject1": 24,
+            "fallAndGetUp2_subject3": 24,
+            "fallAndGetUp2_subject2": 23,
+            "run1_subject5": 22
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 239,
+            "dodge_pct": 66.38888888888889,
+            "overlaps": 119,
+            "fall_only": 1,
+            "unreached": 1,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1688,
+            "dodge_pct": 82.74509803921568,
+            "overlaps": 352,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 727,
+            "dodge_pct": 90.875,
+            "overlaps": 73,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1200,
+            "dodge_pct": 75.0,
+            "overlaps": 398,
+            "fall_only": 1,
+            "unreached": 1,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 125,
+            "dodge_pct": 52.083333333333336,
+            "overlaps": 113,
+            "fall_only": 1,
+            "unreached": 1,
+            "falls": 1,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed16": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2109,
+            "dodge_pct": 87.875,
+            "overlaps": 288,
+            "fall_only": 0,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "all_dodged_worlds": 206,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 382,
+              "dodge_pct": 95.5,
+              "overlaps": 18,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 390,
+              "dodge_pct": 97.5,
+              "overlaps": 10,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 333,
+              "dodge_pct": 83.25,
+              "overlaps": 67,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 1
+            },
+            {
+              "planned": 400,
+              "dodged": 338,
+              "dodge_pct": 84.5,
+              "overlaps": 61,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 336,
+              "dodge_pct": 84.0,
+              "overlaps": 63,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 330,
+              "dodge_pct": 82.5,
+              "overlaps": 69,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 38,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject1": 22,
+            "fallAndGetUp2_subject2": 22,
+            "fallAndGetUp2_subject3": 22,
+            "fightAndSports1_subject4": 19,
+            "fightAndSports1_subject1": 17
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 257,
+            "dodge_pct": 71.38888888888889,
+            "overlaps": 103,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1852,
+            "dodge_pct": 90.7843137254902,
+            "overlaps": 185,
+            "fall_only": 0,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 772,
+            "dodge_pct": 96.5,
+            "overlaps": 28,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1337,
+            "dodge_pct": 83.5625,
+            "overlaps": 260,
+            "fall_only": 0,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 1
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 139,
+            "dodge_pct": 57.91666666666667,
+            "overlaps": 101,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed8": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2005,
+            "dodge_pct": 83.54166666666667,
+            "overlaps": 390,
+            "fall_only": 2,
+            "unreached": 3,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 155,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 364,
+              "dodge_pct": 91.0,
+              "overlaps": 36,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 381,
+              "dodge_pct": 95.25,
+              "overlaps": 19,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 306,
+              "dodge_pct": 76.5,
+              "overlaps": 93,
+              "fall_only": 1,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 320,
+              "dodge_pct": 80.0,
+              "overlaps": 79,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 317,
+              "dodge_pct": 79.25,
+              "overlaps": 82,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 317,
+              "dodge_pct": 79.25,
+              "overlaps": 81,
+              "fall_only": 1,
+              "unreached": 1,
+              "falls": 1,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 39,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject1": 24,
+            "fightAndSports1_subject1": 24,
+            "fallAndGetUp2_subject2": 23,
+            "fallAndGetUp2_subject3": 22,
+            "fightAndSports1_subject4": 22
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 247,
+            "dodge_pct": 68.61111111111111,
+            "overlaps": 112,
+            "fall_only": 1,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1758,
+            "dodge_pct": 86.1764705882353,
+            "overlaps": 278,
+            "fall_only": 1,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 745,
+            "dodge_pct": 93.125,
+            "overlaps": 55,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1260,
+            "dodge_pct": 78.75,
+            "overlaps": 335,
+            "fall_only": 2,
+            "unreached": 3,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 131,
+            "dodge_pct": 54.58333333333333,
+            "overlaps": 108,
+            "fall_only": 1,
+            "unreached": 0,
+            "falls": 1,
+            "falls_with_overlap": 0
+          }
+        },
+        "swept": {
+          "total": {
+            "planned": 2400,
+            "dodged": 1951,
+            "dodge_pct": 81.29166666666666,
+            "overlaps": 449,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 132,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 355,
+              "dodge_pct": 88.75,
+              "overlaps": 45,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 375,
+              "dodge_pct": 93.75,
+              "overlaps": 25,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 297,
+              "dodge_pct": 74.25,
+              "overlaps": 103,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 312,
+              "dodge_pct": 78.0,
+              "overlaps": 88,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 303,
+              "dodge_pct": 75.75,
+              "overlaps": 97,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 309,
+              "dodge_pct": 77.25,
+              "overlaps": 91,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 40,
+          "top_miss_clips": {
+            "fightAndSports1_subject4": 26,
+            "fallAndGetUp2_subject3": 24,
+            "fallAndGetUp1_subject1": 23,
+            "fallAndGetUp2_subject2": 23,
+            "fightAndSports1_subject1": 21
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 244,
+            "dodge_pct": 67.77777777777779,
+            "overlaps": 116,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1707,
+            "dodge_pct": 83.67647058823529,
+            "overlaps": 333,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 730,
+            "dodge_pct": 91.25,
+            "overlaps": 70,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1221,
+            "dodge_pct": 76.3125,
+            "overlaps": 379,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 129,
+            "dodge_pct": 53.75,
+            "overlaps": 111,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        }
+      },
+      "paired": {
+        "direct_vs_nonlinear": {
+          "gains": 67,
+          "losses": 51,
+          "net_by_attack": [
+            2,
+            1,
+            0,
+            2,
+            6,
+            5
+          ],
+          "net": 16,
+          "clips_ahead": 17,
+          "clips_behind": 13,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": 7,
+            "jumps1_subject2": -3,
+            "jumps1_subject5": 3,
+            "run2_subject1": 3,
+            "dance1_subject2": 2
+          }
+        },
+        "direct_vs_affine": {
+          "gains": 133,
+          "losses": 39,
+          "net_by_attack": [
+            20,
+            7,
+            15,
+            22,
+            19,
+            11
+          ],
+          "net": 94,
+          "clips_ahead": 31,
+          "clips_behind": 3,
+          "top_absolute_clip_deltas": {
+            "fight1_subject5": 6,
+            "fightAndSports1_subject1": 6,
+            "jumps1_subject2": 6,
+            "fightAndSports1_subject4": 5,
+            "jumps1_subject5": 5
+          }
+        },
+        "direct_vs_fixed16": {
+          "gains": 30,
+          "losses": 118,
+          "net_by_attack": [
+            -9,
+            -9,
+            -30,
+            -8,
+            -17,
+            -15
+          ],
+          "net": -88,
+          "clips_ahead": 2,
+          "clips_behind": 32,
+          "top_absolute_clip_deltas": {
+            "run2_subject1": -7,
+            "jumps1_subject2": -6,
+            "walk3_subject2": -6,
+            "dance2_subject2": -5,
+            "jumps1_subject1": -5
+          }
+        },
+        "direct_vs_fixed8": {
+          "gains": 76,
+          "losses": 60,
+          "net_by_attack": [
+            9,
+            0,
+            -3,
+            10,
+            2,
+            -2
+          ],
+          "net": 16,
+          "clips_ahead": 17,
+          "clips_behind": 15,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": 9,
+            "walk3_subject1": -4,
+            "walk3_subject5": 4,
+            "dance1_subject2": 3,
+            "dance2_subject5": 3
+          }
+        },
+        "direct_vs_swept": {
+          "gains": 125,
+          "losses": 55,
+          "net_by_attack": [
+            18,
+            6,
+            6,
+            18,
+            16,
+            6
+          ],
+          "net": 70,
+          "clips_ahead": 28,
+          "clips_behind": 4,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": 6,
+            "fightAndSports1_subject4": 6,
+            "dance2_subject3": 5,
+            "jumps1_subject2": 5,
+            "walk1_subject5": 5
+          }
+        },
+        "nonlinear_vs_affine": {
+          "gains": 126,
+          "losses": 48,
+          "net_by_attack": [
+            18,
+            6,
+            15,
+            20,
+            13,
+            6
+          ],
+          "net": 78,
+          "clips_ahead": 30,
+          "clips_behind": 5,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject2": 9,
+            "fight1_subject5": 6,
+            "fightAndSports1_subject4": 6,
+            "dance1_subject3": 5,
+            "dance2_subject2": 5
+          }
+        },
+        "nonlinear_vs_fixed16": {
+          "gains": 26,
+          "losses": 130,
+          "net_by_attack": [
+            -11,
+            -10,
+            -30,
+            -10,
+            -23,
+            -20
+          ],
+          "net": -104,
+          "clips_ahead": 2,
+          "clips_behind": 34,
+          "top_absolute_clip_deltas": {
+            "run2_subject1": -10,
+            "jumps1_subject5": -7,
+            "run1_subject5": -7,
+            "walk3_subject2": -6,
+            "fightAndSports1_subject1": -5
+          }
+        },
+        "nonlinear_vs_fixed8": {
+          "gains": 71,
+          "losses": 71,
+          "net_by_attack": [
+            7,
+            -1,
+            -3,
+            8,
+            -4,
+            -7
+          ],
+          "net": 0,
+          "clips_ahead": 16,
+          "clips_behind": 16,
+          "top_absolute_clip_deltas": {
+            "dance2_subject5": 5,
+            "run2_subject1": -5,
+            "run1_subject5": -4,
+            "fightAndSports1_subject4": 3,
+            "jumps1_subject5": -3
+          }
+        },
+        "nonlinear_vs_swept": {
+          "gains": 113,
+          "losses": 59,
+          "net_by_attack": [
+            16,
+            5,
+            6,
+            16,
+            10,
+            1
+          ],
+          "net": 54,
+          "clips_ahead": 25,
+          "clips_behind": 9,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject2": 8,
+            "fightAndSports1_subject4": 7,
+            "dance1_subject1": 5,
+            "dance2_subject3": 5,
+            "dance2_subject5": 4
+          }
+        },
+        "affine_vs_fixed16": {
+          "gains": 13,
+          "losses": 195,
+          "net_by_attack": [
+            -29,
+            -16,
+            -45,
+            -30,
+            -36,
+            -26
+          ],
+          "net": -182,
+          "clips_ahead": 1,
+          "clips_behind": 38,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject2": -12,
+            "run1_subject5": -10,
+            "run2_subject1": -10,
+            "jumps1_subject5": -9,
+            "dance2_subject2": -8
+          }
+        },
+        "affine_vs_fixed8": {
+          "gains": 35,
+          "losses": 113,
+          "net_by_attack": [
+            -11,
+            -7,
+            -18,
+            -12,
+            -17,
+            -13
+          ],
+          "net": -78,
+          "clips_ahead": 3,
+          "clips_behind": 30,
+          "top_absolute_clip_deltas": {
+            "fight1_subject5": -7,
+            "jumps1_subject2": -7,
+            "run1_subject5": -7,
+            "fight1_subject3": -5,
+            "jumps1_subject5": -5
+          }
+        },
+        "affine_vs_swept": {
+          "gains": 59,
+          "losses": 83,
+          "net_by_attack": [
+            -2,
+            -1,
+            -9,
+            -4,
+            -3,
+            -5
+          ],
+          "net": -24,
+          "clips_ahead": 9,
+          "clips_behind": 17,
+          "top_absolute_clip_deltas": {
+            "dance1_subject3": -6,
+            "dance2_subject3": 3,
+            "fallAndGetUp1_subject5": -3,
+            "fight1_subject5": -3,
+            "jumps1_subject5": -3
+          }
+        },
+        "fixed16_vs_fixed8": {
+          "gains": 125,
+          "losses": 21,
+          "net_by_attack": [
+            18,
+            9,
+            27,
+            18,
+            19,
+            13
+          ],
+          "net": 104,
+          "clips_ahead": 35,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": 7,
+            "sprint1_subject4": 6,
+            "jumps1_subject1": 5,
+            "jumps1_subject2": 5,
+            "run2_subject1": 5
+          }
+        },
+        "fixed16_vs_swept": {
+          "gains": 178,
+          "losses": 20,
+          "net_by_attack": [
+            27,
+            15,
+            36,
+            26,
+            33,
+            21
+          ],
+          "net": 158,
+          "clips_ahead": 38,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject2": 11,
+            "dance2_subject3": 8,
+            "dance1_subject1": 7,
+            "fightAndSports1_subject4": 7,
+            "jumps1_subject1": 7
+          }
+        },
+        "fixed8_vs_swept": {
+          "gains": 96,
+          "losses": 42,
+          "net_by_attack": [
+            9,
+            6,
+            9,
+            8,
+            14,
+            8
+          ],
+          "net": 54,
+          "clips_ahead": 27,
+          "clips_behind": 8,
+          "top_absolute_clip_deltas": {
+            "dance1_subject1": 6,
+            "jumps1_subject2": 6,
+            "dance2_subject3": 5,
+            "fight1_subject3": 4,
+            "fight1_subject5": 4
+          }
+        }
+      }
+    },
+    "checkpoint_sha256": {
+      "direct": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+      "nonlinear": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
+      "affine": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
+      "parent": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c"
+    }
+  },
+  "stick": {
+    "single": {
+      "seed": 2029,
+      "steps": 167,
+      "attacks": 1,
+      "methods": {
+        "direct": {
+          "total": {
+            "planned": 400,
+            "dodged": 399,
+            "dodge_pct": 99.75,
+            "overlaps": 1,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 399,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 399,
+              "dodge_pct": 99.75,
+              "overlaps": 1,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 1,
+          "top_miss_clips": {
+            "walk2_subject4": 1
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 60,
+            "dodge_pct": 100.0,
+            "overlaps": 0,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 339,
+            "dodge_pct": 99.70588235294117,
+            "overlaps": 1,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "nonlinear": {
+          "total": {
+            "planned": 400,
+            "dodged": 398,
+            "dodge_pct": 99.5,
+            "overlaps": 2,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 398,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 398,
+              "dodge_pct": 99.5,
+              "overlaps": 2,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 2,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 1,
+            "walk3_subject5": 1
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 59,
+            "dodge_pct": 98.33333333333333,
+            "overlaps": 1,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 339,
+            "dodge_pct": 99.70588235294117,
+            "overlaps": 1,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "affine": {
+          "total": {
+            "planned": 400,
+            "dodged": 368,
+            "dodge_pct": 92.0,
+            "overlaps": 32,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 368,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 368,
+              "dodge_pct": 92.0,
+              "overlaps": 32,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 22,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject5": 3,
+            "dance2_subject4": 2,
+            "fallAndGetUp1_subject4": 2,
+            "jumps1_subject1": 2,
+            "jumps1_subject5": 2
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 53,
+            "dodge_pct": 88.33333333333333,
+            "overlaps": 7,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 315,
+            "dodge_pct": 92.64705882352942,
+            "overlaps": 25,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed16": {
+          "total": {
+            "planned": 400,
+            "dodged": 400,
+            "dodge_pct": 100.0,
+            "overlaps": 0,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 400,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 400,
+              "dodge_pct": 100.0,
+              "overlaps": 0,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 0,
+          "top_miss_clips": {},
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 60,
+            "dodge_pct": 100.0,
+            "overlaps": 0,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 340,
+            "dodge_pct": 100.0,
+            "overlaps": 0,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed8": {
+          "total": {
+            "planned": 400,
+            "dodged": 398,
+            "dodge_pct": 99.5,
+            "overlaps": 2,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 398,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 398,
+              "dodge_pct": 99.5,
+              "overlaps": 2,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 2,
+          "top_miss_clips": {
+            "jumps1_subject1": 1,
+            "walk2_subject4": 1
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 60,
+            "dodge_pct": 100.0,
+            "overlaps": 0,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 338,
+            "dodge_pct": 99.41176470588235,
+            "overlaps": 2,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "swept": {
+          "total": {
+            "planned": 400,
+            "dodged": 385,
+            "dodge_pct": 96.25,
+            "overlaps": 15,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 385,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 385,
+              "dodge_pct": 96.25,
+              "overlaps": 15,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 13,
+          "top_miss_clips": {
+            "jumps1_subject1": 3,
+            "dance2_subject2": 1,
+            "dance2_subject4": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          },
+          "fall_and_get_up": {
+            "planned": 60,
+            "dodged": 57,
+            "dodge_pct": 95.0,
+            "overlaps": 3,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 340,
+            "dodged": 328,
+            "dodge_pct": 96.47058823529412,
+            "overlaps": 12,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        }
+      },
+      "paired": {
+        "direct_vs_nonlinear": {
+          "gains": 2,
+          "losses": 1,
+          "net_by_attack": [
+            1
+          ],
+          "net": 1,
+          "clips_ahead": 2,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject4": 1,
+            "walk2_subject4": -1,
+            "walk3_subject5": 1
+          }
+        },
+        "direct_vs_affine": {
+          "gains": 32,
+          "losses": 1,
+          "net_by_attack": [
+            31
+          ],
+          "net": 31,
+          "clips_ahead": 21,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject5": 3,
+            "dance2_subject4": 2,
+            "fallAndGetUp1_subject4": 2,
+            "jumps1_subject1": 2,
+            "jumps1_subject5": 2
+          }
+        },
+        "direct_vs_fixed16": {
+          "gains": 0,
+          "losses": 1,
+          "net_by_attack": [
+            -1
+          ],
+          "net": -1,
+          "clips_ahead": 0,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "walk2_subject4": -1
+          }
+        },
+        "direct_vs_fixed8": {
+          "gains": 1,
+          "losses": 0,
+          "net_by_attack": [
+            1
+          ],
+          "net": 1,
+          "clips_ahead": 1,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 1
+          }
+        },
+        "direct_vs_swept": {
+          "gains": 15,
+          "losses": 1,
+          "net_by_attack": [
+            14
+          ],
+          "net": 14,
+          "clips_ahead": 13,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 3,
+            "dance2_subject2": 1,
+            "dance2_subject4": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          }
+        },
+        "nonlinear_vs_affine": {
+          "gains": 30,
+          "losses": 0,
+          "net_by_attack": [
+            30
+          ],
+          "net": 30,
+          "clips_ahead": 22,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject5": 3,
+            "dance2_subject4": 2,
+            "jumps1_subject1": 2,
+            "jumps1_subject5": 2,
+            "run1_subject5": 2
+          }
+        },
+        "nonlinear_vs_fixed16": {
+          "gains": 0,
+          "losses": 2,
+          "net_by_attack": [
+            -2
+          ],
+          "net": -2,
+          "clips_ahead": 0,
+          "clips_behind": 2,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject4": -1,
+            "walk3_subject5": -1
+          }
+        },
+        "nonlinear_vs_fixed8": {
+          "gains": 2,
+          "losses": 2,
+          "net_by_attack": [
+            0
+          ],
+          "net": 0,
+          "clips_ahead": 2,
+          "clips_behind": 2,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject4": -1,
+            "jumps1_subject1": 1,
+            "walk2_subject4": 1,
+            "walk3_subject5": -1
+          }
+        },
+        "nonlinear_vs_swept": {
+          "gains": 15,
+          "losses": 2,
+          "net_by_attack": [
+            13
+          ],
+          "net": 13,
+          "clips_ahead": 12,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 3,
+            "dance2_subject2": 1,
+            "dance2_subject4": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp3_subject1": 1
+          }
+        },
+        "affine_vs_fixed16": {
+          "gains": 0,
+          "losses": 32,
+          "net_by_attack": [
+            -32
+          ],
+          "net": -32,
+          "clips_ahead": 0,
+          "clips_behind": 22,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject5": -3,
+            "dance2_subject4": -2,
+            "fallAndGetUp1_subject4": -2,
+            "jumps1_subject1": -2,
+            "jumps1_subject5": -2
+          }
+        },
+        "affine_vs_fixed8": {
+          "gains": 1,
+          "losses": 31,
+          "net_by_attack": [
+            -30
+          ],
+          "net": -30,
+          "clips_ahead": 0,
+          "clips_behind": 21,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject5": -3,
+            "dance2_subject4": -2,
+            "fallAndGetUp1_subject4": -2,
+            "jumps1_subject5": -2,
+            "run1_subject5": -2
+          }
+        },
+        "affine_vs_swept": {
+          "gains": 8,
+          "losses": 25,
+          "net_by_attack": [
+            -17
+          ],
+          "net": -17,
+          "clips_ahead": 5,
+          "clips_behind": 18,
+          "top_absolute_clip_deltas": {
+            "fallAndGetUp1_subject5": -3,
+            "run1_subject5": -2,
+            "walk3_subject5": -2,
+            "dance2_subject2": 1,
+            "dance2_subject3": -1
+          }
+        },
+        "fixed16_vs_fixed8": {
+          "gains": 2,
+          "losses": 0,
+          "net_by_attack": [
+            2
+          ],
+          "net": 2,
+          "clips_ahead": 2,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 1,
+            "walk2_subject4": 1
+          }
+        },
+        "fixed16_vs_swept": {
+          "gains": 15,
+          "losses": 0,
+          "net_by_attack": [
+            15
+          ],
+          "net": 15,
+          "clips_ahead": 13,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 3,
+            "dance2_subject2": 1,
+            "dance2_subject4": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          }
+        },
+        "fixed8_vs_swept": {
+          "gains": 14,
+          "losses": 1,
+          "net_by_attack": [
+            13
+          ],
+          "net": 13,
+          "clips_ahead": 13,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": 2,
+            "dance2_subject2": 1,
+            "dance2_subject4": 1,
+            "fallAndGetUp1_subject1": 1,
+            "fallAndGetUp1_subject4": 1
+          }
+        }
+      }
+    },
+    "repeat": {
+      "seed": 2031,
+      "steps": 1000,
+      "attacks": 6,
+      "methods": {
+        "direct": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2138,
+            "dodge_pct": 89.08333333333334,
+            "overlaps": 262,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 262,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 400,
+              "dodge_pct": 100.0,
+              "overlaps": 0,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 395,
+              "dodge_pct": 98.75,
+              "overlaps": 5,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 325,
+              "dodge_pct": 81.25,
+              "overlaps": 75,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 349,
+              "dodge_pct": 87.25,
+              "overlaps": 51,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 328,
+              "dodge_pct": 82.0,
+              "overlaps": 72,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 341,
+              "dodge_pct": 85.25,
+              "overlaps": 59,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 28,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 34,
+            "fallAndGetUp2_subject3": 31,
+            "fallAndGetUp1_subject5": 30,
+            "fallAndGetUp2_subject2": 30,
+            "fallAndGetUp1_subject1": 29
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 204,
+            "dodge_pct": 56.666666666666664,
+            "overlaps": 156,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1934,
+            "dodge_pct": 94.80392156862744,
+            "overlaps": 106,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 795,
+            "dodge_pct": 99.375,
+            "overlaps": 5,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1343,
+            "dodge_pct": 83.9375,
+            "overlaps": 257,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 86,
+            "dodge_pct": 35.833333333333336,
+            "overlaps": 154,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "nonlinear": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2101,
+            "dodge_pct": 87.54166666666666,
+            "overlaps": 291,
+            "fall_only": 2,
+            "unreached": 6,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 232,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 398,
+              "dodge_pct": 99.5,
+              "overlaps": 2,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 392,
+              "dodge_pct": 98.0,
+              "overlaps": 8,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 327,
+              "dodge_pct": 81.75,
+              "overlaps": 71,
+              "fall_only": 2,
+              "unreached": 0,
+              "falls": 2,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 334,
+              "dodge_pct": 83.5,
+              "overlaps": 64,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 316,
+              "dodge_pct": 79.0,
+              "overlaps": 82,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 334,
+              "dodge_pct": 83.5,
+              "overlaps": 64,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 34,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 36,
+            "fallAndGetUp1_subject1": 30,
+            "fallAndGetUp1_subject5": 30,
+            "fallAndGetUp2_subject2": 30,
+            "fallAndGetUp2_subject3": 30
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 200,
+            "dodge_pct": 55.55555555555556,
+            "overlaps": 152,
+            "fall_only": 2,
+            "unreached": 6,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1901,
+            "dodge_pct": 93.18627450980392,
+            "overlaps": 139,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 790,
+            "dodge_pct": 98.75,
+            "overlaps": 10,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1311,
+            "dodge_pct": 81.9375,
+            "overlaps": 281,
+            "fall_only": 2,
+            "unreached": 6,
+            "falls": 2,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 82,
+            "dodge_pct": 34.166666666666664,
+            "overlaps": 150,
+            "fall_only": 2,
+            "unreached": 6,
+            "falls": 2,
+            "falls_with_overlap": 0
+          }
+        },
+        "affine": {
+          "total": {
+            "planned": 2400,
+            "dodged": 1917,
+            "dodge_pct": 79.875,
+            "overlaps": 478,
+            "fall_only": 1,
+            "unreached": 4,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "all_dodged_worlds": 132,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 370,
+              "dodge_pct": 92.5,
+              "overlaps": 30,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 368,
+              "dodge_pct": 92.0,
+              "overlaps": 32,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 297,
+              "dodge_pct": 74.25,
+              "overlaps": 103,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 1
+            },
+            {
+              "planned": 400,
+              "dodged": 295,
+              "dodge_pct": 73.75,
+              "overlaps": 104,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 281,
+              "dodge_pct": 70.25,
+              "overlaps": 117,
+              "fall_only": 1,
+              "unreached": 1,
+              "falls": 1,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 306,
+              "dodge_pct": 76.5,
+              "overlaps": 92,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 40,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 37,
+            "fallAndGetUp1_subject5": 36,
+            "fallAndGetUp2_subject3": 32,
+            "fallAndGetUp1_subject1": 31,
+            "fallAndGetUp2_subject2": 31
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 188,
+            "dodge_pct": 52.22222222222223,
+            "overlaps": 167,
+            "fall_only": 1,
+            "unreached": 4,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1729,
+            "dodge_pct": 84.75490196078431,
+            "overlaps": 311,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 738,
+            "dodge_pct": 92.25,
+            "overlaps": 62,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1179,
+            "dodge_pct": 73.6875,
+            "overlaps": 416,
+            "fall_only": 1,
+            "unreached": 4,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 76,
+            "dodge_pct": 31.666666666666664,
+            "overlaps": 159,
+            "fall_only": 1,
+            "unreached": 4,
+            "falls": 2,
+            "falls_with_overlap": 1
+          }
+        },
+        "fixed16": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2161,
+            "dodge_pct": 90.04166666666666,
+            "overlaps": 235,
+            "fall_only": 1,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 275,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 400,
+              "dodge_pct": 100.0,
+              "overlaps": 0,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 396,
+              "dodge_pct": 99.0,
+              "overlaps": 4,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 329,
+              "dodge_pct": 82.25,
+              "overlaps": 70,
+              "fall_only": 1,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 353,
+              "dodge_pct": 88.25,
+              "overlaps": 46,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 330,
+              "dodge_pct": 82.5,
+              "overlaps": 69,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 353,
+              "dodge_pct": 88.25,
+              "overlaps": 46,
+              "fall_only": 0,
+              "unreached": 1,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 27,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 33,
+            "fallAndGetUp2_subject2": 30,
+            "fallAndGetUp2_subject3": 30,
+            "fallAndGetUp1_subject1": 28,
+            "fallAndGetUp1_subject5": 28
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 209,
+            "dodge_pct": 58.05555555555556,
+            "overlaps": 147,
+            "fall_only": 1,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1952,
+            "dodge_pct": 95.68627450980392,
+            "overlaps": 88,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 796,
+            "dodge_pct": 99.5,
+            "overlaps": 4,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1365,
+            "dodge_pct": 85.3125,
+            "overlaps": 231,
+            "fall_only": 1,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 89,
+            "dodge_pct": 37.083333333333336,
+            "overlaps": 147,
+            "fall_only": 1,
+            "unreached": 3,
+            "falls": 1,
+            "falls_with_overlap": 0
+          }
+        },
+        "fixed8": {
+          "total": {
+            "planned": 2400,
+            "dodged": 2119,
+            "dodge_pct": 88.29166666666667,
+            "overlaps": 281,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "all_dodged_worlds": 246,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 398,
+              "dodge_pct": 99.5,
+              "overlaps": 2,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 394,
+              "dodge_pct": 98.5,
+              "overlaps": 6,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 319,
+              "dodge_pct": 79.75,
+              "overlaps": 81,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 342,
+              "dodge_pct": 85.5,
+              "overlaps": 58,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 326,
+              "dodge_pct": 81.5,
+              "overlaps": 74,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 340,
+              "dodge_pct": 85.0,
+              "overlaps": 60,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 35,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 34,
+            "fallAndGetUp1_subject1": 30,
+            "fallAndGetUp2_subject2": 30,
+            "fallAndGetUp2_subject3": 30,
+            "fallAndGetUp1_subject5": 29
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 203,
+            "dodge_pct": 56.388888888888886,
+            "overlaps": 157,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1916,
+            "dodge_pct": 93.92156862745098,
+            "overlaps": 124,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 792,
+            "dodge_pct": 99.0,
+            "overlaps": 8,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1327,
+            "dodge_pct": 82.9375,
+            "overlaps": 273,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 84,
+            "dodge_pct": 35.0,
+            "overlaps": 156,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          }
+        },
+        "swept": {
+          "total": {
+            "planned": 2400,
+            "dodged": 1929,
+            "dodge_pct": 80.375,
+            "overlaps": 465,
+            "fall_only": 1,
+            "unreached": 5,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "all_dodged_worlds": 146,
+          "by_attack": [
+            {
+              "planned": 400,
+              "dodged": 375,
+              "dodge_pct": 93.75,
+              "overlaps": 25,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 367,
+              "dodge_pct": 91.75,
+              "overlaps": 33,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 292,
+              "dodge_pct": 73.0,
+              "overlaps": 108,
+              "fall_only": 0,
+              "unreached": 0,
+              "falls": 1,
+              "falls_with_overlap": 1
+            },
+            {
+              "planned": 400,
+              "dodged": 302,
+              "dodge_pct": 75.5,
+              "overlaps": 96,
+              "fall_only": 1,
+              "unreached": 1,
+              "falls": 1,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 288,
+              "dodge_pct": 72.0,
+              "overlaps": 110,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            },
+            {
+              "planned": 400,
+              "dodged": 305,
+              "dodge_pct": 76.25,
+              "overlaps": 93,
+              "fall_only": 0,
+              "unreached": 2,
+              "falls": 0,
+              "falls_with_overlap": 0
+            }
+          ],
+          "clips_with_misses": 40,
+          "top_miss_clips": {
+            "fallAndGetUp1_subject4": 38,
+            "fallAndGetUp1_subject5": 34,
+            "fallAndGetUp2_subject3": 34,
+            "fallAndGetUp1_subject1": 32,
+            "fallAndGetUp2_subject2": 30
+          },
+          "fall_and_get_up": {
+            "planned": 360,
+            "dodged": 186,
+            "dodge_pct": 51.66666666666667,
+            "overlaps": 168,
+            "fall_only": 1,
+            "unreached": 5,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "other_clips": {
+            "planned": 2040,
+            "dodged": 1743,
+            "dodge_pct": 85.44117647058823,
+            "overlaps": 297,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "first_two": {
+            "planned": 800,
+            "dodged": 742,
+            "dodge_pct": 92.75,
+            "overlaps": 58,
+            "fall_only": 0,
+            "unreached": 0,
+            "falls": 0,
+            "falls_with_overlap": 0
+          },
+          "last_four": {
+            "planned": 1600,
+            "dodged": 1187,
+            "dodge_pct": 74.1875,
+            "overlaps": 407,
+            "fall_only": 1,
+            "unreached": 5,
+            "falls": 2,
+            "falls_with_overlap": 1
+          },
+          "fall_and_get_up_last_four": {
+            "planned": 240,
+            "dodged": 76,
+            "dodge_pct": 31.666666666666664,
+            "overlaps": 158,
+            "fall_only": 1,
+            "unreached": 5,
+            "falls": 2,
+            "falls_with_overlap": 1
+          }
+        }
+      },
+      "paired": {
+        "direct_vs_nonlinear": {
+          "gains": 54,
+          "losses": 17,
+          "net_by_attack": [
+            2,
+            3,
+            -2,
+            15,
+            12,
+            7
+          ],
+          "net": 37,
+          "clips_ahead": 22,
+          "clips_behind": 4,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": 5,
+            "dance1_subject1": 3,
+            "fight1_subject2": -3,
+            "fightAndSports1_subject4": 3,
+            "jumps1_subject2": 3
+          }
+        },
+        "direct_vs_affine": {
+          "gains": 230,
+          "losses": 9,
+          "net_by_attack": [
+            30,
+            27,
+            28,
+            54,
+            47,
+            35
+          ],
+          "net": 221,
+          "clips_ahead": 40,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "sprint1_subject4": 13,
+            "dance2_subject2": 12,
+            "walk3_subject5": 11,
+            "dance2_subject4": 10,
+            "fight1_subject5": 10
+          }
+        },
+        "direct_vs_fixed16": {
+          "gains": 12,
+          "losses": 35,
+          "net_by_attack": [
+            0,
+            -1,
+            -4,
+            -4,
+            -2,
+            -12
+          ],
+          "net": -23,
+          "clips_ahead": 2,
+          "clips_behind": 15,
+          "top_absolute_clip_deltas": {
+            "jumps1_subject1": -4,
+            "fight1_subject3": -3,
+            "walk3_subject5": -3,
+            "dance1_subject1": 2,
+            "dance1_subject2": -2
+          }
+        },
+        "direct_vs_fixed8": {
+          "gains": 39,
+          "losses": 20,
+          "net_by_attack": [
+            2,
+            1,
+            6,
+            7,
+            2,
+            1
+          ],
+          "net": 19,
+          "clips_ahead": 17,
+          "clips_behind": 5,
+          "top_absolute_clip_deltas": {
+            "run1_subject5": 3,
+            "dance1_subject1": 2,
+            "fallAndGetUp3_subject1": 2,
+            "fight1_subject5": 2,
+            "jumps1_subject5": 2
+          }
+        },
+        "direct_vs_swept": {
+          "gains": 218,
+          "losses": 9,
+          "net_by_attack": [
+            25,
+            28,
+            33,
+            47,
+            40,
+            36
+          ],
+          "net": 209,
+          "clips_ahead": 39,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "sprint1_subject4": 12,
+            "run2_subject1": 10,
+            "walk1_subject2": 10,
+            "dance2_subject1": 9,
+            "dance2_subject4": 9
+          }
+        },
+        "nonlinear_vs_affine": {
+          "gains": 209,
+          "losses": 25,
+          "net_by_attack": [
+            28,
+            24,
+            30,
+            39,
+            35,
+            28
+          ],
+          "net": 184,
+          "clips_ahead": 38,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "walk3_subject5": 13,
+            "dance2_subject2": 12,
+            "fight1_subject5": 11,
+            "sprint1_subject4": 10,
+            "walk4_subject1": 9
+          }
+        },
+        "nonlinear_vs_fixed16": {
+          "gains": 12,
+          "losses": 72,
+          "net_by_attack": [
+            -2,
+            -4,
+            -2,
+            -19,
+            -14,
+            -19
+          ],
+          "net": -60,
+          "clips_ahead": 3,
+          "clips_behind": 28,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": -5,
+            "fightAndSports1_subject4": -4,
+            "jumps1_subject1": -4,
+            "jumps1_subject2": -4,
+            "dance2_subject4": -3
+          }
+        },
+        "nonlinear_vs_fixed8": {
+          "gains": 33,
+          "losses": 51,
+          "net_by_attack": [
+            0,
+            -2,
+            8,
+            -8,
+            -10,
+            -6
+          ],
+          "net": -18,
+          "clips_ahead": 8,
+          "clips_behind": 17,
+          "top_absolute_clip_deltas": {
+            "fightAndSports1_subject1": -4,
+            "dance2_subject4": -3,
+            "fight1_subject5": 3,
+            "fightAndSports1_subject4": -3,
+            "jumps1_subject2": -3
+          }
+        },
+        "nonlinear_vs_swept": {
+          "gains": 197,
+          "losses": 25,
+          "net_by_attack": [
+            23,
+            25,
+            35,
+            32,
+            28,
+            29
+          ],
+          "net": 172,
+          "clips_ahead": 38,
+          "clips_behind": 1,
+          "top_absolute_clip_deltas": {
+            "dance2_subject1": 9,
+            "run2_subject1": 9,
+            "sprint1_subject4": 9,
+            "dance2_subject2": 8,
+            "sprint1_subject2": 8
+          }
+        },
+        "affine_vs_fixed16": {
+          "gains": 6,
+          "losses": 250,
+          "net_by_attack": [
+            -30,
+            -28,
+            -32,
+            -58,
+            -49,
+            -47
+          ],
+          "net": -244,
+          "clips_ahead": 0,
+          "clips_behind": 39,
+          "top_absolute_clip_deltas": {
+            "walk3_subject5": -14,
+            "sprint1_subject4": -13,
+            "dance2_subject2": -12,
+            "dance2_subject4": -11,
+            "jumps1_subject1": -11
+          }
+        },
+        "affine_vs_fixed8": {
+          "gains": 7,
+          "losses": 209,
+          "net_by_attack": [
+            -28,
+            -26,
+            -22,
+            -47,
+            -45,
+            -34
+          ],
+          "net": -202,
+          "clips_ahead": 0,
+          "clips_behind": 39,
+          "top_absolute_clip_deltas": {
+            "sprint1_subject4": -13,
+            "dance2_subject2": -11,
+            "dance2_subject4": -11,
+            "walk3_subject5": -11,
+            "walk4_subject1": -10
+          }
+        },
+        "affine_vs_swept": {
+          "gains": 88,
+          "losses": 100,
+          "net_by_attack": [
+            -5,
+            1,
+            5,
+            -7,
+            -7,
+            1
+          ],
+          "net": -12,
+          "clips_ahead": 17,
+          "clips_behind": 17,
+          "top_absolute_clip_deltas": {
+            "dance2_subject5": -6,
+            "fight1_subject5": -5,
+            "walk3_subject5": -5,
+            "dance2_subject2": -4,
+            "fight1_subject3": 4
+          }
+        },
+        "fixed16_vs_fixed8": {
+          "gains": 50,
+          "losses": 8,
+          "net_by_attack": [
+            2,
+            2,
+            10,
+            11,
+            4,
+            13
+          ],
+          "net": 42,
+          "clips_ahead": 24,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "fight1_subject3": 4,
+            "jumps1_subject1": 3,
+            "run1_subject5": 3,
+            "run2_subject1": 3,
+            "walk3_subject5": 3
+          }
+        },
+        "fixed16_vs_swept": {
+          "gains": 237,
+          "losses": 5,
+          "net_by_attack": [
+            25,
+            29,
+            37,
+            51,
+            42,
+            48
+          ],
+          "net": 232,
+          "clips_ahead": 38,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "run2_subject1": 12,
+            "sprint1_subject4": 12,
+            "dance2_subject4": 10,
+            "sprint1_subject2": 10,
+            "walk1_subject2": 10
+          }
+        },
+        "fixed8_vs_swept": {
+          "gains": 197,
+          "losses": 7,
+          "net_by_attack": [
+            23,
+            27,
+            27,
+            40,
+            38,
+            35
+          ],
+          "net": 190,
+          "clips_ahead": 38,
+          "clips_behind": 0,
+          "top_absolute_clip_deltas": {
+            "sprint1_subject4": 12,
+            "dance2_subject4": 10,
+            "walk1_subject2": 10,
+            "dance2_subject1": 9,
+            "run2_subject1": 9
+          }
+        }
+      }
+    },
+    "checkpoint_sha256": {
+      "direct": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
+      "nonlinear": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
+      "affine": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
+      "parent": "8b9f57f580241b348d103542e9512882165f6ad091b22e59c0350cc0c32059ee"
+    }
+  }
+}

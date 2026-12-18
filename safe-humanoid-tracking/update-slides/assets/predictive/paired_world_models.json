@@ -1,0 +1,360 @@
+{
+  "protocol": {
+    "training_seed": 7,
+    "iteration": 128,
+    "trace_seed": 2029,
+    "aim": "followed",
+    "trace_policy": "Direct",
+    "dt_seconds": 0.02,
+    "starts_zero_based": [
+      2,
+      10,
+      18,
+      26,
+      34,
+      42,
+      50,
+      58,
+      66,
+      74,
+      82,
+      90,
+      98,
+      106,
+      114,
+      122,
+      130,
+      138,
+      146,
+      154
+    ],
+    "commands_per_window": 8,
+    "inputs": "One measured pre-step state, its normalized physics, and eight recorded applied actions. Open-loop rollout with no intervening measured states or feedback recomputation.",
+    "population": "400 first encounters per task, 40 clips, 10 trials per clip, 20 disjoint windows per world.",
+    "center_mean_cm": "Mean Euclidean error of world-frame body-sphere centers over samples and spheres.",
+    "gap": "Predicted minus measured minimum signed surface gap across body spheres. Positive bias is optimistic.",
+    "near": "Measured minimum gap at or below 10 cm anywhere in the window, for scoring only.",
+    "near_endpoint": "Measured minimum gap at or below 10 cm at the scored step, for scoring only.",
+    "limitation": "Direct-policy action distribution. Recorded inputs test dynamics, not policy success."
+  },
+  "ball": {
+    "worlds": 400,
+    "windows": 8000,
+    "spheres": 15,
+    "trace_checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+    "initial_center_max_abs_m": 4.76837158203125e-07,
+    "target_gap_max_abs_m": 4.76837158203125e-06,
+    "models": {
+      "Direct": {
+        "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+        "integrator": "nets.wm_step",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.03723357990384102,
+            "gap_mae_cm": 0.019551660865545273,
+            "gap_bias_cm": -0.0021118796430528164,
+            "gap_abs_p90_cm": 0.04804074764251709
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 0.05833694711327553,
+            "gap_mae_cm": 0.02726336196064949,
+            "gap_bias_cm": 0.0037480194587260485,
+            "gap_abs_p90_cm": 0.06439685821533203
+          },
+          "near_endpoint": {
+            "samples": 233,
+            "center_mean_cm": 0.062260743230581284,
+            "gap_mae_cm": 0.03089314140379429,
+            "gap_bias_cm": 0.006205045152455568,
+            "gap_abs_p90_cm": 0.06578326225280762
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.3919859826564789,
+            "gap_mae_cm": 0.29413267970085144,
+            "gap_bias_cm": -0.04921729117631912,
+            "gap_abs_p90_cm": 0.6951236724853516
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 0.689274787902832,
+            "gap_mae_cm": 0.4038802683353424,
+            "gap_bias_cm": 0.04621218517422676,
+            "gap_abs_p90_cm": 1.0032734870910645
+          },
+          "near_endpoint": {
+            "samples": 258,
+            "center_mean_cm": 0.7130316495895386,
+            "gap_mae_cm": 0.42417386174201965,
+            "gap_bias_cm": 0.07422621548175812,
+            "gap_abs_p90_cm": 1.0565235614776611
+          }
+        }
+      },
+      "Nonlinear": {
+        "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
+        "integrator": "nets.wm_step",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.03603923320770264,
+            "gap_mae_cm": 0.018078720197081566,
+            "gap_bias_cm": -0.0009092248510569334,
+            "gap_abs_p90_cm": 0.042093098163604736
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 0.05733875557780266,
+            "gap_mae_cm": 0.02751782536506653,
+            "gap_bias_cm": 0.004252515267580748,
+            "gap_abs_p90_cm": 0.06198883056640625
+          },
+          "near_endpoint": {
+            "samples": 233,
+            "center_mean_cm": 0.06127548962831497,
+            "gap_mae_cm": 0.03157647326588631,
+            "gap_bias_cm": 0.00770479254424572,
+            "gap_abs_p90_cm": 0.06903797388076782
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.40301281213760376,
+            "gap_mae_cm": 0.3047981560230255,
+            "gap_bias_cm": -0.0346788726747036,
+            "gap_abs_p90_cm": 0.6860065460205078
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 0.691597580909729,
+            "gap_mae_cm": 0.4122300446033478,
+            "gap_bias_cm": 0.04476623237133026,
+            "gap_abs_p90_cm": 1.0732203722000122
+          },
+          "near_endpoint": {
+            "samples": 258,
+            "center_mean_cm": 0.7041178941726685,
+            "gap_mae_cm": 0.44307535886764526,
+            "gap_bias_cm": 0.06740298122167587,
+            "gap_abs_p90_cm": 1.1187002658843994
+          }
+        }
+      },
+      "Affine": {
+        "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
+        "integrator": "cbf_qp.integrate",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.3124144375324249,
+            "gap_mae_cm": 0.21357806026935577,
+            "gap_bias_cm": -0.005172094330191612,
+            "gap_abs_p90_cm": 0.49209415912628174
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 0.42426252365112305,
+            "gap_mae_cm": 0.2672240734100342,
+            "gap_bias_cm": -0.07903832197189331,
+            "gap_abs_p90_cm": 0.6277024745941162
+          },
+          "near_endpoint": {
+            "samples": 233,
+            "center_mean_cm": 0.4316180348396301,
+            "gap_mae_cm": 0.2708573341369629,
+            "gap_bias_cm": -0.12439420074224472,
+            "gap_abs_p90_cm": 0.5847972631454468
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 5.679566383361816,
+            "gap_mae_cm": 3.6499106884002686,
+            "gap_bias_cm": -0.2494351714849472,
+            "gap_abs_p90_cm": 7.757081985473633
+          },
+          "near": {
+            "samples": 456,
+            "center_mean_cm": 7.470198631286621,
+            "gap_mae_cm": 4.340115070343018,
+            "gap_bias_cm": -1.6791092157363892,
+            "gap_abs_p90_cm": 9.737956047058105
+          },
+          "near_endpoint": {
+            "samples": 258,
+            "center_mean_cm": 7.610520839691162,
+            "gap_mae_cm": 4.344377517700195,
+            "gap_bias_cm": -1.6752257347106934,
+            "gap_abs_p90_cm": 9.78902530670166
+          }
+        }
+      }
+    }
+  },
+  "stick": {
+    "worlds": 400,
+    "windows": 8000,
+    "spheres": 19,
+    "trace_checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
+    "initial_center_max_abs_m": 3.5762786865234375e-07,
+    "target_gap_max_abs_m": 4.76837158203125e-06,
+    "models": {
+      "Direct": {
+        "checkpoint_sha256": "15d97b3275d51b9af6e537dc31975f94812312a9601d9626d34ad984db3f5000",
+        "integrator": "nets.wm_step",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.04358893632888794,
+            "gap_mae_cm": 0.025049742311239243,
+            "gap_bias_cm": -0.0036477004177868366,
+            "gap_abs_p90_cm": 0.056767016649246216
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 0.0538470633327961,
+            "gap_mae_cm": 0.044516246765851974,
+            "gap_bias_cm": -0.01177066657692194,
+            "gap_abs_p90_cm": 0.10349512100219727
+          },
+          "near_endpoint": {
+            "samples": 413,
+            "center_mean_cm": 0.03375251218676567,
+            "gap_mae_cm": 0.02341649681329727,
+            "gap_bias_cm": 0.010772060602903366,
+            "gap_abs_p90_cm": 0.045688748359680176
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.42351195216178894,
+            "gap_mae_cm": 0.27724066376686096,
+            "gap_bias_cm": -0.06923969089984894,
+            "gap_abs_p90_cm": 0.5850368738174438
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 0.7064724564552307,
+            "gap_mae_cm": 0.3741772472858429,
+            "gap_bias_cm": -0.14354826509952545,
+            "gap_abs_p90_cm": 0.820770263671875
+          },
+          "near_endpoint": {
+            "samples": 403,
+            "center_mean_cm": 0.7935692667961121,
+            "gap_mae_cm": 0.28205135464668274,
+            "gap_bias_cm": 0.08657920360565186,
+            "gap_abs_p90_cm": 0.5920964479446411
+          }
+        }
+      },
+      "Nonlinear": {
+        "checkpoint_sha256": "5cc8b5c56df00ab24ed78e0c4a9379e3da3389c8b1e9e25a4bdef314a495c55f",
+        "integrator": "nets.wm_step",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.045439209789037704,
+            "gap_mae_cm": 0.025959907099604607,
+            "gap_bias_cm": -0.0017490413738414645,
+            "gap_abs_p90_cm": 0.05767822265625
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 0.05421482026576996,
+            "gap_mae_cm": 0.04391004890203476,
+            "gap_bias_cm": -0.013979754410684109,
+            "gap_abs_p90_cm": 0.09963154792785645
+          },
+          "near_endpoint": {
+            "samples": 413,
+            "center_mean_cm": 0.03446580842137337,
+            "gap_mae_cm": 0.026513859629631042,
+            "gap_bias_cm": 0.010164986364543438,
+            "gap_abs_p90_cm": 0.05842462182044983
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.4115604758262634,
+            "gap_mae_cm": 0.277699738740921,
+            "gap_bias_cm": -0.06142662093043327,
+            "gap_abs_p90_cm": 0.5792033672332764
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 0.7576904892921448,
+            "gap_mae_cm": 0.4473778307437897,
+            "gap_bias_cm": -0.2825852334499359,
+            "gap_abs_p90_cm": 0.992928147315979
+          },
+          "near_endpoint": {
+            "samples": 403,
+            "center_mean_cm": 0.7995083928108215,
+            "gap_mae_cm": 0.25335443019866943,
+            "gap_bias_cm": -0.05373028665781021,
+            "gap_abs_p90_cm": 0.5259478092193604
+          }
+        }
+      },
+      "Affine": {
+        "checkpoint_sha256": "2a58fe978ab0f28cee32526ec5cb4989433ec33d7fd8e4031bb563b9b4bee416",
+        "integrator": "cbf_qp.integrate",
+        "step_1": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 0.2884546220302582,
+            "gap_mae_cm": 0.21019592881202698,
+            "gap_bias_cm": -0.040190692991018295,
+            "gap_abs_p90_cm": 0.4384303092956543
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 0.4198162853717804,
+            "gap_mae_cm": 0.3356033265590668,
+            "gap_bias_cm": -0.18375955522060394,
+            "gap_abs_p90_cm": 0.7254587411880493
+          },
+          "near_endpoint": {
+            "samples": 413,
+            "center_mean_cm": 0.3651183545589447,
+            "gap_mae_cm": 0.2761668264865875,
+            "gap_bias_cm": -0.12181361764669418,
+            "gap_abs_p90_cm": 0.5224101543426514
+          }
+        },
+        "step_8": {
+          "all": {
+            "samples": 8000,
+            "center_mean_cm": 4.694135665893555,
+            "gap_mae_cm": 3.060253143310547,
+            "gap_bias_cm": -0.9097901582717896,
+            "gap_abs_p90_cm": 6.414608955383301
+          },
+          "near": {
+            "samples": 798,
+            "center_mean_cm": 6.660252571105957,
+            "gap_mae_cm": 3.612534761428833,
+            "gap_bias_cm": -1.4827284812927246,
+            "gap_abs_p90_cm": 7.707791805267334
+          },
+          "near_endpoint": {
+            "samples": 403,
+            "center_mean_cm": 6.361379623413086,
+            "gap_mae_cm": 3.2200348377227783,
+            "gap_bias_cm": -0.6180657744407654,
+            "gap_abs_p90_cm": 6.365991115570068
+          }
+        }
+      }
+    }
+  }
+}
