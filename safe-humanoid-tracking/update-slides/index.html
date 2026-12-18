@@ -5797,6 +5797,78 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-full-stick" class="slide level2 predict">
+<h2>Ground Stick avoidance over complete motions</h2>
+<p>The stick travels toward the robot’s predicted position. Each controller faces <strong>135,712 scheduled attacks</strong> across the same motion starts as Ball.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodge rate</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Clean trials</th>
+<th style="text-align: right;">Body error</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting controller</td>
+<td style="text-align: right;">74.78%</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.85 cm</td>
+<td style="text-align: right;">2.35 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;"><strong>84.28%</strong></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;"><strong>33</strong></td>
+<td style="text-align: right;">3.86 cm</td>
+<td style="text-align: right;">2.42 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear barrier</td>
+<td style="text-align: right;">83.23%</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3.91 cm</td>
+<td style="text-align: right;">2.50 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine barrier</td>
+<td style="text-align: right;">74.30%</td>
+<td style="text-align: right;"><strong>36</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.83 cm</td>
+<td style="text-align: right;">2.18 m</td>
+</tr>
+</tbody>
+</table>
+<p>The direct QP avoided <strong>12,893 more attacks</strong> than the starting controller and fell seven fewer times. It still cleared every attack in only <strong>33 of 2,048 trials</strong>.</p>
+<aside class="notes">
+<p><a href="assets/predictive/full_motion_stick-followed.json">Paired results</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/5k0wzxiu">W&amp;B</a>. The direct QP improves by 9.50 percentage points over the starting controller, with a 95% interval of 8.61 to 10.38 points across clips. It improves by 1.04 points over the nonlinear barrier, with an interval of 0.69 to 1.44 points. The 33 complete successes represent 1.61% of trials. The first two attacks are a small part of a full recording. Each new target follows the robot’s current position plus the reference displacement. All trials use seed 0. No score conditions on a learned safe set.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden-open-video" class="slide level2 predict trio-video">
 <h2>Running past three balls</h2>
 <video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/open-poster.jpg" src="assets/predictive/trio/open.mp4" aria-label="Three controllers running past the same ball. Minimum gaps of plus 2.50, minus 0.82 and plus 1.75 centimetres.">
@@ -5875,10 +5947,10 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </section>
 <section id="predictive-data" class="slide level2 predict">
 <h2>Results and run records</h2>
-<p>The <strong>16-step frozen controller</strong> leads on the repeated attacks in this test. Among the three trained eight-step controllers, the direct QP has the most dodges on both tasks.</p>
-<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. Full-motion Ball scores are available for robot-relative aim. The remaining full-motion tests are running.</p>
+<p>The <strong>direct QP</strong> has the highest dodge rate among the three trained controllers over complete motions with robot-relative aim. The frozen 16-step controller leads on the shorter six-attack test.</p>
+<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. Reference-aimed trials are running.</p>
 <h3 id="measurements">Measurements</h3>
-<p><a href="assets/predictive/full_motion_ball-followed.json">Full-motion Ball</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/9dt6b54x">W&amp;B full-motion Ball</a></p>
+<p><a href="assets/predictive/full_motion_ball-followed.json">Full-motion Ball</a> · <a href="assets/predictive/full_motion_stick-followed.json">Full-motion Stick</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/9dt6b54x">W&amp;B Ball</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/5k0wzxiu">W&amp;B Stick</a></p>
 <p><a href="assets/predictive/static_paired.json">Static scores and intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/swolpfwf">W&amp;B static training and replays</a></p>
 <p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vdplmb70">W&amp;B training histories and replays</a></p>
 <p><a href="assets/predictive/paired_world_models.json">World model errors</a> · <a href="assets/predictive/moving_breakdown.json">Misses by motion</a> · <a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controllers</a></p>
