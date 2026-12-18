@@ -5237,7 +5237,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </section>
 <section id="breeden-protocol" class="slide level2 predict">
 <h2>Evaluation across five scenarios</h2>
-<p>The static trials use walk and run recordings. Three balls with radii of 10–35 cm are placed along the path. The bounded room also has four walls. The robot tracks the original recording even if it leaves the room.</p>
+<p>During walking and running, the simulator places up to three balls with radii of 10–35 cm. It replaces balls the robot passes. A bounded room adds four walls. The reference path can leave the room.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -5258,12 +5258,12 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <td style="text-align: left;">Tracking and falls</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Three balls, open space</td>
+<td style="text-align: left;">Balls in open space</td>
 <td style="text-align: left;">532 of 768 obstacle episodes</td>
 <td style="text-align: left;">Keep the 2 cm margin</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Three balls, bounded room</td>
+<td style="text-align: left;">Balls in a room</td>
 <td style="text-align: left;">236 of 768 obstacle episodes</td>
 <td style="text-align: left;">Clear balls and walls</td>
 </tr>
@@ -5280,7 +5280,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </tbody>
 </table>
 <aside class="notes">
-<p>The static split comes from the previous evaluation manifest. The paired trials use seeds 0, 1 and 2, with 256 episodes per seed. For each moving task the full run uses 2,048 motion starts for each aiming mode, targeting either the reference or the robot’s current pelvis plus reference displacement. Single and six-attack diagnostics use distinct seeds and do not replace these full runs.</p>
+<p>The three slots can be temporarily empty when no candidate clears the robot by 5 cm. In the first 256 starts, 244 had all three at reset. Replacement depends on the path, so the initial scenes and random draws match but later placements can differ. The static split comes from the previous evaluation manifest. The paired trials use seeds 0, 1 and 2, with 256 episodes per seed. For each moving task the full run uses 2,048 motion starts for each aiming mode, targeting either the reference or the robot’s current pelvis plus reference displacement. Single and six-attack diagnostics use distinct seeds and do not replace these full runs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5294,8 +5294,8 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
       }</style></aside>
 </section>
 <section id="breeden-static" class="slide level2 predict">
-<h2>Static scenes and the clearance threshold</h2>
-<p><strong>Initial run diagnostic.</strong> A reset bug left most training episodes without obstacles. The evaluation used the correct scenes. These scores measure how the controllers behaved before we corrected training.</p>
+<h2>Static obstacles and the 2 cm margin</h2>
+<p>An episode is <strong>clean</strong> if the robot stays up and keeps 2 cm of clearance for ten seconds. An <strong>overlap</strong> means the gap drops below zero. All controllers face the same starts.</p>
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%">
@@ -5326,33 +5326,129 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </tr>
 <tr class="even">
 <td style="text-align: left;">Direct QP</td>
-<td style="text-align: right;">410</td>
-<td style="text-align: right;">216</td>
-<td style="text-align: right;">626</td>
-<td style="text-align: right;">47</td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">601</td>
+<td style="text-align: right;"><strong>58</strong></td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Nonlinear barrier</td>
-<td style="text-align: right;">458</td>
-<td style="text-align: right;">217</td>
-<td style="text-align: right;">675</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>455</strong></td>
+<td style="text-align: right;"><strong>222</strong></td>
+<td style="text-align: right;"><strong>677</strong></td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Affine barrier</td>
-<td style="text-align: right;">415</td>
-<td style="text-align: right;">210</td>
-<td style="text-align: right;">625</td>
-<td style="text-align: right;">82</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">418</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">626</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Clean</strong> requires no fall and at least 2 cm of clearance throughout ten seconds. <strong>Overlap</strong> means the signed surface gap went below zero. The nonlinear barrier kept the margin more often, but the direct QP had 11 fewer overlaps.</p>
+<p>After 128 updates, the nonlinear barrier kept the margin in <strong>76 more episodes</strong> than direct QP. It had 85 fewer near misses and nine more overlaps. Neither controller fell.</p>
 <aside class="notes">
-<p>All three cleared 768 paired empty controls. The initial reset forced the curriculum to stage zero even when the requested activation iteration was zero. Later resets used the configured curriculum. The maximum logged active fraction was 3.125%. The measurements remain available in the <a href="assets/predictive/static_stage0.json">diagnostic report</a> and <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/z0o2kcr3">W&amp;B</a>. The following comparisons concern moving objects. The moving generator always launches its first attack, independently of the curriculum.</p>
+<p>The paired 95% interval for the difference in clean rates is +7.45 to +12.69 percentage points, resampling the 16 source clips. Near misses are episodes with a minimum gap from 0 up to 2 cm, exclusive of 2 cm. The counts are 109 for direct QP and 24 for the nonlinear barrier. Obstacles are virtual. Overlap measures geometry without imparting collision forces. A reset bug had kept most scenes empty during the earlier training runs. After the correction 19 of 32 worlds had active safety context at the first logged block in all three runs. The old <a href="assets/predictive/static_stage0.json">diagnostic data</a> remain separate.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-static-tracking" class="slide level2 predict">
+<h2>Static safety and tracking by checkpoint</h2>
+<p>The best new checkpoint was the <strong>nonlinear barrier at update 64</strong>. The previous constrained controller kept the margin more often and had more horizontal tracking error.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Clean / 768</th>
+<th style="text-align: right;">Overlaps</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Path error</th>
+<th style="text-align: right;">Empty error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Earlier constrained QP</td>
+<td style="text-align: right;"><strong>702</strong></td>
+<td style="text-align: right;"><strong>41</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.094 m</td>
+<td style="text-align: right;">12.0 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP, 64</td>
+<td style="text-align: right;">629</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.952 m</td>
+<td style="text-align: right;">10.4 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct QP, 128</td>
+<td style="text-align: right;">601</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>0.943 m</strong></td>
+<td style="text-align: right;">11.0 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear, 64</td>
+<td style="text-align: right;"><strong>681</strong></td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.981 m</td>
+<td style="text-align: right;">10.2 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear, 128</td>
+<td style="text-align: right;">677</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.967 m</td>
+<td style="text-align: right;">10.8 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine, 64</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.965 m</td>
+<td style="text-align: right;"><strong>10.1 cm</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine, 128</td>
+<td style="text-align: right;">626</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.981 m</td>
+<td style="text-align: right;">10.5 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Path error is the average horizontal pelvis distance from the reference during live steps. All checkpoints completed all <strong>768 empty controls</strong> without falling.</p>
+<aside class="notes">
+<p>The earlier controller uses the constrained actor with the frozen QP at correction radius 0.05. Its actor alone had 699 clean episodes and 45 overlaps. The starting controller for the new methods is a separate swept-QP checkpoint. The starting controller averaged 0.973 m path error and 10.1 cm on empty controls. The same original path may leave a bounded room. Higher error can reflect necessary deviation. These are measured checkpoints from a single training seed.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5629,6 +5725,44 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-open-video" class="slide level2 predict trio-video">
+<h2>Running past three balls</h2>
+<video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/open-poster.jpg" src="assets/predictive/trio/open.mp4" aria-label="Three controllers running past the same ball. Minimum gaps of plus 2.50, minus 0.82 and plus 1.75 centimetres.">
+</video>
+<p>Direct QP keeps <strong>2.50 cm</strong> of clearance. The nonlinear barrier overlaps by <strong>0.82 cm</strong>. The affine barrier misses the margin without touching the ball.</p>
+<aside class="notes">
+<p><a href="assets/predictive/trio/open.json">Replay measurements</a>. Seed 0, episode 36, run1_subject5. The same obstacle is present at the closest pass. The first replacement difference occurs at 6.34 s. The affine minimum of 1.75 cm occurs at 5.34 s, two frames before the freeze. The main display gives the current gap, and the smaller number is the minimum so far. Both static replays show contrasting complete trials near the median severity of the candidate group.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="breeden-room-video" class="slide level2 predict trio-video">
+<h2>Walking inside the bounded room</h2>
+<video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/room-poster.jpg" src="assets/predictive/trio/room.mp4" aria-label="All three start in the same room. Later replacement balls differ. Direct QP grazes a ball, both barriers clear the margin.">
+</video>
+<p>Direct QP overlaps a ball by <strong>0.28 cm</strong> at 9.74 s. Both barriers stay clear. The paths change where replacement balls appear after 2.28 s.</p>
+<aside class="notes">
+<p><a href="assets/predictive/trio/room.json">Replay measurements</a>. Seed 0, episode 137, walk1_subject2. The initial robot pose, motion, room and balls are identical. At the freeze the robot paths have led to different replacements. The minimum gaps for the nonlinear and affine variants are 10.01 cm and 8.88 cm. The white curve is measured motion and the green curve is the reference. Red indicates a gap under 2 cm. This is a selected trial, and the aggregate comparison includes every trial.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden-ball-video" class="slide level2 predict trio-video">
 <h2>Ball clearance at the left wrist</h2>
 <video controls="" muted="" playsinline="" preload="none" poster="assets/predictive/trio/ball-poster.jpg" src="assets/predictive/trio/ball.mp4" aria-label="Sprint, world 106. Three controllers face the same moving ball. The direct QP clears the wrist. The other two overlap it.">
@@ -5670,8 +5804,9 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <section id="predictive-data" class="slide level2 predict">
 <h2>Results and run records</h2>
 <p>The <strong>16-step frozen controller</strong> leads on the repeated attacks in this test. Among the three trained eight-step controllers, the direct QP has the most dodges on both tasks.</p>
-<p>The initial room runs had too little obstacle exposure. Corrected room training and evaluation over the complete moving motion clips are pending.</p>
+<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. Full-length moving trials are in progress.</p>
 <h3 id="measurements">Measurements</h3>
+<p><a href="assets/predictive/static_paired.json">Static scores and intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/swolpfwf">W&amp;B static training and replays</a></p>
 <p><a href="assets/predictive/moving_paired.json">Moving task scores and paired intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/vdplmb70">W&amp;B training histories and replays</a></p>
 <p><a href="assets/predictive/paired_world_models.json">World model errors</a> · <a href="assets/predictive/moving_breakdown.json">Misses by motion</a> · <a href="assets/predictive/static_stage0.json">Initial room diagnostic</a> · <a href="assets/predictive/comparison.json">Frozen controllers</a></p>
 <h3 id="implementation">Implementation</h3>
@@ -5964,7 +6099,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]],
           ["Moving obstacles", "supersafe", [["Method", "swept-method"], ["Architecture", "swept-architecture"], ["Evaluation", "moving-evaluation"]]],
           ["Predictive QP", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
-          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Forecast error", "breeden-replay"], ["Moving", "breeden-single"], ["Video", "breeden-ball-video"], ["Data", "predictive-data"]]]
+          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Forecast", "breeden-replay"], ["Moving", "breeden-single"], ["Videos", "breeden-open-video"], ["Data", "predictive-data"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";
