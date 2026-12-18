@@ -1,0 +1,236 @@
+{
+  "protocol": {
+    "aim": "Single and repeated attacks use followed aim. Full clips use both aiming modes separately.",
+    "scoring": "Dodges divided by scheduled attacks. Falls stop a trial. Unreached attacks are failures.",
+    "uncertainty": "Paired 95% bootstrap intervals over 40 clips, 10000 resamples. One training seed.",
+    "tracking": "Mean relative error over 13 non-pelvis link origins in cm and global pelvis error in m. Live-step weighted.",
+    "matching": "Same motion and random attack draw. Later followed targets depend on the measured pelvis.",
+    "scope": "ball-reference"
+  },
+  "tasks": {
+    "ball": {
+      "training": {
+        "direct": {
+          "initial_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+          "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+          "iterations": 128,
+          "actor_skips": 0,
+          "training_seed": 7,
+          "compile_s": 203.58414030075073,
+          "training_s": 181.009281873703,
+          "model_prefit": 1,
+          "model_batches": 1,
+          "model_batch_size": 16,
+          "simulated_steps": 13312
+        },
+        "nonlinear": {
+          "initial_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+          "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
+          "iterations": 128,
+          "actor_skips": 0,
+          "training_seed": 7,
+          "compile_s": 236.54888033866882,
+          "training_s": 248.69739365577698,
+          "model_prefit": 1,
+          "model_batches": 1,
+          "model_batch_size": 16,
+          "simulated_steps": 13312
+        },
+        "affine": {
+          "initial_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+          "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
+          "iterations": 128,
+          "actor_skips": 4,
+          "training_seed": 7,
+          "compile_s": 313.91799426078796,
+          "training_s": 388.4227135181427,
+          "model_prefit": 512,
+          "model_batches": 3,
+          "model_batch_size": 64,
+          "simulated_steps": 13312
+        }
+      },
+      "scores": {
+        "reference": {
+          "swept": {
+            "policy": "xmimic.moving_scene:policy",
+            "batch": 2048,
+            "checkpoint_sha256": "12c0a11d803963e32568065c9c1f37a4cc328b38c44919bf4eb7a8b8373eef1c",
+            "iteration": 30000,
+            "worlds": 2048,
+            "planned": 135712,
+            "launched": 123773,
+            "dodged": 116798,
+            "collisions": 6519,
+            "fell": 462,
+            "dodge_pct": 86.06313369488328,
+            "body_cm": 3.739467611459477,
+            "root_m": 3.4226193928438158,
+            "live_steps": 20558857,
+            "planned_steps": 22572234,
+            "diag_slack": 0.034893160205149765,
+            "clean": 133,
+            "unlaunched": 11939
+          },
+          "direct": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 1024,
+            "checkpoint_sha256": "e116e7ef73276167a4db671a5916309312c1c93b4ae7c06dc52441117b35343c",
+            "iteration": 128,
+            "worlds": 2048,
+            "planned": 135712,
+            "launched": 119768,
+            "dodged": 113601,
+            "collisions": 5606,
+            "fell": 568,
+            "dodge_pct": 83.70740980900732,
+            "body_cm": 3.849110539261249,
+            "root_m": 3.49390954223367,
+            "live_steps": 19889230,
+            "planned_steps": 22572234,
+            "diag_active": 0.005651802508191619,
+            "diag_slack": 0.000415359978957868,
+            "diag_optimality": 2.2333435854490485e-07,
+            "diag_weight_spread": 0.002710291091100827,
+            "clean": 136,
+            "unlaunched": 15944
+          },
+          "nonlinear": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 1024,
+            "checkpoint_sha256": "9686412339a4b6af4d7eaac7a630a36c59ab252e5514d963e883d50868af97cc",
+            "iteration": 128,
+            "worlds": 2048,
+            "planned": 135712,
+            "launched": 120142,
+            "dodged": 113904,
+            "collisions": 5679,
+            "fell": 563,
+            "dodge_pct": 83.93067672718698,
+            "body_cm": 3.855471393966569,
+            "root_m": 3.4598027906412288,
+            "live_steps": 19950992,
+            "planned_steps": 22572234,
+            "diag_active": 0.02255978048610315,
+            "diag_slack": 0.0003604902192290095,
+            "diag_optimality": 3.7492547587822885e-06,
+            "diag_weight_spread": 0.0028359602509239394,
+            "clean": 139,
+            "unlaunched": 15570
+          },
+          "affine": {
+            "policy": "xmimic.predictive:policy",
+            "batch": 1024,
+            "checkpoint_sha256": "161d54513f2fcfad525fb18404c8b9b834942c619f574d06bbd8b3aa220f24d3",
+            "iteration": 128,
+            "worlds": 2048,
+            "planned": 135712,
+            "launched": 122458,
+            "dodged": 115648,
+            "collisions": 6305,
+            "fell": 509,
+            "dodge_pct": 85.21575100212215,
+            "body_cm": 3.7882500280692075,
+            "root_m": 3.5186154591670897,
+            "live_steps": 20336662,
+            "planned_steps": 22572234,
+            "diag_active": 0.012182333560935418,
+            "diag_slack": 0.00024888440463038334,
+            "diag_optimality": 1.2926484365767209e-06,
+            "diag_weight_spread": 0.002515050772931748,
+            "clean": 146,
+            "unlaunched": 13254
+          }
+        }
+      },
+      "paired": {
+        "reference": {
+          "direct_vs_swept": {
+            "extra_dodges": -3197,
+            "delta_pp": -2.355723885875973,
+            "ci95_pp": [
+              -4.632491542545009,
+              -0.48438973694119436
+            ],
+            "change_clean": 3,
+            "change_falls": 106,
+            "change_body_cm": 0.10964292780177187,
+            "change_root_m": 0.07129014938985412
+          },
+          "nonlinear_vs_swept": {
+            "extra_dodges": -2894,
+            "delta_pp": -2.132456967696298,
+            "ci95_pp": [
+              -4.429562036929881,
+              -0.19126936843148862
+            ],
+            "change_clean": 6,
+            "change_falls": 101,
+            "change_body_cm": 0.11600378250709165,
+            "change_root_m": 0.037183397797412976
+          },
+          "affine_vs_swept": {
+            "extra_dodges": -1150,
+            "delta_pp": -0.8473826927611412,
+            "ci95_pp": [
+              -1.8803384757723351,
+              0.050853315244910026
+            ],
+            "change_clean": 13,
+            "change_falls": 47,
+            "change_body_cm": 0.04878241660973037,
+            "change_root_m": 0.09599606632327395
+          },
+          "nonlinear_vs_direct": {
+            "extra_dodges": 303,
+            "delta_pp": 0.22326691817967462,
+            "ci95_pp": [
+              -0.4619589072884116,
+              0.9372276619494077
+            ],
+            "change_clean": 3,
+            "change_falls": -5,
+            "change_body_cm": 0.006360854705319774,
+            "change_root_m": -0.03410675159244114
+          },
+          "affine_vs_direct": {
+            "extra_dodges": 2047,
+            "delta_pp": 1.5083411931148314,
+            "ci95_pp": [
+              0.1052580541290663,
+              3.3052886429134793
+            ],
+            "change_clean": 10,
+            "change_falls": -59,
+            "change_body_cm": -0.0608605111920415,
+            "change_root_m": 0.024705916933419836
+          },
+          "direct_vs_nonlinear": {
+            "extra_dodges": -303,
+            "delta_pp": -0.22326691817967462,
+            "ci95_pp": [
+              -0.9372276619494081,
+              0.46195890728841155
+            ],
+            "change_clean": -3,
+            "change_falls": 5,
+            "change_body_cm": -0.006360854705319774,
+            "change_root_m": 0.03410675159244114
+          },
+          "affine_vs_nonlinear": {
+            "extra_dodges": 1744,
+            "delta_pp": 1.285074274935157,
+            "ci95_pp": [
+              -0.2256328016108061,
+              3.118042942401942
+            ],
+            "change_clean": 7,
+            "change_falls": -54,
+            "change_body_cm": -0.06722136589736127,
+            "change_root_m": 0.05881266852586098
+          }
+        }
+      }
+    }
+  }
+}
