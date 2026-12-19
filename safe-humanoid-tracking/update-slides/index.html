@@ -143,8 +143,81 @@
 <p><img data-src="assets/brand/university-of-michigan.png" alt="University of Michigan"></p>
 </div>
 <aside class="notes">
-<p>SafeMimic is our research problem: learning safe whole-body motion tracking for a humanoid. This update introduces the published XMimic baseline, then compares Xinyi Wang’s geometry-conditioned tracker with two experimental training objectives on ACES. All three controllers follow the same recorded motion.</p>
-<p>Kaleb Ben Naveed, University of Michigan, December 11, 2026. <a href="https://arxiv.org/abs/2611.20452">XMimic paper by Bohlinger and Peters</a>.</p>
+<p>SafeMimic studies how a humanoid can follow a recording, avoid obstacles and stay upright. The next slide summarizes the three new controllers. The Comparison tab contains the methods, test protocols and recorded replays.</p>
+<p>Kaleb Ben Naveed, University of Michigan. <a href="https://arxiv.org/abs/2611.20452">XMimic paper by Bohlinger and Peters</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="comparison" class="slide level2 predict overview">
+<h2>Results across five scenarios</h2>
+<p><strong>All nine training runs finished.</strong> We fine-tuned each controller for 128 updates on static obstacles, moving balls and moving rods. Each static controller also ran in the empty scene and the bounded room.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Test</th>
+<th style="text-align: right;">Starting controller</th>
+<th style="text-align: right;">Direct QP</th>
+<th style="text-align: right;">Nonlinear barrier</th>
+<th style="text-align: right;">Affine barrier</th>
+<th style="text-align: left;">Replay</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/breeden-static-tracking">Empty space</a></td>
+<td style="text-align: right;">768 / 768</td>
+<td style="text-align: right;">768 / 768</td>
+<td style="text-align: right;">768 / 768</td>
+<td style="text-align: right;">768 / 768</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/breeden-static">Three balls</a></td>
+<td style="text-align: right;">418 / 532</td>
+<td style="text-align: right;">397 / 532</td>
+<td style="text-align: right;"><strong>455 / 532</strong></td>
+<td style="text-align: right;">418 / 532</td>
+<td style="text-align: left;"><a href="#/breeden-open-video">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/breeden-static">Three balls and walls</a></td>
+<td style="text-align: right;">215 / 236</td>
+<td style="text-align: right;">204 / 236</td>
+<td style="text-align: right;"><strong>222 / 236</strong></td>
+<td style="text-align: right;">208 / 236</td>
+<td style="text-align: left;"><a href="#/breeden-room-video">Room</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/breeden-full-ball">Moving Ball</a></td>
+<td style="text-align: right;">74.74%</td>
+<td style="text-align: right;"><strong>77.99%</strong></td>
+<td style="text-align: right;">77.33%</td>
+<td style="text-align: right;">74.13%</td>
+<td style="text-align: left;"><a href="#/breeden-ball-video">Ball</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/breeden-full-stick">Ground Stick</a></td>
+<td style="text-align: right;">74.78%</td>
+<td style="text-align: right;"><strong>84.28%</strong></td>
+<td style="text-align: right;">83.23%</td>
+<td style="text-align: right;">74.30%</td>
+<td style="text-align: left;"><a href="#/breeden-stick-video">Stick</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Static tests</strong> count ten-second trials without a fall or a breach of the 2 cm margin. <strong>Moving tests</strong> show the fraction of 135,712 scheduled attacks dodged when aimed at the robot.</p>
+<p><a href="#/breeden-comparison">The three controllers</a> · <a href="#/breeden-architecture">Architecture</a> · <a href="#/breeden-training">Training</a> · <a href="#/breeden-ref-ball">Aiming at the recording</a> · <a href="#/predictive-data">Data and W&amp;B</a></p>
+<aside class="notes">
+<p>Read each row across. The empty control checks stability without obstacles. The 532 open and 236 bounded starts make up the 768 obstacle tests. We trained separate policies for the static scenes, Ball and Ground Stick. All three methods used the same starting checkpoint within each family. The moving tests count attacks missed after falls. A positive clearance under 2 cm can count as a moving dodge. The static tests require at least 2 cm. The starting controller leads on Ball when aimed at the recorded path. The main comparison uses seed 7 for training. ACES repeats are reported separately.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -4413,10 +4486,10 @@ Pause
       }</style></aside>
 </section>
 <section id="predictive-qp" class="slide level2 predict">
-<h2>Predictive QP for humanoid motion tracking</h2>
-<p>Can a short prediction of the robot’s own movements help it dodge an obstacle and stay upright?</p>
-<h3 id="ground-stick">Ground Stick</h3>
-<p>As the rod approaches, the robot may be about to lift a foot. The <strong>swept QP</strong> predicts one controlled step and then lets the body coast. It cannot see the next push off the ground.</p>
+<h2>Early experiments with moving obstacles</h2>
+<p>These first experiments tested the prediction horizon on Ball and Ground Stick. The <a href="#/comparison">complete comparison</a> covers all five scenarios and three trained methods.</p>
+<h3 id="example-from-ground-stick">Example from Ground Stick</h3>
+<p>As the rod approaches, the robot may be about to lift a foot. The starting controller predicts one controlled step and then lets the body coast. We call this the <strong>swept QP</strong>. It cannot see the next push off the ground.</p>
 <h3 id="predictive-qp-1">Predictive QP</h3>
 <p>The controller simulates how the tracking policy would react over several steps. It asks which small change <strong>now</strong> would give the foot more room when the rod arrives.</p>
 <h3 id="experiment">Experiment</h3>
@@ -5071,9 +5144,36 @@ u_0 &amp;=\bar u_0+d, &amp;u_k &amp;=\bar u_k\quad (1\le k<H),\\
           display:block!important;
       }</style></aside>
 </section>
+<section id="breeden-comparison" class="slide level2 predict">
+<h2>Three predictive controllers and the baseline</h2>
+<p>XMimic proposes <strong>29 joint commands</strong> every 20 ms. A quadratic program (QP) adjusts them to avoid obstacles while keeping the changes small. The robot executes the corrected commands.</p>
+<h3 id="starting-controller">Starting controller</h3>
+<p>For moving obstacles, the <strong>swept QP</strong> predicts one command and assumes the body coasts for another 300 ms. For static obstacles, the controller uses the current gap, speed and acceleration.</p>
+<h3 id="three-new-controllers">Three new controllers</h3>
+<p>All three predict <strong>eight successive commands</strong>, including a foot lift as the rod approaches.</p>
+<ul>
+<li><strong>Direct QP</strong> checks the predicted clearance at every step.</li>
+<li><strong>Nonlinear barrier</strong> uses XMimic to predict how close the obstacle will get and when.</li>
+<li><strong>Affine barrier</strong> uses the same timing rule. Its model separates the acceleration without a command from the change each joint command causes.</li>
+</ul>
+<p><a href="#/comparison">Results across five scenarios</a> · <a href="#/breeden-architecture">Controller diagram</a> · <a href="#/breeden-open-video">Videos</a></p>
+<aside class="notes">
+<p>The baseline is the checkpoint before the 128 updates, so each comparison includes changes to training and filtering. The baseline for static tests uses instantaneous constraints. Only the two moving baselines use a swept prediction. The two barrier methods adapt Breeden and Panagou. These layers allow slack, and the learned forecasts can be wrong. There is no formal guarantee of avoiding contact or preventing falls.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="breeden" class="slide level2 predict">
 <h2>Predictive control barrier functions</h2>
-<p>The earlier QP asks for a clearance margin at <strong>every predicted step</strong>. <a href="https://arxiv.org/pdf/2204.00208">Breeden and Panagou</a> instead use <strong>the first local peak of danger</strong> and the time left to prevent it.</p>
+<p>The direct QP asks for a clearance margin at <strong>every predicted step</strong>. <a href="https://arxiv.org/pdf/2204.00208">Breeden and Panagou</a> instead use <strong>the first local peak of danger</strong> and the time left to prevent it.</p>
 <p>Let <img class="latex-equation latex-inline" src="assets/equations/2969e78e352fe4fc47c6288a.svg" alt="g_i(\tau)" data-latex="g_i(\tau)" style="width:2.538025em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> be the predicted surface gap for body sphere <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. Define <img class="latex-equation latex-inline" src="assets/equations/8884fd8310ecc63bf45162a1.svg" alt="h_i=0.02\,\mathrm m-g_i" data-latex="h_i=0.02\,\mathrm m-g_i" style="width:7.452301em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, with a positive value indicating a margin violation. Let <img class="latex-equation latex-inline" src="assets/equations/5f7554c94b246b8bd11f0631.svg" alt="\tau_i" data-latex="\tau_i" style="width:1.170082em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> be the first local maximum of <img class="latex-equation latex-inline" src="assets/equations/d9523e8ab145fed014301059.svg" alt="h_i" data-latex="h_i" style="width:1.309087em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">.</p>
 <p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/58579fd505c54d8a6d9e14cc.svg" alt="H_i=h_i(\tau_i)-m_i(R_i-t),\qquad
 m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." data-latex="H_i=h_i(\tau_i)-m_i(R_i-t),\qquad
@@ -5204,7 +5304,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <li><strong>Update the critic.</strong> Fit future tracking return on the imagined trajectories. Evaluation uses the actor, world model and QP.</li>
 </ol>
 <aside class="notes">
-<p>The starting actors come from swept runs at 10,000 iterations for the static tasks, 30,000 for Ball and 5,000 for Stick. Each batch of 16 imagined trajectories spans 640 ms. The model learning rate is 0.00004 and the actor learning rate is 0.00001. The peak loss coefficient is 8 for static scenes and 64 for moving obstacles. The prior coefficient is 0.08 and the intervention coefficient is 0.1. The initial affine fit uses 0.0004. The nonlinear model receives one initial fit update. A model comparison changes architecture, initialization and update budget at once.</p>
+<p>The static actor starts at 10,000 iterations with instantaneous constraints. The two moving actors start with swept filters at 30,000 iterations for Ball and 5,000 for Stick. Each batch of 16 imagined trajectories spans 640 ms. The model learning rate is 0.00004 and the actor learning rate is 0.00001. The peak loss coefficient is 8 for static scenes and 64 for moving obstacles. The prior coefficient is 0.08 and the intervention coefficient is 0.1. The initial affine fit uses 0.0004. The nonlinear model receives one initial fit update. A model comparison changes architecture, initialization and update budget at once.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -5448,7 +5548,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 </table>
 <p>Path error is the average horizontal pelvis distance from the reference during live steps. All checkpoints completed all <strong>768 empty controls</strong> without falling.</p>
 <aside class="notes">
-<p>The earlier controller uses the constrained actor with the frozen QP at correction radius 0.05. Its actor alone had 699 clean episodes and 45 overlaps. The starting controller for the new methods is a separate swept-QP checkpoint. The starting controller averaged 0.973 m path error and 10.1 cm on empty controls. The same original path may leave a bounded room. Higher error can reflect necessary deviation. These are measured checkpoints from a single training seed.</p>
+<p>The earlier controller uses the constrained actor with the frozen QP at correction radius 0.05. Its actor alone had 699 clean episodes and 45 overlaps. The static starting controller uses instantaneous clearance constraints with a correction radius of 0.05. The starting controller averaged 0.973 m path error and 10.1 cm on empty controls. The same original path may leave a bounded room. Higher error can reflect necessary deviation. These are measured checkpoints from a single training seed.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -6020,7 +6120,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
 <section id="predictive-data" class="slide level2 predict">
 <h2>Results and run records</h2>
 <p>The <strong>direct QP</strong> has the highest dodge rate among the three trained controllers over complete motions with robot-relative aim. The frozen 16-step controller leads on the shorter six-attack test.</p>
-<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. When Ball targets the recording, the starting controller leads. The reference-aimed Stick test is still running.</p>
+<p>The <strong>nonlinear barrier</strong> kept the 2 cm margin most often among the three new static controllers. The earlier constrained QP still leads on this test. When Ball targets the recording, the starting controller leads. The reference-aimed Stick evaluation is in progress. All nine training runs are complete.</p>
 <h3 id="measurements">Measurements</h3>
 <p><a href="assets/predictive/full_motion_ball-followed.json">Ball, robot aim</a> · <a href="assets/predictive/full_motion_stick-followed.json">Stick, robot aim</a> · <a href="assets/predictive/full_motion_ball-reference.json">Ball, reference aim</a></p>
 <p><a href="assets/predictive/static_paired.json">Static scores and intervals</a> · <a href="https://forge.coreweave.com/wandb/kbnaveed-university-of-michigan/xmimic/runs/swolpfwf">W&amp;B static training and replays</a></p>
@@ -6315,13 +6415,13 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           ["Epigraph XMimic", "epigraph-method", [["Method", "epigraph-method"], ["Architecture", "epigraph-architecture"], ["Evaluation", "epigraph-evaluation"]]],
           ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]],
           ["Moving obstacles", "supersafe", [["Method", "swept-method"], ["Architecture", "swept-architecture"], ["Evaluation", "moving-evaluation"]]],
-          ["Predictive QP", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
-          ["Predictive CBF", "breeden", [["Architecture", "breeden-architecture"], ["Training", "breeden-training"], ["Tests", "breeden-protocol"], ["Static", "breeden-static"], ["Forecast", "breeden-replay"], ["Moving", "breeden-single"], ["Videos", "breeden-open-video"], ["Data", "predictive-data"]]]
+          ["Early QP tests", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
+          ["Comparison", "breeden-comparison", [["Results", "comparison"], ["Methods", "breeden-comparison"], ["Diagram", "breeden-architecture"], ["Training", "breeden-training"], ["Static", "breeden-static"], ["Ball", "breeden-full-ball"], ["Stick", "breeden-full-stick"], ["Videos", "breeden-open-video"], ["Data", "predictive-data"]]]
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";
           nav.appendChild(family);
-          const link = jump(name, id, family);
+          const link = jump(name, id === "breeden-comparison" ? "comparison" : id, family);
           const subnav = document.createElement("div");
           subnav.className = "method-subnav";
           subnav.setAttribute("role", "group");
@@ -6345,7 +6445,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
         }
         function update(){
           const i = slides.indexOf(deck.getCurrentSlide());
-          const active = chapters.filter(ch => pages[ch.id] <= i).at(-1) || chapters[0];
+          const active = slides[i].id === "comparison" ? chapters.at(-1) : (chapters.filter(ch => pages[ch.id] <= i).at(-1) || chapters[0]);
           for (const chapter of chapters) {
             const focused = chapter === active;
             chapter.family.classList.toggle("active", focused);
