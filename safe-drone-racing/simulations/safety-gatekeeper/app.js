@@ -11,13 +11,23 @@ import {
 import { addRejectionBox, addEventMarker } from "./rejection.js?v=contact-2";
 import { candidateDecision, activeCommitment } from "./decision-state.js?v=long-replays-1";
 import { drawTubeProfile } from "./tube-profile.js?v=long-replays-1";
-import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=long-replay-1";
+import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=campaign-20261226";
 import { scenarios, scenarioFor } from "./scenarios.js?v=devquad-full-45";
-import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=4";
+import { campaignIndex, campaignModes, campaignRecord, decisionPaths, decodeCampaign, executedProbeSegments, requestedRecording } from "./campaign.js?v=campaign-20261226";
+import { campaignClock, campaignDecision, configureCampaign, showCampaign } from "./campaign-view.js?v=campaign-20261226";
+import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=campaign-20261226";
 
 import { unpack, ReplayGeometry } from "./long-replay.js?v=1";
 
-const recordingVersion = "long-replays-1";
+const recordingVersion = "campaign-20261226";
+const embedded = document.documentElement.classList.contains("embedded");
+let manifest, seedOptions, campaignSeed;
+function scenario(record) {
+  return record.campaign ? campaignModes[record.variant] : scenarioFor(record);
+}
+function dataBase(env) {
+  return activeSet === "benchmark" ? `./data/${env.directory}` : `./data/${activeSet}/${env.id}/`;
+}
 let geometryReader, geometryEpoch, pendingEpoch = -1, activeSet = "long", environmentRequest = 0;
 let comparisonIndex, flightAttempts = [], attemptIndex = 0, resetTimer = null;
 const $ = (id) => document.getElementById(id),
@@ -85,11 +95,12 @@ scene.add(drone);
 let room, route, flownTrail, contactGroup;
 function clear(group) {
   group.traverse((child) => {
-    child.geometry?.dispose();
+    if (!child.isSprite) child.geometry?.dispose();
+    if (child.isInstancedMesh) child.dispose();
     const materials = Array.isArray(child.material)
       ? child.material
       : [child.material];
-    materials.forEach((m) => m?.dispose());
+    materials.forEach((m) => { m?.map?.dispose(); m?.dispose(); });
   });
   group.clear();
 }
@@ -118,6 +129,24 @@ function line(parent, points, color, { dashed = false, opacity = 1 } = {}) {
   parent.add(l);
   return l;
 }
+function recordedTrail(r) {
+  const probe = executedProbeSegments(r);
+  const points = [], rgb = [];
+  const normal = new THREE.Color(colors.flown), info = new THREE.Color(0xff4797);
+  for (let i=0; i<probe.length; i++) {
+    const color = probe[i] ? info : normal;
+    for (let j=i; j<=i+1; j++) {
+      points.push(...r.samples[j].state.slice(0,3));
+      rgb.push(color.r,color.g,color.b);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(points,3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(rgb,3));
+  const trail = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({vertexColors:true,toneMapped:false}));
+  trailGroup.add(trail);
+  return trail;
+}
 function currentEpoch() {
   let lo = 0, hi = record.epochs.length - 1;
   while (lo < hi) {
@@ -143,7 +172,7 @@ function sampleAt(t) {
     f,
   );
   const q = (s) =>
-    new THREE.Quaternion(s.state[7], s.state[8], s.state[9], s.state[6]);
+    new THREE.Quaternion(s.state[7], s.state[8], s.state[9], s.state[6]).normalize();
   return { sample: s, index: a, p, q: q(s).slerp(q(next), f) };
 }
 function fit(points) {
@@ -198,17 +227,37 @@ function resetCamera(mode = cameraMode) {
     .querySelectorAll("[data-camera]")
     .forEach((b) => b.classList.toggle("active", b.dataset.camera === mode));
 }
+const projection = new THREE.Vector3();
+function renderScene() {
+  renderer.render(scene, camera);
+  const ring = $("drone-locator");
+  if (!record?.campaign || !$("show-locator").checked || !["orbit", "top"].includes(cameraMode)) {
+    ring.hidden = true;
+    return;
+  }
+  projection.copy(drone.position).project(camera);
+  ring.hidden = Math.max(Math.abs(projection.x), Math.abs(projection.y), Math.abs(projection.z)) > 1;
+  if (!ring.hidden) {
+    ring.style.left = ((projection.x + 1) * 50) + "%";
+    ring.style.top = ((1 - projection.y) * 50) + "%";
+  }
+}
 function resize() {
   const r = $("scene").getBoundingClientRect();
   renderer.setSize(r.width, r.height, false);
   camera.aspect = r.width / r.height;
   camera.updateProjectionMatrix();
   if (record) charts();
+  if (record && embedded) {
+    if (cameraMode === "orbit") resetCamera("orbit");
+    renderScene();
+  }
 }
 new ResizeObserver(resize).observe($("scene").parentElement);
 function charts() {
+  if (embedded) return;
   drawFlightDiagnostics(record, time);
-  if (record.gatekeeper_enabled) {
+  if (record.gatekeeper_enabled && !record.campaign) {
     const [e] = currentEpoch();
     drawTubeProfile(
       e.candidates[selected]?.position_bounds,
@@ -219,7 +268,7 @@ function charts() {
 }
 function timing(e) {
   $("timing").replaceChildren(
-    ...timedStages(record.gatekeeper_enabled).flatMap(([name, key]) => {
+    ...timedStages(record.gatekeeper_enabled, record.campaign, Number.isFinite(e.computation.post_mission_ms)).flatMap(([name, key]) => {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
       dt.textContent = name;
@@ -233,7 +282,11 @@ function decisions(e, index) {
   timing(e);
   $("previous-decision").disabled = index === 0 && time <= e.time + 1e-8;
   $("next-decision").disabled = index + 1 >= record.epochs.length;
-  $("next-choice").hidden = !record.gatekeeper_enabled;
+  $("next-choice").hidden = !record.gatekeeper_enabled || record.campaign;
+  if (record.campaign) {
+    campaignDecision(record, index);
+    return;
+  }
   $("next-choice").disabled = nextChoice(index) === -1;
   if (!record.gatekeeper_enabled) {
     $("active-title").textContent =
@@ -318,11 +371,28 @@ function requestGeometry(index) {
   });
 }
 
+function drawCampaignPaths(e) {
+  const plan = decisionPaths(record, e);
+  if ($("show-nominal").checked) line(paths, plan.nominal, colors.nominal, {opacity:0.9});
+  if ($("show-mission").checked) line(paths, plan.mission, 0xef91a8, {dashed:true});
+  if ($("show-active").checked) {
+    line(paths, plan.primary, colors.active);
+    line(paths, plan.backup, colors.candidate);
+  }
+  if (plan.swept && $("show-sweeps").checked) addSweptBounds(paths, plan, e.time);
+}
 function drawPaths() {
   if (!record) return;
   const [e, index] = currentEpoch();
-  selected = Math.min(selected, e.candidates.length - 1);
   clear(paths);
+  if (record.campaign) {
+    drawCampaignPaths(e);
+    if (!embedded) decisions(e, index);
+    charts();
+    epochIndex = index;
+    return;
+  }
+  selected = Math.min(selected, e.candidates.length - 1);
   if (geometryReader && e.nominal) {
     pendingEpoch = -1;
     $("geometry-status").hidden = true;
@@ -423,11 +493,11 @@ function update() {
   $("gate-count").textContent = `${s.sample.gates} gates passed`;
   const [e, index] = currentEpoch();
   if (index !== epochIndex) {
-    selected = e.selection.index ?? 0;
+    selected = e.selection?.index ?? 0;
     tubeTime = 2.5;
     drawPaths();
   }
-  if (record.gatekeeper_enabled) {
+  if (record.gatekeeper_enabled && !record.campaign) {
     const active = activeCommitment(e, time);
     $("active-title").textContent = active.label;
     $("active-detail").textContent = active.detail;
@@ -438,6 +508,7 @@ function update() {
       : record.gatekeeper_enabled
         ? "Flying the committed reference"
         : "Direct MPPI + neural controller";
+  if (record.campaign) campaignClock(record, e, time);
   if (cameraMode === "follow") {
     if (anchor) {
       const delta = s.p.clone().sub(anchor);
@@ -447,7 +518,18 @@ function update() {
     anchor = s.p.clone();
   }
   flownTrail.visible = $("show-flown").checked;
-  flownTrail.geometry.setDrawRange(0, s.index + 1);
+  if (record.campaign) {
+    const span = $("path-span").value;
+    let first = 0;
+    if (span === "lap") {
+      const n = record.track.gates.length;
+      let lap = Math.floor(s.sample.gates / n);
+      if (lap && record.events[lap*n-1][0] >= record.metrics.duration-1e-8) lap--;
+      if (lap) first = sampleAt(record.events[lap*n-1][0]).index;
+    }
+    const last = span === "all" ? record.samples.length-1 : s.index;
+    flownTrail.geometry.setDrawRange(2*first, 2*(last-first));
+  } else flownTrail.geometry.setDrawRange(0, s.index + 1);
   contactGroup.visible = $("show-contact").checked;
   charts();
 }
@@ -537,6 +619,21 @@ function showSummary() {
     }),
   );
 }
+function seek(value) {
+  if (!record || !Number.isFinite(value)) return;
+  play(false);
+  time = Math.min(record.metrics.duration, Math.max(0, value));
+  update();
+  controls.update();
+  renderScene();
+}
+async function replayLap(variant, start) {
+  if (record.variant !== variant) await loadVariant(variant, campaignSeed);
+  if (record.variant !== variant || !record.campaign) return;
+  seek(start);
+  $("flight-scene").scrollIntoView({block:"start"});
+  play(true);
+}
 async function loadVariant(variant, seed, autoplay = false) {
   const token = ++request;
   try {
@@ -556,11 +653,15 @@ async function showVariant(variant, token, seed, autoplay) {
   const attempts = [{...primary, seed:primary.seed ?? 71}, ...(primary.attempts || [])];
   const index = Math.max(0, attempts.findIndex(a => a.seed === seed));
   const entry = attempts[index];
-  const base = activeSet === "long" ? `./data/long/${environment.id}/` : `./data/${environment.directory}`;
+  const base = dataBase(environment);
   const url = new URL(base + entry.file, location.href);
-  url.searchParams.set("v", recordingVersion);
+  url.searchParams.set("v", entry.replay_sha256?.slice(0, 16) || recordingVersion);
   let data, reader, first;
-  if (activeSet === "long") {
+  if (activeSet === "campaign") {
+    const raw = await decodeCampaign(await unpack(url), entry);
+    if (token !== request) return;
+    data = campaignRecord(raw, manifest);
+  } else if (activeSet === "long") {
     data = JSON.parse(new TextDecoder().decode(await unpack(url)));
     reader = new ReplayGeometry(data, url);
     first = await reader.epoch(0);
@@ -589,7 +690,10 @@ async function showVariant(variant, token, seed, autoplay) {
   tubeTime = 2.5;
   clear(course);
   clear(trailGroup);
-  flownTrail = line(trailGroup, record.samples.map(s => s.state.slice(0,3)), colors.flown, {opacity:.85});
+  flownTrail = record.campaign ? recordedTrail(record) :
+    line(trailGroup, record.samples.map(s => s.state.slice(0,3)), colors.flown, {opacity:.85});
+  $("path-span-control").hidden = !record.campaign;
+  $("probe-trail-key").hidden = !record.campaign || record.variant !== "active";
   contactGroup = new THREE.Group();
   trailGroup.add(contactGroup);
   if (record.outcome.position) addEventMarker(contactGroup, record.outcome.position, .3);
@@ -600,12 +704,19 @@ async function showVariant(variant, token, seed, autoplay) {
   route.visible = $("show-route").checked;
   $("room-control").hidden = !room;
   if (room) room.visible = $("show-room").checked;
-  $("gatekeeper-controls").hidden = !record.gatekeeper_enabled;
+  configureCampaign(Boolean(record.campaign), environment.id, entry.seed);
+  $("contact-detail").hidden = false;
+  $("show-sweeps-control").hidden = true;
+  $("show-backup-key").hidden = true;
+  $("next-probe").hidden = true;
+  $("gatekeeper-controls").hidden = !record.gatekeeper_enabled || record.campaign;
   $("baseline-note").hidden = record.gatekeeper_enabled;
   $("focus-tube").disabled = !record.gatekeeper_enabled;
   $("timeline").max = record.metrics.duration;
-  showSummary();
-  renderComputeProfile(record, environment.name, scenarioFor(record).label);
+  if (record.campaign) {
+    showCampaign(record, entries, seedOptions, seed => loadEnvironment(environment, variant, seed), replayLap);
+  } else showSummary();
+  renderComputeProfile(record, environment.name, scenario(record).label);
   $("profile-paired").hidden = true;
   $("long-timing-note").hidden = activeSet !== "long";
   if (activeSet === "benchmark" && record.variant === "method-1") {
@@ -626,11 +737,13 @@ async function showVariant(variant, token, seed, autoplay) {
       b.setAttribute("aria-selected", String(b.dataset.variant === variant)),
     );
   const permalink = new URL(location.href);
-  permalink.searchParams.set("run", activeSet);
+  permalink.searchParams.set("run", activeSet === "long" ? "archive" : activeSet);
+  if (record.campaign) permalink.searchParams.set("seed", String(campaignSeed));
+  else permalink.searchParams.delete("seed");
   if (attempts.length > 1) permalink.searchParams.set("attempt", String(entry.seed));
   else permalink.searchParams.delete("attempt");
   permalink.searchParams.set("environment", environment.id);
-  permalink.searchParams.set("scenario", String(scenarioFor(record).number));
+  permalink.searchParams.set("scenario", String(scenario(record).number));
   history.replaceState(null, "", permalink);
   resize();
   update();
@@ -649,7 +762,10 @@ async function loadEnvironment(env, variant, seed) {
 
 async function showEnvironment(env, variant, token, seed) {
   play(false);
-  const base = activeSet === "long" ? `./data/long/${env.id}/` : `./data/${env.directory}`;
+  const base = dataBase(env);
+  $("loading").hidden = false;
+  $("content").inert = true;
+  $("variants").inert = true;
   const response = await fetch(
     `${base}index.json?v=${recordingVersion}`,
     { cache: "no-cache" },
@@ -659,9 +775,16 @@ async function showEnvironment(env, variant, token, seed) {
   if (token !== environmentRequest) return;
   environment = env;
   const order = ["method-1", "baseline-1", "baseline-2"];
-  entries = activeSet === "long"
-    ? [...incoming].sort((a,b) => order.indexOf(a.variant) - order.indexOf(b.variant))
-    : incoming;
+  if (activeSet === "campaign") {
+    manifest = incoming;
+    ({seed:campaignSeed, seeds:seedOptions, entries} = campaignIndex(manifest, seed));
+    seed = campaignSeed;
+  } else {
+    entries = activeSet === "long"
+      ? [...incoming].sort((a,b) => order.indexOf(a.variant) - order.indexOf(b.variant))
+      : incoming;
+  }
+  const modes = activeSet === "campaign" ? campaignModes : scenarios;
   $("environment-description").textContent = env.description;
   document
     .querySelectorAll("[data-environment]")
@@ -675,20 +798,31 @@ async function showEnvironment(env, variant, token, seed) {
       b.setAttribute("role", "tab");
       const title = document.createElement("strong"),
         sub = document.createElement("small");
-      title.textContent = scenarios[e.variant].label;
-      sub.textContent = scenarios[e.variant].subtitle;
+      title.textContent = modes[e.variant].label;
+      sub.textContent = modes[e.variant].subtitle;
       b.append(title, sub);
-      b.onclick = () => loadVariant(e.variant).catch(fail);
+      b.onclick = () => loadVariant(e.variant, activeSet === "campaign" ? campaignSeed : undefined).catch(fail);
       return b;
     }),
   );
-  await loadVariant(variant || "method-1", seed);
+  $("variants").inert = false;
+  if (!entries.some(e => e.variant === variant)) {
+    if (activeSet === "campaign" && Object.hasOwn(campaignModes, variant) && manifest.audited)
+      throw Error("The requested mode is missing from the audited campaign.");
+    variant = activeSet === "campaign" ? entries[0].variant : "method-1";
+  }
+  await loadVariant(variant, seed);
 }
 function nextChoice(index) {
   if (!record.gatekeeper_enabled) return -1;
   const current = record.epochs[index].selection.index;
   return record.epochs.findIndex((epoch, i) => i > index && epoch.selection.index !== current);
 }
+$("next-probe").onclick = () => {
+  const index = currentEpoch()[1];
+  const probe = record.epochs.find((e,i) => i > index && e.source === "explore");
+  if (probe) seek(probe.time);
+};
 $("next-choice").onclick = () => {
   const next = nextChoice(currentEpoch()[1]);
   if (next < 0) return;
@@ -711,6 +845,7 @@ $("next-decision").onclick = () => jumpDecision(1);
 
 function fail(error) {
   console.error(error);
+  $("variants").inert = false;
   $("error").textContent = error.message;
   $("error").hidden = false;
   $("loading").hidden = true;
@@ -780,6 +915,8 @@ $("full-tube").onclick = () => {
 for (const id of [
   "show-tube",
   "show-rejected",
+  "show-mission",
+  "show-sweeps",
   "show-body",
   "show-nominal",
   "show-active",
@@ -792,6 +929,7 @@ $("show-room").onchange = () => {
   if (room) room.visible = $("show-room").checked;
 };
 $("show-flown").onchange = update;
+$("path-span").onchange = update;
 $("show-contact").onchange = update;
 $("focus-contact").onclick = () => {
   if (!record.outcome.position) return;
@@ -804,9 +942,9 @@ $("focus-contact").onclick = () => {
 $("focus-tube").onclick = () => {
   play(false);
   cameraMode = "tube";
-  const [e] = currentEpoch(),
-    c = e.candidates[selected];
-  fit(c.points);
+  const [e] = currentEpoch();
+  const c = record.campaign ? e.commitment : e.candidates[selected];
+  if (c?.points) fit(c.points);
 };
 $("focus-failure").onclick = () => {
   play(false);
@@ -831,6 +969,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - lastFrame) / 1000);
   lastFrame = now;
+  // Embedded views are driven by the presentation's shared seek clock.
+  if (embedded && !playing) return;
   if (record) {
     if (playing && resetTimer === null) {
       time = Math.min(
@@ -857,7 +997,7 @@ function frame(now) {
     }
   }
   controls.update();
-  renderer.render(scene, camera);
+  renderScene();
 }
 async function start() {
   await drone.userData.ready;
@@ -875,24 +1015,21 @@ async function start() {
       strong.textContent = env.label;
       small.textContent = env.name;
       b.append(strong, small);
-      b.onclick = () => loadEnvironment(env, record?.variant).catch(fail);
+      b.onclick = () => loadEnvironment(env, record?.variant, activeSet === "campaign" ? campaignSeed : undefined).catch(fail);
       return b;
     }),
   );
   const params = new URLSearchParams(location.search),
     env = envs.find((e) => e.id === params.get("environment")) || envs[0];
-  const variant =
-    Object.keys(scenarios).find(
-      (v) => scenarios[v].number === Number(params.get("scenario")),
-    ) || "method-1";
-  activeSet = params.get("run") === "benchmark" ? "benchmark" : "long";
+  const {set, variant, seed} = requestedRecording(params, scenarios);
+  activeSet = set;
   $("recording-set").value = activeSet;
   $("recording-set").onchange = () => {
     activeSet = $("recording-set").value;
     loadEnvironment(environment || env, record?.variant || variant).catch(fail);
   };
-  await loadEnvironment(env, variant, Number(params.get("attempt")));
-  if (record && location.hash === "#flight-scene") {
+  await loadEnvironment(env, variant, seed);
+  if (record && (embedded || location.hash === "#flight-scene" || params.has("t"))) {
     const startTime = Number(params.get("t"));
     if (Number.isFinite(startTime) && startTime > 0) {
       time = Math.min(startTime, record.metrics.duration);
@@ -901,8 +1038,15 @@ async function start() {
     }
     // A link to one flight should hold its terminal state until the user restarts it.
     $("continue-attempts").checked = false;
-    $("flight-scene").scrollIntoView();
+    if (!embedded) $("flight-scene").scrollIntoView();
   }
+  if (record?.campaign && embedded) {
+    // A same-origin deck can synchronize its canvases to one common clock.
+    window.campaignSeek = seek;
+    seek(time);
+    window.parent.postMessage({type:"campaign-ready", duration:record.metrics.duration}, location.origin);
+  }
+  if (record && params.get("play") === "1") play(true);
   requestAnimationFrame(frame);
 }
 start().catch(fail);

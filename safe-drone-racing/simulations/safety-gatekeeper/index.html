@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Safely racing at the limits of handling</title>
-    <link rel="stylesheet" href="styles.css?v=long-replays-1" />
+    <link rel="stylesheet" href="styles.css?v=campaign-20261226" />
+    <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
     <script type="importmap">
       {
         "imports": {
@@ -18,17 +19,29 @@
   <body>
     <header>
       <a class="brand" href="./">DRONE RACING <span>Gatekeeper</span></a
-      ><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/">Research slides ↗</a
+      ><a href="../../update-slides/">Research slides ↗</a
       ><a href="authors-racing.html">Single-update cases</a
       ><span class="recorded">Recorded simulation</span>
     </header>
     <section class="selection">
+      <div class="recording-controls">
       <label class="recording-set">Recording
         <select id="recording-set">
+          <option value="campaign">Fast laps · multiple seeds</option>
           <option value="long">125 s flight attempts</option>
           <option value="benchmark">45 s timing study</option>
         </select>
       </label>
+      <label class="recording-set" id="campaign-summary" hidden>MPPI seed
+        <select id="seed"></select>
+      </label>
+      <nav id="campaign-sections" aria-label="Current recording" hidden>
+        <a href="#flight-scene">Replay ↓</a>
+        <a href="#campaign-laps">Lap times ↓</a>
+        <a href="#compute-profile">Planning time ↓</a>
+      </nav>
+      <a id="campaign-link" hidden href="?run=campaign">Compare active and passive learning on this course ↗</a>
+      </div>
       <div id="environments" role="tablist" aria-label="Environment"></div>
       <p id="environment-description"></p>
       <div id="variants" role="tablist" aria-label="Comparison"></div>
@@ -54,7 +67,13 @@
         <div class="visual">
           <div class="scene-wrap">
             <canvas id="scene" aria-label="Drone racing replay"></canvas>
-            <div class="scene-title">
+            <div id="drone-locator" aria-hidden="true" hidden></div>
+            <div id="campaign-clock" hidden>
+              <span id="scene-track"></span>
+              <strong id="scene-lap"></strong>
+              <span id="scene-target"></span>
+            </div>
+            <div class="scene-title" id="scene-title">
               Safely racing at the<br />limits of handling.
             </div>
             <div class="camera-controls">
@@ -83,11 +102,24 @@
               ><input id="show-active" type="checkbox" checked /><i
                 class="cyan"
               ></i
-              >Executed reference</label
+              ><span id="active-legend">Executed reference</span></label
+            ><span id="show-backup-key" hidden><i class="violet"></i>Backup</span
+            ><label id="show-mission-control" hidden><input id="show-mission" type="checkbox" checked /><i
+                class="rose"></i>Mission during probe</label
+            ><label id="show-locator-control" hidden><input id="show-locator" type="checkbox" checked />Locator ring</label
+            ><label id="show-sweeps-control" hidden><input id="show-sweeps" type="checkbox" checked />Verified tube</label
             ><label
               ><input id="show-flown" type="checkbox" checked />Flown
-              path</label
-            ><label id="room-control"
+              path</label>
+            <span id="path-span-control" hidden>
+              <select id="path-span" aria-label="Show recorded trajectory">
+                <option value="elapsed">Flight so far</option>
+                <option value="lap">Current lap so far</option>
+                <option value="all">Entire recording</option>
+              </select>
+            </span>
+            <span id="probe-trail-key" hidden><i style="background:#ff4797"></i>Flown probe</span>
+            <label id="room-control"
               ><input id="show-room" type="checkbox" checked />Lab room</label
             ><label id="contact-control" hidden
               ><input id="show-contact" type="checkbox" checked />Contact point
@@ -111,8 +143,28 @@
               <option value=".5">0.5×</option>
               <option value="1" selected>1×</option>
               <option value="2">2×</option>
+              <option value="4">4×</option>
             </select>
           </div>
+          <section id="query-chart" hidden>
+            <div class="query-title">
+              <h3>Residual uncertainty along the nominal lap</h3>
+              <select id="query-axis" aria-label="Residual acceleration component">
+                <option value="mean">Mean over axes</option>
+                <option value="0">World x</option>
+                <option value="1">World y</option>
+                <option value="2">World z</option>
+              </select>
+            </div>
+            <p class="query-key">Interval half-width (m/s²)
+              <span>Initial</span><span>Current</span><span>Drone sector</span>
+            </p>
+            <div class="query-scroll">
+              <div id="query-bars" role="group" aria-label="Inspect one of the 24 nominal requests"></div>
+            </div>
+            <p id="query-readout"></p>
+            <p class="muted">The planner divides one lap into 24 equal intervals of the track parameter. Each bar shows the uncertainty at the nominal velocity sampled at that interval’s midpoint. Select a bar to inspect its velocity, acceleration and tracking priority. The samples stay fixed as the drone learns.</p>
+          </section>
           <div class="plots">
             <div>
               <h3>Speed</h3>
@@ -131,9 +183,15 @@
           <div class="decision-steps">
             <button id="previous-decision" type="button">Previous decision</button>
             <button id="next-decision" type="button">Next decision</button>
+            <button id="next-probe" type="button" hidden>Next probe</button>
             <button id="next-choice" type="button">Next change in selection</button>
           </div>
           <p id="geometry-status" class="muted" role="status" hidden></p>
+          <div id="campaign-decision" hidden>
+            <p id="decision-summary"></p>
+            <dl id="decision-metrics"></dl>
+            <p id="decision-context" class="muted"></p>
+          </div>
           <div id="gatekeeper-controls">
             <h3>Candidate switching time</h3>
             <p id="selection-rule"></p>
@@ -195,12 +253,39 @@
           </details>
         </aside>
       </section>
-      <section class="comparison">
+      <section class="comparison" id="campaign-laps" hidden>
+        <h2>Lap times by controller</h2>
+        <p id="paired-summary"></p>
+        <p id="campaign-conditions"></p>
+        <div class="profile-scroll" role="region" aria-label="Replay a completed lap" tabindex="0">
+          <table class="profile-table" id="lap-table">
+            <caption id="lap-caption"></caption>
+            <thead id="campaign-head"></thead>
+            <tbody id="campaign-body"></tbody>
+            <tfoot id="campaign-foot"></tfoot>
+          </table>
+        </div>
+        <p class="muted">Select a lap time to replay that controller from the start of the lap. A dash means that the lap was unfinished or the statistic is unavailable. The final three-lap mean requires three complete flying laps.</p>
+        <a id="data-campaign" download>Download this flight’s replay and timing data (compressed JSON)</a>
+        <span id="campaign-downloads" hidden> ·
+          <a href="data/campaign/laps.csv" download>All laps and replay links (CSV)</a> ·
+          <a href="data/campaign/summary.json" download>Audit results and archive hashes (JSON)</a>
+          <br>Active flight paths ·
+          <a href="measurements/campaign/active-paths-71.png">Seed 71</a> ·
+          <a href="measurements/campaign/active-paths-72.png">Seed 72</a> ·
+          <a href="measurements/campaign/active-3d-71.png">Seed 71 in 3D</a> ·
+          <a href="measurements/campaign/active-3d-72.png">Seed 72 in 3D</a>
+          <br>Comparison plots ·
+          <a href="measurements/campaign/lap-times.png">Lap times</a> ·
+          <a href="measurements/campaign/state-space.png">Velocity and acceleration</a>
+        </span>
+      </section>
+      <section class="comparison" id="legacy-comparison">
         <h2>Same controller, three comparisons</h2>
         <p id="requested-flight"></p>
         <p>Method 1 and Baseline 2 use the same model mismatch. Method 1 adds tube verification and backup selection. Baseline 1 uses matching dynamics.</p>
         <div id="comparison-results"></div>
-        <p><a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/course-results">Compare track videos, lap times and replanning times</a> · <a href="measurements/extended-flights/course-results.json">Download measurements</a></p>
+        <p><a href="../../update-slides/#/course-results">Compare track videos, lap times and replanning times</a> · <a href="measurements/extended-flights/course-results.json">Download measurements</a></p>
         <details><summary>Replay resolution and downloads</summary>
           <p>The simulator integrates at 1 ms. The replay keeps every recorded 10 ms plant sample. During playback the browser interpolates the pose and refreshes it about every 60 ms, subject to the display frame rate. Each candidate retains its 250 interval checks and every 10 ms position box in its validated prefix.</p>
           <p>Extended recordings load the flight summary first. Moving the time cursor loads full-precision position geometry for eight planning decisions at a time. The displayed flight ends at the last executed sample. <a href="data/long/geometry-audit.json">Compare the extended replays with their source recordings</a>.</p>
@@ -253,7 +338,7 @@
           <p id="profile-runtime-description"></p>
           <dl id="profile-runtime-stages"></dl>
         </div>
-        <a href="https://kalebbennaveed.github.io/autonomous-drone-racing-local/update-slides/#/compute-planner">Parallel planning timings ↗</a> ·
+        <a href="../../update-slides/#/compute-planner">Parallel planning timings ↗</a> ·
         <a href="compute-profile.html">Full compute profile ↗</a>
       </section>
       <section class="method" id="mppi-profile" aria-labelledby="mppi-profile-heading">
@@ -283,7 +368,28 @@
           Separate compilation and intermediate writes affect these diagnostic times. The flight timings above use the complete planner.</p>
         <a href="measurements/compute-profile/experiments/mppi-stages/stage-timings.json">Download the stage measurements (JSON)</a>
       </section>
-      <section class="method">
+      <section class="method" id="campaign-method" hidden>
+        <h2>How the flights compare</h2>
+        <div class="method-grid">
+          <div>
+            <h3>Common mission</h3>
+            <p>The four courses use the same flight controller and a 0.19 m body radius. Within each course, the five modes share the target trajectory, starting state and mission planner settings. The matched-model flight uses the predictor as its plant. The other four flights share the same model mismatch.</p>
+            <p>All runs start at rest. The target assumes a flying start, so lap 1 appears separately. Each lap ends when the drone returns through the start gate after crossing all intervening gates in order.</p>
+          </div>
+          <div>
+            <h3>Exploration and safety</h3>
+            <p>Both learners update the residual model from executed measurements. After one lap, active MPPI can change a verified mission’s velocity commands to reproduce nominal velocities with high residual uncertainty. Each change requires a new backup starting at the predicted switch state.</p>
+            <p>Gatekeeper verifies the maneuver and its backup over 2.5 s. The active planner compares the additional information with the extra tracking cost. Without a new verified mission, it skips exploration and retains the previous plan until its original expiry.</p>
+            <p>The method assumes the residual acceleration on each axis depends on that axis’s velocity, independent of location. The checks cover obstacle clearance over the verified horizon under these assumptions. A drone can clear an obstacle and still miss a required gate.</p>
+          </div>
+          <div>
+            <h3>Reading the replay</h3>
+            <p>The gold line shows the current MPPI prediction. Cyan and violet mark the committed plan and its backup. During exploration, a dashed pink line shows the competing mission. The translucent boxes show the committed tube. The ring marks the drone’s position at screen scale.</p>
+            <p>The simulator integrates at 1 ms. The viewer interpolates 20 Hz poses and preserves terminal samples and exact recorded gate times. Each displayed box encloses five consecutive 10 ms swept boxes. The original verification uses the individual boxes.</p>
+          </div>
+        </div>
+      </section>
+      <section class="method" id="legacy-method">
         <h2>What is shared, and what changes</h2>
         <div class="method-grid">
           <div>
@@ -339,6 +445,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=deck-flight-scene-1"></script>
+    <script type="module" src="app.js?v=campaign-20261226"></script>
   </body>
 </html>

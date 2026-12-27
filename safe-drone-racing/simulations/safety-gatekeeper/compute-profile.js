@@ -7,7 +7,16 @@ const stages = [
   ["Total", "total_ms"],
 ];
 
-export function timedStages(verified) {
+export function timedStages(verified, campaign = false, postMission = false) {
+  if (campaign) {
+    const tracked = verified ? [
+      ["Observation updates", "observation_ms"],
+      ["Mission candidate checks and selection", "mission_ms"],
+    ] : [];
+    if (postMission) tracked.push(["Exploration and decision overhead", "post_mission_ms"]);
+    return [["Mission MPPI", "planner_ms"], ...tracked,
+      [postMission || !verified ? "Other planning and dispatch" : "Remaining search and dispatch", "remaining_ms"], stages[5]];
+  }
   return verified ? stages : [stages[0], stages[4], stages[5]];
 }
 
@@ -95,7 +104,8 @@ export function renderComputeProfile(record, course, variant) {
     get("profile-deadlines").textContent = "This recording contains only the initial update.";
   }
 
-  const rows = timedStages(record.gatekeeper_enabled).map(([label, key]) => {
+  const postMission = Number.isFinite(first.computation.post_mission_ms);
+  const rows = timedStages(record.gatekeeper_enabled, record.campaign, postMission).map(([label, key]) => {
     const times = rest.map((epoch) => epoch.computation[key]).sort((a, b) => a - b);
     const sum = times.reduce((a, b) => a + b, 0);
     const values = times.length
@@ -123,17 +133,28 @@ export function renderComputeProfile(record, course, variant) {
   if (settings.iterations && settings.samples) {
     schedule.push(`Each update uses ${settings.iterations} MPPI sampling iterations of ${settings.samples} velocity sequences each.`);
   }
-  if (record.gatekeeper_enabled) {
+  if (record.campaign && record.gatekeeper_enabled) {
+    const count = epochs.filter(e => e.tried_probe).length;
+    const checks = epochs.filter(e => e.passing_paces != null).length;
+    schedule.push(checks ? "Safety checks also evaluated slower mission schedules at " + checks + " updates."
+      : "The mission search and safety checks can also test slower schedules.");
+    if (record.variant === "active") {
+      schedule.push("Additional MPPI searches for information ran at " + count + " updates." +
+        (postMission ? " Exploration and decision overhead includes probe checks and final selection."
+          : " Their search and verification times are included in the remaining time."));
+    }
+  } else if (record.gatekeeper_enabled) {
     const count = epochs.reduce((sum, e) => sum + e.candidates.length, 0);
     schedule.push(`Gatekeeper propagates and checks ${count.toLocaleString("en-US")} candidate tubes across this recording.`);
   }
-  schedule.push(`The neural controller runs at ${1 / record.control_period} Hz. The prediction step is ${record.dt * 1000} ms.`);
+  const step = record.campaign ? record.settings.step : record.dt;
+  schedule.push(`The neural controller runs at ${1 / record.control_period} Hz. The prediction step is ${step * 1000} ms.`);
   if (settings.integration_step) schedule.push(`Ground truth is integrated every ${settings.integration_step * 1000} ms.`);
   get("profile-schedule").textContent = schedule.join(" ");
 
   const runtime = info?.runtime;
   const refinement = get("profile-refinement");
-  refinement.hidden = !(runtime && record.gatekeeper_enabled);
+  refinement.hidden = record.campaign || !(runtime && record.gatekeeper_enabled);
   refinement.textContent = refinement.hidden ? "" :
     "The optimized solver uses the Picard image from the enclosure check for the first remainder refinement. Reuse saves one dynamics evaluation per reachable-set step.";
   get("profile-runtime").hidden = !runtime;
@@ -143,7 +164,7 @@ export function renderComputeProfile(record, course, variant) {
   get("profile-runtime-stages").replaceChildren(...[
     ["Planning, including the first update", runtime.planning_s],
     ["Ground-truth integration and transfer", runtime.truth_integration_s],
-    ["Writing per-update archives", runtime.epoch_archive_s],
+    [record.campaign ? "Recording replay geometry" : "Writing per-update archives", runtime.epoch_archive_s],
     ["Evaluating residual diagnostics", runtime.residual_diagnostics_s],
     ["Setup and other bookkeeping", runtime.setup_and_other_bookkeeping_s],
   ].flatMap(([label, seconds]) => {

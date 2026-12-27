@@ -39,7 +39,7 @@ export function drawFlightDiagnostics(record, time) {
     const w = canvas.clientWidth,
       h = 180,
       dpr = Math.min(devicePixelRatio, 2);
-    const end = samples.at(-1).time, left = 42, right = w - 12, top = 24, bottom = h - 27;
+    const end = samples.at(-1).time || 1, left = 42, right = w - 12, top = 24, bottom = h - 27;
     const x = t => left + (right - left) * t / end;
     const cached = chartCache.get(canvas);
     if (cached?.record === record && cached.width === w && cached.dpr === dpr) {
@@ -71,7 +71,7 @@ export function drawFlightDiagnostics(record, time) {
       ctx.lineTo(right, y(v));
       ctx.stroke();
     }
-    [first, second].forEach((read, k) => {
+    (record.campaign ? [first] : [first, second]).forEach((read, k) => {
       ctx.strokeStyle = ["#71e2db", "#efb75f"][k];
       ctx.fillStyle = ctx.strokeStyle;
       ctx.lineWidth = 1.8;
