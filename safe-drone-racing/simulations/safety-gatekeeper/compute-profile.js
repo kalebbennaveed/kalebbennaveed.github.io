@@ -7,13 +7,13 @@ const stages = [
   ["Total", "total_ms"],
 ];
 
-export function timedStages(verified, campaign = false, postMission = false) {
+export function timedStages(verified, campaign = false, postMission = false, pace = false) {
   if (campaign) {
     const tracked = verified ? [
       ["Observation updates", "observation_ms"],
       ["Mission candidate checks and selection", "mission_ms"],
     ] : [];
-    if (postMission) tracked.push(["Exploration and decision overhead", "post_mission_ms"]);
+    if (postMission) tracked.push([pace ? "Local MPPI, verification and selection" : "Exploration and decision overhead", "post_mission_ms"]);
     return [["Mission MPPI", "planner_ms"], ...tracked,
       [postMission || !verified ? "Other planning and dispatch" : "Remaining search and dispatch", "remaining_ms"], stages[5]];
   }
@@ -105,7 +105,7 @@ export function renderComputeProfile(record, course, variant) {
   }
 
   const postMission = Number.isFinite(first.computation.post_mission_ms);
-  const rows = timedStages(record.gatekeeper_enabled, record.campaign, postMission).map(([label, key]) => {
+  const rows = timedStages(record.gatekeeper_enabled, record.campaign, postMission, record.pace).map(([label, key]) => {
     const times = rest.map((epoch) => epoch.computation[key]).sort((a, b) => a - b);
     const sum = times.reduce((a, b) => a + b, 0);
     const values = times.length
@@ -131,9 +131,14 @@ export function renderComputeProfile(record, course, variant) {
   const schedule = [];
   if (period > 0) schedule.push(`The planner runs at ${1 / period} Hz in simulated time.`);
   if (settings.iterations && settings.samples) {
-    schedule.push(`Each update uses ${settings.iterations} MPPI sampling iterations of ${settings.samples} velocity sequences each.`);
+    schedule.push(`Each ${record.pace ? "mission or local search" : "update"} uses ${settings.iterations} MPPI sampling iterations of ${settings.samples} velocity sequences each.`);
   }
-  if (record.campaign && record.gatekeeper_enabled) {
+  if (record.pace) {
+    const local = epochs.filter(e => e.prefix_valid);
+    const checked = local.reduce((sum,e) => sum + e.prefix_passed.length, 0);
+    schedule.push("Both controllers also run local MPPI after startup. This flight used " + local.length +
+      " local searches and checked " + checked.toLocaleString("en-US") + " additional candidate tubes.");
+  } else if (record.campaign && record.gatekeeper_enabled) {
     const count = epochs.filter(e => e.tried_probe).length;
     const checks = epochs.filter(e => e.passing_paces != null).length;
     schedule.push(checks ? "Safety checks also evaluated slower mission schedules at " + checks + " updates."

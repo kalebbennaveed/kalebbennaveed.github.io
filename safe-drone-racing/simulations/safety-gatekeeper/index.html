@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Safely racing at the limits of handling</title>
-    <link rel="stylesheet" href="styles.css?v=campaign-20261226" />
+    <link rel="stylesheet" href="styles.css?v=pace-1" />
     <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
     <script type="importmap">
       {
@@ -28,6 +28,7 @@
       <label class="recording-set">Recording
         <select id="recording-set">
           <option value="campaign">Fast laps · multiple seeds</option>
+          <option value="pace" id="pace-option" hidden>Gate-only pace trials</option>
           <option value="long">125 s flight attempts</option>
           <option value="benchmark">45 s timing study</option>
         </select>
@@ -40,10 +41,13 @@
         <a href="#campaign-laps">Lap times ↓</a>
         <a href="#compute-profile">Planning time ↓</a>
       </nav>
+      <a id="pace-link" hidden href="?run=pace">Compare backup speeds in the gate-only trials ↗</a>
       <a id="campaign-link" hidden href="?run=campaign">Compare active and passive learning on this course ↗</a>
       </div>
+      <p id="pace-notice" role="status" hidden></p>
       <div id="environments" role="tablist" aria-label="Environment"></div>
       <p id="environment-description"></p>
+      <p id="pace-scope" hidden><strong>Gate-only experiment</strong> · The verifier checks the gate frames and supports. Floor, ceiling and room clearances, including cables, are diagnostics only.</p>
       <div id="variants" role="tablist" aria-label="Comparison"></div>
       <div id="attempt-controls" hidden>
         <label class="recording-set">Independent flight attempt <select id="recording-attempt"></select></label>
@@ -118,7 +122,7 @@
                 <option value="all">Entire recording</option>
               </select>
             </span>
-            <span id="probe-trail-key" hidden><i style="background:#ff4797"></i>Flown probe</span>
+            <span id="probe-trail-key" hidden><i style="background:#ff4797"></i><span id="probe-trail-label">Flown probe</span></span>
             <label id="room-control"
               ><input id="show-room" type="checkbox" checked />Lab room</label
             ><label id="contact-control" hidden
@@ -163,7 +167,8 @@
               <div id="query-bars" role="group" aria-label="Inspect one of the 24 nominal requests"></div>
             </div>
             <p id="query-readout"></p>
-            <p class="muted">The planner divides one lap into 24 equal intervals of the track parameter. Each bar shows the uncertainty at the nominal velocity sampled at that interval’s midpoint. Select a bar to inspect its velocity, acceleration and tracking priority. The samples stay fixed as the drone learns.</p>
+            <p class="muted" id="campaign-query-caption">The planner divides one lap into 24 equal intervals of the track parameter. Each bar shows the uncertainty at the nominal velocity sampled at that interval’s midpoint. Select a bar to inspect its velocity, acceleration and tracking priority. The samples stay fixed as the drone learns.</p>
+            <p class="muted" id="pace-query-caption" hidden></p>
           </section>
           <div class="plots">
             <div>
@@ -191,6 +196,16 @@
             <p id="decision-summary"></p>
             <dl id="decision-metrics"></dl>
             <p id="decision-context" class="muted"></p>
+            <details id="pace-options" hidden>
+              <summary>Compare candidate plans</summary>
+              <div class="profile-scroll" role="region" aria-label="Local MPPI options" tabindex="0">
+                <table>
+                  <thead><tr><th>Plan</th><th>Switch<br>s</th><th>Backup<br>m/s</th><th>Loss</th><th>Gain</th><th>Score</th><th>Decision</th></tr></thead>
+                  <tbody id="pace-rows"></tbody>
+                </table>
+              </div>
+              <p class="muted">Base is the mission candidate. Each local plan pairs a maneuver with a backup. A candidate needs a feasible path and a verified tube. The planner minimizes loss minus weighted gain, breaking ties in favor of minimum loss.</p>
+            </details>
           </div>
           <div id="gatekeeper-controls">
             <h3>Candidate switching time</h3>
@@ -267,6 +282,13 @@
         </div>
         <p class="muted">Select a lap time to replay that controller from the start of the lap. A dash means that the lap was unfinished or the statistic is unavailable. The final three-lap mean requires three complete flying laps.</p>
         <a id="data-campaign" download>Download this flight’s replay and timing data (compressed JSON)</a>
+        <span id="pace-download" hidden>
+          <br>Gate-only comparisons ·
+          <a href="measurements/pace/lap-progress.png">Lap times and uncertainty</a> ·
+          <a href="measurements/pace/state-space.png">Velocity and acceleration</a> ·
+          <a href="measurements/pace/sectors.json" download>Gate splits (JSON)</a> ·
+          <a href="data/pace/summary.json" download>Paired audit (JSON)</a>
+        </span>
         <span id="campaign-downloads" hidden> ·
           <a href="data/campaign/laps.csv" download>All laps and replay links (CSV)</a> ·
           <a href="data/campaign/summary.json" download>Audit results and archive hashes (JSON)</a>
@@ -368,6 +390,26 @@
           Separate compilation and intermediate writes affect these diagnostic times. The flight timings above use the complete planner.</p>
         <a href="measurements/compute-profile/experiments/mppi-stages/stage-timings.json">Download the stage measurements (JSON)</a>
       </section>
+      <section class="method" id="pace-method" hidden>
+        <h2>How the gate-only trials compare</h2>
+        <div class="method-grid">
+          <div>
+            <h3>Shared trajectory and backups</h3>
+            <p>Both controllers start from rest with the same nominal trajectory and residual model. After the initial backup, each update tests three local MPPI maneuvers with two backup choices apiece, alongside the existing mission candidate.</p>
+            <p>The backup follows the course. The earlier switch can retain part of the drone’s forward speed, capped by the local nominal speed and bounded below by the base backup setting. Each candidate gets its own predicted backup path and tube.</p>
+          </div>
+          <div>
+            <h3>What changes the selection</h3>
+            <p>Tracking loss measures predicted position and velocity errors until the next update. Active MPPI rewards predicted reductions in squared uncertainty at nominal velocities during both the search and the final comparison. Both scores include any backup motion during that interval.</p>
+            <p id="pace-learning"></p>
+          </div>
+          <div>
+            <h3>What the verifier checks</h3>
+            <p id="pace-verification"></p>
+            <p>The gold line shows the original MPPI prediction. Cyan marks the selected prefix and violet its backup. The translucent boxes enclose the swept positions. The camera interpolates recorded poses.</p>
+          </div>
+        </div>
+      </section>
       <section class="method" id="campaign-method" hidden>
         <h2>How the flights compare</h2>
         <div class="method-grid">
@@ -445,6 +487,6 @@
     <footer>
       JAX MPPI · NEURAL CONTROL · LEARNED RESIDUAL · DIFFREACH · GATEKEEPER
     </footer>
-    <script type="module" src="app.js?v=campaign-20261226"></script>
+    <script type="module" src="app.js?v=pace-1"></script>
   </body>
 </html>

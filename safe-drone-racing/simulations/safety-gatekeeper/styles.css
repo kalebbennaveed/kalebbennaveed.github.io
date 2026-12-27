@@ -646,3 +646,18 @@ footer {
 #query-bars .here span {color:#ffcb05;font-weight:700}
 #query-chart #query-readout {margin:5px 0;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
 #query-chart .muted {font-size:13px}
+
+/* The gate-only comparison contains exactly two controllers. */
+body.pace #variants {grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pace #environments {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#pace-link {font-weight:600}
+#pace-scope,#pace-notice {border-left:2px solid #ffcb05;padding:7px 14px;background:#222a37}
+#pace-scope strong,#pace-notice,.summary .diagnostic-violation {color:#ffdc64}
+#pace-options {min-width:0}
+#pace-options table {border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+#pace-options :is(th,td) {text-align:right;padding:5px;white-space:nowrap;border-bottom:1px solid var(--edge)}
+#pace-options tr > :first-child {text-align:left}
+#pace-options tr.minimum {color:#ffdc64}
+#pace-options tr.chosen {color:var(--cyan);background:#183336}
+body.pace .workspace > aside {min-width:0}
+body.pace #decision-metrics {grid-template-columns:minmax(0,1fr) auto}

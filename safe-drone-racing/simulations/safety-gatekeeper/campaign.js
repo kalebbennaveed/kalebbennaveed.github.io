@@ -1,3 +1,5 @@
+import {paceModes} from "./pace.js?v=pace-1";
+
 // These flights share one kinematic target. The matched-model flight is a
 // controller diagnostic and must never substitute for that target.
 export const campaignModes = {
@@ -37,7 +39,8 @@ const stops = {
   containment_failure: "Containment failure",
   startup_certificate_failed: "Initial backup failed verification",
 };
-export function outcomeLabel(status) {
+export function outcomeLabel(status, pace = false) {
+  if (pace && status === "collision_or_boundary") return "Gate contact or invalid state";
   return stops[status] ?? status.replaceAll("_", " ");
 }
 
@@ -46,12 +49,12 @@ export function outcomeLabel(status) {
 export function requestedRecording(params, archivedModes) {
   const run = params.get("run");
   const set = run === "archive" || (run === "long" && params.has("attempt"))
-    ? "long" : run === "benchmark" ? "benchmark" : "campaign";
-  const modes = set === "campaign" ? campaignModes : archivedModes;
+    ? "long" : run === "benchmark" ? "benchmark" : run === "pace" ? "pace" : "campaign";
+  const modes = set === "pace" ? paceModes : set === "campaign" ? campaignModes : archivedModes;
   const n = Number(params.get("scenario"));
   const variant = Object.keys(modes).find(key => modes[key].number === n)
-    ?? (set === "campaign" ? "active" : "method-1");
-  const key = set === "campaign" ? "seed" : "attempt";
+    ?? (set === "campaign" || set === "pace" ? "active" : "method-1");
+  const key = set === "campaign" || set === "pace" ? "seed" : "attempt";
   return {set, variant, seed:params.has(key) ? Number(params.get(key)) : undefined};
 }
 
@@ -64,6 +67,7 @@ export async function decodeCampaign(bytes, entry) {
   const raw = JSON.parse(new TextDecoder().decode(bytes));
   if (raw.seed !== entry.seed || raw.variant !== entry.variant ||
       raw.reference_sha256 !== entry.reference_sha256 ||
+      (entry.selector === "pace") !== (raw.selector === "pace") || Boolean(entry.gate_only) !== Boolean(raw.gate_only) ||
       (entry.recording_sha256 && raw.recording_sha256 !== entry.recording_sha256) ||
       raw.status !== entry.status || raw.metrics.duration !== entry.metrics.duration ||
       raw.laps.length !== entry.laps.length || raw.laps.some((t,i) => t !== entry.laps[i]))
@@ -71,13 +75,18 @@ export async function decodeCampaign(bytes, entry) {
   return raw;
 }
 
-export function campaignIndex(manifest, seed) {
+export function campaignIndex(manifest, seed, pace = false) {
   const seeds = [...new Set(manifest.recordings.map(r => r.seed))].sort((a, b) => a - b);
   if (!seeds.length) throw Error("No simulation recordings available for this track.");
   const selectedSeed = seed ?? seeds[0];
   if (!seeds.includes(selectedSeed)) throw Error("No recording for MPPI seed " + selectedSeed + " on this track.");
   const rows = manifest.recordings.filter(r => r.seed === selectedSeed);
   const byMode = new Map(rows.map(r => [r.variant, r]));
+  if (pace && (rows.length !== 2 || !byMode.has("active") || !byMode.has("passive") ||
+      rows.some(r => r.selector !== "pace" || !r.gate_only)))
+    throw Error("Expected a paired gate-only pace trial for this seed.");
+  if (!pace && rows.some(r => r.selector === "pace" || r.gate_only))
+    throw Error("The original campaign cannot contain gate-only trials.");
   if (byMode.size !== rows.length || rows.some(r => !Object.hasOwn(campaignModes, r.variant) ||
       r.target_s !== rows[0].target_s || r.reference_sha256 !== rows[0].reference_sha256))
     throw Error("Inconsistent campaign scenario index.");
@@ -109,6 +118,7 @@ export function flightPhase(e, time) {
   if (!e.commitment) return "No commitment";
   if (e.commitment.switch_seconds == null) return "Direct tracking";
   if (time >= e.commitment.start_time + e.commitment.switch_seconds - 1e-8) return "Backup";
+  if (e.selector === "pace") return e.commitment.probe ? "Information-weighted plan" : "Mission tracking";
   if (e.commitment.probe) return "Information gathering";
   return e.survey && e.decision === "survey_lap" ? "Survey lap" : "Mission tracking";
 }
@@ -119,7 +129,8 @@ export function executedProbeSegments(record) {
   let j = 0;
   return record.samples.slice(0,-1).map(sample => {
     while (record.epochs[j+1]?.time <= sample.time + 1e-8) j++;
-    return flightPhase(record.epochs[j], sample.time) === "Information gathering";
+    const phase = flightPhase(record.epochs[j], sample.time);
+    return phase === "Information gathering" || phase === "Information-weighted plan";
   });
 }
 
@@ -175,9 +186,10 @@ export function campaignRecord(data, manifest) {
       (computation.post_mission_ms || 0);
     return {...e, commitment, computation};
   });
-  const label = outcomeLabel(status);
+  const pace = data.selector === "pace" && data.gate_only === true;
+  const label = outcomeLabel(status, pace);
   return {
-    ...data, campaign:true, audited:manifest.audited === true,
+    ...data, campaign:true, pace, audited:manifest.audited === true,
     track:manifest.track, epochs:updates, samples, dt, horizon,
     control_period:dt, gatekeeper_enabled:filtered, collision_model:{radius:settings.body_radius},
     outcome:{label, time:metrics.duration, position:status === "collision_or_boundary" ? samples.at(-1).state.slice(0,3) : null},

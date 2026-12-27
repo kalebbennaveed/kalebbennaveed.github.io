@@ -1,4 +1,5 @@
-import {campaignModes, matchedLaps, completedAt, flightPhase, outcomeLabel} from "./campaign.js?v=campaign-20261226";
+import {campaignModes, matchedLaps, completedAt, flightPhase, outcomeLabel} from "./campaign.js?v=pace-1";
+import {paceModes, paceDecision} from "./pace.js?v=pace-1";
 
 const $ = name => document.getElementById(name);
 const num = (n, digits=2) => Number.isFinite(n) ? n.toFixed(digits) : "—";
@@ -20,7 +21,14 @@ const reasons = {
   learning_disabled:"",
 };
 
-export function configureCampaign(enabled, environment, seed) {
+export function configureCampaign(enabled, environment, seed, pace = false) {
+  document.body.classList.toggle("pace", pace);
+  $("pace-scope").hidden = !pace;
+  $("pace-method").hidden = !pace;
+  $("campaign-query-caption").hidden = pace;
+  $("pace-query-caption").hidden = !pace;
+  $("probe-trail-label").textContent = pace ? "Information-weighted prefix" : "Flown probe";
+  $("next-probe").textContent = pace ? "Next information choice" : "Next probe";
   document.body.classList.toggle("campaign", enabled);
   $("query-chart").hidden = true;
   $("campaign-link").hidden = enabled;
@@ -33,7 +41,7 @@ export function configureCampaign(enabled, environment, seed) {
   $("show-locator-control").hidden = !enabled;
   $("campaign-laps").hidden = !enabled;
   $("campaign-decision").hidden = !enabled;
-  $("campaign-method").hidden = !enabled;
+  $("campaign-method").hidden = !enabled || pace;
   $("campaign-clock").hidden = !enabled;
   $("legacy-comparison").hidden = enabled;
   $("legacy-method").hidden = enabled;
@@ -46,7 +54,9 @@ export function configureCampaign(enabled, environment, seed) {
 
 export function showCampaign(record, entries, seeds, onSeed, onJump) {
   prepareQueries(record);
-  const info = campaignModes[record.variant];
+  const modes = record.pace ? paceModes : campaignModes;
+  const info = modes[record.variant];
+  const outcome = status => outcomeLabel(status, record.pace);
   const {seed, variant, metrics:m, target_s:target, laps, status} = record;
   $("seed").replaceChildren(...seeds.map(n => new Option(String(n),String(n))));
   $("seed").value = String(seed);
@@ -61,23 +71,37 @@ export function showCampaign(record, entries, seeds, onSeed, onJump) {
   const rows = [
     laps.length + " complete laps · " + m.gates_passed + " gates",
     "Nominal lap " + num(target) + " s · Best flying lap " + (best ? num(best)+" s" : "unavailable"),
-    outcomeLabel(status) + " at " + num(m.duration) + " of " + record.requested_duration + " s",
+    outcome(status) + " at " + num(m.duration) + " of " + record.requested_duration + " s",
   ];
-  if (variant === "active") rows.push(record.probes + (record.probes === 1 ? " exploratory maneuver" : " exploratory maneuvers"));
+  if (record.pace) {
+    const points = record.epochs.find(e => e.prefix_query_count)?.prefix_query_count;
+    $("pace-query-caption").textContent = "Each bar tracks one of 24 nominal velocities, sampled at the midpoints of equal course sectors. Select a bar to inspect that sector." +
+      (points ? " The information estimate uses " + points + " velocities sampled uniformly in nominal lap time." : "");
+    $("pace-learning").textContent = "Both controllers learn from executed measurements. The model assumes each component of residual acceleration depends only on velocity along that axis." +
+      (record.transport_bounds ? " Each observation also bounds the true residual at neighboring velocities. Subtracting the prior at those velocities gives a second bound on model error." : "");
+    $("pace-verification").textContent = "Every accepted plan requires a valid reachable tube and clearance from gate frames and supports for " +
+      num(record.horizon) + " s. Room surfaces, cables, floor and ceiling are excluded from that check. A negative diagnostic margin indicates a recorded violation of an excluded boundary.";
+    if (variant === "active") rows.push("Information changed the winning plan at " + record.probes + (record.probes === 1 ? " update" : " updates"));
+    rows.push("Minimum gate clearance " + num(m.min_clearance,3) + " m");
+    if (Number.isFinite(m.min_auxiliary_clearance)) rows.push("Minimum diagnostic margin " + num(m.min_auxiliary_clearance,3) + " m");
+  } else if (variant === "active") rows.push(record.probes + (record.probes === 1 ? " exploratory maneuver" : " exploratory maneuvers"));
   $("run-summary").replaceChildren(...rows.map(t => element("p",t)));
+  if (record.pace && m.min_auxiliary_clearance < 0)
+    $("run-summary").lastElementChild.classList.add("diagnostic-violation");
   $("contact-control").hidden = !record.outcome.position;
   $("focus-contact").hidden = !record.outcome.position;
   $("contact-detail").hidden = status === "completed";
-  $("contact-detail").textContent = outcomeLabel(status) + " at " + num(m.duration) + " s." +
+  $("contact-detail").textContent = outcome(status) + " at " + num(m.duration) + " s." +
     (record.outcome.position ? " The red cross marks the drone’s center at that sample." : "");
   $("baseline-note").hidden = record.gatekeeper_enabled;
   $("show-backup-key").hidden = !record.gatekeeper_enabled;
   $("show-sweeps-control").hidden = !record.gatekeeper_enabled;
-  $("show-mission-control").hidden = variant !== "active";
+  $("show-mission-control").hidden = record.pace || variant !== "active";
   $("next-probe").hidden = variant !== "active";
-  $("scene-track").textContent = info.label + " · seed " + seed;
+  $("scene-track").textContent = (record.pace ? "Gate-only · " : "") + info.label + " · seed " + seed;
   $("data-campaign").href = $("recording-download").href;
-  $("campaign-downloads").hidden = !record.audited;
+  $("campaign-downloads").hidden = !record.audited || record.pace;
+  $("pace-download").hidden = !record.audited || !record.pace;
   const pair = matchedLaps(entries);
   const matchSummary = $("paired-summary");
   if (pair) {
@@ -97,7 +121,7 @@ export function showCampaign(record, entries, seeds, onSeed, onJump) {
       ? " One or both learning flights stopped early. See the outcomes below." : "");
   $("lap-caption").textContent = "Lap times in seconds · MPPI seed " + seed;
   const head = element("tr");
-  for (const name of ["Lap", "Nominal", ...entries.map(e => campaignModes[e.variant].label)]) {
+  for (const name of ["Lap", "Nominal", ...entries.map(e => modes[e.variant].label)]) {
     const cell = element("th", name);
     cell.scope = "col";
     head.append(cell);
@@ -121,7 +145,7 @@ export function showCampaign(record, entries, seeds, onSeed, onJump) {
         const time = entry.laps.slice(0,lap).reduce((a,b) => a+b, 0);
         const btn = element("button", num(entry.laps[lap]));
         btn.type = "button";
-        btn.title = "Replay " + campaignModes[entry.variant].label + ", lap " + (lap+1);
+        btn.title = "Replay " + modes[entry.variant].label + ", lap " + (lap+1);
         btn.setAttribute("aria-label", btn.title + ", " + btn.textContent + " seconds");
         btn.onclick = () => onJump(entry.variant, time);
         cell.replaceChildren(btn);
@@ -144,8 +168,12 @@ export function showCampaign(record, entries, seeds, onSeed, onJump) {
     footer("Last flying lap", r => r.laps.length >= 2 ? num(r.laps.at(-1))+" (L"+r.laps.length+")" : "—"),
     footer("Best flying lap", r => r.laps.length >= 2 ? num(Math.min(...r.laps.slice(1))) : "—"),
     footer("Last 3 flying laps", r => r.laps.length >= 4 ? num(r.laps.slice(-3).reduce((a,b)=>a+b,0)/3) : "—"),
+    ...(record.pace ? [
+      footer("Min. gate clearance (m)", r => num(r.metrics.min_clearance,3)),
+      footer("Min. diagnostic margin (m)", r => num(r.metrics.min_auxiliary_clearance,3)),
+    ] : []),
     footer("Recorded (s)", r => num(r.metrics.duration)),
-    footer("Outcome", r => outcomeLabel(r.status)),
+    footer("Outcome", r => outcome(r.status)),
   );
 }
 
@@ -164,6 +192,7 @@ function planLabel(origin) {
 // Only the origin identifies the plan in force. Checks at a retained update
 // describe new alternatives, never a replacement for the original schedule.
 export function decisionReadout(record, index) {
+  if (record.pace) return paceDecision(record, index);
   const e = record.epochs[index], c = e.commitment;
   let summary = reasons[e.decision] || "";
   const values = [];
@@ -215,7 +244,14 @@ export function decisionReadout(record, index) {
 }
 
 export function campaignDecision(record, index) {
-  const {summary, values, context, desc} = decisionReadout(record, index);
+  const {summary, values, context, desc, options} = decisionReadout(record, index);
+  $("pace-options").hidden = !options?.length;
+  if (options) $("pace-rows").replaceChildren(...options.map(o => {
+    const row = element("tr");
+    row.className = o.selected ? "chosen" : o.minimum ? "minimum" : "";
+    row.append(element("th",o.label), ...[num(o.delay),num(o.speed),num(o.cost),num(o.gain,4),num(o.score),o.status].map(text => element("td", text)));
+    return row;
+  }));
   $("focus-tube").disabled = !record.epochs[index].commitment?.points?.length;
   $("next-probe").disabled = !record.epochs.some((p,i) => i > index && p.source === "explore");
   $("decision-summary").textContent = summary;
@@ -239,7 +275,7 @@ export function campaignClock(record, epoch, time) {
     (complete ? " · Last lap " + num(record.laps[complete-1]) + " s" : "");
   $("gate-count").textContent = gates + " gates passed";
   $("drone-locator").className = ended && record.status !== "completed" ? "stopped"
-    : phase === "Information gathering" ? "probe" : phase === "Backup" ? "backup" : "";
+    : (phase === "Information gathering" || phase === "Information-weighted plan") ? "probe" : phase === "Backup" ? "backup" : "";
   $("scene-status").textContent = ended ? record.outcome.label : phase;
   $("active-title").textContent = ended ? record.outcome.label : phase;
 }

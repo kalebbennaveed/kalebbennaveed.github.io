@@ -13,17 +13,29 @@ import { candidateDecision, activeCommitment } from "./decision-state.js?v=long-
 import { drawTubeProfile } from "./tube-profile.js?v=long-replays-1";
 import { drawFlightDiagnostics } from "./flight-diagnostics.js?v=campaign-20261226";
 import { scenarios, scenarioFor } from "./scenarios.js?v=devquad-full-45";
-import { campaignIndex, campaignModes, campaignRecord, decisionPaths, decodeCampaign, executedProbeSegments, requestedRecording } from "./campaign.js?v=campaign-20261226";
-import { campaignClock, campaignDecision, configureCampaign, showCampaign } from "./campaign-view.js?v=campaign-20261226";
-import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=campaign-20261226";
+import { campaignIndex, campaignModes, campaignRecord, decisionPaths, decodeCampaign, executedProbeSegments, requestedRecording } from "./campaign.js?v=pace-1";
+import { campaignClock, campaignDecision, configureCampaign, showCampaign } from "./campaign-view.js?v=pace-1";
+import { renderComputeProfile, renderPairedProfile, timedStages } from "./compute-profile.js?v=pace-1";
 
+import { paceCourses, paceDestination, paceModes } from "./pace.js?v=pace-1";
 import { unpack, ReplayGeometry } from "./long-replay.js?v=1";
 
-const recordingVersion = "campaign-20261226";
+const recordingVersion = "pace-1";
 const embedded = document.documentElement.classList.contains("embedded");
-let manifest, seedOptions, campaignSeed;
+let manifest, seedOptions, campaignSeed, paceTracks = [];
+const pairedCollection = () => activeSet === "campaign" || activeSet === "pace";
+function updateCollectionLinks(env, seed, variant) {
+  const pace = activeSet === "pace";
+  const dest = paceDestination(paceTracks, env.id, seed, variant);
+  $("pace-option").hidden = !dest;
+  $("pace-link").hidden = activeSet !== "campaign" || !dest;
+  if (dest) $("pace-link").href = "?" + new URLSearchParams(dest);
+  for (const tab of document.querySelectorAll("[data-environment]")) {
+    tab.hidden = pace && !paceTracks.some(c => c.environment === tab.dataset.environment);
+  }
+}
 function scenario(record) {
-  return record.campaign ? campaignModes[record.variant] : scenarioFor(record);
+  return record.pace ? paceModes[record.variant] : record.campaign ? campaignModes[record.variant] : scenarioFor(record);
 }
 function dataBase(env) {
   return activeSet === "benchmark" ? `./data/${env.directory}` : `./data/${activeSet}/${env.id}/`;
@@ -268,7 +280,7 @@ function charts() {
 }
 function timing(e) {
   $("timing").replaceChildren(
-    ...timedStages(record.gatekeeper_enabled, record.campaign, Number.isFinite(e.computation.post_mission_ms)).flatMap(([name, key]) => {
+    ...timedStages(record.gatekeeper_enabled, record.campaign, Number.isFinite(e.computation.post_mission_ms), record.pace).flatMap(([name, key]) => {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
       dt.textContent = name;
@@ -657,7 +669,7 @@ async function showVariant(variant, token, seed, autoplay) {
   const url = new URL(base + entry.file, location.href);
   url.searchParams.set("v", entry.replay_sha256?.slice(0, 16) || recordingVersion);
   let data, reader, first;
-  if (activeSet === "campaign") {
+  if (pairedCollection()) {
     const raw = await decodeCampaign(await unpack(url), entry);
     if (token !== request) return;
     data = campaignRecord(raw, manifest);
@@ -704,7 +716,8 @@ async function showVariant(variant, token, seed, autoplay) {
   route.visible = $("show-route").checked;
   $("room-control").hidden = !room;
   if (room) room.visible = $("show-room").checked;
-  configureCampaign(Boolean(record.campaign), environment.id, entry.seed);
+  configureCampaign(Boolean(record.campaign), environment.id, entry.seed, record.pace);
+  updateCollectionLinks(environment, entry.seed, variant);
   $("contact-detail").hidden = false;
   $("show-sweeps-control").hidden = true;
   $("show-backup-key").hidden = true;
@@ -762,6 +775,11 @@ async function loadEnvironment(env, variant, seed) {
 
 async function showEnvironment(env, variant, token, seed) {
   play(false);
+  if (activeSet === "pace") {
+    const dest = paceDestination(paceTracks, env.id, seed, variant);
+    if (!dest) throw Error("No gate-only trials are available on this course.");
+    seed = dest.seed;
+  }
   const base = dataBase(env);
   $("loading").hidden = false;
   $("content").inert = true;
@@ -775,16 +793,16 @@ async function showEnvironment(env, variant, token, seed) {
   if (token !== environmentRequest) return;
   environment = env;
   const order = ["method-1", "baseline-1", "baseline-2"];
-  if (activeSet === "campaign") {
+  if (pairedCollection()) {
     manifest = incoming;
-    ({seed:campaignSeed, seeds:seedOptions, entries} = campaignIndex(manifest, seed));
+    ({seed:campaignSeed, seeds:seedOptions, entries} = campaignIndex(manifest, seed, activeSet === "pace"));
     seed = campaignSeed;
   } else {
     entries = activeSet === "long"
       ? [...incoming].sort((a,b) => order.indexOf(a.variant) - order.indexOf(b.variant))
       : incoming;
   }
-  const modes = activeSet === "campaign" ? campaignModes : scenarios;
+  const modes = activeSet === "pace" ? paceModes : activeSet === "campaign" ? campaignModes : scenarios;
   $("environment-description").textContent = env.description;
   document
     .querySelectorAll("[data-environment]")
@@ -801,15 +819,15 @@ async function showEnvironment(env, variant, token, seed) {
       title.textContent = modes[e.variant].label;
       sub.textContent = modes[e.variant].subtitle;
       b.append(title, sub);
-      b.onclick = () => loadVariant(e.variant, activeSet === "campaign" ? campaignSeed : undefined).catch(fail);
+      b.onclick = () => loadVariant(e.variant, pairedCollection() ? campaignSeed : undefined).catch(fail);
       return b;
     }),
   );
   $("variants").inert = false;
   if (!entries.some(e => e.variant === variant)) {
-    if (activeSet === "campaign" && Object.hasOwn(campaignModes, variant) && manifest.audited)
+    if (pairedCollection() && Object.hasOwn(modes, variant) && manifest.audited)
       throw Error("The requested mode is missing from the audited campaign.");
-    variant = activeSet === "campaign" ? entries[0].variant : "method-1";
+    variant = pairedCollection() ? entries[0].variant : "method-1";
   }
   await loadVariant(variant, seed);
 }
@@ -1015,18 +1033,45 @@ async function start() {
       strong.textContent = env.label;
       small.textContent = env.name;
       b.append(strong, small);
-      b.onclick = () => loadEnvironment(env, record?.variant, activeSet === "campaign" ? campaignSeed : undefined).catch(fail);
+      b.onclick = () => loadEnvironment(env, record?.variant, pairedCollection() ? campaignSeed : undefined).catch(fail);
       return b;
     }),
   );
-  const params = new URLSearchParams(location.search),
-    env = envs.find((e) => e.id === params.get("environment")) || envs[0];
+  const params = new URLSearchParams(location.search);
   const {set, variant, seed} = requestedRecording(params, scenarios);
   activeSet = set;
+  const requested = envs.find(e => e.id === params.get("environment"));
+  let env = requested || envs[0];
+  // The original collection still works in checkouts without the optional
+  // experiment. Ordinary slide embeds never fetch an unrelated catalog.
+  if (!embedded || activeSet === "pace") {
+    const catalog = await fetch("./data/pace/index.json?v=" + recordingVersion, {cache:"no-cache"})
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    paceTracks = paceCourses(catalog, envs);
+    if (activeSet === "pace") {
+      if (!paceTracks.length) {
+        activeSet = "campaign";
+        $("pace-notice").textContent = "Gate-only recordings are unavailable. Showing the original campaign.";
+      } else {
+        if (!paceDestination(paceTracks, env.id, seed, variant)) {
+          env = envs.find(e => e.id === paceTracks[0].environment);
+          if (requested) $("pace-notice").textContent =
+            "This course has no paired trial. Showing gate-only recordings for " + env.name + ".";
+        }
+        if (seed != null && paceDestination(paceTracks,env.id,seed,variant).seed !== seed)
+          $("pace-notice").textContent += " The requested seed is unavailable. Showing the first recorded seed.";
+      }
+      $("pace-notice").hidden = !$("pace-notice").textContent;
+    }
+  }
+  updateCollectionLinks(env, seed, variant);
   $("recording-set").value = activeSet;
   $("recording-set").onchange = () => {
+    $("pace-notice").hidden = true;
+    const retainSeed = pairedCollection();
     activeSet = $("recording-set").value;
-    loadEnvironment(environment || env, record?.variant || variant).catch(fail);
+    const sameSeed = retainSeed && pairedCollection() ? campaignSeed : undefined;
+    loadEnvironment(environment || env, record?.variant || variant, sameSeed).catch(fail);
   };
   await loadEnvironment(env, variant, seed);
   if (record && (embedded || location.hash === "#flight-scene" || params.has("t"))) {
