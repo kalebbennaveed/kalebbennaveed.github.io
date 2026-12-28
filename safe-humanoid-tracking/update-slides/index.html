@@ -143,7 +143,7 @@
 <p><img data-src="assets/brand/university-of-michigan.png" alt="University of Michigan"></p>
 </div>
 <aside class="notes">
-<p>SafeMimic studies how a humanoid can follow a recording, avoid obstacles and stay upright. The next slide summarizes the three new controllers. The Comparison tab contains the methods, test protocols and recorded replays.</p>
+<p>SafeMimic studies how a humanoid can follow a recording, avoid obstacles and stay upright. The Pilots tab covers the 128-update runs. Joint training covers the three 20,000-update methods and their training curves. Open the Joint training tab for results, videos, costs and the status of the remaining evaluations.</p>
 <p>Kaleb Ben Naveed, University of Michigan. <a href="https://arxiv.org/abs/2611.20452">XMimic paper by Bohlinger and Peters</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -157,9 +157,1568 @@
           display:block!important;
       }</style></aside>
 </section>
+<section id="joint-overview" class="slide level2 predict joint-summary">
+<h2>Obstacle avoidance after 20,000 iterations</h2>
+<p>All three methods finished training on ACES. Each learned <strong>one controller for 40 motions and five scenes</strong>. Direct QP finished evaluation. Both barrier evaluations are queued.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Test</th>
+<th style="text-align: right;">Starting tracker</th>
+<th style="text-align: right;">Direct QP off</th>
+<th style="text-align: right;">Direct QP on</th>
+<th style="text-align: right;">Affine CBF</th>
+<th style="text-align: right;">Nonlinear CBF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/joint-static">Empty floor</a></td>
+<td style="text-align: right;">400 / 400</td>
+<td style="text-align: right;">400 / 400</td>
+<td style="text-align: right;"><strong>400 / 400</strong></td>
+<td style="text-align: right;">Queued</td>
+<td style="text-align: right;">Queued</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/joint-static">Three balls</a></td>
+<td style="text-align: right;">8 / 400</td>
+<td style="text-align: right;">10 / 400</td>
+<td style="text-align: right;"><strong>10 / 400</strong></td>
+<td style="text-align: right;">Queued</td>
+<td style="text-align: right;">Queued</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/joint-static">Three balls and walls</a></td>
+<td style="text-align: right;">8 / 400</td>
+<td style="text-align: right;">9 / 400</td>
+<td style="text-align: right;"><strong>9 / 400</strong></td>
+<td style="text-align: right;">Queued</td>
+<td style="text-align: right;">Queued</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/joint-dodges">Moving Ball</a></td>
+<td style="text-align: right;">3.53%</td>
+<td style="text-align: right;">3.80%</td>
+<td style="text-align: right;"><strong>4.00%</strong></td>
+<td style="text-align: right;">Queued</td>
+<td style="text-align: right;">Queued</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/joint-dodges">Ground Stick</a></td>
+<td style="text-align: right;">0.16%</td>
+<td style="text-align: right;">0.18%</td>
+<td style="text-align: right;"><strong>0.25%</strong></td>
+<td style="text-align: right;">Queued</td>
+<td style="text-align: right;">Queued</td>
+</tr>
+</tbody>
+</table>
+<p>Static scores count ten-second trials completed upright with 2 cm clearance. Moving scores count dodges out of 135,712 attacks aimed at the robot for each obstacle.</p>
+<p><strong>Direct QP</strong> kept the robot upright in all static trials. Switching the filter on added no clean trials across the 40 motions and improved moving dodge rates by less than 0.21 percentage points.</p>
+<div class="foot">
+<p><a href="#/joint-architecture">Three methods</a> · <a href="#/joint-learning">Training curves</a> · <a href="#/joint-historical">Original 768 tests</a> · <a href="#/joint-replays">Replays</a> · <a href="#/joint-data">Run records</a> · 28 December 2026</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Each column uses one controller across all five rows. The starting tracker sees no obstacles. The next two columns use the same Direct actor with its quadratic program disabled and enabled at test time.</li>
+<li>CBF stands for control barrier function. Both barrier methods also solve a quadratic program. Their training curves are available, but neither has a test score yet.</li>
+<li>The separate original walk and run set uses 768 obstacle starts. It should not be added to these 800 all-motion obstacle trials. The two sets differ in geometry and motion coverage.</li>
+<li>The earlier pilots used separate specialist policies, more prior obstacle training and different loss weights. They are a different experiment.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES evaluation 2585633. <a href="assets/joint/scores.json">Checkpoint scores and paired comparisons</a>. Status checked on 28 December 2026.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-architecture" class="slide level2 predict">
+<h2>One policy per method across five scenes</h2>
+<p><img data-src="assets/joint/architecture.svg" class="pred-block" alt="Three alternatives for the 50 Hz control loop. Each XMimic actor proposes 29 joint commands and correction costs. A tests each future margin, B tests the rate of the first-peak barrier and C tests its next value. One quadratic program adjusts the command before MuJoCo executes it."></p>
+<p>Each controller uses <strong>one branch</strong>. The actor learns commands and correction costs. A learned model predicts motion. Geometry and derivatives give the quadratic program (QP) its constraints. Branches B and C use control barrier functions (CBFs).</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The earlier 128-update pilots used separate starting policies for static obstacles, Ball and Stick. These three runs start from the same tracker and each policy covers every scene.</li>
+<li>Each run uses one branch of the diagram throughout. A quadratic program (QP) changes only the present action. The actor responds to predicted states inside the forecast without calling the QP again.</li>
+<li>We compare how each controller avoids obstacles while tracking a recording and staying upright. We measure these outcomes separately.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, scripts/hpc/joint_options.sh and xmimic/joint_scene.py. Diagram adapted from the controller comparison in this deck.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-inputs" class="slide level2 predict">
+<h2>State, observations and network dimensions</h2>
+<p>The G1 state <img class="latex-equation latex-inline" src="assets/equations/d2a678929a1e662a3f61d59f.svg" alt="x=(p,R,v,\omega,q,\dot q)" data-latex="x=(p,R,v,\omega,q,\dot q)" style="width:8.718489em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> contains pelvis position and orientation, linear and angular velocities, and 29 joint angles and rates. A quaternion stores rotation in four values, giving 71 stored numbers.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/2bc377f603e4d4618d5f664c.svg" alt="\mathcal X=\mathbb R^3\times SO(3)\times\mathbb R^6\times\mathbb R^{29}\times\mathbb R^{29},\qquad \dim\mathcal X=70." data-latex="\mathcal X=\mathbb R^3\times SO(3)\times\mathbb R^6\times\mathbb R^{29}\times\mathbb R^{29},\qquad \dim\mathcal X=70." style="width:23.450243em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Network</th>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reference encoder</td>
+<td style="text-align: left;">10 future frames, 730 values</td>
+<td style="text-align: left;">32 motion features</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Actor and cost head</td>
+<td style="text-align: left;">990 history, 32 motion and 56 scene values</td>
+<td style="text-align: left;">29 commands and 29 costs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear (A, C)</td>
+<td style="text-align: left;">71 state, 33 physics and 29 command values</td>
+<td style="text-align: left;">70 state increments</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine (B)</td>
+<td style="text-align: left;">71 state and 33 physics values</td>
+<td style="text-align: left;">35 drifts and <img class="latex-equation latex-inline" src="assets/equations/c1bbba41957fa2e8627a23c0.svg" alt="35\times29" data-latex="35\times29" style="width:3.622220em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.283333em;margin:0 -0.200000em;"> gains</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Training critic</td>
+<td style="text-align: left;">184 state and physics, 730 reference and 56 scene values</td>
+<td style="text-align: left;">One tracking value</td>
+</tr>
+</tbody>
+</table>
+<p>The 56 scene values encode three objects and four walls. Velocity comes from successive positions. The actor receives no task label or countdown.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>A unit quaternion stores the three rotational degrees of freedom in four scalars. Replay therefore stores 71 numbers. The model’s 71 invariant input features form a separate representation.</li>
+<li>Ten 99-value observations contain joint offsets and rates, pelvis angular velocity, gravity direction, previous commands and relative reference orientation. The actor takes 1,078 values after reference encoding. The critic takes 970.</li>
+<li>Each of three object slots contains a presence flag, velocity validity, relative center, half-axis, radius and measured velocity. Four wall slots each encode presence, inward normal and distance. These give 36 object and 20 wall values in the robot’s heading frame. The first observation gives no velocity. The policy receives no scene label or attack countdown.</li>
+<li>Physical context includes friction, 29 joint offsets and three center-of-mass offsets. A and C use three hidden layers of width 1,024. B uses two of width 256. The motion encoder and command decoder have hidden widths 2,048, 1,024, 512 and 256. A parallel linear head supplies the costs. The critic has widths 256 and 128.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, xmimic/mdp.py, nets.py, joint_scene.py, algorithm.py and cbf_qp.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-forecast" class="slide level2 predict">
+<h2>From a motion recording to a joint command</h2>
+<p><strong>The actor proposes movement.</strong> At control step <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, the actor <img class="latex-equation latex-inline" src="assets/equations/abd7505c83e40a77950c77f3.svg" alt="\pi_\theta" data-latex="\pi_\theta" style="width:1.422455em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> reads ten observations <img class="latex-equation latex-inline" src="assets/equations/c248808bb20ff648c6a0de38.svg" alt="o_t" data-latex="o_t" style="width:1.236807em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, a motion preview <img class="latex-equation latex-inline" src="assets/equations/cf57edaf472f9225c8066b90.svg" alt="g_t" data-latex="g_t" style="width:1.229053em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> and the scene <img class="latex-equation latex-inline" src="assets/equations/e07c01ee719c4ae6145f6ed4.svg" alt="e_t" data-latex="e_t" style="width:1.217711em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. It proposes 29 joint commands <img class="latex-equation latex-inline" src="assets/equations/cba66f5ac6c25c46df1930ae.svg" alt="\bar u_t" data-latex="\bar u_t" style="width:1.324542em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> and 29 positive correction costs <img class="latex-equation latex-inline" src="assets/equations/b00088d3d5e65ebfc5c8bf60.svg" alt="w_t" data-latex="w_t" style="width:1.468001em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/7588424734eaa7da406af0bc.svg" alt="(\bar u_t,w_t)=\pi_\theta(o_t,g_t,e_t),\qquad W_t=\operatorname{diag}(w_t)." data-latex="(\bar u_t,w_t)=\pi_\theta(o_t,g_t,e_t),\qquad W_t=\operatorname{diag}(w_t)." style="width:19.165852em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><strong>The model previews the response.</strong> Starting from measured state <img class="latex-equation latex-inline" src="assets/equations/baadb2b75f0d25deb74346ee.svg" alt="x_t" data-latex="x_t" style="width:1.323611em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">, model <img class="latex-equation latex-inline" src="assets/equations/2d6b1004f6b1ef0a8919f6f9.svg" alt="F_\omega" data-latex="F_\omega" style="width:1.621948em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> uses physical parameters <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> to predict the next state. The actor reacts to updated observations, motion and obstacles. Repeat for eight steps without calling the filter inside the preview.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/a2e87d986c77eb4a3ddf5cc4.svg" alt="\hat x_0=x_t,\quad \hat u_0=\bar u_t,\quad \hat x_{k+1}=F_\omega(\hat x_k,\hat u_k,\xi),\quad
+\hat u_{k+1}=\pi_\theta^{\rm cmd}(\hat o_{k+1},g_{t+k+1},\hat e_{k+1})." data-latex="\hat x_0=x_t,\quad \hat u_0=\bar u_t,\quad \hat x_{k+1}=F_\omega(\hat x_k,\hat u_k,\xi),\quad
+\hat u_{k+1}=\pi_\theta^{\rm cmd}(\hat o_{k+1},g_{t+k+1},\hat e_{k+1})." style="width:34.520518em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><strong>The filter corrects only the first command.</strong> It uses the forecast to choose <img class="latex-equation latex-inline" src="assets/equations/744d46eb7fff889aa23015d9.svg" alt="d_t" data-latex="d_t" style="width:1.272571em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. The position servos receive targets derived from <img class="latex-equation latex-inline" src="assets/equations/41c27a84e1aa40b770144b83.svg" alt="\bar u_t+d_t" data-latex="\bar u_t+d_t" style="width:3.419327em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;">. After 20 ms the robot measures its state again and repeats the process.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The preview uses local indices starting at zero. The superscript cmd means the command output of the actor. In Affine CBF the transition integrates four 5 ms acceleration predictions.</li>
+<li>The policy learns how much each joint should resist a correction. For example, a command change can have different consequences for an ankle supporting weight and a free arm. The solver computes the actual correction.</li>
+<li>The inner eight-step prediction uses nominal actions. The outer 32-step trajectory for policy learning uses corrected actions. At inference only one forecast and solve are needed per tick.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, xmimic/predictive.py, xmimic/predictive_solver.py and xmimic/sim.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-qp" class="slide level2 predict">
+<h2>How the safety layer adjusts a command</h2>
+<p>Every 20 ms the actor proposes a command <img class="latex-equation latex-inline" src="assets/equations/1540144c1a1605f8ce7a280a.svg" alt="\bar u\in\mathbb R^{29}" data-latex="\bar u\in\mathbb R^{29}" style="width:3.764117em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.239098em;margin:0 -0.200000em;"> and a diagonal matrix <img class="latex-equation latex-inline" src="assets/equations/95eaee1c9ed730ecd31fa701.svg" alt="W" data-latex="W" style="width:1.483334em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> of positive joint costs. The learned model forecasts <strong>eight steps, or 160 ms</strong>, as the actor responds to each predicted state.</p>
+<p>Each method computes a vector <img class="latex-equation latex-inline" src="assets/equations/a1a8140ffc1998e2733b7cbe.svg" alt="b" data-latex="b" style="width:0.829166em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> of predicted violations and a sensitivity matrix <img class="latex-equation latex-inline" src="assets/equations/a4e5a24a3fc62e657cda2b9d.svg" alt="D" data-latex="D" style="width:1.255695em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> with 29 columns. The quadratic program (QP) chooses a correction <img class="latex-equation latex-inline" src="assets/equations/3e8f41fc8020443f0d9fc424.svg" alt="d\in\mathbb R^{29}" data-latex="d\in\mathbb R^{29}" style="width:3.712146em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.239098em;margin:0 -0.200000em;"> and slack <img class="latex-equation latex-inline" src="assets/equations/6f6bd9b24f43411c82f1c2ba.svg" alt="s\in\mathbb R^M" data-latex="s\in\mathbb R^M" style="width:3.700824em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.239098em;margin:0 -0.200000em;"> for <img class="latex-equation latex-inline" src="assets/equations/a13c7d2b562b3b7c747b9c57.svg" alt="M" data-latex="M" style="width:1.479166em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> constraints.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/b653003d1f1968448b478817.svg" alt="\begin{aligned}
+\min_{d,s}\quad&amp;
+\tfrac12 d^\top Wd+\tfrac{\rho}{2}\lVert s\rVert_2^2\\
+\text{subject to}\quad &amp;b+Dd\le s,\quad s\ge0,\quad \lVert d\rVert_\infty\le0.1,\\
+&amp;-20\le\bar u+d\le20 .
+\end{aligned}" data-latex="\begin{aligned}
+\min_{d,s}\quad&amp;
+\tfrac12 d^\top Wd+\tfrac{\rho}{2}\lVert s\rVert_2^2\\
+\text{subject to}\quad &amp;b+Dd\le s,\quad s\ge0,\quad \lVert d\rVert_\infty\le0.1,\\
+&amp;-20\le\bar u+d\le20 .
+\end{aligned}" style="width:21.016185em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The robot executes <img class="latex-equation latex-inline" src="assets/equations/5aabdc75ebe58a5f4559322a.svg" alt="\bar u+d" data-latex="\bar u+d" style="width:2.715158em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.283333em;margin:0 -0.200000em;"> for one step. A higher joint cost discourages changes to that joint. Positive slack allows a predicted violation, so the filter cannot guarantee clearance.</p>
+<p>Method A uses eight rows per condition with slack penalty <img class="latex-equation latex-inline" src="assets/equations/7dad9e526ba1f32d6e0aa08e.svg" alt="\rho=312.5" data-latex="\rho=312.5" style="width:4.528122em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> per row. B and C each use one barrier row per condition with <img class="latex-equation latex-inline" src="assets/equations/56dd4483951464fc02ee7769.svg" alt="\rho=2{,}500" data-latex="\rho=2{,}500" style="width:4.528122em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The controller computes surface gaps from 19 body spheres, using the same body cover across all training scenes. The two posture limits compare pelvis height and the vertical component of its up axis with the reference. They allow absolute differences of 0.25 m and 0.8, respectively.</li>
+<li>The actor learns a context-dependent correction cost per joint. The head maps its outputs to weights between 0.25 and 1.75 with mean one. Forward kinematics, obstacle distances, differentiation of the predictions and the QP solver have no independent trainable parameters.</li>
+<li>The code eliminates slack by taking the positive part of each residual, then uses 32 projected gradient iterations with acceleration. It records the numerical optimality residual separately from slack. The position servos receive normalized joint targets for four 5 ms substeps.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, xmimic/predictive_solver.py, predictive.py and joint_scene.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-direct" class="slide level2 predict">
+<h2>A. Direct QP for clearance and posture</h2>
+<p>Let <img class="latex-equation latex-inline" src="assets/equations/3c83c1aff0382666d6631598.svg" alt="g_{ik}" data-latex="g_{ik}" style="width:1.651913em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> be the surface gap for sphere–obstacle pair <img class="latex-equation latex-inline" src="assets/equations/deac703c49b375abe34d8b4a.svg" alt="i" data-latex="i" style="width:0.744513em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> at future step <img class="latex-equation latex-inline" src="assets/equations/b7d472cc2d831e36432fc4fa.svg" alt="k" data-latex="k" style="width:0.952084em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. For a correction <img class="latex-equation latex-inline" src="assets/equations/9910fb66e029b024656e51e3.svg" alt="d" data-latex="d" style="width:0.920486em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, define the shortfall <img class="latex-equation latex-inline" src="assets/equations/6b5c7266f705f63c8f5e5bea.svg" alt="h_{ik}(d)=0.02\,\mathrm m-g_{ik}(d)" data-latex="h_{ik}(d)=0.02\,\mathrm m-g_{ik}(d)" style="width:10.932867em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">. A positive value means the gap is too small.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/80c2ff58c50973e15ae92c9e.svg" alt="b_{ik}=h_{ik}(0),\qquad D_{ik}=\left.\frac{\partial h_{ik}(d)}{\partial d}\right|_{d=0},\qquad k=1,\ldots,8." data-latex="b_{ik}=h_{ik}(0),\qquad D_{ik}=\left.\frac{\partial h_{ik}(d)}{\partial d}\right|_{d=0},\qquad k=1,\ldots,8." style="width:24.351392em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p><strong>One row per pair at each step.</strong> The derivative includes how the actor responds to the predicted motion after the first command. The filter checks 19 body spheres against each object and wall.</p>
+<p><strong>Posture.</strong> Four more rows per step limit changes from the reference pelvis height and uprightness. The bounded room has up to <img class="latex-equation latex-inline" src="assets/equations/612adf50ee84d937f4525760.svg" alt="8(19\times7+4)=1{,}096" data-latex="8(19\times7+4)=1{,}096" style="width:9.733322em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> rows.</p>
+<p><strong>Example.</strong> If a foot will miss a rod by 1 cm, the predicted shortfall is 1 cm. The solver uses the derivative to find joint changes that could recover the missing clearance.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The nonlinear model advances the state by 20 ms. Each step updates observation history, recording index and obstacle positions. An object with no measured velocity stays fixed in the preview.</li>
+<li>The bounded room has up to 19 times 7 geometric conditions plus four posture conditions. A evaluates up to 1,096 rows across eight steps. Its per-row slack weight is 312.5, or 2,500 divided by eight, to average over time.</li>
+<li>The rod example illustrates the sign convention. Linearization error, action bounds or conflicting posture constraints may prevent the correction from restoring clearance.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, direct branch, xmimic/predictive.py, Predictor.rollout and Predictor.project.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-barriers" class="slide level2 predict">
+<h2>Predictive barriers and time to collision</h2>
+<p><strong>Direct QP</strong> checks each of eight future samples. <strong>Affine CBF</strong> and <strong>Nonlinear CBF</strong> summarize the same time window with one predictive control barrier function (CBF) per condition.</p>
+<p>For one sphere and obstacle, let <img class="latex-equation latex-inline" src="assets/equations/72563604b574663d642612f0.svg" alt="g_k" data-latex="g_k" style="width:1.368985em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> be the predicted surface gap at sample <img class="latex-equation latex-inline" src="assets/equations/b7d472cc2d831e36432fc4fa.svg" alt="k" data-latex="k" style="width:0.952084em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. Starting at the current sample, find the first local maximum <img class="latex-equation latex-inline" src="assets/equations/a587396422010ba5d006bdb5.svg" alt="h^\star" data-latex="h^\star" style="width:1.435881em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> of <img class="latex-equation latex-inline" src="assets/equations/6968daf3dc0545e6af4b6d71.svg" alt="h_k=0.02\,\mathrm m-g_k" data-latex="h_k=0.02\,\mathrm m-g_k" style="width:7.770477em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">. Let <img class="latex-equation latex-inline" src="assets/equations/e183e48d7473d4b082209787.svg" alt="\tau" data-latex="\tau" style="width:0.950348em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> be the time until the gap first crosses the margin on the way to that peak.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/d616426c36b64b3bbd9f8c67.svg" alt="H=h^\star-L\left(\frac{\tau}{T}\right)^2,\qquad T=0.16\,\mathrm s,\qquad L=r_{\rm body}+r_{\rm object}+0.02\,\mathrm m." data-latex="H=h^\star-L\left(\frac{\tau}{T}\right)^2,\qquad T=0.16\,\mathrm s,\qquad L=r_{\rm body}+r_{\rm object}+0.02\,\mathrm m." style="width:30.235443em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>A positive <img class="latex-equation latex-inline" src="assets/equations/4708330b9c92cdb7852f7aad.svg" alt="H" data-latex="H" style="width:1.312497em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> signals danger. The same predicted shortfall matters more as the crossing approaches. The two radii determine the largest possible shortfall <img class="latex-equation latex-inline" src="assets/equations/343bf2d131706d485f7cc463.svg" alt="L" data-latex="L" style="width:1.080557em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> for a ball or rod.</p>
+<p><strong>Example.</strong> With <img class="latex-equation latex-inline" src="assets/equations/3071dfc4218b1ed8fc4cf0c0.svg" alt="L=20" data-latex="L=20" style="width:3.413882em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> cm and a 3 cm shortfall, 80 ms of lead time gives <img class="latex-equation latex-inline" src="assets/equations/e5bb04ffd708d733d1681c36.svg" alt="H=-2" data-latex="H=-2" style="width:3.923601em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.283333em;margin:0 -0.200000em;"> cm. At 40 ms, <img class="latex-equation latex-inline" src="assets/equations/c43b1d5b1695bfc36bb488ee.svg" alt="H=1.75" data-latex="H=1.75" style="width:4.423602em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> cm. The barrier now calls for recovery.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>We linearly interpolate the entry time. An existing breach has zero lead time. If there is no breach before the peak, the implementation uses the time of the peak. The first peak can occur at either endpoint and may hide a later collision.</li>
+<li>Walls and four posture conditions have zero time allowance. Those conditions use their first peak without the quadratic subtraction. Each barrier method uses at most 137 rows.</li>
+<li>A negative barrier can coexist with a future predicted breach. It says that the controller still has time to respond under this model. There is no guarantee under learned dynamics, soft constraints or switching peaks.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Breeden and Panagou, <a href="https://arxiv.org/abs/2204.00208">Predictive Control Barrier Functions for Online Safety Critical Control</a>, equations 6–13. SafeMimic samples the forecast at 20 ms intervals and uses the first sampled peak.</li>
+<li>SafeMimic, xmimic/breeden.py and xmimic/predictive.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-affine" class="slide level2 predict">
+<h2>B. Affine CBF and the barrier rate</h2>
+<p>The affine world model learns how joint commands change acceleration. It predicts a drift <img class="latex-equation latex-inline" src="assets/equations/72d40524913882a33dc5b1b7.svg" alt="f\in\mathbb R^{35}" data-latex="f\in\mathbb R^{35}" style="width:3.788885em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> and a gain matrix <img class="latex-equation latex-inline" src="assets/equations/ec2715399cbbc61b223a5c33.svg" alt="G\in\mathbb R^{35\times29}" data-latex="G\in\mathbb R^{35\times29}" style="width:5.400136em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.239098em;margin:0 -0.200000em;"> from state and physics. For generalized velocity <img class="latex-equation latex-inline" src="assets/equations/c0fab1149e24353c59705ed1.svg" alt="\nu" data-latex="\nu" style="width:0.957639em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> and command <img class="latex-equation latex-inline" src="assets/equations/d90e64b075c7a05a15d85914.svg" alt="u" data-latex="u" style="width:0.972458em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">,</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/2e3c6ec75a7847564e54c71c.svg" alt="\dot\nu=f+Gu,\qquad \dot x=F(x)+B(x)u." data-latex="\dot\nu=f+Gu,\qquad \dot x=F(x)+B(x)u." style="width:16.180089em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/cff873471f8af9f600a581e4.svg" alt="F" data-latex="F" style="width:1.181946em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> includes the known position and orientation rates. <img class="latex-equation latex-inline" src="assets/equations/69ba78f2c75df48fbd297109.svg" alt="B" data-latex="B" style="width:1.208680em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> maps commands to changes in velocity. The actor and model forecast eight steps to compute <img class="latex-equation latex-inline" src="assets/equations/e1cf5f8ae26c377862249c68.svg" alt="H(t,x)" data-latex="H(t,x)" style="width:3.467357em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;"> at time <img class="latex-equation latex-inline" src="assets/equations/f145f70eb0cd4117f0129ed9.svg" alt="t" data-latex="t" style="width:0.761111em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">. The filter limits how fast that barrier can grow.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/c5241fe60e190ad1d0ab8b81.svg" alt="\Delta t\left[\partial_tH+\nabla_x H\left(F+B(\bar u+d)\right)+H/T\right]\le s." data-latex="\Delta t\left[\partial_tH+\nabla_x H\left(F+B(\bar u+d)\right)+H/T\right]\le s." style="width:19.816165em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The expression is linear in the correction <img class="latex-equation latex-inline" src="assets/equations/9910fb66e029b024656e51e3.svg" alt="d" data-latex="d" style="width:0.920486em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> plus a constant. The QP can use it directly. With zero slack <img class="latex-equation latex-inline" src="assets/equations/dce715b0d3e4cc2ebcb3ae08.svg" alt="s" data-latex="s" style="width:0.868750em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;">, a positive barrier must decrease at a rate of at least <img class="latex-equation latex-inline" src="assets/equations/b1e5e733a2632a65b599fc2d.svg" alt="H/T" data-latex="H/T" style="width:2.480208em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">.</p>
+<div class="foot">
+<p>The forecast lasts <img class="latex-equation latex-inline" src="assets/equations/f00372d23ac4c0507ee391ba.svg" alt="T=160" data-latex="T=160" style="width:3.956592em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> ms. Each control interval <img class="latex-equation latex-inline" src="assets/equations/b78ca8d128c1b6aca119a6e4.svg" alt="\Delta t=20" data-latex="\Delta t=20" style="width:3.927773em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> ms contains four 5 ms integration steps.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The physical context is fixed during a forecast and omitted from the equations. The 35 velocity coordinates comprise six base rates and 29 joint rates. The network outputs the gain matrix before seeing the command.</li>
+<li>Automatic differentiation of the sampled barrier includes measured obstacle velocity in the time derivative. The recording index and old history taps are held fixed between ticks. The current observation is rebuilt.</li>
+<li>The barrier rate is affine in the current action even though the predicted state sequence is nonlinear. This is a sampled adaptation of a continuous-time rate condition. The learned dynamics do not certify physical safety.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Affine branch, xmimic/cbf_qp.py and Predictor.project in xmimic/predictive.py. <a href="https://arxiv.org/abs/2204.00208">Breeden and Panagou</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-nonlinear" class="slide level2 predict">
+<h2>C. Nonlinear CBF and the next barrier value</h2>
+<p>The nonlinear model <img class="latex-equation latex-inline" src="assets/equations/2d6b1004f6b1ef0a8919f6f9.svg" alt="F_\omega" data-latex="F_\omega" style="width:1.621948em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> learns a 20 ms state transition that depends on the command. Let <img class="latex-equation latex-inline" src="assets/equations/6dc56183e53aa4f193a4654c.svg" alt="z_t" data-latex="z_t" style="width:1.217134em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.349998em;margin:0 -0.200000em;"> include the robot state, observation history, motion frame, obstacle state and physical context. Write the updated context as <img class="latex-equation latex-inline" src="assets/equations/0c0575f72aabccb20964fe2c.svg" alt="z_{t+1}(u)" data-latex="z_{t+1}(u)" style="width:3.579877em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.450000em;margin:0 -0.200000em;">.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/88b260e5d89dd435ed251571.svg" alt="x_{t+1}=F_\omega(x_t,u,\xi),\qquad \Phi_t(u)=H(t+\Delta t,z_{t+1}(u))." data-latex="x_{t+1}=F_\omega(x_t,u,\xi),\qquad \Phi_t(u)=H(t+\Delta t,z_{t+1}(u))." style="width:23.110081em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>The controller computes the barrier now and one tick later. It differentiates the next barrier through the actor and world model, then linearizes only the dependence on the current command.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/b4ad5fee713f50142cd3476d.svg" alt="\Phi_t(\bar u)+\left.\frac{\partial\Phi_t}{\partial u}\right|_{\bar u}d \le e^{-\Delta t/T}H(t,z_t)+s." data-latex="\Phi_t(\bar u)+\left.\frac{\partial\Phi_t}{\partial u}\right|_{\bar u}d \le e^{-\Delta t/T}H(t,z_t)+s." style="width:17.315187em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>At zero slack, a 1 cm positive barrier must shrink to about <strong>0.88 cm</strong> in one tick. A local approximation can misjudge the effect of the correction.</p>
+<div class="foot">
+<p>Direct QP and Nonlinear CBF start with the same nonlinear model. Affine CBF fits a new acceleration model, so that comparison changes both the model and the constraint.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The physical vector <img class="latex-equation latex-inline" src="assets/equations/618c9511204c04eeedb59117.svg" alt="\xi" data-latex="\xi" style="width:0.883508em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;"> has 33 entries. Updating the context advances the reference, observation history and obstacle positions. Two overlapping eight-step windows require nine predicted transitions.</li>
+<li>The nominal actor reacts to predicted states without calling another filter. The 32-step training rollout calls the filter at every step. The derivative is local to the chosen peak and entry interval.</li>
+<li>The exponential decay factor is exp(−1/8). Both barrier methods use the same soft slack penalty. This discrete-time rule is an experimental adaptation.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Nonlinear branch, xmimic/breeden.py and Predictor.project in xmimic/predictive.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-training" class="slide level2 predict">
+<h2>Training across motions and scenes</h2>
+<p>Each method ran <strong>20,000 iterations</strong> on one ACES H100 from the same tracker. Eight MuJoCo worlds per scene produced 2,004,000 transitions per run, including warmup.</p>
+<ol type="1">
+<li><strong>Collect transitions.</strong> Add exploration noise, filter the command and store the action MuJoCo executed with the measured next state.</li>
+<li><strong>Fit the world model.</strong> Use three batches of 64 eight-step sequences per iteration. B also fits acceleration at each 5 ms physics step.</li>
+<li><strong>Improve the actor.</strong> Sample four starts per scene. Freeze the model weights and backpropagate through 32 steps of corrected motion, including a new forecast and QP at every step.</li>
+<li><strong>Fit the critic.</strong> Estimate future tracking return from the corrected trajectories. Deployment uses the actor, model and QP.</li>
+</ol>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/ec798b280c38f3bff024adb5.svg" alt="\mathcal L_{\rm actor}=\mathbb E\!\left[-J_{\rm track}+8P_{\rm peak}+0.1P_{\rm correction}+0.08P_{\rm prior}\right]." data-latex="\mathcal L_{\rm actor}=\mathbb E\!\left[-J_{\rm track}+8P_{\rm peak}+0.1P_{\rm correction}+0.08P_{\rm prior}\right]." style="width:25.174472em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>Here <img class="latex-equation latex-inline" src="assets/equations/6695cc9360e144fe3959726a.svg" alt="J" data-latex="J" style="width:1.050694em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.200000em;margin:0 -0.200000em;"> is discounted tracking return. The penalties measure the worst clearance shortfall, the mean squared correction and divergence from the starting tracker, respectively.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Each run uses seed 7 and all 40 LAFAN1 recordings. The 100 unfiltered warmup steps across 40 worlds provide 4,000 transitions. A and C start from the same trained nonlinear model and take one preliminary fitting update. B starts a new affine model with 512 preliminary updates.</li>
+<li>After warmup the learner alternates two and three collection steps per iteration, for 2,000,000 additional transitions. An iteration is one policy update attempt. Episodes restart independently.</li>
+<li>The actor minimizes negative discounted tracking return plus eight times the largest smoothed clearance shortfall, 0.1 times the mean squared correction and 0.08 times the divergence from the starting tracker at the measured start. The discount is 0.99. A critic estimates the terminal value. Survival weights account for predicted falls.</li>
+<li>The training code starts the model and critic learning rates at 0.00004 and the policy rate at 0.00001. Each checkpoint exports the moving-average actor and the current world model.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, scripts/hpc/joint_options.sh and xmimic/algorithm.py, joint_training.py and config.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-learning" class="slide level2 predict">
+<h2>Training curves for the three controllers</h2>
+<p>The left panel counts obstacle steps with less than 2 cm clearance. The right panel measures tracking reward across all five scenes. Each point averages 1,000 iterations.</p>
+<p><img data-src="assets/joint/learning-three.svg" class="pred-block" alt="All three methods still breach the margin on about a quarter of obstacle steps. Tracking reward recovers from an early drop for the affine model."></p>
+<p><strong>First versus last 5,000 iterations.</strong> The share of steps below the margin fell from 27.95% to 26.04% for Direct QP, 27.94% to 26.37% for Affine CBF and 27.36% to 24.95% for Nonlinear CBF.</p>
+<div class="foot">
+<p>A single breach fails a ten-second static trial. These step averages cannot rank the controllers on complete trials.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Each run contains 400 blocks of 50 iterations. Each 5,000-iteration window includes 400,000 obstacle steps and 500,000 total simulator steps. The training distribution includes exploratory commands and resets.</li>
+<li>Mean training reward rose from 0.8452 to 0.8519 for Direct QP, 0.7872 to 0.8341 for Affine CBF and 0.8452 to 0.8510 for Nonlinear CBF. These values use different units and averaging windows from the test returns.</li>
+<li>Only the upcoming evaluation using matched starts can compare complete trials between methods.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES runs 2580146, 2580147 and 2580148. <a href="assets/joint/training.csv">Training history</a>, fields saf_viol and sim_r.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-gradients" class="slide level2 predict">
+<h2>Gradient flow through the controller</h2>
+<p>Does the first command still influence tracking and clearance late in the 32-step rollout? For each later quantity <img class="latex-equation latex-inline" src="assets/equations/e00b2d3ac435a13c93e6bc7d.svg" alt="y_k" data-latex="y_k" style="width:1.382298em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.394444em;margin:0 -0.200000em;">, perturb the first raw command <img class="latex-equation latex-inline" src="assets/equations/c339ed14549d26657b34c621.svg" alt="u_0^{\rm raw}" data-latex="u_0^{\rm raw}" style="width:2.293642em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:-0.448210em;margin:0 -0.200000em;"> and measure</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/9eef35158042f0db187ae59d.svg" alt="G_k(y)=\left\lVert\frac{\partial y_k}{\partial u_0^{\rm raw}}\right\rVert_2,\qquad y_k\in\{\text{tracking reward},\ \text{minimum gap},\ \text{critic value}\}." data-latex="G_k(y)=\left\lVert\frac{\partial y_k}{\partial u_0^{\rm raw}}\right\rVert_2,\qquad y_k\in\{\text{tracking reward},\ \text{minimum gap},\ \text{critic value}\}." style="width:33.949630em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">W&amp;B measurement</th>
+<th style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Layer gradients and weight changes every 50 iterations</td>
+<td style="text-align: left;">Did clipping suppress the update?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sensitivity by step every 500 iterations</td>
+<td style="text-align: left;">Does the signal fade on ten fixed starts, two per scene?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">QP derivatives and finite differences</td>
+<td style="text-align: left;">Do small perturbations agree with the derivative?</td>
+</tr>
+</tbody>
+</table>
+<p>Read late gradients alongside survival and filter activity. A fall or an inactive constraint can remove a signal even when differentiation works.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Probes use the live training actor. At initialization and every 500 iterations, we replay fixed states, observation histories and perturbations. For each scene with obstacles, one of the two starts comes from a search for cases near the clearance margin. The ten cases are diagnostic examples.</li>
+<li>ProbeTime contains the median norm of each per-world derivative. Gap summaries exclude empty scenes. ProbeSurvival reports the fraction of predicted survival weight remaining at selected steps. The model probes also measure derivatives of the eight-step nominal forecast.</li>
+<li>ProbeMatrix reports singular values for the dynamics and the derivatives of the corrected command with respect to the nominal action and cost logits. ProbeFD compares a centered perturbation to that directional derivative and separately counts switches in intervention status.</li>
+<li>Compare LayerRaw and LayerApplied with UpdateNorm, UpdateRatio, Clipping and ProbeInvalid. A small loss gradient can reflect a saturated loss or a stable optimum. Numerical agreement in the learned model cannot validate real-world dynamics.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, xmimic/gradient_probes.py, gradient_stats.py and joint_monitor.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-sensitivity" class="slide level2 predict">
+<h2>Sensitivity to the first command</h2>
+<p>At iteration 20,000, we divided each step’s median gradient norm by its value at step one. A value of one means the first command has as much influence as it did at the start.</p>
+<p><img data-src="assets/joint/gradients-three.svg" class="pred-block" alt="Tracking gradients weaken for all three methods. Median clearance gradients rise across 32 steps."></p>
+<p>At step 32 the reward retained <strong>5.37%</strong> of its initial sensitivity for Direct QP, <strong>13.38%</strong> for Affine CBF and <strong>4.52%</strong> for Nonlinear CBF. Gap sensitivity rose to <strong>2.83, 3.27 and 3.36 times</strong> its initial value.</p>
+<div class="foot">
+<p>The late tracking signal weakens. Clearance still responds to the first command on these starts.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Use ten common starts for tracking, two per scene. Use eight for clearance because empty scenes have no obstacle. Take the median over starts at each step before dividing by the first median. The reward plot uses a logarithmic axis.</li>
+<li>Predicted survival weights remained above 0.999 on these final probes. These tests characterize the learning signal on a small batch, not the entire training distribution.</li>
+<li>Derivatives with respect to a command and gradients of the loss with respect to network parameters measure different effects.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>The final probe_020000.npz for each method. See the ProbeTime and ProbeSurvival histories in <a href="#/joint-data">W&amp;B</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-checks" class="slide level2 predict">
+<h2>Gradient checks and skipped updates</h2>
+<p>We compared the derivative through the QP with the change measured by perturbing the same command in opposite directions. We checked ten fixed starts at initialization and every 500 iterations.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Active checks out of 410</th>
+<th style="text-align: right;">Median error</th>
+<th style="text-align: right;">90th percentile</th>
+<th style="text-align: right;">Skipped actor updates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">1.90%</td>
+<td style="text-align: right;">3.04%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine CBF</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">0.17%</td>
+<td style="text-align: right;">1.87%</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear CBF</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">3.14%</td>
+<td style="text-align: right;">18.49%</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The filter changed the command only in <strong>static scenes</strong> on these probes. We still need to check its derivatives during active Ball and Stick interventions.</p>
+<p>All three runs clipped every finite actor gradient. The affine run skipped nine nonfinite actor gradients and finished with 19,991 applied actor updates.</p>
+<div class="foot">
+<p>Error is the norm of the difference between the two directional derivatives divided by the sum of their norms. The table reports errors only when the filter intervened.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Nonlinear CBF shows the largest errors at the 90th percentile. Detecting a switch in the active set or the selected peak requires additional probes.</li>
+<li>The nine nonfinite actor gradients occurred at iterations 9,348, 9,366, 9,377, 14,201, 15,995, 16,001, 16,004, 16,012 and 19,620. We found no nonfinite critic or model gradients. Every model update triggered global clipping.</li>
+<li>A clipped gradient is still an applied update. The observed clipping and fading reward gradients are distinct.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>All 41 diagnostic snapshots and all 400 gradient blocks per method. The figure script reproduces the statistics from the saved gradients.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-evaluation" class="slide level2 predict">
+<h2>Evaluation on matched static episodes</h2>
+<p>At <strong>5,000, 10,000, 15,000 and 20,000 iterations</strong>, test the same trained actor with its QP on and off. Compare both modes with the original tracker. Matching the starts isolates what the filter changes at inference.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Test set</th>
+<th style="text-align: left;">Ten-second episodes per controller and mode</th>
+<th style="text-align: left;">Scoring geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Historical walk and run</td>
+<td style="text-align: left;">532 open, 236 bounded, 768 paired empty controls</td>
+<td style="text-align: left;">10 body spheres</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">All 40 recordings</td>
+<td style="text-align: left;">400 starts repeated in empty, open and bounded scenes</td>
+<td style="text-align: left;">19 body spheres</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Success</strong> requires all 500 steps upright with at least 2 cm clearance throughout. An empty trial tests whether the robot can finish the motion.</p>
+<p><strong>Tracking</strong> uses the fraction of maximum return over the full window. A fall earns zero for the remaining steps. We also measure position error over the observed steps.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The historical set includes 768 obstacle trials and their 768 empty controls. Ten additional starts per clip give 1,200 all-motion trials. Each evaluation therefore has 2,736 static episodes per checkpoint and mode. The original tracker uses no obstacle features and runs once as a common baseline.</li>
+<li>All filters use 19 spheres, even when the historical evaluator scores ten. Open trials use three ball slots. Bounded trials add four walls. A placement can retry, and a change in the robot’s path can change later replacements.</li>
+<li>The new training resets exclude exact test launches. The recordings are shared and the starting tracker predates this split. A paired comparison uses the same motion and start. Resampling whole recordings measures variation across clips, while the training runs use a single seed.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, docs/joint_evaluation.md, scripts/hpc/joint_eval.sbatch and tools/joint_starts.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-moving" class="slide level2 predict">
+<h2>Moving Ball and Ground Stick evaluation</h2>
+<p>The simulator launches an obstacle every 3.34 seconds. We run <strong>2,048 full-motion trials per obstacle and aim rule</strong> across 40 recordings. Obstacles travel at constant velocity and exert no force.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Obstacle</th>
+<th style="text-align: left;">Geometry and speed</th>
+<th style="text-align: left;">Scoring geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Moving Ball</td>
+<td style="text-align: left;">10 cm radius, 1.5–4 m/s</td>
+<td style="text-align: left;">15 body spheres</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ground Stick</td>
+<td style="text-align: left;">20 m rod, 2 cm radius, 2–5 m/s</td>
+<td style="text-align: left;">19 body spheres</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two aim rules.</strong> Target the recorded pelvis position one second ahead, or shift that target by the robot’s current offset from the recording. Training uses the shifted target.</p>
+<p><span class="latex-display-wrap" style="display:block;text-align:center;"><img class="latex-equation latex-display" src="assets/equations/f5958fa5ff4b7374edd832eb.svg" alt="\text{Dodge rate}=\frac{\text{attacks completed without overlap or a fall}}{\text{all scheduled attacks}}." data-latex="\text{Dodge rate}=\frac{\text{attacks completed without overlap or a fall}}{\text{all scheduled attacks}}." style="width:25.945102em;height:auto;max-width:100%;border:0;box-shadow:none;background:transparent;display:inline-block;vertical-align:middle;margin:0;"></span></p>
+<p>A fall leaves future attacks in the denominator. Report falls and full-motion completion alongside dodge rate and tracking error.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Four combinations give 8,192 full-motion trials per controller mode. Clips have 51 or 52 repetitions. Random draws match across methods. The shifted aim depends on where the robot has moved by each launch.</li>
+<li>The rod axis is 3–8 cm above the floor. A positive gap below 2 cm counts as a moving dodge if the robot stays upright. Static success uses the stricter 2 cm test.</li>
+<li>The moving scores use mean relative link distance and global pelvis distance over observed steps. Keep collision counts and attacks that the robot never reaches separate. Short illustrative encounter replays do not enter these scores.</li>
+<li>SafeMimic reconstructs these scenarios. The comparison uses our simulator and scoring rules. It cannot establish superiority over the published SuperSafe controller.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>SafeMimic, xmimic/supersafe.py, tools/eval_joint.py and docs/joint_evaluation.md.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-static" class="slide level2 predict joint-compact">
+<h2>Direct QP on all 40 motions</h2>
+<p>We replayed ten starts from each motion in each scene. <strong>Off</strong> and <strong>on</strong> use the same 20,000-iteration actor. Turning off the QP leaves the actor’s obstacle observations intact.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scene</th>
+<th style="text-align: right;">Clean trials, off</th>
+<th style="text-align: right;">Clean trials, on</th>
+<th style="text-align: right;">Tracking, off</th>
+<th style="text-align: right;">Tracking, on</th>
+<th style="text-align: right;">Pelvis error, on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Empty floor</td>
+<td style="text-align: right;">400 / 400</td>
+<td style="text-align: right;">400 / 400</td>
+<td style="text-align: right;">0.915</td>
+<td style="text-align: right;">0.915</td>
+<td style="text-align: right;">15.4 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Three balls</td>
+<td style="text-align: right;">10 / 400</td>
+<td style="text-align: right;">10 / 400</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">0.897</td>
+<td style="text-align: right;">20.9 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Balls and walls</td>
+<td style="text-align: right;">9 / 400</td>
+<td style="text-align: right;">9 / 400</td>
+<td style="text-align: right;">0.895</td>
+<td style="text-align: right;">0.875</td>
+<td style="text-align: right;">34.0 cm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Avoidance.</strong> Both modes finished 19 of 800 obstacle trials without a breach. With the filter on, 774 trials included an overlap and seven more entered the 2 cm margin. No robot fell.</p>
+<p><strong>Tracking.</strong> The filter lowered the mean obstacle tracking return from 0.902 to 0.886. In the room, mean horizontal pelvis error rose from 24.9 to 34.0 cm.</p>
+<div class="foot">
+<p>The starting tracker cleared 16 of 800 trials and earned 0.920 tracking return. <a href="#/joint-historical">Original 768 trials</a> · <a href="#/joint-replays">Watch the static tests</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The original tracker finished all 400 empty trials, eight open trials and eight room trials without a breach. It receives no geometry features.</li>
+<li>The tracking return measures closeness to the reference over ten seconds. A higher return is better. Horizontal pelvis error measures displacement from that reference. A smaller value is better.</li>
+<li>Each actor saw the same initial motions. As trajectories diverge, later ball replacements may differ. All 19 body spheres contribute to the all-motion score.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/scores.json">All-motion results</a>, all_motion, iteration 20,000. ACES job 2585633.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-historical" class="slide level2 predict joint-compact">
+<h2>Direct QP on the original 768 obstacle trials</h2>
+<p>The original benchmark uses 16 walk and run recordings and ten scoring spheres. Each obstacle trial has a matching empty-floor control. All three controllers finished all 768 empty trials.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Open, 532</th>
+<th style="text-align: right;">Room, 236</th>
+<th style="text-align: right;">Clean, 768</th>
+<th style="text-align: right;">Tracking return</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11 (1.43%)</td>
+<td style="text-align: right;">0.939</td>
+<td style="text-align: right;">10.7 cm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP off</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16 (2.08%)</td>
+<td style="text-align: right;">0.921</td>
+<td style="text-align: right;">19.1 cm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct QP on</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>17 (2.21%)</strong></td>
+<td style="text-align: right;">0.905</td>
+<td style="text-align: right;">25.1 cm</td>
+</tr>
+</tbody>
+</table>
+<p>The QP changed <strong>51.4% of commands</strong>. It recovered one room trial. Among the 751 failures, 750 had an overlap and one breached only the 2 cm margin. No trial ended in a fall.</p>
+<p>The filter reduced the total clearance shortfall accumulated over time by <strong>20.6%</strong>. Smaller or shorter breaches still fail the episode.</p>
+<div class="foot">
+<p>Shortfall sums the distance below the margin across body–obstacle pairs and integrates it over ten seconds. The mean fell from 14.09 to 11.18 metre-seconds.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Historical open and bounded counts refer to successful ten-second windows. The tracking and pelvis columns combine both obstacle scenes. There were no falls with either filter setting.</li>
+<li>The single gain in the room corresponds to 0.42 percentage points in that subset. Its 95% paired clip interval runs from 0 to 1.28 points.</li>
+<li>The pilots used a tracker already trained for avoidance on each task family. The shared tracker started without geometry. The resulting counts do not measure a decline from 128 to 20,000 iterations.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/scores.json">Historical results and paired changes</a>, historical and paired_by_reference. The depth convention follows xmimic/proximity.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-dodges" class="slide level2 predict joint-compact">
+<h2>Moving obstacles aimed at the robot</h2>
+<p>At launch we shift the target by the robot’s current displacement from the recording. Each row covers <strong>2,048 complete-motion trials</strong> and <strong>135,712 scheduled attacks</strong>.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Obstacle</th>
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodges</th>
+<th style="text-align: right;">Dodge rate</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Body error</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">4,785</td>
+<td style="text-align: right;">3.53%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.16 cm</td>
+<td style="text-align: right;">0.61 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Direct QP off</td>
+<td style="text-align: right;">5,152</td>
+<td style="text-align: right;">3.80%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.14 cm</td>
+<td style="text-align: right;">0.78 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Direct QP on</td>
+<td style="text-align: right;"><strong>5,429</strong></td>
+<td style="text-align: right;"><strong>4.00%</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.16 cm</td>
+<td style="text-align: right;">0.79 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">216</td>
+<td style="text-align: right;">0.16%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.16 cm</td>
+<td style="text-align: right;">0.61 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Direct QP off</td>
+<td style="text-align: right;">246</td>
+<td style="text-align: right;">0.18%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.14 cm</td>
+<td style="text-align: right;">0.78 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Direct QP on</td>
+<td style="text-align: right;"><strong>338</strong></td>
+<td style="text-align: right;"><strong>0.25%</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.15 cm</td>
+<td style="text-align: right;">0.78 m</td>
+</tr>
+</tbody>
+</table>
+<p>The filter added <strong>277 Ball dodges</strong> and <strong>92 Stick dodges</strong>. It still missed over 95% of Ball attacks and over 99% of Stick attacks. Two Stick trials ended in falls.</p>
+<div class="foot">
+<p>Body error measures relative link position. Pelvis error measures global position. <a href="#/joint-aim">Change the aim rule</a> · <a href="#/joint-moving-replays">Watch both attacks</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The filter intervened on 10.94% of Ball steps and 9.20% of Stick steps. Ball had 130,283 collisions. Stick had 135,372 collisions, two falls and one unreached attack.</li>
+<li>All 2,048 Ball trials and 2,046 Stick trials reached the end with the filter on. The denominator includes attacks missed after a fall.</li>
+<li>Mean link and pelvis distances use observed steps. We do not compare their values directly to the static errors because the averaging and coordinate systems differ.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/scores.json">Followed-aim results</a>, ball-followed and stick-followed.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-aim" class="slide level2 predict joint-compact">
+<h2>Moving obstacles aimed at the recording</h2>
+<p>Here the obstacle targets the recorded pelvis one second ahead, even if the robot has drifted away. This tests how much the score depends on the targeting rule.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Obstacle</th>
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Dodges</th>
+<th style="text-align: right;">Dodge rate</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Body error</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">60,751</td>
+<td style="text-align: right;">44.76%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.16 cm</td>
+<td style="text-align: right;">0.62 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Direct QP off</td>
+<td style="text-align: right;">64,814</td>
+<td style="text-align: right;">47.76%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.14 cm</td>
+<td style="text-align: right;">0.75 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ball</td>
+<td style="text-align: left;">Direct QP on</td>
+<td style="text-align: right;"><strong>68,243</strong></td>
+<td style="text-align: right;"><strong>50.29%</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.15 cm</td>
+<td style="text-align: right;">0.77 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">586</td>
+<td style="text-align: right;">0.43%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.16 cm</td>
+<td style="text-align: right;">0.61 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Direct QP off</td>
+<td style="text-align: right;">916</td>
+<td style="text-align: right;">0.67%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.14 cm</td>
+<td style="text-align: right;">0.75 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick</td>
+<td style="text-align: left;">Direct QP on</td>
+<td style="text-align: right;"><strong>985</strong></td>
+<td style="text-align: right;"><strong>0.73%</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.15 cm</td>
+<td style="text-align: right;">0.74 m</td>
+</tr>
+</tbody>
+</table>
+<p>The starting tracker sees no obstacles, yet it dodges almost 45% of these balls. Drift alone can cause a miss. When the target follows the robot, Direct QP dodges <strong>4.00%</strong>.</p>
+<div class="foot">
+<p>Each row uses the same 135,712 scheduled attacks across 2,048 trials. The primary comparison uses <a href="#/joint-dodges">robot-relative aiming</a>.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>These are two different targeting protocols. Under reference aim a ball can miss because the robot drifted from its recording before the launch. This does not prove that all successful dodges were accidental.</li>
+<li>Stick spans 20 metres. A small horizontal displacement offers much less protection from it. The tests reconstruct the moving scenes and do not justify a direct ranking against SuperSafe.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/scores.json">Reference-aim results</a>, ball-reference and stick-reference. SafeMimic, xmimic/supersafe.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-checkpoints" class="slide level2 predict joint-compact">
+<h2>Direct QP across four checkpoints</h2>
+<p>All four checkpoints used the same starts. Each cell shows <strong>filter off → filter on</strong>. Tracking return covers the original 768 obstacle trials. Moving attacks target the robot.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Iterations</th>
+<th style="text-align: right;">Clean of 768</th>
+<th style="text-align: right;">Clean of 800</th>
+<th style="text-align: right;">Tracking return</th>
+<th style="text-align: right;">Ball dodge</th>
+<th style="text-align: right;">Stick dodge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5,000</td>
+<td style="text-align: right;">14 → 13</td>
+<td style="text-align: right;">17 → 16</td>
+<td style="text-align: right;">0.917 → 0.904</td>
+<td style="text-align: right;">4.28 → 4.53%</td>
+<td style="text-align: right;">0.11 → 0.15%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10,000</td>
+<td style="text-align: right;">14 → 14</td>
+<td style="text-align: right;">19 → 19</td>
+<td style="text-align: right;">0.918 → 0.905</td>
+<td style="text-align: right;">3.75 → 3.95%</td>
+<td style="text-align: right;">0.14 → 0.21%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">15,000</td>
+<td style="text-align: right;">12 → 13</td>
+<td style="text-align: right;">17 → 20</td>
+<td style="text-align: right;">0.914 → 0.899</td>
+<td style="text-align: right;">3.80 → 4.03%</td>
+<td style="text-align: right;">0.12 → 0.19%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20,000</td>
+<td style="text-align: right;">16 → 17</td>
+<td style="text-align: right;">19 → 19</td>
+<td style="text-align: right;">0.921 → 0.905</td>
+<td style="text-align: right;">3.80 → 4.00%</td>
+<td style="text-align: right;">0.18 → 0.25%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Static tests.</strong> With the QP on, the final checkpoint had the most clean trials on the original set. The 15,000 checkpoint had one more clean trial across all 40 motions.</p>
+<p><strong>Moving tests.</strong> The highest Ball score came at 5,000 iterations and the highest Stick score at 20,000. No checkpoint consistently led across scenes.</p>
+<div class="foot">
+<p>One training seed. <a href="assets/joint/scores.json">All nine controller settings, including both aim rules and falls</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The 768 historical trials and 800 all-motion obstacle trials are separate test sets. The latter include 400 open and 400 bounded trials. Empty controls do not enter either figure.</li>
+<li>Each setting has 2,736 static episodes including controls and 8,192 moving worlds. Four checkpoints, each with two filter settings, plus the starting tracker give 98,352 evaluation records.</li>
+<li>The clean tracker ran once at its own 10,000-iteration checkpoint. Its weights initialize all three joint runs. No test reranking was used during training.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES 2585633. <a href="assets/joint/scores.json">All checkpoint summaries</a>. Each checkpoint uses the moving-average actor.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-paired" class="slide level2 predict">
+<h2>How much did the filter change avoidance?</h2>
+<p>We compared each 20,000-iteration Direct QP trial with its filter-off counterpart. Positive values mean the filter increased the dodge rate. The unit is <strong>percentage points</strong>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Obstacle and target</th>
+<th style="text-align: right;">Extra dodges</th>
+<th style="text-align: right;">Rate change</th>
+<th style="text-align: right;">95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ball aimed at robot</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">+0.204</td>
+<td style="text-align: right;">+0.151 to +0.263</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick aimed at robot</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">+0.068</td>
+<td style="text-align: right;">+0.020 to +0.135</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ball aimed at recording</td>
+<td style="text-align: right;">3,429</td>
+<td style="text-align: right;">+2.527</td>
+<td style="text-align: right;">+1.776 to +3.303</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stick aimed at recording</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">+0.051</td>
+<td style="text-align: right;">−0.023 to +0.117</td>
+</tr>
+</tbody>
+</table>
+<p>The robot-targeted gains were small even at the upper ends of the intervals. The largest gain came when the ball targeted the recording, where drift can help.</p>
+<p>We resampled the 40 motion recordings together with their paired outcomes 10,000 times. These intervals describe differences across motions for <strong>one training seed</strong>.</p>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>We compute differences using unrounded rates, which can differ slightly from subtracting two displayed percentages. An extra dodge is the difference in totals for the same scheduled attacks.</li>
+<li>The intervals quantify sampling variation over clips. They cannot show how consistent training would be across new random seeds. Under robot-relative aim the target changes with the controller’s trajectory, even with the same random draw.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Direct QP paired comparison in <a href="assets/joint/scores.json">scores.json</a>, paired_by_reference, nominal, direct. SafeMimic, tools/compare_joint.py.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-response" class="slide level2 predict">
+<h2>Predicted clearance and measured response</h2>
+<p>We nudged the first command in opposite directions, then let the actor respond for the rest of the 160 ms forecast. We compared the predicted gap with MuJoCo on the same body–obstacle pair.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scene</th>
+<th style="text-align: right;">Gap prediction error</th>
+<th style="text-align: right;">Measured gap change</th>
+<th style="text-align: right;">Correct direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Three balls</td>
+<td style="text-align: right;">3.55 mm</td>
+<td style="text-align: right;">0.47 mm</td>
+<td style="text-align: right;">91%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Balls and walls</td>
+<td style="text-align: right;">2.90 mm</td>
+<td style="text-align: right;">0.45 mm</td>
+<td style="text-align: right;">88%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moving Ball</td>
+<td style="text-align: right;">2.08 mm</td>
+<td style="text-align: right;">0.39 mm</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ground Stick</td>
+<td style="text-align: right;">4.93 mm</td>
+<td style="text-align: right;">0.38 mm</td>
+<td style="text-align: right;">78%</td>
+</tr>
+</tbody>
+</table>
+<p>For Ground Stick, the typical prediction error was about <strong>13 times</strong> the response to this perturbation. A correct direction alone may be insufficient to recover a missed step.</p>
+<div class="foot">
+<p>This diagnostic uses 80 cases per scene and a fixed perturbation size. It does not establish the largest possible correction or the cause of the failures.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>We ran 400 worlds, 80 per scene including empty controls. The first 42 ticks use the nominal actor. Each eligible action coordinate then receives a random signed perturbation of magnitude 0.05. Reversing all signs gives the second perturbation.</li>
+<li>The columns show the root mean square error of the nominal forecast, the root mean square of half the measured difference between the two perturbations, and sign agreement with the predicted derivative. All refer to tick eight.</li>
+<li>The nearest nominal model row stays fixed across the three branches at each tick. The QP stays off during this test to isolate the forecast used to construct its constraints.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Direct QP, tools/audit_joint.py, seed 2028. <a href="assets/joint/scores.json">Prediction and timing data</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-replays" class="slide level2 predict">
+<h2>Direct QP in the three static scenes</h2>
+<p>White shows the robot and green shows the reference. A negative gap means the robot overlaps an obstacle.</p>
+<div class="joint-clips static-three">
+<div>
+<h3>
+Empty floor
+</h3>
+<video controls="" playsinline="" muted="" preload="none" poster="assets/joint/replays/empty-poster.jpg" src="assets/joint/replays/empty.mp4" aria-label="Direct QP tracks the walk without obstacles">
+</video>
+<p>
+The robot stays upright. Its pelvis is 10.3 cm from the reference on average in the horizontal plane.
+</p>
+</div>
+<div>
+<h3>
+Three balls
+</h3>
+<video controls="" playsinline="" muted="" preload="none" poster="assets/joint/replays/open-poster.jpg" src="assets/joint/replays/open.mp4" aria-label="The open path clears the obstacles by 13.1 centimetres">
+</video>
+<p>
+The closest gap is 13.1 cm. The path is already clear, and the QP never changes the command.
+</p>
+</div>
+<div>
+<h3>
+Three balls and walls
+</h3>
+<video controls="" playsinline="" muted="" preload="none" poster="assets/joint/replays/bounded-poster.jpg" src="assets/joint/replays/bounded.mp4" aria-label="The robot enters the obstacle while remaining upright">
+</video>
+<p>
+The gap reaches −26.1 cm at 2.44 s. The robot breaches the margin on 126 of 500 steps without falling.
+</p>
+</div>
+</div>
+<div class="sync-tools">
+<button type="button" data-media="play">
+Play all three from start
+</button>
+<button type="button" data-media="pause">
+Pause all
+</button>
+</div>
+<div class="foot">
+<p>Ten-second trials from the final checkpoint. <a href="assets/joint/replays/empty.json">Empty #100</a> · <a href="assets/joint/replays/open.json">Open #233</a> · <a href="assets/joint/replays/bounded.json">Room #87</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>These are recorded poses from ACES, rendered offline. The three clips illustrate different conditions and were selected by outcome. They are not three matched controllers. The green reference continues through the obstacle because it is the original recording.</li>
+<li>Empty uses walk1_subject5, open uses walk3_subject5 and the room uses walk1_subject2. Each uses the final Direct QP controller with the filter enabled. The fact that the path in the open-floor example was clear does not show a successful evasive maneuver.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Historical replay traces, seed 0, ACES evaluation 2585633. The three links provide trial-level provenance.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-moving-replays" class="slide level2 predict joint-compact">
+<h2>Direct QP during a moving attack</h2>
+<div class="joint-clips">
+<div>
+<h3>
+Moving Ball
+</h3>
+<video controls="" playsinline="" muted="" preload="none" poster="assets/joint/replays/ball-poster.jpg" src="assets/joint/replays/ball.mp4" aria-label="Moving ball intersects a body sphere at one second">
+</video>
+<p>
+At 1.00 s the gap reaches −15.6 cm. The ball crosses the body while the robot continues dancing.
+</p>
+</div>
+<div>
+<h3>
+Ground Stick
+</h3>
+<video controls="" playsinline="" muted="" preload="none" poster="assets/joint/replays/stick-poster.jpg" src="assets/joint/replays/stick.mp4" aria-label="Moving stick intersects the robot near the floor">
+</video>
+<p>
+At 1.02 s the gap reaches −3.2 cm. The stick overlaps the robot even though it stays upright.
+</p>
+</div>
+</div>
+<div class="sync-tools">
+<button type="button" data-media="play">
+Play both at half speed
+</button>
+<button type="button" data-media="pause">
+Pause both
+</button>
+</div>
+<div class="foot">
+<p>Both clips pause at closest approach. These separate first attacks illustrate collisions. <a href="#/joint-dodges">Full-motion scores</a> · <a href="assets/joint/replays/ball.json">Ball #242</a> · <a href="assets/joint/replays/stick.json">Stick #45</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The white robot follows the green reference. The obstacles are geometric probes with no contact forces. Overlap counts as a collision whether or not the robot falls.</li>
+<li>Each pool contained 400 first attacks using seed 2029. All 400 in each pool collided. We selected minimum gaps near the median. These clips do not enter the 135,712-attack scores.</li>
+<li>The saved poses play at half speed with a one-second freeze at closest approach. The Ball clip is dance1_subject3 and the Stick clip is dance2_subject3.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES Direct QP evaluation, ball-examples and stick-examples. The two links provide trial-level provenance.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-cost" class="slide level2 predict joint-compact">
+<h2>ACES training and evaluation cost</h2>
+<p>Each job used one <strong>H100 PCIe</strong>, 16 CPU cores and 96 GiB of host memory. Times include compilation and diagnostics. Queue time and the earlier tracker training are excluded.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Job</th>
+<th style="text-align: right;">H100 time</th>
+<th style="text-align: right;">ACES service units</th>
+<th style="text-align: right;">Relative to 1.2 h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct QP training</td>
+<td style="text-align: right;">10 h 47 min</td>
+<td style="text-align: right;">1,595.19</td>
+<td style="text-align: right;">9.0×</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine CBF training</td>
+<td style="text-align: right;">21 h 41 min</td>
+<td style="text-align: right;">3,208.06</td>
+<td style="text-align: right;">18.1×</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear CBF training</td>
+<td style="text-align: right;">12 h 06 min</td>
+<td style="text-align: right;">1,790.55</td>
+<td style="text-align: right;">10.1×</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP evaluation</td>
+<td style="text-align: right;">9 h 51 min</td>
+<td style="text-align: right;">1,457.80</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Completed jobs</strong></td>
+<td style="text-align: right;"><strong>54 h 24 min</strong></td>
+<td style="text-align: right;"><strong>8,051.60</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://arxiv.org/pdf/2610.28480">SuperMimic, §4.1</a> reports 1.2 hours to reach 0.82 tracking return on 40 LAFAN1 motions. We trained for a fixed 20,000 iterations with obstacle avoidance. The ratios compare budgets. The experiments have different stopping rules and objectives.</p>
+<div class="foot">
+<p>Across 250 timed Direct QP calls, the slowest scene’s 95th percentile was 8.79 ms. All calls finished within 20 ms on the H100 with inputs already on the GPU.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The three training jobs used 6,593.80 service units and 44 hours, 33 minutes, 10 seconds in total. The separate evaluation took 9 hours and 51 minutes. The total uses exact times before rounding, so displayed rows may differ by a minute. The two queued jobs have no measured cost.</li>
+<li>Direct took 10:46:42, Affine 21:40:34 and Nonlinear 12:05:54. SafeMimic uses an inner eight-step forecast, an iterative correction and a 32-step outer trajectory. The budget ratios cannot isolate the overhead of just one operation.</li>
+<li>We measured controller execution after warmup in a single simulated world, 50 calls per scene. The timing excludes sensor transfer and physics. It does not establish a real robot deadline.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>TAMU ACES job accounting and service-unit ledger, 28 December 2026. <a href="https://arxiv.org/pdf/2610.28480">SuperMimic</a>, section 4.1 and Figure 2. <a href="assets/joint/scores.json">Measured controller latency</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-data" class="slide level2 predict joint-compact">
+<h2>Training records and evaluation status</h2>
+<p><strong>28 December 2026.</strong> Weights &amp; Biases (W&amp;B) shows 20,000 iterations for each method. Slurm lists both remaining evaluations as pending for priority with no start time assigned.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Training job</th>
+<th style="text-align: left;">Evaluation job</th>
+<th style="text-align: left;">Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: left;"><a href="https://wandb.ai/kbnaveed-university-of-michigan/xmimic/runs/joint-direct-540fef705d46">2580146 · W&amp;B</a></td>
+<td style="text-align: left;">2585633 · Complete</td>
+<td style="text-align: left;"><a href="https://github.com/Lawliet9666/safemimic/tree/bf4e59c0e73e3e5d05c3d3c188b7e68768ed5f28">Direct model</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine CBF</td>
+<td style="text-align: left;"><a href="https://wandb.ai/kbnaveed-university-of-michigan/xmimic/runs/joint-affine-a007b3cc53e3">2580147 · W&amp;B</a></td>
+<td style="text-align: left;">2609022 · Queued</td>
+<td style="text-align: left;"><a href="https://github.com/Lawliet9666/safemimic/tree/703ffc6b79c9ebf17ea889833d2f92d2673dc412">Affine model</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear CBF</td>
+<td style="text-align: left;"><a href="https://wandb.ai/kbnaveed-university-of-michigan/xmimic/runs/joint-nonlinear-554c305e4ba1">2580148 · W&amp;B</a></td>
+<td style="text-align: left;">2606780 · Queued</td>
+<td style="text-align: left;"><a href="https://github.com/Lawliet9666/safemimic/tree/d6f87c6dcb4b93cc0dbadec4b0ce4862849499cc">Nonlinear model</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public data</strong> · <a href="assets/joint/training.csv">Training history for all three methods</a> · <a href="assets/joint/scores.json">Test scores, paired intervals, gradient and timing data</a> · <a href="assets/equations/equations.tex">LaTeX equations</a></p>
+<p><strong>Conclusion.</strong> Direct QP made small gains in moving avoidance and reduced static clearance shortfall, but clean trials remained rare. We need the two barrier evaluations before ranking the three controllers.</p>
+<div class="foot">
+<p><a href="#/joint-overview">Return to results</a> · <a href="#/joint-architecture">Methods</a> · <a href="#/joint-replays">Replays</a> · <a href="#/comparison">Earlier specialist pilots</a>. W&amp;B and source links require project access.</p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Each W&amp;B run includes the training history and 41 diagnostic snapshots. Only Direct QP has matched evaluation data. All three methods used seed 7. The checkpoint source links point to the code used to train each method.</li>
+<li>The next chapter documents separate specialist pilots. The higher pilot scores came from different starting controllers and safety settings. They should not be treated as points on the shared-policy curves.</li>
+<li>The public downloads contain aggregate data. Raw checkpoint files and cluster credentials are excluded.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES Slurm accounting, 28 December 2026. W&amp;B runs and code revisions linked above.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="comparison" class="slide level2 predict overview">
-<h2>Results across five scenarios</h2>
-<p><strong>All nine training runs finished.</strong> We fine-tuned each controller for 128 updates on static obstacles, moving balls and moving rods. Each static controller also ran in the empty scene and the bounded room.</p>
+<h2>Earlier pilots with 128 updates per specialist</h2>
+<p>Each pilot fine-tuned a specialist for <strong>128 updates</strong>. The <a href="#/joint-overview">joint runs</a> started from one obstacle-blind tracker with different loss weights. The two experiments have different baselines.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -3740,7 +5299,7 @@ b_i=R_i-n_i^\top\widehat p_i(u_0),\qquad D_{ii}=\sqrt{\lVert A_i\rVert_2^2+10^{-
 <p><strong>Sources</strong></p>
 <ul>
 <li><a href="https://github.com/Lawliet9666/safemimic/blob/f029cd5/xmimic/algorithm.py">Model implementation</a></li>
-<li><a href="#//state-space">G1 state</a> and <a href="#//policy-interface">policy inputs</a></li>
+<li><a href="#/state-space">G1 state</a> and <a href="#/policy-interface">policy inputs</a></li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -6408,6 +7967,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           deck.toggleScrollView(false);
         }
         const chapters = [
+          ["Joint training", "joint-overview", [["Results", "joint-overview"], ["Architecture", "joint-architecture"], ["Direct QP", "joint-direct"], ["Barriers", "joint-barriers"], ["Training", "joint-training"], ["Gradients", "joint-gradients"], ["Tests", "joint-evaluation"], ["Static", "joint-static"], ["Moving", "joint-dodges"], ["Checkpoints", "joint-checkpoints"], ["Videos", "joint-replays"], ["Cost", "joint-cost"], ["Data", "joint-data"]]],
           ["Problem", "objective", []],
           ["XMimic (5,000)", "xmimic", [["Method", "xmimic"], ["Architecture", "paper-architecture"], ["Evaluation", "learning-curves"]]],
           ["XMimic (20,000)", "aces-20k-method", [["Method", "aces-20k-method"], ["Architecture", "aces-20k-architecture"], ["Evaluation", "aces-20k"]]],
@@ -6416,7 +7976,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           ["Differentiable QP", "qp-method", [["Method", "qp-method"], ["Architecture", "qp-architecture"], ["Evaluation", "qp-evaluation"]]],
           ["Moving obstacles", "supersafe", [["Method", "swept-method"], ["Architecture", "swept-architecture"], ["Evaluation", "moving-evaluation"]]],
           ["Early QP tests", "predictive-qp", [["Architecture", "predictive-architecture"], ["Training", "predictive-training"], ["Evaluation", "predictive-evaluation"], ["Results", "predictive-results"]]],
-          ["Comparison", "breeden-comparison", [["Results", "comparison"], ["Methods", "breeden-comparison"], ["Diagram", "breeden-architecture"], ["Training", "breeden-training"], ["Static", "breeden-static"], ["Ball", "breeden-full-ball"], ["Stick", "breeden-full-stick"], ["Videos", "breeden-open-video"], ["Data", "predictive-data"]]]
+          ["Pilots", "breeden-comparison", [["Results", "comparison"], ["Methods", "breeden-comparison"], ["Diagram", "breeden-architecture"], ["Training", "breeden-training"], ["Static", "breeden-static"], ["Ball", "breeden-full-ball"], ["Stick", "breeden-full-stick"], ["Videos", "breeden-open-video"], ["Data", "predictive-data"]]],
         ].filter(([, id]) => id in pages).map(([name, id, parts]) => {
           const family = document.createElement("div");
           family.className = "method-family";
@@ -6445,12 +8005,12 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
         }
         function update(){
           const i = slides.indexOf(deck.getCurrentSlide());
-          const active = slides[i].id === "comparison" ? chapters.at(-1) : (chapters.filter(ch => pages[ch.id] <= i).at(-1) || chapters[0]);
+          const active = ["comparison", "data"].includes(slides[i].id) ? chapters.find(ch => ch.id === "breeden-comparison") : (chapters.filter(ch => pages[ch.id] <= i).at(-1) || chapters[0]);
           for (const chapter of chapters) {
             const focused = chapter === active;
             chapter.family.classList.toggle("active", focused);
             mark(chapter.link, focused);
-            const part = chapter.parts.filter(p => pages[p.id] <= i).at(-1);
+            const part = chapter.parts.filter(p => pages[p.id] <= i).at(-1) || chapter.parts[0];
             chapter.parts.forEach(p => mark(p.link, focused && p === part));
           }
           picker.value = i;

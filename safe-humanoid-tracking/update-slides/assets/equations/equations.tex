@@ -4,6 +4,51 @@
 \noindent SafeMimic\par
 Displayed equations in presentation order.
 \begin{equation}
+\mathcal X=\mathbb R^3\times SO(3)\times\mathbb R^6\times\mathbb R^{29}\times\mathbb R^{29},\qquad \dim\mathcal X=70.
+\end{equation}
+\begin{equation}
+(\bar u_t,w_t)=\pi_\theta(o_t,g_t,e_t),\qquad W_t=\operatorname{diag}(w_t).
+\end{equation}
+\begin{equation}
+\hat x_0=x_t,\quad \hat u_0=\bar u_t,\quad \hat x_{k+1}=F_\omega(\hat x_k,\hat u_k,\xi),\quad
+\hat u_{k+1}=\pi_\theta^{\rm cmd}(\hat o_{k+1},g_{t+k+1},\hat e_{k+1}).
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\min_{d,s}\quad&
+\tfrac12 d^\top Wd+\tfrac{\rho}{2}\lVert s\rVert_2^2\\
+\text{subject to}\quad &b+Dd\le s,\quad s\ge0,\quad \lVert d\rVert_\infty\le0.1,\\
+&-20\le\bar u+d\le20 .
+\end{aligned}
+\end{equation}
+\begin{equation}
+b_{ik}=h_{ik}(0),\qquad D_{ik}=\left.\frac{\partial h_{ik}(d)}{\partial d}\right|_{d=0},\qquad k=1,\ldots,8.
+\end{equation}
+\begin{equation}
+H=h^\star-L\left(\frac{\tau}{T}\right)^2,\qquad T=0.16\,\mathrm s,\qquad L=r_{\rm body}+r_{\rm object}+0.02\,\mathrm m.
+\end{equation}
+\begin{equation}
+\dot\nu=f+Gu,\qquad \dot x=F(x)+B(x)u.
+\end{equation}
+\begin{equation}
+\Delta t\left[\partial_tH+\nabla_x H\left(F+B(\bar u+d)\right)+H/T\right]\le s.
+\end{equation}
+\begin{equation}
+x_{t+1}=F_\omega(x_t,u,\xi),\qquad \Phi_t(u)=H(t+\Delta t,z_{t+1}(u)).
+\end{equation}
+\begin{equation}
+\Phi_t(\bar u)+\left.\frac{\partial\Phi_t}{\partial u}\right|_{\bar u}d \le e^{-\Delta t/T}H(t,z_t)+s.
+\end{equation}
+\begin{equation}
+\mathcal L_{\rm actor}=\mathbb E\!\left[-J_{\rm track}+8P_{\rm peak}+0.1P_{\rm correction}+0.08P_{\rm prior}\right].
+\end{equation}
+\begin{equation}
+G_k(y)=\left\lVert\frac{\partial y_k}{\partial u_0^{\rm raw}}\right\rVert_2,\qquad y_k\in\{\text{tracking reward},\ \text{minimum gap},\ \text{critic value}\}.
+\end{equation}
+\begin{equation}
+\text{Dodge rate}=\frac{\text{attacks completed without overlap or a fall}}{\text{all scheduled attacks}}.
+\end{equation}
+\begin{equation}
 x_t=(p_t,R_t,v_t,\omega_t,q_t,\dot q_t)
 \in\mathcal X=\mathbb R^3\times\mathrm{SO}(3)\times\mathbb R^3\times\mathbb R^3\times\mathcal Q\times\mathbb R^{29}.
 \end{equation}

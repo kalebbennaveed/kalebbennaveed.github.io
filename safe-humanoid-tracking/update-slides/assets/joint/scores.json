@@ -1,0 +1,5054 @@
+{
+  "methods": {
+    "A": "Direct predictive QP",
+    "B": "Affine predictive CBF",
+    "C": "Nonlinear predictive CBF"
+  },
+  "definitions": {
+    "scope": "All three methods trained for 20,000 iterations at seed 7. Affine skipped nine nonfinite actor updates. This export contains evaluation scores only for A.",
+    "modes": "Clean is the original geometry-blind tracker after 10,000 updates. Nominal5, nominal10, nominal15 and nominal use the trained Direct actor with the QP disabled at 5,000, 10,000, 15,000 and 20,000 iterations. Direct5, direct10, direct15 and direct use the QP at 5,000, 10,000, 15,000 and 20,000 updates.",
+    "training": "Each row ends a block of 50 iterations. Wall_min and sim_steps are cumulative trainer minutes and simulator transitions. Nonfinite counts skipped actor updates cumulatively. The other columns are block averages.",
+    "training_metrics": "Saf_active is the fraction of steps with obstacles. Saf_viol is the fraction of those steps below 2 cm. Sim_r is normalized simulator tracking reward. Qp_peak_m measures the smooth peak predicted shortfall in metres. Qp_intervention is the fraction of commands changed by more than 0.0001 in L2 norm. Qp_correction is mean L2 change.",
+    "gradient_probe": "At 20,000 iterations, each array gives median first-command gradient norms at imagined steps 1 through 32. Reward uses 10 fixed starts. Gap uses the 8 starts with obstacles. Divide by the first entry to reproduce the plotted ratios.",
+    "historical": "16 walking and running clips with 532 open and 236 bounded starts. Each has an empty control. Scoring uses 10 body spheres.",
+    "all_motion": "40 clips with 10 starts each, repeated in empty, open and bounded scenes. Scoring uses 19 body spheres. Obstacles pools open and bounded trials only.",
+    "static": "Clean requires all 500 steps (10 s) without falling or going below 2 cm. Overlaps count episodes with a negative gap. Tracking return is normalized over the whole window. Root XY error and body RMS use observed steps. Depth_x_time is integrated summed clearance shortfall in metre-seconds.",
+    "moving": "Each task and aim uses 2,048 full-clip worlds across 40 clips. Dodge_pct divides completed collision-free, fall-free encounters by all 135,712 scheduled attacks, including those never reached after a fall. Fell counts worlds. Body_cm is relative link error and root_m is global pelvis error over observed steps. Ball uses 15 scoring spheres and Stick uses 19.",
+    "aim": "Reference targets the recorded pelvis one second ahead. Followed offsets this target by the current pelvis displacement at launch. These are reconstructions with geometric obstacles that exert no force.",
+    "filter": "Diag_intervened and diag_correction_l2 measure the intervention fraction and mean L2 change. Diag_slack averages the maximum row slack per step. Diag_optimality is the mean solver residual.",
+    "paired": "Candidate minus named reference. Each 95% percentile interval uses 10,000 paired resamples of whole clips. The suffix pp denotes percentage points. These intervals describe variation across recordings at one training seed.",
+    "audit": "Direct at 20,000 on one H100 PCIe. The 8 entries per scene compare the same nominal closest row at each 20 ms tick. AD denotes the model derivative times the first-command perturbation. FD denotes half the difference between opposite perturbations. Physics uses MuJoCo. Units are millimetres, including scaled tilt for balance.",
+    "latency": "One-world actor and filter calls with synchronized device-resident inputs after warmup. Times exclude simulation, sensing and compilation."
+  },
+  "scores": {
+    "clean": {
+      "iteration": 10000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9385529550910009,
+          "root_xy_m": 0.1076897161702315,
+          "body_rms_m": 0.030012728489443596,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 9,
+          "clean_pct": 1.6917293233082706,
+          "falls": 0,
+          "margin_violations": 523,
+          "overlaps": 523,
+          "unexposed": 0,
+          "tracking_return": 0.9390876550602733,
+          "root_xy_m": 0.10537652949641521,
+          "body_rms_m": 0.03024038615680726,
+          "depth_x_time": 1.807526547039922
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 2,
+          "clean_pct": 0.847457627118644,
+          "falls": 0,
+          "margin_violations": 234,
+          "overlaps": 234,
+          "unexposed": 0,
+          "tracking_return": 0.9380627903695835,
+          "root_xy_m": 0.11020825478182,
+          "body_rms_m": 0.029450933550853958,
+          "depth_x_time": 53.07673912933318
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 1.4322916666666667,
+          "falls": 0,
+          "margin_violations": 757,
+          "overlaps": 757,
+          "unexposed": 0,
+          "tracking_return": 0.9387727226813632,
+          "root_xy_m": 0.10686127841224273,
+          "body_rms_m": 0.030000005098731963,
+          "depth_x_time": 17.562128330140453
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.919999455261231,
+          "root_xy_m": 0.12320995892763138,
+          "body_rms_m": 0.0322260801660682,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 392,
+          "unexposed": 0,
+          "tracking_return": 0.919982149124145,
+          "root_xy_m": 0.12351584801197052,
+          "body_rms_m": 0.03220826185268577,
+          "depth_x_time": 2.846352980533987
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 392,
+          "unexposed": 0,
+          "tracking_return": 0.920000699615479,
+          "root_xy_m": 0.12340695518016816,
+          "body_rms_m": 0.03221322085517112,
+          "depth_x_time": 69.27413251575305
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 16,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 784,
+          "overlaps": 784,
+          "unexposed": 0,
+          "tracking_return": 0.9199914243698124,
+          "root_xy_m": 0.12346140159606933,
+          "body_rms_m": 0.03221074144936131,
+          "depth_x_time": 36.06024274814352
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 4785,
+        "collisions": 130927,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 3.525848856401792,
+        "fall_pct": 0.0,
+        "body_cm": 2.161440292942911,
+        "root_m": 0.6085032070289805,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 60751,
+        "collisions": 74961,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 44.764648667767034,
+        "fall_pct": 0.0,
+        "body_cm": 2.1615402564817714,
+        "root_m": 0.6159690071943553,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 216,
+        "collisions": 135496,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.15916057533600567,
+        "fall_pct": 0.0,
+        "body_cm": 2.161396075566778,
+        "root_m": 0.6131958751724159,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 586,
+        "collisions": 135126,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.4317967460504598,
+        "fall_pct": 0.0,
+        "body_cm": 2.1614461793403597,
+        "root_m": 0.6133928774547869,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      }
+    },
+    "nominal": {
+      "iteration": 20000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9337469226121896,
+          "root_xy_m": 0.13001474344109495,
+          "body_rms_m": 0.030372360300571437,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 2.0676691729323307,
+          "falls": 0,
+          "margin_violations": 521,
+          "overlaps": 520,
+          "unexposed": 0,
+          "tracking_return": 0.9273431538459945,
+          "root_xy_m": 0.15854426134977126,
+          "body_rms_m": 0.03093037278795256,
+          "depth_x_time": 1.7862529710820294
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 5,
+          "clean_pct": 2.1186440677966103,
+          "falls": 0,
+          "margin_violations": 231,
+          "overlaps": 231,
+          "unexposed": 0,
+          "tracking_return": 0.9062057724645585,
+          "root_xy_m": 0.2638044962155617,
+          "body_rms_m": 0.03104194716269254,
+          "depth_x_time": 41.83751909428481
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 16,
+          "clean_pct": 2.0833333333333335,
+          "falls": 0,
+          "margin_violations": 752,
+          "overlaps": 751,
+          "unexposed": 0,
+          "tracking_return": 0.9208478126923256,
+          "root_xy_m": 0.1908898543554048,
+          "body_rms_m": 0.03096470145266056,
+          "depth_x_time": 14.093673290191218
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9146893711090085,
+          "root_xy_m": 0.15391080213546754,
+          "body_rms_m": 0.032137349604874556,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 10,
+          "clean_pct": 2.5,
+          "falls": 0,
+          "margin_violations": 390,
+          "overlaps": 388,
+          "unexposed": 0,
+          "tracking_return": 0.9097331926345836,
+          "root_xy_m": 0.17514753117084503,
+          "body_rms_m": 0.032465024283454165,
+          "depth_x_time": 2.748340128336102
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 390,
+          "unexposed": 0,
+          "tracking_return": 0.8951289594650267,
+          "root_xy_m": 0.24881758736610413,
+          "body_rms_m": 0.03320864245068143,
+          "depth_x_time": 53.20178540227413
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 19,
+          "clean_pct": 2.375,
+          "falls": 0,
+          "margin_violations": 781,
+          "overlaps": 778,
+          "unexposed": 0,
+          "tracking_return": 0.9024310760498047,
+          "root_xy_m": 0.2119825592684746,
+          "body_rms_m": 0.03283893828325201,
+          "depth_x_time": 27.97506276530512
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5152,
+        "collisions": 130560,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 3.7962744635699126,
+        "fall_pct": 0.0,
+        "body_cm": 2.1403290858534705,
+        "root_m": 0.7818773992306696,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135711,
+        "dodged": 64814,
+        "collisions": 70897,
+        "fell": 1,
+        "unreached_attacks": 1,
+        "dodge_pct": 47.758488564017924,
+        "fall_pct": 0.048828125,
+        "body_cm": 2.1411059238099033,
+        "root_m": 0.7496121078309879,
+        "planned_steps": 22572234,
+        "live_steps": 22571951
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 246,
+        "collisions": 135466,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.18126621079933977,
+        "fall_pct": 0.0,
+        "body_cm": 2.140548984491577,
+        "root_m": 0.7827267849928271,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 916,
+        "collisions": 134796,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.6749587361471351,
+        "fall_pct": 0.0,
+        "body_cm": 2.1406830620351425,
+        "root_m": 0.7458625680762051,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      }
+    },
+    "nominal5": {
+      "iteration": 5000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9216928896307955,
+          "root_xy_m": 0.1913572489246726,
+          "body_rms_m": 0.031472852347348645,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 10,
+          "clean_pct": 1.8796992481203008,
+          "falls": 0,
+          "margin_violations": 522,
+          "overlaps": 522,
+          "unexposed": 0,
+          "tracking_return": 0.9199325301951934,
+          "root_xy_m": 0.1985724150614631,
+          "body_rms_m": 0.031632324479271556,
+          "depth_x_time": 1.792118957766745
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 4,
+          "clean_pct": 1.694915254237288,
+          "falls": 0,
+          "margin_violations": 232,
+          "overlaps": 232,
+          "unexposed": 0,
+          "tracking_return": 0.9104290186348605,
+          "root_xy_m": 0.2556882941035901,
+          "body_rms_m": 0.031451034980986815,
+          "depth_x_time": 41.609458351544404
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 14,
+          "clean_pct": 1.8229166666666667,
+          "falls": 0,
+          "margin_violations": 754,
+          "overlaps": 754,
+          "unexposed": 0,
+          "tracking_return": 0.9170121802886338,
+          "root_xy_m": 0.21612364872545003,
+          "body_rms_m": 0.03157672650433483,
+          "depth_x_time": 14.027655542313004
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9074327884674079,
+          "root_xy_m": 0.19212154567718506,
+          "body_rms_m": 0.03325165236416889,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 390,
+          "unexposed": 0,
+          "tracking_return": 0.9053265913009638,
+          "root_xy_m": 0.20285054509162903,
+          "body_rms_m": 0.03328573767981651,
+          "depth_x_time": 2.749354266268387
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 390,
+          "unexposed": 0,
+          "tracking_return": 0.898235793113708,
+          "root_xy_m": 0.24070464501857758,
+          "body_rms_m": 0.03371947279032578,
+          "depth_x_time": 52.917870470481176
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 17,
+          "clean_pct": 2.125,
+          "falls": 0,
+          "margin_violations": 783,
+          "overlaps": 780,
+          "unexposed": 0,
+          "tracking_return": 0.9017811922073364,
+          "root_xy_m": 0.2217775950551033,
+          "body_rms_m": 0.033503307136364,
+          "depth_x_time": 27.833612368374784
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5812,
+        "collisions": 129900,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 4.282598443763264,
+        "fall_pct": 0.0,
+        "body_cm": 2.3000631397094713,
+        "root_m": 0.8392649081673352,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 72822,
+        "collisions": 62890,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 53.65921952369724,
+        "fall_pct": 0.0,
+        "body_cm": 2.299874499356917,
+        "root_m": 0.8131988962645175,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 150,
+        "collisions": 135562,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.1105281773166706,
+        "fall_pct": 0.0,
+        "body_cm": 2.301118302475344,
+        "root_m": 0.8414682899426366,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 951,
+        "collisions": 134761,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.7007486441876916,
+        "fall_pct": 0.0,
+        "body_cm": 2.3015387461724823,
+        "root_m": 0.8154498836648366,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      }
+    },
+    "nominal10": {
+      "iteration": 10000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9272703579068176,
+          "root_xy_m": 0.16382630926991504,
+          "body_rms_m": 0.030258536549740003,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 2.0676691729323307,
+          "falls": 0,
+          "margin_violations": 521,
+          "overlaps": 519,
+          "unexposed": 0,
+          "tracking_return": 0.9231805346782943,
+          "root_xy_m": 0.18140293091759646,
+          "body_rms_m": 0.030506807684414487,
+          "depth_x_time": 1.7193557616506696
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 3,
+          "clean_pct": 1.271186440677966,
+          "falls": 0,
+          "margin_violations": 233,
+          "overlaps": 233,
+          "unexposed": 0,
+          "tracking_return": 0.9078811726327667,
+          "root_xy_m": 0.25822987832053235,
+          "body_rms_m": 0.03064504834272582,
+          "depth_x_time": 42.572296106790084
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 14,
+          "clean_pct": 1.8229166666666667,
+          "falls": 0,
+          "margin_violations": 754,
+          "overlaps": 752,
+          "unexposed": 0,
+          "tracking_return": 0.9184791682163872,
+          "root_xy_m": 0.20501121162995697,
+          "body_rms_m": 0.03054935446631421,
+          "depth_x_time": 14.273123888542468
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9103102556228646,
+          "root_xy_m": 0.1734101475429535,
+          "body_rms_m": 0.0323465778869901,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 11,
+          "clean_pct": 2.75,
+          "falls": 0,
+          "margin_violations": 389,
+          "overlaps": 387,
+          "unexposed": 0,
+          "tracking_return": 0.9069719216346749,
+          "root_xy_m": 0.1889768196296692,
+          "body_rms_m": 0.0324888650819461,
+          "depth_x_time": 2.7322881793703884
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 390,
+          "unexposed": 0,
+          "tracking_return": 0.8980039587020869,
+          "root_xy_m": 0.2360344915819168,
+          "body_rms_m": 0.03291684630451599,
+          "depth_x_time": 54.98778916106634
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 19,
+          "clean_pct": 2.375,
+          "falls": 0,
+          "margin_violations": 781,
+          "overlaps": 777,
+          "unexposed": 0,
+          "tracking_return": 0.9024879401683812,
+          "root_xy_m": 0.212505655605793,
+          "body_rms_m": 0.03270355580780188,
+          "depth_x_time": 28.860038670218362
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135671,
+        "dodged": 5085,
+        "collisions": 130584,
+        "fell": 2,
+        "unreached_attacks": 41,
+        "dodge_pct": 3.7469052110351333,
+        "fall_pct": 0.09765625,
+        "body_cm": 2.198384808545165,
+        "root_m": 0.7510307018575808,
+        "planned_steps": 22572234,
+        "live_steps": 22565060
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135673,
+        "dodged": 67543,
+        "collisions": 68129,
+        "fell": 1,
+        "unreached_attacks": 39,
+        "dodge_pct": 49.76936453666588,
+        "fall_pct": 0.048828125,
+        "body_cm": 2.1997449322362232,
+        "root_m": 0.7362225735637532,
+        "planned_steps": 22572234,
+        "live_steps": 22565582
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135515,
+        "dodged": 190,
+        "collisions": 135323,
+        "fell": 5,
+        "unreached_attacks": 197,
+        "dodge_pct": 0.14000235793444943,
+        "fall_pct": 0.244140625,
+        "body_cm": 2.202745406674183,
+        "root_m": 0.7547247229174713,
+        "planned_steps": 22572234,
+        "live_steps": 22538696
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135592,
+        "dodged": 930,
+        "collisions": 134662,
+        "fell": 3,
+        "unreached_attacks": 120,
+        "dodge_pct": 0.6852746993633577,
+        "fall_pct": 0.146484375,
+        "body_cm": 2.2016301995631165,
+        "root_m": 0.7373441007273822,
+        "planned_steps": 22572234,
+        "live_steps": 22551912
+      }
+    },
+    "nominal15": {
+      "iteration": 15000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9255315923690798,
+          "root_xy_m": 0.17077771091461183,
+          "body_rms_m": 0.02963904258935055,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 10,
+          "clean_pct": 1.8796992481203008,
+          "falls": 0,
+          "margin_violations": 522,
+          "overlaps": 521,
+          "unexposed": 0,
+          "tracking_return": 0.919288060324533,
+          "root_xy_m": 0.1984746437933212,
+          "body_rms_m": 0.03011897934738133,
+          "depth_x_time": 1.710789520666003
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 2,
+          "clean_pct": 0.847457627118644,
+          "falls": 0,
+          "margin_violations": 234,
+          "overlaps": 234,
+          "unexposed": 0,
+          "tracking_return": 0.9015514257398703,
+          "root_xy_m": 0.2976755390167236,
+          "body_rms_m": 0.03056186757387509,
+          "depth_x_time": 40.07547183013568
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 12,
+          "clean_pct": 1.5625,
+          "falls": 0,
+          "margin_violations": 756,
+          "overlaps": 755,
+          "unexposed": 0,
+          "tracking_return": 0.9138377403219535,
+          "root_xy_m": 0.22895825222134591,
+          "body_rms_m": 0.030255765220071704,
+          "depth_x_time": 13.499936688680123
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9110168292999268,
+          "root_xy_m": 0.1697737999391556,
+          "body_rms_m": 0.03187971033092598,
+          "depth_x_time": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 10,
+          "clean_pct": 2.5,
+          "falls": 0,
+          "margin_violations": 390,
+          "overlaps": 389,
+          "unexposed": 0,
+          "tracking_return": 0.9055074220657346,
+          "root_xy_m": 0.19564805747509004,
+          "body_rms_m": 0.03216433656634578,
+          "depth_x_time": 2.8411403761358933
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 7,
+          "clean_pct": 1.75,
+          "falls": 0,
+          "margin_violations": 393,
+          "overlaps": 390,
+          "unexposed": 0,
+          "tracking_return": 0.8930622217178349,
+          "root_xy_m": 0.2647265273141861,
+          "body_rms_m": 0.03297644967975129,
+          "depth_x_time": 51.96799850792158
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 17,
+          "clean_pct": 2.125,
+          "falls": 0,
+          "margin_violations": 783,
+          "overlaps": 779,
+          "unexposed": 0,
+          "tracking_return": 0.8992848218917847,
+          "root_xy_m": 0.23018729239463806,
+          "body_rms_m": 0.03257292418738558,
+          "depth_x_time": 27.404569442028738
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5157,
+        "collisions": 130555,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 3.799958736147135,
+        "fall_pct": 0.0,
+        "body_cm": 2.1632043092588193,
+        "root_m": 0.7782680149446827,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 69550,
+        "collisions": 66162,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 51.24823154916293,
+        "fall_pct": 0.0,
+        "body_cm": 2.1628424979013348,
+        "root_m": 0.7444233062983192,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 165,
+        "collisions": 135547,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.12158099504833765,
+        "fall_pct": 0.0,
+        "body_cm": 2.1651478552023944,
+        "root_m": 0.7856109475090821,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 770,
+        "collisions": 134942,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.5673779768922423,
+        "fall_pct": 0.0,
+        "body_cm": 2.165208769149467,
+        "root_m": 0.7409157674273692,
+        "planned_steps": 22572234,
+        "live_steps": 22572234
+      }
+    },
+    "direct5": {
+      "iteration": 5000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9219491309920952,
+          "root_xy_m": 0.18989439858992893,
+          "body_rms_m": 0.031459010342009784,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 10,
+          "clean_pct": 1.8796992481203008,
+          "falls": 0,
+          "margin_violations": 522,
+          "overlaps": 522,
+          "unexposed": 0,
+          "tracking_return": 0.9099420776940826,
+          "root_xy_m": 0.22388346589776806,
+          "body_rms_m": 0.03349968442785224,
+          "depth_x_time": 1.4051010845506327,
+          "diag_correction_l2": 0.1813503646877475,
+          "diag_intervened": 0.46516541353383456,
+          "diag_optimality": 3.153338726731893e-08,
+          "diag_slack": 0.07397467692067525
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 3,
+          "clean_pct": 1.271186440677966,
+          "falls": 0,
+          "margin_violations": 233,
+          "overlaps": 233,
+          "unexposed": 0,
+          "tracking_return": 0.8902796884310445,
+          "root_xy_m": 0.35304146605022885,
+          "body_rms_m": 0.03428825139659331,
+          "depth_x_time": 34.22530721908909,
+          "diag_correction_l2": 0.2826608030250517,
+          "diag_intervened": 0.6311440677966101,
+          "diag_optimality": 1.0529660933809929e-07,
+          "diag_slack": 0.4325306417270232
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 13,
+          "clean_pct": 1.6927083333333333,
+          "falls": 0,
+          "margin_violations": 755,
+          "overlaps": 755,
+          "unexposed": 0,
+          "tracking_return": 0.9038999893267943,
+          "root_xy_m": 0.2635726430279513,
+          "body_rms_m": 0.03374396588004038,
+          "depth_x_time": 11.490476927976513,
+          "diag_correction_l2": 0.21248221813514828,
+          "diag_intervened": 0.5161692708333333,
+          "diag_optimality": 5.4200210716152477e-08,
+          "diag_slack": 0.18415593693929258
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9074691848754887,
+          "root_xy_m": 0.19197600855350494,
+          "body_rms_m": 0.03322882766411195,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 388,
+          "unexposed": 0,
+          "tracking_return": 0.89482952928543,
+          "root_xy_m": 0.2266745301914215,
+          "body_rms_m": 0.035030244215190354,
+          "depth_x_time": 2.1999707501560453,
+          "diag_correction_l2": 0.18614244455978274,
+          "diag_intervened": 0.480625,
+          "diag_optimality": 1.7210703746883382e-07,
+          "diag_slack": 0.07387413092330099
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 391,
+          "unexposed": 0,
+          "tracking_return": 0.8807384723663325,
+          "root_xy_m": 0.31366341727256775,
+          "body_rms_m": 0.036138771016378135,
+          "depth_x_time": 43.331526303291135,
+          "diag_correction_l2": 0.2703684170438023,
+          "diag_intervened": 0.61767,
+          "diag_optimality": 1.6107715070305063e-07,
+          "diag_slack": 0.3233560638650204
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 16,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 784,
+          "overlaps": 779,
+          "unexposed": 0,
+          "tracking_return": 0.8877840008258816,
+          "root_xy_m": 0.2701689737319946,
+          "body_rms_m": 0.03558882395043484,
+          "depth_x_time": 22.76574852672359,
+          "diag_correction_l2": 0.22825543080179253,
+          "diag_intervened": 0.5491475,
+          "diag_optimality": 1.6659209408594222e-07,
+          "diag_slack": 0.1986150973941607
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 6147,
+        "collisions": 129565,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 4.529444706437161,
+        "fall_pct": 0.0,
+        "body_cm": 2.3155761177908194,
+        "root_m": 0.8381479814705041,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.028463905528107604,
+        "diag_intervened": 0.10835086150533439,
+        "diag_optimality": 8.649669611552567e-09,
+        "diag_slack": 0.012030200440956177
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 74727,
+        "collisions": 60985,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 55.062927375618955,
+        "fall_pct": 0.0,
+        "body_cm": 2.306783268705952,
+        "root_m": 0.8274896835327469,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.011531143420955715,
+        "diag_intervened": 0.04781604691852831,
+        "diag_optimality": 2.5197257094737544e-09,
+        "diag_slack": 0.004512104648675657
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 197,
+        "collisions": 135515,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.14516033954256072,
+        "fall_pct": 0.0,
+        "body_cm": 2.3049355806884937,
+        "root_m": 0.8289657755490255,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012108726388772568,
+        "diag_intervened": 0.09111517273832975,
+        "diag_optimality": 4.3370677280200545e-09,
+        "diag_slack": 0.005217514372593496
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 1061,
+        "collisions": 134651,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.7818026408865834,
+        "fall_pct": 0.0,
+        "body_cm": 2.3053786579295,
+        "root_m": 0.8119551955949664,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.011837880031214878,
+        "diag_intervened": 0.08937679806083881,
+        "diag_optimality": 3.0930657343125013e-09,
+        "diag_slack": 0.005125144861645159
+      }
+    },
+    "direct10": {
+      "iteration": 10000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9272631675501665,
+          "root_xy_m": 0.16418892945845923,
+          "body_rms_m": 0.030247750341448363,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 2.0676691729323307,
+          "falls": 0,
+          "margin_violations": 521,
+          "overlaps": 518,
+          "unexposed": 0,
+          "tracking_return": 0.912453312909692,
+          "root_xy_m": 0.2086407724197646,
+          "body_rms_m": 0.032476333216325086,
+          "depth_x_time": 1.4271739951819462,
+          "diag_correction_l2": 0.18091799536324982,
+          "diag_intervened": 0.4625075187969925,
+          "diag_optimality": 2.4754804008090527e-08,
+          "diag_slack": 0.07382404578768445
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 3,
+          "clean_pct": 1.271186440677966,
+          "falls": 0,
+          "margin_violations": 233,
+          "overlaps": 233,
+          "unexposed": 0,
+          "tracking_return": 0.8873142623901364,
+          "root_xy_m": 0.3565027026483568,
+          "body_rms_m": 0.03404479636815032,
+          "depth_x_time": 34.864645185101836,
+          "diag_correction_l2": 0.28089922704130915,
+          "diag_intervened": 0.6211525423728813,
+          "diag_optimality": 4.503714424406823e-07,
+          "diag_slack": 0.43547357731906033
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 14,
+          "clean_pct": 1.8229166666666667,
+          "falls": 0,
+          "margin_violations": 754,
+          "overlaps": 751,
+          "unexposed": 0,
+          "tracking_return": 0.9047282921771211,
+          "root_xy_m": 0.25407751139625906,
+          "body_rms_m": 0.03296625220204883,
+          "depth_x_time": 11.70223024625108,
+          "diag_correction_l2": 0.2116413946809868,
+          "diag_intervened": 0.5112578125,
+          "diag_optimality": 1.555432501931057e-07,
+          "diag_slack": 0.18495593308118016
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9102055766105653,
+          "root_xy_m": 0.1736611292076111,
+          "body_rms_m": 0.03239768639193569,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 11,
+          "clean_pct": 2.75,
+          "falls": 0,
+          "margin_violations": 389,
+          "overlaps": 383,
+          "unexposed": 0,
+          "tracking_return": 0.8964840087890624,
+          "root_xy_m": 0.21269026754379272,
+          "body_rms_m": 0.03433019957591742,
+          "depth_x_time": 2.1807949045477435,
+          "diag_correction_l2": 0.18290136696189643,
+          "diag_intervened": 0.47108,
+          "diag_optimality": 6.883551375722164e-08,
+          "diag_slack": 0.07292632633246482
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 8,
+          "clean_pct": 2.0,
+          "falls": 0,
+          "margin_violations": 392,
+          "overlaps": 389,
+          "unexposed": 0,
+          "tracking_return": 0.8788150505065915,
+          "root_xy_m": 0.3198497875785828,
+          "body_rms_m": 0.03582836674065102,
+          "depth_x_time": 44.144224747944996,
+          "diag_correction_l2": 0.2666304367750848,
+          "diag_intervened": 0.6111,
+          "diag_optimality": 1.6006148785695017e-06,
+          "diag_slack": 0.32381097302472944
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 19,
+          "clean_pct": 2.375,
+          "falls": 0,
+          "margin_violations": 781,
+          "overlaps": 772,
+          "unexposed": 0,
+          "tracking_return": 0.8876495296478272,
+          "root_xy_m": 0.2662700275611877,
+          "body_rms_m": 0.035087280218228004,
+          "depth_x_time": 23.16250982624637,
+          "diag_correction_l2": 0.22476590186849063,
+          "diag_intervened": 0.54109,
+          "diag_optimality": 8.347251961633617e-07,
+          "diag_slack": 0.19836864967859713
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5361,
+        "collisions": 130351,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 3.950277057297807,
+        "fall_pct": 0.0,
+        "body_cm": 2.2162738414732233,
+        "root_m": 0.7625228698749943,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.029205594500569344,
+        "diag_intervened": 0.10926579088272786,
+        "diag_optimality": 3.5610642632231663e-10,
+        "diag_slack": 0.012204922722112353
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 70242,
+        "collisions": 65470,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 51.75813487385051,
+        "fall_pct": 0.0,
+        "body_cm": 2.2066712166583318,
+        "root_m": 0.7573956778468302,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012588885725995624,
+        "diag_intervened": 0.051361243198169926,
+        "diag_optimality": 3.1881283044102802e-09,
+        "diag_slack": 0.004821188783929258
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135646,
+        "dodged": 281,
+        "collisions": 135364,
+        "fell": 2,
+        "unreached_attacks": 66,
+        "dodge_pct": 0.20705611883989625,
+        "fall_pct": 0.09765625,
+        "body_cm": 2.2061912306283906,
+        "root_m": 0.7650390330930222,
+        "planned_steps": 22572234,
+        "live_steps": 22561045,
+        "diag_correction_l2": 0.01258626156875672,
+        "diag_intervened": 0.09143038365465785,
+        "diag_optimality": 6.2546550165032355e-09,
+        "diag_slack": 0.00523003343405126
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135671,
+        "dodged": 1052,
+        "collisions": 134618,
+        "fell": 1,
+        "unreached_attacks": 41,
+        "dodge_pct": 0.7751709502475831,
+        "fall_pct": 0.048828125,
+        "body_cm": 2.205530490844693,
+        "root_m": 0.7428906913477921,
+        "planned_steps": 22572234,
+        "live_steps": 22565232,
+        "diag_correction_l2": 0.01232421622900551,
+        "diag_intervened": 0.08989050057185319,
+        "diag_optimality": 2.3729358479437636e-09,
+        "diag_slack": 0.005140597115130651
+      }
+    },
+    "direct15": {
+      "iteration": 15000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9256956979632384,
+          "root_xy_m": 0.16996037895480792,
+          "body_rms_m": 0.029633945929384,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 10,
+          "clean_pct": 1.8796992481203008,
+          "falls": 0,
+          "margin_violations": 522,
+          "overlaps": 522,
+          "unexposed": 0,
+          "tracking_return": 0.9075869950316013,
+          "root_xy_m": 0.2318173910746897,
+          "body_rms_m": 0.0322761141783467,
+          "depth_x_time": 1.4094150531336778,
+          "diag_correction_l2": 0.1842028000182227,
+          "diag_intervened": 0.47249624060150375,
+          "diag_optimality": 2.237145389386583e-09,
+          "diag_slack": 0.07440622003704198
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 3,
+          "clean_pct": 1.271186440677966,
+          "falls": 0,
+          "margin_violations": 233,
+          "overlaps": 233,
+          "unexposed": 0,
+          "tracking_return": 0.8810859259912528,
+          "root_xy_m": 0.41086544098288325,
+          "body_rms_m": 0.03429218617817701,
+          "depth_x_time": 31.997681624204933,
+          "diag_correction_l2": 0.27893042212320585,
+          "diag_intervened": 0.6198135593220339,
+          "diag_optimality": 3.8317234181186073e-07,
+          "diag_slack": 0.40847553149370824
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 13,
+          "clean_pct": 1.6927083333333333,
+          "falls": 0,
+          "margin_violations": 755,
+          "overlaps": 755,
+          "unexposed": 0,
+          "tracking_return": 0.8994434373577423,
+          "root_xy_m": 0.28683736474439503,
+          "body_rms_m": 0.03290878425807787,
+          "depth_x_time": 10.808934468202448,
+          "diag_correction_l2": 0.21331180889423315,
+          "diag_intervened": 0.517765625,
+          "diag_optimality": 1.192953567900427e-07,
+          "diag_slack": 0.1770629355367467
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9110367520332338,
+          "root_xy_m": 0.16995371486663818,
+          "body_rms_m": 0.03185544318964697,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 11,
+          "clean_pct": 2.75,
+          "falls": 0,
+          "margin_violations": 389,
+          "overlaps": 386,
+          "unexposed": 0,
+          "tracking_return": 0.8936835983276371,
+          "root_xy_m": 0.2239514783000946,
+          "body_rms_m": 0.03414937900946239,
+          "depth_x_time": 2.16970641897358,
+          "diag_correction_l2": 0.18306047999076544,
+          "diag_intervened": 0.471835,
+          "diag_optimality": 1.506773407893718e-06,
+          "diag_slack": 0.07230656754715369
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 386,
+          "unexposed": 0,
+          "tracking_return": 0.8736723897933969,
+          "root_xy_m": 0.3507098506164551,
+          "body_rms_m": 0.03607167415391133,
+          "depth_x_time": 41.406422426764486,
+          "diag_correction_l2": 0.2642323911669862,
+          "diag_intervened": 0.60558,
+          "diag_optimality": 2.9851932101678356e-07,
+          "diag_slack": 0.3077732620475802
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 20,
+          "clean_pct": 2.5,
+          "falls": 0,
+          "margin_violations": 780,
+          "overlaps": 772,
+          "unexposed": 0,
+          "tracking_return": 0.8836779940605158,
+          "root_xy_m": 0.2873306644582748,
+          "body_rms_m": 0.03512367978300299,
+          "depth_x_time": 21.788064422869027,
+          "diag_correction_l2": 0.2236464355788758,
+          "diag_intervened": 0.5387075,
+          "diag_optimality": 9.026463644552507e-07,
+          "diag_slack": 0.19003991479736695
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5471,
+        "collisions": 130241,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 4.031331053996699,
+        "fall_pct": 0.0,
+        "body_cm": 2.1826682715899155,
+        "root_m": 0.7881301414318811,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.029352199027553143,
+        "diag_intervened": 0.1092326085224883,
+        "diag_optimality": 7.083260596219576e-10,
+        "diag_slack": 0.01216051164850347
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 71808,
+        "collisions": 63904,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 52.91204904503655,
+        "fall_pct": 0.0,
+        "body_cm": 2.171066711163121,
+        "root_m": 0.7611843005404685,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012406253435943936,
+        "diag_intervened": 0.05024939046795279,
+        "diag_optimality": 1.8406104530503733e-09,
+        "diag_slack": 0.004710711676045033
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 255,
+        "collisions": 135457,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.18789790143834,
+        "fall_pct": 0.0,
+        "body_cm": 2.1725978097000724,
+        "root_m": 0.7953601653627064,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012955113646597856,
+        "diag_intervened": 0.09195283904995846,
+        "diag_optimality": 1.0298213772533058e-08,
+        "diag_slack": 0.005253181052755482
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 843,
+        "collisions": 134869,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.6211683565196887,
+        "fall_pct": 0.0,
+        "body_cm": 2.172179848398036,
+        "root_m": 0.7478342327913297,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012734378812602686,
+        "diag_intervened": 0.09045320901776935,
+        "diag_optimality": 7.096125713686034e-09,
+        "diag_slack": 0.005173593648459152
+      }
+    },
+    "direct": {
+      "iteration": 20000,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9337216960390413,
+          "root_xy_m": 0.12992804223299026,
+          "body_rms_m": 0.03037465073604713,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 2.0676691729323307,
+          "falls": 0,
+          "margin_violations": 521,
+          "overlaps": 520,
+          "unexposed": 0,
+          "tracking_return": 0.9147716817640713,
+          "root_xy_m": 0.19090934437558166,
+          "body_rms_m": 0.03298732986840655,
+          "depth_x_time": 1.4348107034033795,
+          "diag_correction_l2": 0.18314461332985332,
+          "diag_intervened": 0.4672406015037594,
+          "diag_optimality": 3.332215034566929e-08,
+          "diag_slack": 0.07454560762865091
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 6,
+          "clean_pct": 2.542372881355932,
+          "falls": 0,
+          "margin_violations": 230,
+          "overlaps": 230,
+          "unexposed": 0,
+          "tracking_return": 0.8841194417921161,
+          "root_xy_m": 0.3852284014750335,
+          "body_rms_m": 0.0345569914456393,
+          "depth_x_time": 33.16102112152693,
+          "diag_correction_l2": 0.2810269427117655,
+          "diag_intervened": 0.6201694915254238,
+          "diag_optimality": 2.591576800497819e-06,
+          "diag_slack": 0.42085355793975165
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 17,
+          "clean_pct": 2.2135416666666665,
+          "falls": 0,
+          "margin_violations": 751,
+          "overlaps": 750,
+          "unexposed": 0,
+          "tracking_return": 0.9053525038560232,
+          "root_xy_m": 0.2506219712967674,
+          "body_rms_m": 0.03347750774340926,
+          "depth_x_time": 11.184010779805929,
+          "diag_correction_l2": 0.21322303746283675,
+          "diag_intervened": 0.514234375,
+          "diag_optimality": 8.194524855486736e-07,
+          "diag_slack": 0.18096315485966624
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9147988861083985,
+          "root_xy_m": 0.1540948361349106,
+          "body_rms_m": 0.03212588828733632,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 10,
+          "clean_pct": 2.5,
+          "falls": 0,
+          "margin_violations": 390,
+          "overlaps": 385,
+          "unexposed": 0,
+          "tracking_return": 0.8968716043472292,
+          "root_xy_m": 0.20863713222503663,
+          "body_rms_m": 0.03426658364758372,
+          "depth_x_time": 2.096274574062228,
+          "diag_correction_l2": 0.1823007890111208,
+          "diag_intervened": 0.470985,
+          "diag_optimality": 2.0835997655694883e-08,
+          "diag_slack": 0.07111639188960195
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 389,
+          "unexposed": 0,
+          "tracking_return": 0.8753545320510884,
+          "root_xy_m": 0.3401608355331421,
+          "body_rms_m": 0.036127133363376335,
+          "depth_x_time": 41.6035513938278,
+          "diag_correction_l2": 0.26304453355938195,
+          "diag_intervened": 0.604,
+          "diag_optimality": 2.4249898397806647e-06,
+          "diag_slack": 0.30829508698908614
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 19,
+          "clean_pct": 2.375,
+          "falls": 0,
+          "margin_violations": 781,
+          "overlaps": 774,
+          "unexposed": 0,
+          "tracking_return": 0.8861130681991582,
+          "root_xy_m": 0.27439898387908934,
+          "body_rms_m": 0.035209150230671796,
+          "depth_x_time": 21.84991298394501,
+          "diag_correction_l2": 0.22267266128525137,
+          "diag_intervened": 0.5374925,
+          "diag_optimality": 1.2229129187181798e-06,
+          "diag_slack": 0.18970573943934405
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      },
+      "ball-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 5429,
+        "collisions": 130283,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 4.000383164348031,
+        "fall_pct": 0.0,
+        "body_cm": 2.158938335470237,
+        "root_m": 0.7940934099591584,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.029590709304962583,
+        "diag_intervened": 0.10941017180665413,
+        "diag_optimality": 2.315513287795895e-09,
+        "diag_slack": 0.012253758030742194
+      },
+      "ball-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 68243,
+        "collisions": 67469,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 50.28516269747701,
+        "fall_pct": 0.0,
+        "body_cm": 2.1488857880729153,
+        "root_m": 0.767456505137534,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.01310993497833537,
+        "diag_intervened": 0.052825741572588694,
+        "diag_optimality": 7.146909977320122e-09,
+        "diag_slack": 0.004958572518016777
+      },
+      "stick-followed": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135711,
+        "dodged": 338,
+        "collisions": 135372,
+        "fell": 2,
+        "unreached_attacks": 1,
+        "dodge_pct": 0.24905682622023106,
+        "fall_pct": 0.09765625,
+        "body_cm": 2.1466751469928984,
+        "root_m": 0.7813116548509733,
+        "planned_steps": 22572234,
+        "live_steps": 22571775,
+        "diag_correction_l2": 0.013118891277900158,
+        "diag_intervened": 0.09195408867933515,
+        "diag_optimality": 9.931850106871268e-09,
+        "diag_slack": 0.005247115804942179
+      },
+      "stick-reference": {
+        "worlds": 2048,
+        "planned": 135712,
+        "launched": 135712,
+        "dodged": 985,
+        "collisions": 134727,
+        "fell": 0,
+        "unreached_attacks": 0,
+        "dodge_pct": 0.7258016977128036,
+        "fall_pct": 0.0,
+        "body_cm": 2.1464279633954817,
+        "root_m": 0.7444966226595842,
+        "planned_steps": 22572234,
+        "live_steps": 22572234,
+        "diag_correction_l2": 0.012841791877920066,
+        "diag_intervened": 0.09021171763503781,
+        "diag_optimality": 3.39947108530083e-09,
+        "diag_slack": 0.005158530391531705
+      }
+    }
+  },
+  "paired_by_reference": {
+    "clean": {
+      "direct": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.004831259051958719,
+              "ci95": [
+                -0.006998020339895176,
+                -0.0029048298781602653
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.37593984962406013,
+              "ci95": [
+                -0.3623352797285568,
+                1.1152416356877324
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.024315973296201318,
+              "ci95": [
+                -0.026376594887783197,
+                -0.022328783782979856
+              ]
+            },
+            "gained": 4,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 1.694915254237288,
+              "ci95": [
+                0.0,
+                3.6531072502505824
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.05394334857746706,
+              "ci95": [
+                -0.06039300220916555,
+                -0.04771326935420697
+              ]
+            },
+            "gained": 4,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.00520056915283203,
+              "ci95": [
+                -0.007351403141021728,
+                -0.003091116156578068
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.5,
+              "ci95": [
+                0.0,
+                1.25
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.0231105447769165,
+              "ci95": [
+                -0.025889384012222284,
+                -0.02044808937549591
+              ]
+            },
+            "gained": 2,
+            "lost": 0
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.25,
+              "ci95": [
+                -0.5,
+                1.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.044646167564392096,
+              "ci95": [
+                -0.049428703374862666,
+                -0.03968820427417755
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 644,
+          "delta_pp": 0.4745343079462391,
+          "ci95_pp": [
+            0.34022849462200316,
+            0.6198591604416931
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.002501957472674121,
+          "change_root_m": 0.18559020293017792
+        },
+        "ball-reference": {
+          "extra_dodges": 7492,
+          "delta_pp": 5.520514029709974,
+          "ci95_pp": [
+            1.192530806838011,
+            9.503617962109072
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.01265446840885609,
+          "change_root_m": 0.15148749794317873
+        },
+        "stick-followed": {
+          "extra_dodges": 122,
+          "delta_pp": 0.08989625088422541,
+          "ci95_pp": [
+            0.024457326831097238,
+            0.18724133791903524
+          ],
+          "change_clean": 0,
+          "change_falls": 2,
+          "change_body_cm": -0.014720928573879632,
+          "change_root_m": 0.1681157796785574
+        },
+        "stick-reference": {
+          "extra_dodges": 399,
+          "delta_pp": 0.2940049516623438,
+          "ci95_pp": [
+            0.022905798807276518,
+            0.6209736953200634
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.015018215944877955,
+          "change_root_m": 0.13110374520479728
+        }
+      },
+      "nominal": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.004806032478809356,
+              "ci95": [
+                -0.006845988506191974,
+                -0.0029945093436141413
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.37593984962406013,
+              "ci95": [
+                -0.3623352797285568,
+                1.1152416356877324
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.011744501214278374,
+              "ci95": [
+                -0.014097864814665288,
+                -0.009635439819836127
+              ]
+            },
+            "gained": 4,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 1.271186440677966,
+              "ci95": [
+                0.0,
+                3.225806451612903
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.03185701790502516,
+              "ci95": [
+                -0.0374031708831835,
+                -0.026751014561323103
+              ]
+            },
+            "gained": 3,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.005310084152221678,
+              "ci95": [
+                -0.007464223103523251,
+                -0.0032017788362503027
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.5,
+              "ci95": [
+                0.0,
+                1.25
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.010248956489562987,
+              "ci95": [
+                -0.012992688131332399,
+                -0.0075914097452163725
+              ]
+            },
+            "gained": 2,
+            "lost": 0
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.25,
+              "ci95": [
+                -0.5,
+                1.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.024871740150451665,
+              "ci95": [
+                -0.028692132568359376,
+                -0.02099603217601776
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 367,
+          "delta_pp": 0.27042560716812075,
+          "ci95_pp": [
+            0.16060926124890448,
+            0.3854196741120983
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.021111207089440587,
+          "change_root_m": 0.17337419220168904
+        },
+        "ball-reference": {
+          "extra_dodges": 4063,
+          "delta_pp": 2.993839896250884,
+          "ci95_pp": [
+            -1.669354370121905,
+            7.2208133274160815
+          ],
+          "change_clean": 0,
+          "change_falls": 1,
+          "change_body_cm": -0.020434332671868116,
+          "change_root_m": 0.13364310063663254
+        },
+        "stick-followed": {
+          "extra_dodges": 30,
+          "delta_pp": 0.02210563546333412,
+          "ci95_pp": [
+            -0.008942311809173252,
+            0.06032922798407326
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.020847091075200996,
+          "change_root_m": 0.1695309098204112
+        },
+        "stick-reference": {
+          "extra_dodges": 330,
+          "delta_pp": 0.2431619900966753,
+          "ci95_pp": [
+            -0.04213169944074474,
+            0.6115492762144658
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": -0.020763117305217182,
+          "change_root_m": 0.13246969062141822
+        }
+      },
+      "direct5": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.016603824098904926,
+              "ci95": [
+                -0.021990287721698802,
+                -0.011876570573454133
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.18796992481203006,
+              "ci95": [
+                -0.9009009009009009,
+                1.0949907756477084
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.029145577366190747,
+              "ci95": [
+                -0.03399587387904297,
+                -0.024840540606385887
+              ]
+            },
+            "gained": 3,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.423728813559322,
+              "ci95": [
+                0.0,
+                1.345291479820628
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.04778310193853864,
+              "ci95": [
+                -0.05705776193399288,
+                -0.039424468907014204
+              ]
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.012530270385742188,
+              "ci95": [
+                -0.01617437513828278,
+                -0.009058695688247681
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.0251526198387146,
+              "ci95": [
+                -0.028712711772918707,
+                -0.021651944241523745
+              ]
+            },
+            "gained": 2,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.03926222724914551,
+              "ci95": [
+                -0.04421935456752777,
+                -0.034360963735580445
+              ]
+            },
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 1362,
+          "delta_pp": 1.003595850035369,
+          "ci95_pp": [
+            0.5345168199629534,
+            1.5395335108014108
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.15413582484790833,
+          "change_root_m": 0.22964477444152354
+        },
+        "ball-reference": {
+          "extra_dodges": 13976,
+          "delta_pp": 10.298278707851921,
+          "ci95_pp": [
+            6.0596133324629555,
+            14.754046778249633
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.14524301222418057,
+          "change_root_m": 0.21152067633839156
+        },
+        "stick-followed": {
+          "extra_dodges": -19,
+          "delta_pp": -0.014000235793444941,
+          "ci95_pp": [
+            -0.07367054952377924,
+            0.038585406092963875
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.14353950512171565,
+          "change_root_m": 0.2157699003766096
+        },
+        "stick-reference": {
+          "extra_dodges": 475,
+          "delta_pp": 0.35000589483612354,
+          "ci95_pp": [
+            0.07925513181724064,
+            0.7506356525643278
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.14393247858914027,
+          "change_root_m": 0.19856231814017955
+        }
+      },
+      "direct10": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.011289787540833152,
+              "ci95": [
+                -0.014742478258459125,
+                -0.008388869370746033
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.37593984962406013,
+              "ci95": [
+                -0.7421150278293135,
+                1.3208171345008373
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.026634342150580616,
+              "ci95": [
+                -0.029877178892830907,
+                -0.023903728389987118
+              ]
+            },
+            "gained": 4,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.423728813559322,
+              "ci95": [
+                0.0,
+                1.2295081967213115
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.05074852797944667,
+              "ci95": [
+                -0.05822582655940829,
+                -0.043518442899164934
+              ]
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.009793878650665281,
+              "ci95": [
+                -0.012027327344417573,
+                -0.007609458737373346
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.75,
+              "ci95": [
+                -0.25,
+                1.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.023498140335083007,
+              "ci95": [
+                -0.026361993780136102,
+                -0.0206735223197937
+              ]
+            },
+            "gained": 4,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.041185649108886724,
+              "ci95": [
+                -0.04561481633663178,
+                -0.03663499283790588
+              ]
+            },
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 576,
+          "delta_pp": 0.4244282008960151,
+          "ci95_pp": [
+            0.2510124797648761,
+            0.6411463836401787
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.05483354853031219,
+          "change_root_m": 0.15401966284601376
+        },
+        "ball-reference": {
+          "extra_dodges": 9491,
+          "delta_pp": 6.993486206083471,
+          "ci95_pp": [
+            3.190320598095034,
+            10.880550325421114
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.045130960176560375,
+          "change_root_m": 0.14142667065247483
+        },
+        "stick-followed": {
+          "extra_dodges": 65,
+          "delta_pp": 0.047895543503890595,
+          "ci95_pp": [
+            0.013364184331299097,
+            0.08942401038771093
+          ],
+          "change_clean": 0,
+          "change_falls": 2,
+          "change_body_cm": 0.04479515506161258,
+          "change_root_m": 0.15184315792060632
+        },
+        "stick-reference": {
+          "extra_dodges": 466,
+          "delta_pp": 0.34337420419712333,
+          "ci95_pp": [
+            0.015447988212496612,
+            0.8532549427555695
+          ],
+          "change_clean": 0,
+          "change_falls": 1,
+          "change_body_cm": 0.04408431150433323,
+          "change_root_m": 0.1294978138930052
+        }
+      },
+      "direct15": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.01285725712776184,
+              "ci95": [
+                -0.016201162593339296,
+                -0.010037737548788183
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.18796992481203006,
+              "ci95": [
+                -0.38684719535783363,
+                0.7952286282306164
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.03150066002867276,
+              "ci95": [
+                -0.034515845923838225,
+                -0.028568987204987482
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.423728813559322,
+              "ci95": [
+                0.0,
+                1.345291479820628
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.05697686437833107,
+              "ci95": [
+                -0.06540564883382698,
+                -0.04883542629060853
+              ]
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.008962703227996823,
+              "ci95": [
+                -0.011391775119304655,
+                -0.006533919191360475
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.75,
+              "ci95": [
+                -0.25,
+                2.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.02629855079650879,
+              "ci95": [
+                -0.029431526589393613,
+                -0.02311959882736206
+              ]
+            },
+            "gained": 5,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.25,
+              "ci95": [
+                -0.5,
+                1.25
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.04632830982208251,
+              "ci95": [
+                -0.05112836992263794,
+                -0.041492551183700564
+              ]
+            },
+            "gained": 3,
+            "lost": 2
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 686,
+          "delta_pp": 0.5054821975949069,
+          "ci95_pp": [
+            0.341504792658486,
+            0.7026902913393223
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.02122797864700443,
+          "change_root_m": 0.17962693440290056
+        },
+        "ball-reference": {
+          "extra_dodges": 11057,
+          "delta_pp": 8.147400377269513,
+          "ci95_pp": [
+            3.604605914130346,
+            12.999087275843555
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.009526454681349605,
+          "change_root_m": 0.14521529334611316
+        },
+        "stick-followed": {
+          "extra_dodges": 39,
+          "delta_pp": 0.028737326102334357,
+          "ci95_pp": [
+            0.005254951852674187,
+            0.056647472254324795
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.011201734133294394,
+          "change_root_m": 0.18216429019029046
+        },
+        "stick-reference": {
+          "extra_dodges": 257,
+          "delta_pp": 0.18937161046922896,
+          "ci95_pp": [
+            -0.04050660556012394,
+            0.520667027555876
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.010733669057676476,
+          "change_root_m": 0.13444135533654278
+        }
+      },
+      "nominal5": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.016860065460205076,
+              "ci95": [
+                -0.022351768120171808,
+                -0.012057895563469884
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.18796992481203006,
+              "ci95": [
+                -0.3875968992248062,
+                0.8944543828264758
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.019155124865080184,
+              "ci95": [
+                -0.024532876527748947,
+                -0.014389925955082539
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.847457627118644,
+              "ci95": [
+                0.0,
+                2.212635201573251
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.027633771734722597,
+              "ci95": [
+                -0.03694959649102878,
+                -0.019657475735122717
+              ]
+            },
+            "gained": 2,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.012566666793823244,
+              "ci95": [
+                -0.016215694098472597,
+                -0.009091442551612858
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.01465555782318115,
+              "ci95": [
+                -0.01845518413543701,
+                -0.01094017404079437
+              ]
+            },
+            "gained": 2,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.25,
+              "ci95": [
+                -0.5,
+                1.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.021764906501770022,
+              "ci95": [
+                -0.026125113711357114,
+                -0.017464405455589298
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 1027,
+          "delta_pp": 0.7567495873614714,
+          "ci95_pp": [
+            0.33063245146469467,
+            1.2455179330058028
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.13862284676656023,
+          "change_root_m": 0.2307617011383547
+        },
+        "ball-reference": {
+          "extra_dodges": 12071,
+          "delta_pp": 8.894570855930205,
+          "ci95_pp": [
+            4.66419702022992,
+            13.348415904363696
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.13833424287514573,
+          "change_root_m": 0.19722988907016215
+        },
+        "stick-followed": {
+          "extra_dodges": -66,
+          "delta_pp": -0.04863239801933506,
+          "ci95_pp": [
+            -0.12515100196159354,
+            0.012893206008630732
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.13972222690856606,
+          "change_root_m": 0.22827241477022064
+        },
+        "stick-reference": {
+          "extra_dodges": 365,
+          "delta_pp": 0.2689518981372318,
+          "ci95_pp": [
+            0.03086769492060192,
+            0.6156325465663309
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.14009256683212268,
+          "change_root_m": 0.20205700621004974
+        }
+      },
+      "nominal10": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.01128259718418121,
+              "ci95": [
+                -0.014756437534254646,
+                -0.008359018040413594
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.37593984962406013,
+              "ci95": [
+                -0.7421150278293135,
+                1.3208171345008373
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.01590712038197912,
+              "ci95": [
+                -0.01925612743763974,
+                -0.013135428829869044
+              ]
+            },
+            "gained": 4,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.423728813559322,
+              "ci95": [
+                0.0,
+                1.2295081967213115
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.030181617736816407,
+              "ci95": [
+                -0.03698111418434471,
+                -0.024029397937815677
+              ]
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.0096891996383667,
+              "ci95": [
+                -0.011955093531608582,
+                -0.007478426356315612
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.75,
+              "ci95": [
+                -0.25,
+                2.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.013010227489471435,
+              "ci95": [
+                -0.015773703560829164,
+                -0.01026061273813248
+              ]
+            },
+            "gained": 4,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.021996740913391117,
+              "ci95": [
+                -0.025800168232917788,
+                -0.018089455628395083
+              ]
+            },
+            "gained": 1,
+            "lost": 1
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 300,
+          "delta_pp": 0.2210563546333412,
+          "ci95_pp": [
+            0.06577868925577401,
+            0.43471861739715195
+          ],
+          "change_clean": 0,
+          "change_falls": 2,
+          "change_body_cm": 0.03694451560225387,
+          "change_root_m": 0.14252749482860028
+        },
+        "ball-reference": {
+          "extra_dodges": 6792,
+          "delta_pp": 5.0047158688988445,
+          "ci95_pp": [
+            1.0928634709114935,
+            9.006460716867014
+          ],
+          "change_clean": 0,
+          "change_falls": 1,
+          "change_body_cm": 0.038204675754451856,
+          "change_root_m": 0.12025356636939788
+        },
+        "stick-followed": {
+          "extra_dodges": -26,
+          "delta_pp": -0.019158217401556238,
+          "ci95_pp": [
+            -0.05752923365492746,
+            0.013401048756813647
+          ],
+          "change_clean": 0,
+          "change_falls": 5,
+          "change_body_cm": 0.04134933110740491,
+          "change_root_m": 0.14152884774505536
+        },
+        "stick-reference": {
+          "extra_dodges": 344,
+          "delta_pp": 0.2534779533128979,
+          "ci95_pp": [
+            -0.08044939601803203,
+            0.7861040101193074
+          ],
+          "change_clean": 0,
+          "change_falls": 3,
+          "change_body_cm": 0.0401840202227568,
+          "change_root_m": 0.12395122327259533
+        }
+      },
+      "nominal15": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.013021362721920013,
+              "ci95": [
+                -0.01634856298536852,
+                -0.010167321350987446
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.18796992481203006,
+              "ci95": [
+                -0.38684719535783363,
+                0.7952286282306164
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.019799594735740722,
+              "ci95": [
+                -0.023233178411721546,
+                -0.016472820690116678
+              ]
+            },
+            "gained": 2,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.036511364629713154,
+              "ci95": [
+                -0.044258064746270045,
+                -0.029057012040883377
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.008982625961303711,
+              "ci95": [
+                -0.011473516416549681,
+                -0.006500840315818787
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.5,
+              "ci95": [
+                -0.5,
+                1.5
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.014474727058410646,
+              "ci95": [
+                -0.017475075302124023,
+                -0.011414836139678962
+              ]
+            },
+            "gained": 4,
+            "lost": 2
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": -0.25,
+              "ci95": [
+                -0.75,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.026938477897644045,
+              "ci95": [
+                -0.03098955943107605,
+                -0.022817378664016726
+              ]
+            },
+            "gained": 1,
+            "lost": 2
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 372,
+          "delta_pp": 0.27410987974534307,
+          "ci95_pp": [
+            0.1375163372494363,
+            0.43771245666123854
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.001764016315908279,
+          "change_root_m": 0.16976480791570214
+        },
+        "ball-reference": {
+          "extra_dodges": 8799,
+          "delta_pp": 6.483582881395897,
+          "ci95_pp": [
+            1.9533818742161697,
+            11.419406730036197
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.0013022414195633658,
+          "change_root_m": 0.1284542991039639
+        },
+        "stick-followed": {
+          "extra_dodges": -51,
+          "delta_pp": -0.037579580287668,
+          "ci95_pp": [
+            -0.08233263645015981,
+            -0.002176589402056483
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.003751779635616348,
+          "change_root_m": 0.1724150723366662
+        },
+        "stick-reference": {
+          "extra_dodges": 184,
+          "delta_pp": 0.13558123084178259,
+          "ci95_pp": [
+            -0.08624242537647342,
+            0.47463217681072056
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.003762589809107375,
+          "change_root_m": 0.12752288997258232
+        }
+      }
+    },
+    "nominal": {
+      "direct": {
+        "historical": {
+          "empty": {
+            "episodes": 768,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -2.5226573149362472e-05,
+              "ci95": [
+                -0.00031552422556958024,
+                0.00026715442545629067
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 532,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.012571472081922948,
+              "ci95": [
+                -0.013584109045011018,
+                -0.011503759930152499
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "bounded": {
+            "episodes": 236,
+            "clips": 16,
+            "clean_pp": {
+              "delta": 0.423728813559322,
+              "ci95": [
+                0.0,
+                1.2820512820512822
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.022086330672441905,
+              "ci95": [
+                -0.024457074303259236,
+                -0.019537760756201127
+              ]
+            },
+            "gained": 1,
+            "lost": 0
+          }
+        },
+        "all_motion": {
+          "empty": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": 0.00010951499938964715,
+              "ci95": [
+                -0.0002652458477020256,
+                0.0005160376214981068
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          },
+          "open": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                -0.75,
+                0.75
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.012861588287353514,
+              "ci95": [
+                -0.014123309082984922,
+                -0.011684720206260678
+              ]
+            },
+            "gained": 1,
+            "lost": 1
+          },
+          "bounded": {
+            "episodes": 400,
+            "clips": 40,
+            "clean_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fall_pp": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tracking_return": {
+              "delta": -0.01977442741394043,
+              "ci95": [
+                -0.021966055679321292,
+                -0.017482239465713506
+              ]
+            },
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "ball-followed": {
+          "extra_dodges": 277,
+          "delta_pp": 0.20410870077811838,
+          "ci95_pp": [
+            0.15056871035833147,
+            0.26271525065302537
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.018609249616766466,
+          "change_root_m": 0.01221601072848888
+        },
+        "ball-reference": {
+          "extra_dodges": 3429,
+          "delta_pp": 2.52667413345909,
+          "ci95_pp": [
+            1.7763451690295904,
+            3.3029220566654525
+          ],
+          "change_clean": 0,
+          "change_falls": -1,
+          "change_body_cm": 0.007779864263012026,
+          "change_root_m": 0.01784439730654619
+        },
+        "stick-followed": {
+          "extra_dodges": 92,
+          "delta_pp": 0.06779061542089129,
+          "ci95_pp": [
+            0.020428713829185832,
+            0.13453358099332619
+          ],
+          "change_clean": 0,
+          "change_falls": 2,
+          "change_body_cm": 0.006126162501321364,
+          "change_root_m": -0.0014151301418537932
+        },
+        "stick-reference": {
+          "extra_dodges": 69,
+          "delta_pp": 0.050842961565668476,
+          "ci95_pp": [
+            -0.022685564671630847,
+            0.11672537829352916
+          ],
+          "change_clean": 0,
+          "change_falls": 0,
+          "change_body_cm": 0.005744901360339227,
+          "change_root_m": -0.0013659454166209395
+        }
+      }
+    }
+  },
+  "gradient_probe": {
+    "A": {
+      "grad_reward": [
+        0.0070037163227514385,
+        0.005206982830050038,
+        0.0019653406819658157,
+        0.001545376988185188,
+        0.0016179253538483444,
+        0.0010350465550949639,
+        0.0010056985232211602,
+        0.0010368674000623683,
+        0.0007773741424224523,
+        0.0007658376192789214,
+        0.000720872860062184,
+        0.0006724920416326051,
+        0.0006709946101421834,
+        0.0007627670617377884,
+        0.000738253720366048,
+        0.0006540034101875471,
+        0.0006577370087402494,
+        0.0005551052508960271,
+        0.0005426923306256112,
+        0.00043259977682247254,
+        0.00043288132234713843,
+        0.00039739038822676233,
+        0.0003625353742042033,
+        0.00031258241770128426,
+        0.0002910503837122284,
+        0.0004441581177823063,
+        0.0004270776825398364,
+        0.00038377848579574444,
+        0.0003036073816633638,
+        0.000297595600419806,
+        0.0003555976965561794,
+        0.0003761650122556167
+      ],
+      "grad_gap": [
+        0.005210553066822903,
+        0.007583003829910652,
+        0.007552058815826555,
+        0.006097198420683695,
+        0.004713738516015967,
+        0.005534932429354896,
+        0.006260031090030288,
+        0.005548759310991794,
+        0.004722522261668562,
+        0.005366964579536943,
+        0.005293712253816736,
+        0.0054773905401471375,
+        0.006738924448588618,
+        0.0065823431922066925,
+        0.006853919666327582,
+        0.007070530908917622,
+        0.007214368008463131,
+        0.006072903733409318,
+        0.0067762083278416355,
+        0.0073153043396499634,
+        0.008249039719641768,
+        0.008672625825837835,
+        0.009106588401603902,
+        0.010391598983815071,
+        0.011903688155833298,
+        0.012456421718174196,
+        0.012824371170051065,
+        0.013049782103779294,
+        0.013316284580590728,
+        0.013646484475316197,
+        0.014487286164025465,
+        0.014767255109082948
+      ]
+    },
+    "B": {
+      "grad_reward": [
+        0.0067161112424980185,
+        0.004335551487281765,
+        0.001935928759017307,
+        0.0016011007906948254,
+        0.0013195099227834154,
+        0.001156934139232475,
+        0.0009292503799724499,
+        0.0009213857911611749,
+        0.0008004985526435769,
+        0.0007145521361623479,
+        0.0007173540396269938,
+        0.0007152644729895715,
+        0.0007044622646178666,
+        0.0006804384486894706,
+        0.0006916690111174918,
+        0.0006437470585644056,
+        0.0006232147994658965,
+        0.0007318245928279485,
+        0.0006462183347980908,
+        0.0007213680825010441,
+        0.0006385468210644827,
+        0.0006483860607024699,
+        0.0005826309127741187,
+        0.0006938768512651156,
+        0.0006825723891546545,
+        0.0007789937197720733,
+        0.0005914083861880391,
+        0.0005779998193007221,
+        0.0005107590561342778,
+        0.00053181780712965,
+        0.0006041167506318978,
+        0.0008984401186276283
+      ],
+      "grad_gap": [
+        0.0043009242014470945,
+        0.0073096079110376265,
+        0.00865576207504113,
+        0.008768475079349063,
+        0.006621971892661208,
+        0.006815798703773463,
+        0.007162747327718038,
+        0.007017481506942578,
+        0.006680149508447059,
+        0.007261846333870836,
+        0.0070005463760126636,
+        0.006865070334328054,
+        0.006919395240914317,
+        0.006795450054610954,
+        0.007146947385334872,
+        0.0069522717465408945,
+        0.007451532960154757,
+        0.008256661809562785,
+        0.008931418438686792,
+        0.00959416467211717,
+        0.010220470207498826,
+        0.011662418656035647,
+        0.012009768184316382,
+        0.012146055917196037,
+        0.012346035705659834,
+        0.012999991509318243,
+        0.013250027451614967,
+        0.013593422074540108,
+        0.013675211423273529,
+        0.01354976754366033,
+        0.013373432068508363,
+        0.014083170190798328
+      ]
+    },
+    "C": {
+      "grad_reward": [
+        0.0077738243090740705,
+        0.005286256894589775,
+        0.001713450612901456,
+        0.001501484098394369,
+        0.001649172664835081,
+        0.0011858532331248156,
+        0.0010214462120681643,
+        0.001087195049645808,
+        0.0009774098810215379,
+        0.0007660393734751731,
+        0.0006141129435726464,
+        0.0005417055107318246,
+        0.0005709293493860597,
+        0.0006215650996835452,
+        0.0006645476634453987,
+        0.0005712234384050209,
+        0.0005088775692757472,
+        0.00047599663166591886,
+        0.00039804854147408694,
+        0.0003707965589133293,
+        0.0003417281906161494,
+        0.00040162657166419843,
+        0.0004788562919428345,
+        0.00028819940406401006,
+        0.00048794851334665683,
+        0.0004977158059678914,
+        0.0004559276192008726,
+        0.0004177601344874111,
+        0.0003499031633813465,
+        0.00034074425321502244,
+        0.0003492186455718161,
+        0.00035168522728713217
+      ],
+      "grad_gap": [
+        0.00490082818633009,
+        0.007399310261283817,
+        0.006827484654902885,
+        0.005050600908124242,
+        0.004488844894004557,
+        0.004341393962261915,
+        0.004702468976783811,
+        0.005314090301571402,
+        0.007025998097040142,
+        0.006489315669551446,
+        0.006314082164216982,
+        0.006378767237038412,
+        0.00643536288040448,
+        0.006551550808009172,
+        0.006626557610274714,
+        0.007896707262980144,
+        0.008371675326007806,
+        0.00854763177216017,
+        0.00894234629314626,
+        0.009564945105043961,
+        0.010287409608805455,
+        0.010553013735626407,
+        0.010881023652363066,
+        0.011832629171964768,
+        0.012037737945332106,
+        0.013460226300196523,
+        0.013781831940543068,
+        0.014159763361432608,
+        0.014562233318396843,
+        0.014989900056771727,
+        0.015628464542602617,
+        0.016444550468879847
+      ]
+    }
+  },
+  "audit": {
+    "worlds": 400,
+    "delta": 0.05,
+    "seed": 2028,
+    "prefix_steps": 42,
+    "horizon": 8,
+    "clearance": {
+      "empty": [
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        },
+        {
+          "pairs": 0
+        }
+      ],
+      "open": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.30044498282680693,
+          "measured_rms_mm": 0.24532473591146636,
+          "model_fd_rms_mm": 0.26324418945438427,
+          "ad_rms_mm": 0.25949410508434995,
+          "ad_vs_physics_rmse_mm": 0.059994979912213635,
+          "model_fd_vs_physics_rmse_mm": 0.059380916798747345,
+          "ad_vs_model_fd_rmse_mm": 0.010142357033579928,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.9731964775505588
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.9204751476280344,
+          "measured_rms_mm": 0.4259397235590196,
+          "model_fd_rms_mm": 0.43939839481685605,
+          "ad_rms_mm": 0.43391293381208146,
+          "ad_vs_physics_rmse_mm": 0.052961321630472395,
+          "model_fd_vs_physics_rmse_mm": 0.06013991162160396,
+          "ad_vs_model_fd_rmse_mm": 0.021118238135568287,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.975,
+          "correlation": 0.992707453554065
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.1497888473875266,
+          "measured_rms_mm": 0.4981296304258018,
+          "model_fd_rms_mm": 0.5113860655156428,
+          "ad_rms_mm": 0.5050291789824811,
+          "ad_vs_physics_rmse_mm": 0.05848878002047457,
+          "model_fd_vs_physics_rmse_mm": 0.07266153476112479,
+          "ad_vs_model_fd_rmse_mm": 0.03435123257149883,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.975,
+          "correlation": 0.9933143032615642
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.2626192810503873,
+          "measured_rms_mm": 0.5462327886230204,
+          "model_fd_rms_mm": 0.5482662451726296,
+          "ad_rms_mm": 0.5438659734653974,
+          "ad_vs_physics_rmse_mm": 0.06412984811547812,
+          "model_fd_vs_physics_rmse_mm": 0.08125164042839858,
+          "ad_vs_model_fd_rmse_mm": 0.047194226530178074,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.9930705670394852
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.761867084140238,
+          "measured_rms_mm": 0.5204995982113395,
+          "model_fd_rms_mm": 0.527136879019858,
+          "ad_rms_mm": 0.5170640588252826,
+          "ad_vs_physics_rmse_mm": 0.07708425931014189,
+          "model_fd_vs_physics_rmse_mm": 0.09364742616297046,
+          "ad_vs_model_fd_rmse_mm": 0.05199531857669675,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.9888723872806061
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.41682226561711,
+          "measured_rms_mm": 0.5149004712698171,
+          "model_fd_rms_mm": 0.5247730383217974,
+          "ad_rms_mm": 0.5115476880820138,
+          "ad_vs_physics_rmse_mm": 0.09967702802105283,
+          "model_fd_vs_physics_rmse_mm": 0.11810614878883714,
+          "ad_vs_model_fd_rmse_mm": 0.06082991679187047,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.9809791304270309
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 3.048385013336727,
+          "measured_rms_mm": 0.5079044961529673,
+          "model_fd_rms_mm": 0.5132153958988731,
+          "ad_rms_mm": 0.4978380740480795,
+          "ad_vs_physics_rmse_mm": 0.12242455952923492,
+          "model_fd_vs_physics_rmse_mm": 0.1340768104473238,
+          "ad_vs_model_fd_rmse_mm": 0.06737860352469591,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.95,
+          "correlation": 0.9704040237120379
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 3.552893768197544,
+          "measured_rms_mm": 0.46646661137452994,
+          "model_fd_rms_mm": 0.46531996801678177,
+          "ad_rms_mm": 0.44948206185743783,
+          "ad_vs_physics_rmse_mm": 0.14498845882931927,
+          "model_fd_vs_physics_rmse_mm": 0.16068754864160192,
+          "ad_vs_model_fd_rmse_mm": 0.08178371706289479,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.9499453136001639
+        }
+      ],
+      "bounded": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.22316897522569895,
+          "measured_rms_mm": 0.19418578572732656,
+          "model_fd_rms_mm": 0.19442457311359512,
+          "ad_rms_mm": 0.195943575652279,
+          "ad_vs_physics_rmse_mm": 0.04225118358878303,
+          "model_fd_vs_physics_rmse_mm": 0.0466089367665271,
+          "ad_vs_model_fd_rmse_mm": 0.012895684702711976,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.95,
+          "correlation": 0.9770702045628687
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.7043651036624793,
+          "measured_rms_mm": 0.33412390972126566,
+          "model_fd_rms_mm": 0.3232579448198144,
+          "ad_rms_mm": 0.32681891413253034,
+          "ad_vs_physics_rmse_mm": 0.08229537487319304,
+          "model_fd_vs_physics_rmse_mm": 0.10204639800377567,
+          "ad_vs_model_fd_rmse_mm": 0.0346932130623362,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.9702505486155591
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.0693995204456102,
+          "measured_rms_mm": 0.4593895409825559,
+          "model_fd_rms_mm": 0.3672344374994021,
+          "ad_rms_mm": 0.3679181725255728,
+          "ad_vs_physics_rmse_mm": 0.26958749464918913,
+          "model_fd_vs_physics_rmse_mm": 0.2549136427063612,
+          "ad_vs_model_fd_rmse_mm": 0.042661201509613986,
+          "nonzero_measured": 79,
+          "sign_agreement": 0.9240506329113924,
+          "correlation": 0.8105291822017148
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.3741896455968508,
+          "measured_rms_mm": 0.4805876062902285,
+          "model_fd_rms_mm": 0.38468041064354996,
+          "ad_rms_mm": 0.3882433496536443,
+          "ad_vs_physics_rmse_mm": 0.2593379752859942,
+          "model_fd_vs_physics_rmse_mm": 0.26067172177193026,
+          "ad_vs_model_fd_rmse_mm": 0.05065989792324306,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.8429835879225757
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.7333479123764286,
+          "measured_rms_mm": 0.4531875062287762,
+          "model_fd_rms_mm": 0.36709084471488407,
+          "ad_rms_mm": 0.3684861237452756,
+          "ad_vs_physics_rmse_mm": 0.2334586260123959,
+          "model_fd_vs_physics_rmse_mm": 0.23527311909090817,
+          "ad_vs_model_fd_rmse_mm": 0.05558080331682632,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.8585636744829811
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.076322972616401,
+          "measured_rms_mm": 0.45969728981896524,
+          "model_fd_rms_mm": 0.36146451218435427,
+          "ad_rms_mm": 0.36525477416733704,
+          "ad_vs_physics_rmse_mm": 0.27427072533423014,
+          "model_fd_vs_physics_rmse_mm": 0.2832378853949924,
+          "ad_vs_model_fd_rmse_mm": 0.06313970217820733,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.875,
+          "correlation": 0.8015885259401256
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.469924885779449,
+          "measured_rms_mm": 0.42703637941018047,
+          "model_fd_rms_mm": 0.3512073246932552,
+          "ad_rms_mm": 0.3541093903268721,
+          "ad_vs_physics_rmse_mm": 0.21074188133974944,
+          "model_fd_vs_physics_rmse_mm": 0.1988559241877385,
+          "ad_vs_model_fd_rmse_mm": 0.07052334910792792,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.87224021732868
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.9015181756369466,
+          "measured_rms_mm": 0.44726272165497,
+          "model_fd_rms_mm": 0.4585253026961362,
+          "ad_rms_mm": 0.45855083365987553,
+          "ad_vs_physics_rmse_mm": 0.39076378952129825,
+          "model_fd_vs_physics_rmse_mm": 0.39065971003353167,
+          "ad_vs_model_fd_rmse_mm": 0.08253763700380008,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.875,
+          "correlation": 0.6299991594805676
+        }
+      ],
+      "ball": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.2166104651451611,
+          "measured_rms_mm": 0.2574598488599708,
+          "model_fd_rms_mm": 0.26483059659426306,
+          "ad_rms_mm": 0.26280098134701635,
+          "ad_vs_physics_rmse_mm": 0.044587208935387486,
+          "model_fd_vs_physics_rmse_mm": 0.04647723840178534,
+          "ad_vs_model_fd_rmse_mm": 0.010348825699411828,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.9853682772697601
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.41054516406935926,
+          "measured_rms_mm": 0.39315870690435495,
+          "model_fd_rms_mm": 0.39611465414270475,
+          "ad_rms_mm": 0.38909150963237993,
+          "ad_vs_physics_rmse_mm": 0.05891428456354518,
+          "model_fd_vs_physics_rmse_mm": 0.06628052308508889,
+          "ad_vs_model_fd_rmse_mm": 0.034091407986832065,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.9889493333844485
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.8008647043647981,
+          "measured_rms_mm": 0.3976983479350672,
+          "model_fd_rms_mm": 0.3940030660627788,
+          "ad_rms_mm": 0.38558626238682214,
+          "ad_vs_physics_rmse_mm": 0.08649464017889921,
+          "model_fd_vs_physics_rmse_mm": 0.08838511516851975,
+          "ad_vs_model_fd_rmse_mm": 0.038175293573376984,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9759603069892226
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.0575085774621642,
+          "measured_rms_mm": 0.3557765476768311,
+          "model_fd_rms_mm": 0.3443095811776953,
+          "ad_rms_mm": 0.34166135629882893,
+          "ad_vs_physics_rmse_mm": 0.11979465341671067,
+          "model_fd_vs_physics_rmse_mm": 0.13048440598581856,
+          "ad_vs_model_fd_rmse_mm": 0.046531485484648166,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.925,
+          "correlation": 0.9433009825107715
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.3224770953030522,
+          "measured_rms_mm": 0.3055820873699727,
+          "model_fd_rms_mm": 0.2948669968728935,
+          "ad_rms_mm": 0.299927557052375,
+          "ad_vs_physics_rmse_mm": 0.10479116018302718,
+          "model_fd_vs_physics_rmse_mm": 0.1141253654839894,
+          "ad_vs_model_fd_rmse_mm": 0.051521638528232855,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9416783909197305
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.880385881245173,
+          "measured_rms_mm": 0.3038023285160992,
+          "model_fd_rms_mm": 0.27941784038808104,
+          "ad_rms_mm": 0.28963136335770323,
+          "ad_vs_physics_rmse_mm": 0.1509268855266992,
+          "model_fd_vs_physics_rmse_mm": 0.1616135629568856,
+          "ad_vs_model_fd_rmse_mm": 0.0692896378288664,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.8743667100785778
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.9928881165953674,
+          "measured_rms_mm": 0.34245147187468006,
+          "model_fd_rms_mm": 0.2653762548052264,
+          "ad_rms_mm": 0.2784558152961792,
+          "ad_vs_physics_rmse_mm": 0.2121902935058373,
+          "model_fd_vs_physics_rmse_mm": 0.21491651417035607,
+          "ad_vs_model_fd_rmse_mm": 0.06641000465358632,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.7865259837074046
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.0828100455745826,
+          "measured_rms_mm": 0.3884265657939603,
+          "model_fd_rms_mm": 0.2985860127792941,
+          "ad_rms_mm": 0.3058142089139178,
+          "ad_vs_physics_rmse_mm": 0.26698773459825154,
+          "model_fd_vs_physics_rmse_mm": 0.2747729360318792,
+          "ad_vs_model_fd_rmse_mm": 0.07482811699495726,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.7294155007581739
+        }
+      ],
+      "stick": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5859505932791942,
+          "measured_rms_mm": 0.30707556748134535,
+          "model_fd_rms_mm": 0.3350658186114277,
+          "ad_rms_mm": 0.3355481230108671,
+          "ad_vs_physics_rmse_mm": 0.09760843280121345,
+          "model_fd_vs_physics_rmse_mm": 0.09820832248739646,
+          "ad_vs_model_fd_rmse_mm": 0.020351534897187346,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8,
+          "correlation": 0.9588790926987274
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.1512863870274856,
+          "measured_rms_mm": 0.4606288026830081,
+          "model_fd_rms_mm": 0.48148632927138485,
+          "ad_rms_mm": 0.478338843349449,
+          "ad_vs_physics_rmse_mm": 0.10462353832053756,
+          "model_fd_vs_physics_rmse_mm": 0.11361628138686372,
+          "ad_vs_model_fd_rmse_mm": 0.043939040009653325,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.875,
+          "correlation": 0.9758274149171086
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.6629177263152075,
+          "measured_rms_mm": 0.44224490358819235,
+          "model_fd_rms_mm": 0.4312899924335939,
+          "ad_rms_mm": 0.4185746215948711,
+          "ad_vs_physics_rmse_mm": 0.12976867991109406,
+          "model_fd_vs_physics_rmse_mm": 0.1427658834171173,
+          "ad_vs_model_fd_rmse_mm": 0.06441975899190706,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8,
+          "correlation": 0.95601021992326
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 2.2809415676067157,
+          "measured_rms_mm": 0.41746512124053403,
+          "model_fd_rms_mm": 0.4079176185244233,
+          "ad_rms_mm": 0.3787478597776901,
+          "ad_vs_physics_rmse_mm": 0.18010773249712364,
+          "model_fd_vs_physics_rmse_mm": 0.18555638705949304,
+          "ad_vs_model_fd_rmse_mm": 0.08887311917241224,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.7625,
+          "correlation": 0.9020103571386276
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 3.3035534453539257,
+          "measured_rms_mm": 0.42198457137300144,
+          "model_fd_rms_mm": 0.38366350376545333,
+          "ad_rms_mm": 0.3596482418693,
+          "ad_vs_physics_rmse_mm": 0.28071765217424977,
+          "model_fd_vs_physics_rmse_mm": 0.27486830617912156,
+          "ad_vs_model_fd_rmse_mm": 0.09701350757130113,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.725,
+          "correlation": 0.7539003969115801
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 3.3884857236437105,
+          "measured_rms_mm": 0.6001258383750075,
+          "model_fd_rms_mm": 0.47731942248643017,
+          "ad_rms_mm": 0.472095149417977,
+          "ad_vs_physics_rmse_mm": 0.4661294281498843,
+          "model_fd_vs_physics_rmse_mm": 0.45000447292169254,
+          "ad_vs_model_fd_rmse_mm": 0.0902388004443723,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.775,
+          "correlation": 0.6385267534582264
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 3.9702980109295565,
+          "measured_rms_mm": 0.5535782758168446,
+          "model_fd_rms_mm": 0.5117379509389918,
+          "ad_rms_mm": 0.490335646825791,
+          "ad_vs_physics_rmse_mm": 0.4237107108516057,
+          "model_fd_vs_physics_rmse_mm": 0.4405297624519514,
+          "ad_vs_model_fd_rmse_mm": 0.10376870927324133,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.7125,
+          "correlation": 0.6780857509152659
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 4.9289504655646486,
+          "measured_rms_mm": 0.38009543100664867,
+          "model_fd_rms_mm": 0.4441762298259389,
+          "ad_rms_mm": 0.4353659085521722,
+          "ad_vs_physics_rmse_mm": 0.32589030617154147,
+          "model_fd_vs_physics_rmse_mm": 0.33042657664072494,
+          "ad_vs_model_fd_rmse_mm": 0.11626481471064941,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.775,
+          "correlation": 0.6948440179333332
+        }
+      ]
+    },
+    "balance": {
+      "empty": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.16267300589496297,
+          "measured_rms_mm": 0.10479705844225852,
+          "model_fd_rms_mm": 0.09519954599558053,
+          "ad_rms_mm": 0.09503396041834627,
+          "ad_vs_physics_rmse_mm": 0.02700621542751231,
+          "model_fd_vs_physics_rmse_mm": 0.028795157751103504,
+          "ad_vs_model_fd_rmse_mm": 0.008149927798580207,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9683485998181148
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.4075114854161265,
+          "measured_rms_mm": 0.16292911836968577,
+          "model_fd_rms_mm": 0.16033781173601616,
+          "ad_rms_mm": 0.1553619462653728,
+          "ad_vs_physics_rmse_mm": 0.027940469347418503,
+          "model_fd_vs_physics_rmse_mm": 0.037624296189505024,
+          "ad_vs_model_fd_rmse_mm": 0.026044657498817823,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9875,
+          "correlation": 0.9857905015394474
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5421176506622252,
+          "measured_rms_mm": 0.17924017961341857,
+          "model_fd_rms_mm": 0.18794655056637677,
+          "ad_rms_mm": 0.1754725593331352,
+          "ad_vs_physics_rmse_mm": 0.05316363619998707,
+          "model_fd_vs_physics_rmse_mm": 0.07070654779232467,
+          "ad_vs_model_fd_rmse_mm": 0.046508014154464816,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9625,
+          "correlation": 0.9556627556979145
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.7860647906917055,
+          "measured_rms_mm": 0.18235959723857242,
+          "model_fd_rms_mm": 0.1924309106202728,
+          "ad_rms_mm": 0.17854483633120197,
+          "ad_vs_physics_rmse_mm": 0.06882407628867078,
+          "model_fd_vs_physics_rmse_mm": 0.08759089947095318,
+          "ad_vs_model_fd_rmse_mm": 0.054956589471425836,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9281295503075458
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.0409602099314061,
+          "measured_rms_mm": 0.1767601038461854,
+          "model_fd_rms_mm": 0.18780900461143935,
+          "ad_rms_mm": 0.17548734663218699,
+          "ad_vs_physics_rmse_mm": 0.08657045712319646,
+          "model_fd_vs_physics_rmse_mm": 0.10269391616853552,
+          "ad_vs_model_fd_rmse_mm": 0.05708044650037734,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.8820934691012722
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.281285285189577,
+          "measured_rms_mm": 0.179784910629656,
+          "model_fd_rms_mm": 0.18304306853728688,
+          "ad_rms_mm": 0.1722385519438046,
+          "ad_vs_physics_rmse_mm": 0.10482086231132652,
+          "model_fd_vs_physics_rmse_mm": 0.1203460304028752,
+          "ad_vs_model_fd_rmse_mm": 0.05903058343035784,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.82718718423922
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.4777383962317288,
+          "measured_rms_mm": 0.18288096807196283,
+          "model_fd_rms_mm": 0.17799009235214755,
+          "ad_rms_mm": 0.16898986090556162,
+          "ad_vs_physics_rmse_mm": 0.11212888904812378,
+          "model_fd_vs_physics_rmse_mm": 0.12761482697824325,
+          "ad_vs_model_fd_rmse_mm": 0.06358269014553743,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.8025219913205686
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.7350290515408813,
+          "measured_rms_mm": 0.17589727782069334,
+          "model_fd_rms_mm": 0.17238597346470122,
+          "ad_rms_mm": 0.1610861641604629,
+          "ad_vs_physics_rmse_mm": 0.11202825228395881,
+          "model_fd_vs_physics_rmse_mm": 0.13391440826029932,
+          "ad_vs_model_fd_rmse_mm": 0.06237207053482809,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.781819722924877
+        }
+      ],
+      "open": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.16979257324301872,
+          "measured_rms_mm": 0.12215111994607919,
+          "model_fd_rms_mm": 0.11670584461019966,
+          "ad_rms_mm": 0.11590591095434148,
+          "ad_vs_physics_rmse_mm": 0.02216922142390137,
+          "model_fd_vs_physics_rmse_mm": 0.02289590612922782,
+          "ad_vs_model_fd_rmse_mm": 0.007440890486415152,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.925,
+          "correlation": 0.9840705218035033
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.37008855949523833,
+          "measured_rms_mm": 0.20196969831968264,
+          "model_fd_rms_mm": 0.19088830878777038,
+          "ad_rms_mm": 0.19379968708524892,
+          "ad_vs_physics_rmse_mm": 0.05134164665848753,
+          "model_fd_vs_physics_rmse_mm": 0.05370819785168693,
+          "ad_vs_model_fd_rmse_mm": 0.023622791594209224,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.925,
+          "correlation": 0.9665683789988346
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5279833445117365,
+          "measured_rms_mm": 0.21582083895805834,
+          "model_fd_rms_mm": 0.20870761785009448,
+          "ad_rms_mm": 0.21389386168724459,
+          "ad_vs_physics_rmse_mm": 0.07219642462560125,
+          "model_fd_vs_physics_rmse_mm": 0.07992949908618824,
+          "ad_vs_model_fd_rmse_mm": 0.043629422893218445,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.95,
+          "correlation": 0.9421765523705378
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.7686343875057617,
+          "measured_rms_mm": 0.22116463388507404,
+          "model_fd_rms_mm": 0.22495470532137393,
+          "ad_rms_mm": 0.2269349205825526,
+          "ad_vs_physics_rmse_mm": 0.07545929377511593,
+          "model_fd_vs_physics_rmse_mm": 0.08906158659472702,
+          "ad_vs_model_fd_rmse_mm": 0.05618139642561343,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9425503995718028
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.9955419813504331,
+          "measured_rms_mm": 0.22799503757113687,
+          "model_fd_rms_mm": 0.23349315898590545,
+          "ad_rms_mm": 0.23415394922500804,
+          "ad_vs_physics_rmse_mm": 0.09304969432665385,
+          "model_fd_vs_physics_rmse_mm": 0.10471668487280171,
+          "ad_vs_model_fd_rmse_mm": 0.0564169564814017,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.95,
+          "correlation": 0.9177733577482816
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.1933768134994311,
+          "measured_rms_mm": 0.22347351997448006,
+          "model_fd_rms_mm": 0.22384155458146432,
+          "ad_rms_mm": 0.22290311355161457,
+          "ad_vs_physics_rmse_mm": 0.11226100933616094,
+          "model_fd_vs_physics_rmse_mm": 0.12384143570955507,
+          "ad_vs_model_fd_rmse_mm": 0.05766459723278855,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.8715899245541674
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.3812157337808788,
+          "measured_rms_mm": 0.25264619119759896,
+          "model_fd_rms_mm": 0.22531069739538656,
+          "ad_rms_mm": 0.22170008079973727,
+          "ad_vs_physics_rmse_mm": 0.14728888618351663,
+          "model_fd_vs_physics_rmse_mm": 0.15788261483659824,
+          "ad_vs_model_fd_rmse_mm": 0.05817346729126057,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.85,
+          "correlation": 0.813379091329468
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.5531640218538074,
+          "measured_rms_mm": 0.21067922020589255,
+          "model_fd_rms_mm": 0.21231133441051023,
+          "ad_rms_mm": 0.20696600008944005,
+          "ad_vs_physics_rmse_mm": 0.12918139122383068,
+          "model_fd_vs_physics_rmse_mm": 0.13498546439652623,
+          "ad_vs_model_fd_rmse_mm": 0.05339135417950107,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.8078320663718814
+        }
+      ],
+      "bounded": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.16805967073336397,
+          "measured_rms_mm": 0.12150318640758404,
+          "model_fd_rms_mm": 0.11415707589151824,
+          "ad_rms_mm": 0.1141747093455983,
+          "ad_vs_physics_rmse_mm": 0.025368997390113137,
+          "model_fd_vs_physics_rmse_mm": 0.02730324974796828,
+          "ad_vs_model_fd_rmse_mm": 0.007859377356451055,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.978684235241664
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.36240137968164643,
+          "measured_rms_mm": 0.18386355337745416,
+          "model_fd_rms_mm": 0.1831258167163807,
+          "ad_rms_mm": 0.1816691719722878,
+          "ad_vs_physics_rmse_mm": 0.031078712389066992,
+          "model_fd_vs_physics_rmse_mm": 0.04347696613446487,
+          "ad_vs_model_fd_rmse_mm": 0.02390214544379023,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9859435252438219
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5647692386155243,
+          "measured_rms_mm": 0.19624257947104642,
+          "model_fd_rms_mm": 0.20719376511674648,
+          "ad_rms_mm": 0.1999128276255542,
+          "ad_vs_physics_rmse_mm": 0.048752985143359115,
+          "model_fd_vs_physics_rmse_mm": 0.06429737635674541,
+          "ad_vs_model_fd_rmse_mm": 0.03855787174610262,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.97088922976072
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.8630483352657053,
+          "measured_rms_mm": 0.20869516519862435,
+          "model_fd_rms_mm": 0.2234536902236573,
+          "ad_rms_mm": 0.21035834872530643,
+          "ad_vs_physics_rmse_mm": 0.08060717211527446,
+          "model_fd_vs_physics_rmse_mm": 0.09220837781060655,
+          "ad_vs_model_fd_rmse_mm": 0.04921638319523955,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9258987217280392
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.0613073521048513,
+          "measured_rms_mm": 0.22193788087383876,
+          "model_fd_rms_mm": 0.23395162664861088,
+          "ad_rms_mm": 0.2170012370074125,
+          "ad_vs_physics_rmse_mm": 0.11272483826793343,
+          "model_fd_vs_physics_rmse_mm": 0.12214177576493025,
+          "ad_vs_model_fd_rmse_mm": 0.058517411305231845,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9625,
+          "correlation": 0.8663820302361883
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.3859807559641784,
+          "measured_rms_mm": 0.22164051435388626,
+          "model_fd_rms_mm": 0.23710782155550902,
+          "ad_rms_mm": 0.21324516699165655,
+          "ad_vs_physics_rmse_mm": 0.12464339850581034,
+          "model_fd_vs_physics_rmse_mm": 0.13529339126569853,
+          "ad_vs_model_fd_rmse_mm": 0.06705384320741901,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.925,
+          "correlation": 0.8337431769828632
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.5704607778936892,
+          "measured_rms_mm": 0.24355216695224857,
+          "model_fd_rms_mm": 0.2083472042263171,
+          "ad_rms_mm": 0.18578519440893593,
+          "ad_vs_physics_rmse_mm": 0.14119794722810125,
+          "model_fd_vs_physics_rmse_mm": 0.14613680193281048,
+          "ad_vs_model_fd_rmse_mm": 0.06979466836352352,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.8171647179515311
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.7572261888790184,
+          "measured_rms_mm": 0.28809321401242327,
+          "model_fd_rms_mm": 0.196435537727966,
+          "ad_rms_mm": 0.17858826230269217,
+          "ad_vs_physics_rmse_mm": 0.2015071191684245,
+          "model_fd_vs_physics_rmse_mm": 0.2027783807758132,
+          "ad_vs_model_fd_rmse_mm": 0.07183732443548038,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.7241061596093111
+        }
+      ],
+      "ball": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.17341579439647037,
+          "measured_rms_mm": 0.113813791930328,
+          "model_fd_rms_mm": 0.10860656516895362,
+          "ad_rms_mm": 0.10851698811732666,
+          "ad_vs_physics_rmse_mm": 0.025263802590745794,
+          "model_fd_vs_physics_rmse_mm": 0.025854680489132562,
+          "ad_vs_model_fd_rmse_mm": 0.00956601453959439,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.973750117607039
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.4190570665439668,
+          "measured_rms_mm": 0.1792251854583821,
+          "model_fd_rms_mm": 0.17930477107614723,
+          "ad_rms_mm": 0.1761764047314426,
+          "ad_vs_physics_rmse_mm": 0.03128654442133479,
+          "model_fd_vs_physics_rmse_mm": 0.04519362101413769,
+          "ad_vs_model_fd_rmse_mm": 0.030479772499672913,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9625,
+          "correlation": 0.9836543093048725
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5359180564041044,
+          "measured_rms_mm": 0.20805576475329282,
+          "model_fd_rms_mm": 0.20183999636212027,
+          "ad_rms_mm": 0.19870395156603615,
+          "ad_vs_physics_rmse_mm": 0.054768872530486006,
+          "model_fd_vs_physics_rmse_mm": 0.07616546012662337,
+          "ad_vs_model_fd_rmse_mm": 0.048725705573661286,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9625,
+          "correlation": 0.964020864728603
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.7140015541729361,
+          "measured_rms_mm": 0.23801206974000083,
+          "model_fd_rms_mm": 0.20919491311742203,
+          "ad_rms_mm": 0.21049382058903954,
+          "ad_vs_physics_rmse_mm": 0.09298136491933542,
+          "model_fd_vs_physics_rmse_mm": 0.10712824274910214,
+          "ad_vs_model_fd_rmse_mm": 0.05667491661141532,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9375,
+          "correlation": 0.9207896203408066
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.8834762731945834,
+          "measured_rms_mm": 0.2619665816258421,
+          "model_fd_rms_mm": 0.20928395247500134,
+          "ad_rms_mm": 0.2160686951430376,
+          "ad_vs_physics_rmse_mm": 0.12607186367733808,
+          "model_fd_vs_physics_rmse_mm": 0.1427346473172716,
+          "ad_vs_model_fd_rmse_mm": 0.06910030363615681,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9125,
+          "correlation": 0.8782516681890424
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.0763733607936907,
+          "measured_rms_mm": 0.2804357857619958,
+          "model_fd_rms_mm": 0.20477464451384148,
+          "ad_rms_mm": 0.21682532261242465,
+          "ad_vs_physics_rmse_mm": 0.1602900272087002,
+          "model_fd_vs_physics_rmse_mm": 0.17558885302665633,
+          "ad_vs_model_fd_rmse_mm": 0.0727144430254459,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.875,
+          "correlation": 0.8220931656271347
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.2120414475416903,
+          "measured_rms_mm": 0.30113543659231584,
+          "model_fd_rms_mm": 0.19067710108654565,
+          "ad_rms_mm": 0.201761834493023,
+          "ad_vs_physics_rmse_mm": 0.2088339556943227,
+          "model_fd_vs_physics_rmse_mm": 0.22127107408412058,
+          "ad_vs_model_fd_rmse_mm": 0.06720264882067224,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.825,
+          "correlation": 0.7200745383183053
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.4511379982587842,
+          "measured_rms_mm": 0.1907850471826688,
+          "model_fd_rms_mm": 0.17725955126865361,
+          "ad_rms_mm": 0.18374412838771695,
+          "ad_vs_physics_rmse_mm": 0.10974538346719961,
+          "model_fd_vs_physics_rmse_mm": 0.11931885608711337,
+          "ad_vs_model_fd_rmse_mm": 0.06856545203399121,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.825,
+          "correlation": 0.8311087208333412
+        }
+      ],
+      "stick": [
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.14875369625598509,
+          "measured_rms_mm": 0.09859475177408995,
+          "model_fd_rms_mm": 0.09744965097015144,
+          "ad_rms_mm": 0.09561870090331696,
+          "ad_vs_physics_rmse_mm": 0.025367972209991912,
+          "model_fd_vs_physics_rmse_mm": 0.02674174603839025,
+          "ad_vs_model_fd_rmse_mm": 0.008158205457027105,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9875,
+          "correlation": 0.9660188960241528
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.39016624143002604,
+          "measured_rms_mm": 0.1662030374915441,
+          "model_fd_rms_mm": 0.15958476169198857,
+          "ad_rms_mm": 0.1549241571842873,
+          "ad_vs_physics_rmse_mm": 0.054385219691668256,
+          "model_fd_vs_physics_rmse_mm": 0.06377543117430931,
+          "ad_vs_model_fd_rmse_mm": 0.027758348410692225,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.925,
+          "correlation": 0.9450267475487056
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.5466675688575072,
+          "measured_rms_mm": 0.20561590478556274,
+          "model_fd_rms_mm": 0.19252836010201724,
+          "ad_rms_mm": 0.18497699846068644,
+          "ad_vs_physics_rmse_mm": 0.09181947225093222,
+          "model_fd_vs_physics_rmse_mm": 0.10048680373724773,
+          "ad_vs_model_fd_rmse_mm": 0.042554278968986,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.8942156829172707
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.7721378157240131,
+          "measured_rms_mm": 0.2490156565270337,
+          "model_fd_rms_mm": 0.2180647433701773,
+          "ad_rms_mm": 0.20642951080099464,
+          "ad_vs_physics_rmse_mm": 0.14179941285908673,
+          "model_fd_vs_physics_rmse_mm": 0.1462976171614091,
+          "ad_vs_model_fd_rmse_mm": 0.052273702037774046,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8875,
+          "correlation": 0.8214582445901382
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 0.9804927907537204,
+          "measured_rms_mm": 0.29451225621584703,
+          "model_fd_rms_mm": 0.2308954370389778,
+          "ad_rms_mm": 0.21637158988598731,
+          "ad_vs_physics_rmse_mm": 0.2007433796963755,
+          "model_fd_vs_physics_rmse_mm": 0.20063271160188492,
+          "ad_vs_model_fd_rmse_mm": 0.05519002817631073,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.9,
+          "correlation": 0.7320405161961614
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.169524543418342,
+          "measured_rms_mm": 0.32709846255180336,
+          "model_fd_rms_mm": 0.2321081580559949,
+          "ad_rms_mm": 0.21119269011955477,
+          "ad_vs_physics_rmse_mm": 0.2485428473103434,
+          "model_fd_vs_physics_rmse_mm": 0.24659784659539277,
+          "ad_vs_model_fd_rmse_mm": 0.06177650788606107,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.8625,
+          "correlation": 0.6507659262650445
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.3888864291058847,
+          "measured_rms_mm": 0.36158528048559546,
+          "model_fd_rms_mm": 0.22215980287985132,
+          "ad_rms_mm": 0.2003318400406698,
+          "ad_vs_physics_rmse_mm": 0.29120527499485377,
+          "model_fd_vs_physics_rmse_mm": 0.2863591553235154,
+          "ad_vs_model_fd_rmse_mm": 0.062420271195141014,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.85,
+          "correlation": 0.5946633145182807
+        },
+        {
+          "pairs": 80,
+          "nominal_rmse_mm": 1.6009736441034568,
+          "measured_rms_mm": 0.42086964911135794,
+          "model_fd_rms_mm": 0.20631299602793715,
+          "ad_rms_mm": 0.18396662363432442,
+          "ad_vs_physics_rmse_mm": 0.3610206246952591,
+          "model_fd_vs_physics_rmse_mm": 0.3565736793604511,
+          "ad_vs_model_fd_rmse_mm": 0.06428660727462009,
+          "nonzero_measured": 80,
+          "sign_agreement": 0.85,
+          "correlation": 0.5221386246560571
+        }
+      ]
+    },
+    "latency": {
+      "empty": {
+        "samples": 50,
+        "median_ms": 6.145564499999999,
+        "p95_ms": 6.2895027,
+        "corrected": 0,
+        "over_20ms": 0
+      },
+      "open": {
+        "samples": 50,
+        "median_ms": 6.2394289999999994,
+        "p95_ms": 8.672787199999998,
+        "corrected": 13,
+        "over_20ms": 0
+      },
+      "bounded": {
+        "samples": 50,
+        "median_ms": 6.2715485,
+        "p95_ms": 8.582863849999999,
+        "corrected": 15,
+        "over_20ms": 0
+      },
+      "ball": {
+        "samples": 50,
+        "median_ms": 8.5862085,
+        "p95_ms": 8.763730849999998,
+        "corrected": 44,
+        "over_20ms": 0
+      },
+      "stick": {
+        "samples": 50,
+        "median_ms": 8.6468835,
+        "p95_ms": 8.7883195,
+        "corrected": 50,
+        "over_20ms": 0
+      }
+    }
+  }
+}

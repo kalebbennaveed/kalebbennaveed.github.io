@@ -1,0 +1,42 @@
+{
+  "scene": "ball",
+  "world": 242,
+  "clip": "dance1_subject3",
+  "seed": 2029,
+  "selection": "Illustrative individual trial chosen by outcome, not an aggregate. Moving examples show a collision near the median minimum gap.",
+  "protocol": "One separately seeded followed-aim encounter. Excluded from full-clip scores.",
+  "pool": 400,
+  "controllers": [
+    {
+      "label": "Direct predictive QP",
+      "iteration": 20000,
+      "digest": "79d7ced22a3a4f3c000c6b812cc2588b24151e7ba99d9af49f6887bfd736aff8",
+      "policy": "filtered",
+      "scores": {
+        "world": "242",
+        "clip": "dance1_subject3",
+        "planned_steps": "167",
+        "live_steps": "167",
+        "planned": "1",
+        "fell": "0",
+        "resets": "0",
+        "launched": "1",
+        "dodged": "0",
+        "collisions": "1",
+        "min_gap_m": "-0.1557592749595642",
+        "body_cm": "1.8814459703639597",
+        "reward_proxy": "0.09823658651934412",
+        "root_m": "0.026108853117434563",
+        "diag_correction_l2": "0.017175850040184522",
+        "diag_intervened": "0.07784431137724551",
+        "diag_optimality": "2.1784304234082114e-10",
+        "diag_slack": "0.011366153905491628"
+      }
+    }
+  ],
+  "focus_seconds": 1.0,
+  "playback_rate": 0.5,
+  "hold_seconds": 1,
+  "fps": 25,
+  "measured_hz": 50
+}

@@ -182,3 +182,33 @@ html, body { background:#fff; }
   #slide-controls nav {padding-bottom:46px;}
   #slide-controls .method-subnav {bottom:24px;width:100%;justify-content:space-between;gap:4px;font-size:clamp(8px,2.4vw,12px);}
 }
+
+/* Keep ten chapters and the current chapter's links on separate rows. */
+@media (min-width:851px) and (max-width:1550px) {
+  #slide-controls {font-size:clamp(8px,.98vw,15px);}
+  #slide-controls nav {gap:clamp(4px,.76vw,12px);}
+}
+@media (min-width:561px) and (max-width:850px) {
+  #slide-controls nav {grid-template-columns:repeat(4,max-content);grid-template-rows:repeat(3,22px);}
+}
+@media (max-width:560px) {
+  :root {--footer-height:148px;}
+  #slide-controls nav {grid-template-rows:repeat(4,22px);}
+}
+
+/* Joint training, one controller per method across all scenes. */
+.reveal .slides .joint-summary :is(td,th) {padding:.34em .42em;font-variant-numeric:tabular-nums;}
+.reveal .slides .joint-summary td:nth-last-child(-n+2) {color:#526c80;}
+.reveal .slides .joint-summary td:nth-child(4) {background:#edf7f5;}
+.reveal .slides .joint-summary p {margin:14px 0;}
+.reveal .slides .joint-clips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;}
+.reveal .slides .joint-clips.static-three {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.reveal .slides .joint-clips video {width:100%;max-height:382px;margin:5px 0 8px;background:#101a27;}
+.reveal .slides .joint-clips p {margin:4px 0;font-size:22px;}
+.reveal .slides .joint-clips h3 {font-size:25px;margin:0 0 8px;}
+.reveal .slides .joint-clips+.sync-tools {margin:12px 0;}
+.reveal .slides .joint-compact :is(td,th) {font-variant-numeric:tabular-nums;padding:.34em .44em;}
+.reveal .slides .joint-compact p {margin:15px 0;}
+@media (max-width:1000px) {
+  #slide-controls .method-family:first-child .method-subnav {gap:10px;max-width:100%;overflow-x:auto;scrollbar-width:thin;}
+}

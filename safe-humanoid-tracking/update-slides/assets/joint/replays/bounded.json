@@ -1,0 +1,43 @@
+{
+  "scene": "bounded",
+  "world": 87,
+  "clip": "walk1_subject2",
+  "seed": 0,
+  "selection": "Illustrative individual trial chosen by outcome, not an aggregate. Moving examples show a collision near the median minimum gap.",
+  "protocol": "10-second historical evaluation. Replacement ball positions can vary with the robot path.",
+  "pool": 68,
+  "controllers": [
+    {
+      "label": "Direct predictive QP",
+      "iteration": 20000,
+      "digest": "79d7ced22a3a4f3c000c6b812cc2588b24151e7ba99d9af49f6887bfd736aff8",
+      "policy": "filtered",
+      "scores": {
+        "seed": "0",
+        "episode": "87",
+        "clip": "walk1_subject2",
+        "start_frame": "65027",
+        "clip_frame": "3697",
+        "scene": "bounded",
+        "steps": "500",
+        "fell": "0",
+        "clean": "0",
+        "hit_steps": "126",
+        "min_gap_m": "-0.26106053590774536",
+        "tracking_return": "0.9263800048828125",
+        "root_xy_m": "0.22481829833984374",
+        "body_mse_m2": "0.0005454480648040772",
+        "mean_depth_m": "0.04313618850708008",
+        "diag_correction_l2": "0.0813545913696289",
+        "diag_intervened": "0.214",
+        "diag_optimality": "1.0036746971309184e-09",
+        "diag_slack": "0.03013138008117676"
+      }
+    }
+  ],
+  "focus_seconds": 2.44,
+  "playback_rate": 1,
+  "hold_seconds": 1,
+  "fps": 25,
+  "measured_hz": 50
+}
