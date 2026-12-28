@@ -1,0 +1,909 @@
+{
+  "as_of": "2026-12-28",
+  "original_epigraph": {
+    "episodes": 768,
+    "clean": 648,
+    "falls": 4,
+    "overlaps": 62,
+    "margin_only": 57,
+    "falls_without_breach": 1,
+    "open": 429,
+    "bounded": 219,
+    "tracking_return": 0.6564865708351135,
+    "root_xy_m": 1.3770610491434734,
+    "observed_breach_fraction": 0.005979764414523853,
+    "iteration": 10000,
+    "job": 2526405
+  },
+  "joint": {
+    "A": {
+      "checkpoint_sha256": "79d7ced22a3a4f3c000c6b812cc2588b24151e7ba99d9af49f6887bfd736aff8",
+      "iteration": 20000,
+      "device": "ACES H100",
+      "policy": "filtered",
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9337216960390413,
+          "root_xy_m": 0.12992804223299026,
+          "body_rms_m": 0.03037465073604713,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 11,
+          "clean_pct": 2.0676691729323307,
+          "falls": 0,
+          "margin_violations": 521,
+          "overlaps": 520,
+          "unexposed": 0,
+          "tracking_return": 0.9147716817640713,
+          "root_xy_m": 0.19090934437558166,
+          "body_rms_m": 0.03298732986840655,
+          "depth_x_time": 1.4348107034033795,
+          "diag_correction_l2": 0.18314461332985332,
+          "diag_intervened": 0.4672406015037594,
+          "diag_optimality": 3.332215034566929e-08,
+          "diag_slack": 0.07454560762865091
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 6,
+          "clean_pct": 2.542372881355932,
+          "falls": 0,
+          "margin_violations": 230,
+          "overlaps": 230,
+          "unexposed": 0,
+          "tracking_return": 0.8841194417921161,
+          "root_xy_m": 0.3852284014750335,
+          "body_rms_m": 0.0345569914456393,
+          "depth_x_time": 33.16102112152693,
+          "diag_correction_l2": 0.2810269427117655,
+          "diag_intervened": 0.6201694915254238,
+          "diag_optimality": 2.591576800497819e-06,
+          "diag_slack": 0.42085355793975165
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 17,
+          "clean_pct": 2.2135416666666665,
+          "falls": 0,
+          "margin_violations": 751,
+          "overlaps": 750,
+          "unexposed": 0,
+          "tracking_return": 0.9053525038560232,
+          "root_xy_m": 0.2506219712967674,
+          "body_rms_m": 0.03347750774340926,
+          "depth_x_time": 11.184010779805929,
+          "diag_correction_l2": 0.21322303746283675,
+          "diag_intervened": 0.514234375,
+          "diag_optimality": 8.194524855486736e-07,
+          "diag_slack": 0.18096315485966624,
+          "margin_only": 1,
+          "falls_without_breach": 0,
+          "observed_breach_fraction": 0.465171875
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9147988861083985,
+          "root_xy_m": 0.1540948361349106,
+          "body_rms_m": 0.03212588828733632,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.0,
+          "diag_intervened": 0.0,
+          "diag_optimality": 0.0,
+          "diag_slack": 0.0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 10,
+          "clean_pct": 2.5,
+          "falls": 0,
+          "margin_violations": 390,
+          "overlaps": 385,
+          "unexposed": 0,
+          "tracking_return": 0.8968716043472292,
+          "root_xy_m": 0.20863713222503663,
+          "body_rms_m": 0.03426658364758372,
+          "depth_x_time": 2.096274574062228,
+          "diag_correction_l2": 0.1823007890111208,
+          "diag_intervened": 0.470985,
+          "diag_optimality": 2.0835997655694883e-08,
+          "diag_slack": 0.07111639188960195
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 389,
+          "unexposed": 0,
+          "tracking_return": 0.8753545320510884,
+          "root_xy_m": 0.3401608355331421,
+          "body_rms_m": 0.036127133363376335,
+          "depth_x_time": 41.6035513938278,
+          "diag_correction_l2": 0.26304453355938195,
+          "diag_intervened": 0.604,
+          "diag_optimality": 2.4249898397806647e-06,
+          "diag_slack": 0.30829508698908614
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 19,
+          "clean_pct": 2.375,
+          "falls": 0,
+          "margin_violations": 781,
+          "overlaps": 774,
+          "unexposed": 0,
+          "tracking_return": 0.8861130681991582,
+          "root_xy_m": 0.27439898387908934,
+          "body_rms_m": 0.035209150230671796,
+          "depth_x_time": 21.84991298394501,
+          "diag_correction_l2": 0.22267266128525137,
+          "diag_intervened": 0.5374925,
+          "diag_optimality": 1.2229129187181798e-06,
+          "diag_slack": 0.18970573943934405,
+          "margin_only": 7,
+          "falls_without_breach": 0,
+          "observed_breach_fraction": 0.4928975
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      }
+    },
+    "B": {
+      "checkpoint_sha256": "88e23493921020aa7bacbc01403bc7650822663dc5d842cb376fbf5a794d2e3d",
+      "iteration": 20000,
+      "device": "Dell RTX 4060",
+      "policy": "filtered",
+      "static_wall_seconds": 601.8558570939931,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.9189732859532045,
+          "root_xy_m": 0.1913540392977496,
+          "body_rms_m": 0.031292412207398035,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 4.3327509871839235e-06,
+          "diag_intervened": 3.90625e-05,
+          "diag_optimality": 8.376825159454408e-14,
+          "diag_slack": 2.0275444603612415e-07
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 9,
+          "clean_pct": 1.6917293233082706,
+          "falls": 0,
+          "margin_violations": 523,
+          "overlaps": 523,
+          "unexposed": 0,
+          "tracking_return": 0.9071142071888866,
+          "root_xy_m": 0.22449080484074757,
+          "body_rms_m": 0.03250800484911262,
+          "depth_x_time": 1.611790767727714,
+          "diag_correction_l2": 0.1566980275408666,
+          "diag_intervened": 0.38812781954887215,
+          "diag_optimality": 0.0011341673275558953,
+          "diag_slack": 0.014988726840095412
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 4,
+          "clean_pct": 1.694915254237288,
+          "falls": 0,
+          "margin_violations": 232,
+          "overlaps": 232,
+          "unexposed": 0,
+          "tracking_return": 0.8837455004352629,
+          "root_xy_m": 0.3690948214935044,
+          "body_rms_m": 0.03323656156260523,
+          "depth_x_time": 34.94286461122713,
+          "diag_correction_l2": 0.2553420307241633,
+          "diag_intervened": 0.5637627118644067,
+          "diag_optimality": 0.0011381037719562547,
+          "diag_slack": 0.061414906120286876
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 13,
+          "clean_pct": 1.6927083333333333,
+          "falls": 0,
+          "margin_violations": 755,
+          "overlaps": 755,
+          "unexposed": 0,
+          "tracking_return": 0.8999331983427208,
+          "root_xy_m": 0.26892641412466767,
+          "body_rms_m": 0.03273361015524018,
+          "depth_x_time": 11.854152000886389,
+          "diag_correction_l2": 0.1870105076857338,
+          "diag_intervened": 0.44209895833333335,
+          "diag_optimality": 0.0011353769641164226,
+          "diag_slack": 0.029255104848070913,
+          "margin_only": 0,
+          "falls_without_breach": 0,
+          "observed_breach_fraction": 0.47760416666666666
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 397,
+          "clean_pct": 99.25,
+          "falls": 3,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.8940193185985086,
+          "root_xy_m": 0.20071706194890165,
+          "body_rms_m": 0.03699989009218468,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 5.04539443119449e-05,
+          "diag_intervened": 0.00046174539760293913,
+          "diag_optimality": 1.0302796918166062e-12,
+          "diag_slack": 4.012256905734094e-06
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 13,
+          "clean_pct": 3.25,
+          "falls": 2,
+          "margin_violations": 386,
+          "overlaps": 385,
+          "unexposed": 0,
+          "tracking_return": 0.883926816475392,
+          "root_xy_m": 0.23181398970689765,
+          "body_rms_m": 0.03771491363527662,
+          "depth_x_time": 2.5217218278562625,
+          "diag_correction_l2": 0.15977823089941595,
+          "diag_intervened": 0.40695451466419125,
+          "diag_optimality": 0.0010484057665217609,
+          "diag_slack": 0.014625438895865704
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 12,
+          "clean_pct": 3.0,
+          "falls": 2,
+          "margin_violations": 387,
+          "overlaps": 386,
+          "unexposed": 0,
+          "tracking_return": 0.8671797446846969,
+          "root_xy_m": 0.32889268665980487,
+          "body_rms_m": 0.03915836333579955,
+          "depth_x_time": 45.506181181718446,
+          "diag_correction_l2": 0.24263108137422856,
+          "diag_intervened": 0.5592959251769971,
+          "diag_optimality": 0.0009941035698388385,
+          "diag_slack": 0.04785232319878065
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 25,
+          "clean_pct": 3.125,
+          "falls": 4,
+          "margin_violations": 773,
+          "overlaps": 771,
+          "unexposed": 0,
+          "tracking_return": 0.8755532805800448,
+          "root_xy_m": 0.28035358173740393,
+          "body_rms_m": 0.03844341742371671,
+          "depth_x_time": 24.014059345535173,
+          "diag_correction_l2": 0.20120486400062904,
+          "diag_intervened": 0.4831256021194605,
+          "diag_optimality": 0.0010212545319452607,
+          "diag_slack": 0.031238964407963386,
+          "margin_only": 2,
+          "falls_without_breach": 2,
+          "observed_breach_fraction": 0.512762423731535
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      }
+    },
+    "C": {
+      "checkpoint_sha256": "4fd0f363f66c2d791e00af2c22e0d4a6e9a670aea84bf67f637335cc1b20591c",
+      "iteration": 20000,
+      "device": "Dell RTX 4060",
+      "policy": "filtered",
+      "static_wall_seconds": 528.2522716910171,
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 768,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 768,
+          "tracking_return": 0.932416411240896,
+          "root_xy_m": 0.13671873815978566,
+          "body_rms_m": 0.029681476287896632,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.00014644336923023122,
+          "diag_intervened": 0.0018567708333333333,
+          "diag_optimality": 2.3252813008411978e-12,
+          "diag_slack": 1.3194920314257768e-05
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean": 10,
+          "clean_pct": 1.8796992481203008,
+          "falls": 0,
+          "margin_violations": 522,
+          "overlaps": 522,
+          "unexposed": 0,
+          "tracking_return": 0.9108292882245282,
+          "root_xy_m": 0.2098750973966785,
+          "body_rms_m": 0.03185228424844316,
+          "depth_x_time": 1.5326795844072685,
+          "diag_correction_l2": 0.18801189810709845,
+          "diag_intervened": 0.5455413533834587,
+          "diag_optimality": 0.0014621313601177175,
+          "diag_slack": 0.016232021980379756
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean": 4,
+          "clean_pct": 1.694915254237288,
+          "falls": 0,
+          "margin_violations": 232,
+          "overlaps": 229,
+          "unexposed": 0,
+          "tracking_return": 0.8804598944065936,
+          "root_xy_m": 0.41578601226160083,
+          "body_rms_m": 0.0336904704339486,
+          "depth_x_time": 30.753962993670445,
+          "diag_correction_l2": 0.27941245458085656,
+          "diag_intervened": 0.6888220338983051,
+          "diag_optimality": 0.0013596855855371938,
+          "diag_slack": 0.05652429385458009
+        },
+        "obstacles": {
+          "episodes": 768,
+          "clips": 16,
+          "clean": 14,
+          "clean_pct": 1.8229166666666667,
+          "falls": 0,
+          "margin_violations": 754,
+          "overlaps": 751,
+          "unexposed": 0,
+          "tracking_return": 0.9014970265825585,
+          "root_xy_m": 0.2731498056103786,
+          "body_rms_m": 0.032428235322785146,
+          "depth_x_time": 10.512136465378765,
+          "diag_correction_l2": 0.21609852744018038,
+          "diag_intervened": 0.5895703125,
+          "diag_optimality": 0.0014306506273039107,
+          "diag_slack": 0.028613501358389234,
+          "margin_only": 3,
+          "falls_without_breach": 0,
+          "observed_breach_fraction": 0.4669609375
+        },
+        "scoring_spheres": 10,
+        "margin_m": 0.02
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 400,
+          "clean_pct": 100.0,
+          "falls": 0,
+          "margin_violations": 0,
+          "overlaps": 0,
+          "unexposed": 400,
+          "tracking_return": 0.9140265138626102,
+          "root_xy_m": 0.15633800401210785,
+          "body_rms_m": 0.03172932514885083,
+          "depth_x_time": 0.0,
+          "diag_correction_l2": 0.00043308173214405543,
+          "diag_intervened": 0.00397,
+          "diag_optimality": 6.4438337687988674e-12,
+          "diag_slack": 4.5808455048736504e-05
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 13,
+          "clean_pct": 3.25,
+          "falls": 0,
+          "margin_violations": 387,
+          "overlaps": 385,
+          "unexposed": 0,
+          "tracking_return": 0.893670966148376,
+          "root_xy_m": 0.22416294667720796,
+          "body_rms_m": 0.033785264613206786,
+          "depth_x_time": 2.1303718184236438,
+          "diag_correction_l2": 0.19918266918055713,
+          "diag_intervened": 0.589805,
+          "diag_optimality": 0.0014429143079193352,
+          "diag_slack": 0.016796476348383584
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean": 9,
+          "clean_pct": 2.25,
+          "falls": 0,
+          "margin_violations": 391,
+          "overlaps": 388,
+          "unexposed": 0,
+          "tracking_return": 0.8720492870330816,
+          "root_xy_m": 0.3688626961660385,
+          "body_rms_m": 0.03563428312995828,
+          "depth_x_time": 38.23607296894621,
+          "diag_correction_l2": 0.2733276131558418,
+          "diag_intervened": 0.70893,
+          "diag_optimality": 0.0013555006635293954,
+          "diag_slack": 0.04487584243901074
+        },
+        "obstacles": {
+          "episodes": 800,
+          "clips": 40,
+          "clean": 22,
+          "clean_pct": 2.75,
+          "falls": 0,
+          "margin_violations": 778,
+          "overlaps": 773,
+          "unexposed": 0,
+          "tracking_return": 0.8828601265907284,
+          "root_xy_m": 0.2965128214216232,
+          "body_rms_m": 0.03472208403286324,
+          "depth_x_time": 20.183222393684925,
+          "diag_correction_l2": 0.23625514116819948,
+          "diag_intervened": 0.6493675,
+          "diag_optimality": 0.0013992074857243654,
+          "diag_slack": 0.030836159393697164,
+          "margin_only": 5,
+          "falls_without_breach": 0,
+          "observed_breach_fraction": 0.4827275
+        },
+        "scoring_spheres": 19,
+        "margin_m": 0.02
+      }
+    }
+  },
+  "paired_vs_direct": {
+    "B": {
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.014748410085837044,
+            "ci95": [
+              -0.017847028293756444,
+              -0.011914821893905674
+            ]
+          },
+          "gained": 0,
+          "lost": 0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean_pp": {
+            "delta": -0.37593984962406013,
+            "ci95": [
+              -1.1009680248246088,
+              0.3683241252302026
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.007657474575186137,
+            "ci95": [
+              -0.010783661639308509,
+              -0.00462064086416996
+            ]
+          },
+          "gained": 3,
+          "lost": 5
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean_pp": {
+            "delta": -0.847457627118644,
+            "ci95": [
+              -3.0172413793103448,
+              0.9302325581395349
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.00037394135685290414,
+            "ci95": [
+              -0.004331699072848325,
+              0.0031961460479438043
+            ]
+          },
+          "gained": 1,
+          "lost": 3
+        }
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": -0.75,
+            "ci95": [
+              -1.75,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.75,
+            "ci95": [
+              0.0,
+              1.75
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.0207795675098896,
+            "ci95": [
+              -0.02740884292960167,
+              -0.0153854479598999
+            ]
+          },
+          "gained": 0,
+          "lost": 3
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": 0.75,
+            "ci95": [
+              -0.5,
+              2.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.5,
+            "ci95": [
+              0.0,
+              1.25
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.012944787871837615,
+            "ci95": [
+              -0.01919270350724458,
+              -0.007884681124687194
+            ]
+          },
+          "gained": 5,
+          "lost": 2
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": 0.75,
+            "ci95": [
+              0.0,
+              1.75
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.5,
+            "ci95": [
+              0.0,
+              1.25
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.008174787366390227,
+            "ci95": [
+              -0.014681802632808683,
+              -0.002922979049682617
+            ]
+          },
+          "gained": 3,
+          "lost": 0
+        }
+      }
+    },
+    "C": {
+      "historical": {
+        "empty": {
+          "episodes": 768,
+          "clips": 16,
+          "clean_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.0013052847981452973,
+            "ci95": [
+              -0.002583792981942339,
+              0.00017363463377214084
+            ]
+          },
+          "gained": 0,
+          "lost": 0
+        },
+        "open": {
+          "episodes": 532,
+          "clips": 16,
+          "clean_pp": {
+            "delta": -0.18796992481203006,
+            "ci95": [
+              -0.5692599620493358,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.003942393539543439,
+            "ci95": [
+              -0.005787584095547794,
+              -0.0019383722873885843
+            ]
+          },
+          "gained": 2,
+          "lost": 3
+        },
+        "bounded": {
+          "episodes": 236,
+          "clips": 16,
+          "clean_pp": {
+            "delta": -0.847457627118644,
+            "ci95": [
+              -2.05761316872428,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.0036595473855228784,
+            "ci95": [
+              -0.005612927809245603,
+              -0.0016099759054552492
+            ]
+          },
+          "gained": 0,
+          "lost": 2
+        }
+      },
+      "all_motion": {
+        "empty": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.0007723722457885754,
+            "ci95": [
+              -0.0020340763521194453,
+              0.0005089869594573975
+            ]
+          },
+          "gained": 0,
+          "lost": 0
+        },
+        "open": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": 0.75,
+            "ci95": [
+              -0.25,
+              1.75
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.00320063819885254,
+            "ci95": [
+              -0.0046242683935165405,
+              -0.0018417902517318745
+            ]
+          },
+          "gained": 5,
+          "lost": 2
+        },
+        "bounded": {
+          "episodes": 400,
+          "clips": 40,
+          "clean_pp": {
+            "delta": 0.0,
+            "ci95": [
+              -1.0,
+              1.0
+            ]
+          },
+          "fall_pp": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tracking_return": {
+            "delta": -0.0033052450180053694,
+            "ci95": [
+              -0.004681715936660768,
+              -0.002075495090484616
+            ]
+          },
+          "gained": 2,
+          "lost": 2
+        }
+      }
+    }
+  },
+  "scoring": "Clean requires 500 steps upright with all surface gaps at least 0.02 m. Overlap means negative gap. Falls can coincide with breaches.",
+  "protocol": "Matched seed, episode, clip, frame and initial room. Subsequent placements may depend on motion. Historical uses 10 body spheres, all_motion uses 19.",
+  "aces_ledger": [
+    "job",
+    "allocated_H100_seconds",
+    "SU",
+    "active_training_seconds"
+  ],
+  "aces_jobs": {
+    "Epigraph including evaluation": [
+      2526405,
+      5001,
+      200.04,
+      1184.69
+    ],
+    "Shared starting tracker": [
+      2566932,
+      990,
+      40.7,
+      794.3
+    ],
+    "Direct training": [
+      2580146,
+      38802,
+      1595.19,
+      38174.35
+    ],
+    "Affine training": [
+      2580147,
+      78034,
+      3208.06,
+      77352.52
+    ],
+    "Nonlinear training": [
+      2580148,
+      43554,
+      1790.55,
+      43074.68
+    ],
+    "Direct full evaluation": [
+      2585633,
+      35460,
+      1457.8,
+      null
+    ]
+  },
+  "direct_full_suite_seconds": {
+    "005000/filtered": 6673.547979205032,
+    "005000/nominal": 1487.33007364301,
+    "010000/filtered": 6901.075540945982,
+    "010000/nominal": 1498.2178601000342,
+    "015000/filtered": 6608.789501057996,
+    "015000/nominal": 1500.2999808859895,
+    "clean": 1481.3346682040137,
+    "filtered": 7118.939357927011,
+    "nominal": 1500.5049365899758
+  }
+}

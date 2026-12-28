@@ -198,8 +198,7 @@ html, body { background:#fff; }
 
 /* Joint training, one controller per method across all scenes. */
 .reveal .slides .joint-summary :is(td,th) {padding:.34em .42em;font-variant-numeric:tabular-nums;}
-.reveal .slides .joint-summary td:nth-last-child(-n+2) {color:#526c80;}
-.reveal .slides .joint-summary td:nth-child(4) {background:#edf7f5;}
+.reveal .slides .joint-summary td:nth-child(5) {background:#edf7f5;}
 .reveal .slides .joint-summary p {margin:14px 0;}
 .reveal .slides .joint-clips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;}
 .reveal .slides .joint-clips.static-three {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}

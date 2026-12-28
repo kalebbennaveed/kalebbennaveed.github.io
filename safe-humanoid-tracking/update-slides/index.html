@@ -158,78 +158,451 @@
       }</style></aside>
 </section>
 <section id="joint-overview" class="slide level2 predict joint-summary">
-<h2>Obstacle avoidance after 20,000 iterations</h2>
-<p>All three methods finished training on ACES. Each learned <strong>one controller for 40 motions and five scenes</strong>. Direct QP finished evaluation. Both barrier evaluations are queued.</p>
+<h2>Static obstacle avoidance across 40 motions</h2>
+<p>All three controllers completed <strong>20,000 training iterations on ACES</strong>. With the safety layer enabled, each cleared fewer than 4% of the 800 obstacle trials.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Test</th>
-<th style="text-align: right;">Starting tracker</th>
-<th style="text-align: right;">Direct QP off</th>
-<th style="text-align: right;">Direct QP on</th>
-<th style="text-align: right;">Affine CBF</th>
-<th style="text-align: right;">Nonlinear CBF</th>
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Empty / 400</th>
+<th style="text-align: right;">Open / 400</th>
+<th style="text-align: right;">Room / 400</th>
+<th style="text-align: right;">Clean / 800</th>
+<th style="text-align: right;">Falls / 800</th>
+<th style="text-align: right;">Tracking</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="#/joint-static">Empty floor</a></td>
-<td style="text-align: right;">400 / 400</td>
-<td style="text-align: right;">400 / 400</td>
-<td style="text-align: right;"><strong>400 / 400</strong></td>
-<td style="text-align: right;">Queued</td>
-<td style="text-align: right;">Queued</td>
+<td style="text-align: left;">Starting tracker</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16 (2.00%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.920</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="#/joint-static">Three balls</a></td>
-<td style="text-align: right;">8 / 400</td>
-<td style="text-align: right;">10 / 400</td>
-<td style="text-align: right;"><strong>10 / 400</strong></td>
-<td style="text-align: right;">Queued</td>
-<td style="text-align: right;">Queued</td>
+<td style="text-align: left;"><a href="#/joint-direct">Direct QP</a></td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19 (2.38%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.886</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="#/joint-static">Three balls and walls</a></td>
-<td style="text-align: right;">8 / 400</td>
-<td style="text-align: right;">9 / 400</td>
-<td style="text-align: right;"><strong>9 / 400</strong></td>
-<td style="text-align: right;">Queued</td>
-<td style="text-align: right;">Queued</td>
+<td style="text-align: left;"><a href="#/joint-affine">Affine CBF</a></td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">25 (3.13%)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.876</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="#/joint-dodges">Moving Ball</a></td>
-<td style="text-align: right;">3.53%</td>
-<td style="text-align: right;">3.80%</td>
-<td style="text-align: right;"><strong>4.00%</strong></td>
-<td style="text-align: right;">Queued</td>
-<td style="text-align: right;">Queued</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="#/joint-dodges">Ground Stick</a></td>
-<td style="text-align: right;">0.16%</td>
-<td style="text-align: right;">0.18%</td>
-<td style="text-align: right;"><strong>0.25%</strong></td>
-<td style="text-align: right;">Queued</td>
-<td style="text-align: right;">Queued</td>
+<td style="text-align: left;"><a href="#/joint-nonlinear">Nonlinear CBF</a></td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">22 (2.75%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.883</td>
 </tr>
 </tbody>
 </table>
-<p>Static scores count ten-second trials completed upright with 2 cm clearance. Moving scores count dodges out of 135,712 attacks aimed at the robot for each obstacle.</p>
-<p><strong>Direct QP</strong> kept the robot upright in all static trials. Switching the filter on added no clean trials across the 40 motions and improved moving dodge rates by less than 0.21 percentage points.</p>
+<p><strong>Clean</strong> means upright with 2 cm clearance for all ten seconds. Open has three balls. The room adds four walls. Empty trials test balance separately. Higher tracking return means closer imitation.</p>
+<p>Affine cleared six more trials than Direct and fell four times among the 800. It also fell three times on the empty floor. The small differences give little evidence for choosing a controller.</p>
 <div class="foot">
-<p><a href="#/joint-architecture">Three methods</a> · <a href="#/joint-learning">Training curves</a> · <a href="#/joint-historical">Original 768 tests</a> · <a href="#/joint-replays">Replays</a> · <a href="#/joint-data">Run records</a> · 28 December 2026</p>
+<p>28 Dec 2026 · H100 for Direct and tracker · RTX 4060 for both CBFs · <a href="#/joint-epigraph">Epigraph</a> · <a href="#/joint-compute">Compute</a> · <a href="#/joint-coverage">Moving tests</a> · <a href="#/joint-replays">Videos</a></p>
 </div>
 <aside class="notes">
 <p><strong>Notes</strong></p>
 <ul>
-<li>Each column uses one controller across all five rows. The starting tracker sees no obstacles. The next two columns use the same Direct actor with its quadratic program disabled and enabled at test time.</li>
-<li>CBF stands for control barrier function. Both barrier methods also solve a quadratic program. Their training curves are available, but neither has a test score yet.</li>
-<li>The separate original walk and run set uses 768 obstacle starts. It should not be added to these 800 all-motion obstacle trials. The two sets differ in geometry and motion coverage.</li>
-<li>The earlier pilots used separate specialist policies, more prior obstacle training and different loss weights. They are a different experiment.</li>
+<li>We tested ten starts from each of 40 recordings in three scenes. Clean counts in the first three columns refer to their own scene. The last three columns combine only the two obstacle scenes. The original 768 starts on the next slide form a separate benchmark.</li>
+<li>QP means quadratic program. CBF means control barrier function. Each controller uses a single policy across all five environments. The starting tracker has no obstacle input.</li>
+<li>Affine gained eight clean trials and lost two compared with Direct. Nonlinear gained seven and lost four. One training seed and different evaluation GPUs limit the conclusions. The two laptop results are preliminary until the full ACES sweeps run.</li>
 </ul>
 <p><strong>Sources</strong></p>
 <ul>
-<li>ACES evaluation 2585633. <a href="assets/joint/scores.json">Checkpoint scores and paired comparisons</a>. Status checked on 28 December 2026.</li>
+<li><a href="assets/joint/dell-static.json">Verified static counts and paired changes by scene</a>. <a href="assets/joint/scores.json">Direct evaluation and starting tracker</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-epigraph" class="slide level2 predict joint-compact">
+<h2>Epigraph and the three safety layers</h2>
+<p>We matched the original <strong>768 walk and run starts</strong> by recording, frame, seed, episode and room. All methods faced the same ten-second test with a 2 cm margin.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Final checkpoint</th>
+<th style="text-align: right;">Open / 532</th>
+<th style="text-align: right;">Room / 236</th>
+<th style="text-align: right;">Clean / 768</th>
+<th style="text-align: right;">Falls</th>
+<th style="text-align: right;">Tracking</th>
+<th style="text-align: right;">Pelvis error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/epigraph-scores">Epigraph, 10,000</a></td>
+<td style="text-align: right;">429</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;"><strong>648 (84.38%)</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.656</td>
+<td style="text-align: right;">1.377 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP, 20,000</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">17 (2.21%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.905</td>
+<td style="text-align: right;">0.251 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine CBF, 20,000</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">13 (1.69%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.269 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear CBF, 20,000</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">14 (1.82%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">0.273 m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Epigraph avoided more obstacles.</strong> The three joint policies followed the recorded path more closely. Pelvis error measures mean horizontal displacement from that path.</p>
+<p>Epigraph trained on 16 walk and run clips with static obstacles. The joint policies split training across 40 motions and five scenes. These training differences prevent us from attributing the gap to the safety layer alone.</p>
+<div class="foot">
+<p><a href="#/epigraph-replay-clean">Epigraph video</a> · <a href="#/joint-replays">Direct QP videos</a> · <a href="#/joint-compute">Training differences</a> · <a href="assets/joint/dell-static.json">Matched scores</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>This is the original Epigraph experiment, ACES 2526405. At 4,500 it cleared 704 trials, its highest observed count. The main comparison uses the final checkpoint of each run. At 10,000 Direct QP cleared 14 of 768.</li>
+<li>The historical test scores ten body spheres. The controllers can trigger different later placements as their trajectories diverge. Each also completed all 768 matched empty trials.</li>
+<li>Epigraph uses a budget-conditioned actor and a critic that estimates whether tracking and clearance can both satisfy the budget. The epigraph objective applied in rooms after iteration 3,500. Open trials retained the penalty. The other methods adjust each proposed action with a predictive QP.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/data/epigraph/episodes.csv">Epigraph episodes</a> and <a href="assets/data/epigraph/checkpoints.csv">checkpoint scores</a>. <a href="assets/joint/dell-static.json">Matched static summary</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-overlap" class="slide level2 predict joint-compact">
+<h2>Obstacle overlap during the original 768 trials</h2>
+<p>A trial can fail when the robot passes within 2 cm of an obstacle. We checked how often the robot actually crossed the obstacle surface.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Controller</th>
+<th style="text-align: right;">Overlap</th>
+<th style="text-align: right;">Margin only</th>
+<th style="text-align: right;">Fall only</th>
+<th style="text-align: right;">Clean</th>
+<th style="text-align: right;">Time below 2 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Epigraph</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">648</td>
+<td style="text-align: right;">0.60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">750</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">46.52%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine CBF</td>
+<td style="text-align: right;">755</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">47.76%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear CBF</td>
+<td style="text-align: right;">751</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">46.70%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The joint controllers spent nearly half of the observed time inside the margin.</strong> Even if we allowed every close pass, over 97% of their trials would still contain an overlap.</p>
+<p>The simulator measures geometric intersections without applying impact forces. A robot can therefore walk through a ball, stay upright and earn a high tracking return.</p>
+<div class="foot">
+<p><a href="#/joint-evaluation">Scoring procedure</a> · <a href="#/epigraph-replay-worst">Epigraph failure replay</a> · <a href="#/joint-replays">Direct QP replays</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Count a trial once, first by any negative gap, then by any gap under 2 cm, then by a fall. Three of the four Epigraph falls also had a clearance breach. Time below the margin divides all observed violating ticks by all observed ticks.</li>
+<li>On the open floor alone the overlap counts were 52 for Epigraph, 520 for Direct, 523 for Affine and 522 for Nonlinear, all out of 532. Room walls cannot explain the whole gap.</li>
+<li>This rules out a strict success threshold as the main explanation. It leaves questions about static obstacle exposure, the tracking prior and how much a single corrected command can change future clearance.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/dell-static.json">Per-controller breakdown</a> computed from individual trial records and <a href="assets/data/epigraph/episodes.csv">Epigraph episodes</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-compute" class="slide level2 predict joint-compact">
+<h2>Training time and data per controller</h2>
+<p>Each run used one ACES H100. <strong>Active time</strong> counts training after compilation. <strong>Billed time</strong> covers the full job, including setup, diagnostics and any evaluation in that job.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run</th>
+<th style="text-align: right;">Updates</th>
+<th style="text-align: right;">Actor starts per update</th>
+<th style="text-align: right;">Active time</th>
+<th style="text-align: right;">Billed time</th>
+<th style="text-align: right;">Service units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Epigraph</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">2,048</td>
+<td style="text-align: right;">19 min 45 s</td>
+<td style="text-align: right;">1 h 23 min</td>
+<td style="text-align: right;">200.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10 h 36 min</td>
+<td style="text-align: right;">10 h 47 min</td>
+<td style="text-align: right;">1,595.19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Affine CBF</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21 h 29 min</td>
+<td style="text-align: right;">21 h 41 min</td>
+<td style="text-align: right;">3,208.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nonlinear CBF</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">11 h 58 min</td>
+<td style="text-align: right;">12 h 06 min</td>
+<td style="text-align: right;">1,790.55</td>
+</tr>
+</tbody>
+</table>
+<p>Each joint update differentiates through 32 control steps. Each step requires a forecast, clearance derivatives and a QP solve. Epigraph uses a budget-conditioned actor without this repeated solve.</p>
+<p><strong>Training exposure differs.</strong> Epigraph collected 102.66 million simulator steps across its curriculum. Each joint run inherited a tracker trained for 102.66 million steps without obstacles, then collected 2.004 million more across five scenes.</p>
+<div class="foot">
+<p>Epigraph includes tests and replays. Joint evaluation is billed separately. <a href="#/joint-cost">ACES accounting</a> · <a href="#/joint-training">Training procedure</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The original Epigraph job includes about 21 minutes of compilation and 20 minutes of training, plus smoke tests, five checkpoint evaluations and replay generation. Whole-job ratios would mix these scopes.</li>
+<li>Joint training uses 40 worlds and 20 actor starts, four per scene. Epigraph uses 4,096 worlds and 2,048 starts. During joint updates, 800,000 of the 2,000,000 post-warmup transitions come from the two static obstacle scenes. The other three scenes are empty, Ball and Stick.</li>
+<li>Epigraph favored nearby obstacle starts. The joint methods penalize deviations from the tracker and the size of the intervention. These differences could influence avoidance. We have no matched experiment that isolates them.</li>
+<li>Shared tracker pretraining took 990 allocated seconds and 40.70 service units, counted once across the three runs.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/dell-static.json">Slurm durations, ACES service units and training timers</a>. <a href="assets/joint/training.csv">Training curves</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-runtime" class="slide level2 predict joint-compact">
+<h2>Evaluation time for a trained controller</h2>
+<p>The weights stay fixed. Every 20 ms of <strong>simulated time</strong>, the robot observes its new pose, forecasts the next eight steps, solves for a corrected command and advances MuJoCo. The next decision depends on that result.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">One checkpoint, one filter setting</th>
+<th style="text-align: right;">Trials</th>
+<th style="text-align: right;">Planned control steps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Static scenes, including empty controls</td>
+<td style="text-align: right;">2,736</td>
+<td style="text-align: right;">1,368,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ball, two targeting rules</td>
+<td style="text-align: right;">4,096</td>
+<td style="text-align: right;">45,144,468</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ground Stick, two targeting rules</td>
+<td style="text-align: right;">4,096</td>
+<td style="text-align: right;">45,144,468</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Complete test</strong></td>
+<td style="text-align: right;"><strong>10,928</strong></td>
+<td style="text-align: right;"><strong>91,656,936</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>On the H100</strong>, the final Direct controller took 1 h 59 min with the filter and 25 min without it. Four checkpoints with the filter on and off, plus the starting tracker, took <strong>9 h 51 min</strong> including diagnostics.</p>
+<p><strong>Queue time was separate.</strong> Direct waited 162 hours because evaluation requested a new H100 after training released its GPU. ACES charges only for the allocated time.</p>
+<div class="foot">
+<p>The filtered final test included replay generation. The timings cover whole tests. <a href="#/joint-coverage">Evaluation coverage</a> · <a href="#/joint-data">Job numbers and logs</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>Simulation runs many worlds in parallel. A 20 ms control interval describes simulated motion, not wall time. Inference still needs sensitivities with respect to the present command. Evaluation does not compute training updates.</li>
+<li>Each aim and obstacle combination has 2,048 complete motion trials, 135,712 scheduled attacks and 22,572,234 planned steps. Totals exclude batch padding and extra examples. A fall can end a trial early.</li>
+<li>The Direct job includes nine scored passes, replay generation, perturbation checks and timing tests. The nine passes took 34,770 seconds and the entire allocation lasted 35,460 seconds. A single warm controller call and the duration of a benchmark answer different questions.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>ACES job 2585633. <a href="assets/joint/scores.json">Evaluation protocol and timing records</a>.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="joint-coverage" class="slide level2 predict joint-compact">
+<h2>Evaluation coverage on 28 December</h2>
+<p><strong>All three methods finished training.</strong> We have final static results for every method and full moving results for Direct QP. The two barrier controllers are undergoing local moving tests.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Completed evaluation</th>
+<th style="text-align: left;">Hardware</th>
+<th style="text-align: left;">Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct QP</td>
+<td style="text-align: left;">ACES H100</td>
+<td style="text-align: left;">Four checkpoints, filter on and off, all five scenes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Affine CBF</td>
+<td style="text-align: left;">Dell RTX 4060</td>
+<td style="text-align: left;">Final checkpoint, filter on, 2,736 static trials in 10 min</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonlinear CBF</td>
+<td style="text-align: left;">Dell RTX 4060</td>
+<td style="text-align: left;">Final checkpoint, filter on, 2,736 static trials in 9 min</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Moving Ball and Ground Stick.</strong> When attacks followed the robot, Direct dodged <strong>4.00%</strong> of balls and <strong>0.25%</strong> of sticks. Aiming at the recording instead gave <strong>50.29%</strong> and <strong>0.73%</strong>. A robot that drifts off the path can escape an attack aimed at the recording.</p>
+<p><strong>Still to measure.</strong> The Dell runs both targeting rules for both barrier controllers in sequence. The full H100 sweeps await Slurm priority. Original Epigraph has no corresponding moving or 40-motion evaluation.</p>
+<div class="foot">
+<p><a href="#/joint-dodges">Moving results</a> · <a href="#/joint-moving">Targeting rules</a> · <a href="#/joint-moving-replays">Videos</a> · <a href="#/joint-data">W&amp;B and Slurm</a></p>
+</div>
+<aside class="notes">
+<p><strong>Notes</strong></p>
+<ul>
+<li>The local run evaluates the same 20,000-iteration weights with the filter enabled. Affine began the first robot-targeted Ball test at 13:37 Eastern. Each method has four moving tests. The local process uses no ACES units.</li>
+<li>The planned ACES sweeps also test 5,000, 10,000 and 15,000 iterations and filter-disabled controls. They have no assigned start time at this snapshot. The requested 12 hours is a limit per job.</li>
+<li>A comparison with Epigraph on moving objects would need a defined mapping for moving-object observations and a matched training protocol. Its archived data support only the original static comparison.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li><a href="assets/joint/dell-static.json">Verified static records</a> and <a href="assets/joint/scores.json">Direct moving results</a>.</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -587,7 +960,7 @@
 <ul>
 <li>Each run contains 400 blocks of 50 iterations. Each 5,000-iteration window includes 400,000 obstacle steps and 500,000 total simulator steps. The training distribution includes exploratory commands and resets.</li>
 <li>Mean training reward rose from 0.8452 to 0.8519 for Direct QP, 0.7872 to 0.8341 for Affine CBF and 0.8452 to 0.8510 for Nonlinear CBF. These values use different units and averaging windows from the test returns.</li>
-<li>Only the upcoming evaluation using matched starts can compare complete trials between methods.</li>
+<li>The matched static results show how often each controller completes a full trial without a breach. Moving attacks use a different score.</li>
 </ul>
 <p><strong>Sources</strong></p>
 <ul>
@@ -765,7 +1138,7 @@
 </section>
 <section id="joint-evaluation" class="slide level2 predict">
 <h2>Evaluation on matched static episodes</h2>
-<p>At <strong>5,000, 10,000, 15,000 and 20,000 iterations</strong>, test the same trained actor with its QP on and off. Compare both modes with the original tracker. Matching the starts isolates what the filter changes at inference.</p>
+<p>The ACES tests compare the actor with its QP on and off at <strong>5,000, 10,000, 15,000 and 20,000 iterations</strong>. Direct completed all four. The first local barrier tests use the final checkpoint with the QP enabled.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -947,7 +1320,7 @@
 </section>
 <section id="joint-historical" class="slide level2 predict joint-compact">
 <h2>Direct QP on the original 768 obstacle trials</h2>
-<p>The original benchmark uses 16 walk and run recordings and ten scoring spheres. Each obstacle trial has a matching empty-floor control. All three controllers finished all 768 empty trials.</p>
+<p>The original benchmark uses 16 walk and run recordings and ten scoring spheres. Each obstacle trial has a matching empty-floor control. The starting tracker and both Direct modes finished all 768 empty trials.</p>
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%">
@@ -1585,7 +1958,7 @@ Pause both
 </section>
 <section id="joint-cost" class="slide level2 predict joint-compact">
 <h2>ACES training and evaluation cost</h2>
-<p>Each job used one <strong>H100 PCIe</strong>, 16 CPU cores and 96 GiB of host memory. Times include compilation and diagnostics. Queue time and the earlier tracker training are excluded.</p>
+<p>These four jobs used one <strong>H100 PCIe</strong> each, 16 CPU cores and 96 GiB of memory. Adding the shared tracker once brings the total to <strong>8,092.30 service units</strong>, or 2.02% of 400,000.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1621,7 +1994,7 @@ Pause both
 <td style="text-align: right;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Completed jobs</strong></td>
+<td style="text-align: left;"><strong>Four jobs</strong></td>
 <td style="text-align: right;"><strong>54 h 24 min</strong></td>
 <td style="text-align: right;"><strong>8,051.60</strong></td>
 <td style="text-align: right;">—</td>
@@ -1635,7 +2008,7 @@ Pause both
 <aside class="notes">
 <p><strong>Notes</strong></p>
 <ul>
-<li>The three training jobs used 6,593.80 service units and 44 hours, 33 minutes, 10 seconds in total. The separate evaluation took 9 hours and 51 minutes. The total uses exact times before rounding, so displayed rows may differ by a minute. The two queued jobs have no measured cost.</li>
+<li>The three training jobs used 6,593.80 service units and 44 hours, 33 minutes, 10 seconds in total. The separate evaluation took 9 hours and 51 minutes. The total uses exact times before rounding, so displayed rows may differ by a minute. Shared pretraining is separate at 40.70 units. The two queued jobs have no measured cost.</li>
 <li>Direct took 10:46:42, Affine 21:40:34 and Nonlinear 12:05:54. SafeMimic uses an inner eight-step forecast, an iterative correction and a 32-step outer trajectory. The budget ratios cannot isolate the overhead of just one operation.</li>
 <li>We measured controller execution after warmup in a single simulated world, 50 calls per scene. The timing excludes sensor transfer and physics. It does not establish a real robot deadline.</li>
 </ul>
@@ -1657,13 +2030,13 @@ Pause both
 </section>
 <section id="joint-data" class="slide level2 predict joint-compact">
 <h2>Training records and evaluation status</h2>
-<p><strong>28 December 2026.</strong> Weights &amp; Biases (W&amp;B) shows 20,000 iterations for each method. Slurm lists both remaining evaluations as pending for priority with no start time assigned.</p>
+<p><strong>Training is complete.</strong> The ACES column tracks the full four-checkpoint evaluations. The two local evaluations below use the final checkpoint with the filter enabled.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Method</th>
 <th style="text-align: left;">Training job</th>
-<th style="text-align: left;">Evaluation job</th>
+<th style="text-align: left;">ACES evaluation</th>
 <th style="text-align: left;">Implementation</th>
 </tr>
 </thead>
@@ -1689,14 +2062,15 @@ Pause both
 </tbody>
 </table>
 <p><strong>Public data</strong> · <a href="assets/joint/training.csv">Training history for all three methods</a> · <a href="assets/joint/scores.json">Test scores, paired intervals, gradient and timing data</a> · <a href="assets/equations/equations.tex">LaTeX equations</a></p>
-<p><strong>Conclusion.</strong> Direct QP made small gains in moving avoidance and reduced static clearance shortfall, but clean trials remained rare. We need the two barrier evaluations before ranking the three controllers.</p>
+<p><strong>Dell evaluation logs</strong> · <a href="https://wandb.ai/kbnaveed-university-of-michigan/xmimic/runs/dell-eval20k-88e234939210">Affine CBF on W&amp;B</a> · <a href="https://wandb.ai/kbnaveed-university-of-michigan/xmimic/runs/dell-eval20k-4fd0f363f66c">Nonlinear CBF on W&amp;B</a> · <a href="assets/joint/dell-static.json">All static scores and Epigraph comparison</a></p>
+<p>Slurm reported priority waits for both remaining H100 jobs on 28 December. Neither had an assigned start time or accrued charges.</p>
 <div class="foot">
 <p><a href="#/joint-overview">Return to results</a> · <a href="#/joint-architecture">Methods</a> · <a href="#/joint-replays">Replays</a> · <a href="#/comparison">Earlier specialist pilots</a>. W&amp;B and source links require project access.</p>
 </div>
 <aside class="notes">
 <p><strong>Notes</strong></p>
 <ul>
-<li>Each W&amp;B run includes the training history and 41 diagnostic snapshots. Only Direct QP has matched evaluation data. All three methods used seed 7. The checkpoint source links point to the code used to train each method.</li>
+<li>Each W&amp;B run includes the training history and 41 diagnostic snapshots. All methods have matched final static results. Only Direct QP has a completed four-checkpoint sweep. All three methods used seed 7. The checkpoint source links point to the code used to train each method.</li>
 <li>The next chapter documents separate specialist pilots. The higher pilot scores came from different starting controllers and safety settings. They should not be treated as points on the shared-policy curves.</li>
 <li>The public downloads contain aggregate data. Raw checkpoint files and cluster credentials are excluded.</li>
 </ul>
@@ -7967,7 +8341,7 @@ m_i(s)=b_i(s/T)^2,\qquad T=0.16\,\mathrm s." style="width:28.274365em;height:aut
           deck.toggleScrollView(false);
         }
         const chapters = [
-          ["Joint training", "joint-overview", [["Results", "joint-overview"], ["Architecture", "joint-architecture"], ["Direct QP", "joint-direct"], ["Barriers", "joint-barriers"], ["Training", "joint-training"], ["Gradients", "joint-gradients"], ["Tests", "joint-evaluation"], ["Static", "joint-static"], ["Moving", "joint-dodges"], ["Checkpoints", "joint-checkpoints"], ["Videos", "joint-replays"], ["Cost", "joint-cost"], ["Data", "joint-data"]]],
+          ["Joint training", "joint-overview", [["Results", "joint-overview"], ["Epigraph", "joint-epigraph"], ["Compute", "joint-compute"], ["Coverage", "joint-coverage"], ["Architecture", "joint-architecture"], ["Direct QP", "joint-direct"], ["Barriers", "joint-barriers"], ["Training", "joint-training"], ["Gradients", "joint-gradients"], ["Tests", "joint-evaluation"], ["Static", "joint-static"], ["Moving", "joint-dodges"], ["Checkpoints", "joint-checkpoints"], ["Videos", "joint-replays"], ["ACES", "joint-cost"], ["Data", "joint-data"]]],
           ["Problem", "objective", []],
           ["XMimic (5,000)", "xmimic", [["Method", "xmimic"], ["Architecture", "paper-architecture"], ["Evaluation", "learning-curves"]]],
           ["XMimic (20,000)", "aces-20k-method", [["Method", "aces-20k-method"], ["Architecture", "aces-20k-architecture"], ["Evaluation", "aces-20k"]]],
