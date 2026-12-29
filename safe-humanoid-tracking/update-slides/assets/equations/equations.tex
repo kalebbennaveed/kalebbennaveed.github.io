@@ -4,13 +4,54 @@
 \noindent SafeMimic\par
 Displayed equations in presentation order.
 \begin{equation}
+r_t=r_t^{\rm track}-10\,\Delta t\sum_{i,j}\max(0,m-g_{ij,t}),\qquad \Delta t=0.02\,\mathrm s.
+\end{equation}
+\begin{equation}
+\max_\pi J_{\rm track}(\pi)\quad\text{subject to}\quad
+\Pr_\pi(\text{any breach or fall}\mid\text{room})\le 0.10.
+\end{equation}
+\begin{equation}
+z_{t+1}=z_t-\ell_t,\qquad S=\max\!\left\{\max_t h_t,\;\sum_t\ell_t-z_0\right\}.
+\end{equation}
+\begin{equation}
+\ddot a+2k\dot a+k^2a\ge0,\qquad k=8\,\mathrm{s}^{-1}.
+\end{equation}
+\begin{equation}
+\hat p(u)=p+Tv+\Delta(T-\Delta/2)a_{\rm rel}(u),\qquad n^\top\hat p(u)\ge R_{\rm safe}.
+\end{equation}
+\begin{equation}
+J_{\rm track}=\mathbb E\!\left[\sum_{k=0}^{31}\gamma^k c_k r_k^{\rm track}+\gamma^{32}c_{32} V_\eta(\hat x_{32},\text{context})\right].
+\end{equation}
+\begin{equation}
+g_{ij}=\operatorname{sdist}\!\left(p_i(x),\mathcal O_j\right)-r_i,\qquad
+h_{ij}=0.02\,\mathrm m-g_{ij}.
+\end{equation}
+\begin{equation}
+h_z^\pm=\pm(z-z^{\rm ref})-0.25\,\mathrm m,\qquad
+h_R^\pm=0.25\,\mathrm m\left(\frac{\pm(R_{33}-R^{\rm ref}_{33})}{0.8}-1\right).
+\end{equation}
+\begin{equation}
+f(d)=\tfrac12 d^\top Wd+\tfrac{\rho}{2}\|[b+Dd]_+\|_2^2,\qquad
+\nabla f(d)=Wd+\rho D^\top[b+Dd]_+.
+\end{equation}
+\begin{equation}
+d_{\min}=\max(-0.1,-20-\bar u),\qquad d_{\max}=\min(0.1,20-\bar u).
+\end{equation}
+\begin{equation}
+\mathcal L_{\rm model}=\mathbb E\!\left[\operatorname{mean}_{k\ {\rm valid}} E_k\right]
++\mathbf 1_{\{\rm B\}}\,\mathbb E[E_{\rm acc}].
+\end{equation}
+\begin{equation}
+\mathcal L_{\rm actor}=-J_{\rm track}+\mathbb E\!\left[8P_{\rm peak}+0.1P_{\rm correction}+0.08P_{\rm prior}\right].
+\end{equation}
+\begin{equation}
 \mathcal X=\mathbb R^3\times SO(3)\times\mathbb R^6\times\mathbb R^{29}\times\mathbb R^{29},\qquad \dim\mathcal X=70.
 \end{equation}
 \begin{equation}
-(\bar u_t,w_t)=\pi_\theta(o_t,g_t,e_t),\qquad W_t=\operatorname{diag}(w_t).
+(\bar u_t,w_t)=\pi_\theta(o_t,g_t,e_t),\qquad W_t=\operatorname{diag}(w_t),\quad 0.25\le w_{t,j}\le1.75,\quad \sum_{j=1}^{29}w_{t,j}=29.
 \end{equation}
 \begin{equation}
-\hat x_0=x_t,\quad \hat u_0=\bar u_t,\quad \hat x_{k+1}=F_\omega(\hat x_k,\hat u_k,\xi),\quad
+\hat x_0=x_t,\quad \hat u_0=\bar u_t+d,\quad \hat x_{k+1}=F_\phi(\hat x_k,\hat u_k,\xi),\quad
 \hat u_{k+1}=\pi_\theta^{\rm cmd}(\hat o_{k+1},g_{t+k+1},\hat e_{k+1}).
 \end{equation}
 \begin{equation}
@@ -22,25 +63,35 @@ Displayed equations in presentation order.
 \end{aligned}
 \end{equation}
 \begin{equation}
-b_{ik}=h_{ik}(0),\qquad D_{ik}=\left.\frac{\partial h_{ik}(d)}{\partial d}\right|_{d=0},\qquad k=1,\ldots,8.
+h_{ik}(d)\approx\underbrace{h_{ik}(0)}_{b_{ik}}
++\underbrace{\left.\frac{\partial h_{ik}}{\partial d}\right|_{d=0}}_{D_{ik}}d,
+\qquad k=1,\ldots,8.
 \end{equation}
 \begin{equation}
-H=h^\star-L\left(\frac{\tau}{T}\right)^2,\qquad T=0.16\,\mathrm s,\qquad L=r_{\rm body}+r_{\rm object}+0.02\,\mathrm m.
+b_{ik}+D_{ik}d\le s_{ik},\qquad M\le 8(19\times7+4)=1{,}096.
+\end{equation}
+\begin{equation}
+H_i=h_{i,k_i^\star}-L_i\left(\frac{\tau_i}{T}\right)^2,\qquad
+T=8\Delta t=0.16\,\mathrm s.
 \end{equation}
 \begin{equation}
 \dot\nu=f+Gu,\qquad \dot x=F(x)+B(x)u.
 \end{equation}
 \begin{equation}
-\Delta t\left[\partial_tH+\nabla_x H\left(F+B(\bar u+d)\right)+H/T\right]\le s.
+\begin{aligned}
+b_i&=\Delta t\left[\partial_t H_i+\nabla_xH_i(F+B\bar u)+H_i/T\right],\\
+D_i&=\Delta t\,\nabla_xH_i B,\qquad b_i+D_i d\le s_i .
+\end{aligned}
 \end{equation}
 \begin{equation}
-x_{t+1}=F_\omega(x_t,u,\xi),\qquad \Phi_t(u)=H(t+\Delta t,z_{t+1}(u)).
+\Phi_i(u)=H_i(t+\Delta t,z_{t+1}(u)),\qquad
+\Phi_i(u)\le e^{-\Delta t/T} H_i(t,z_t).
 \end{equation}
 \begin{equation}
-\Phi_t(\bar u)+\left.\frac{\partial\Phi_t}{\partial u}\right|_{\bar u}d \le e^{-\Delta t/T}H(t,z_t)+s.
-\end{equation}
-\begin{equation}
-\mathcal L_{\rm actor}=\mathbb E\!\left[-J_{\rm track}+8P_{\rm peak}+0.1P_{\rm correction}+0.08P_{\rm prior}\right].
+\begin{aligned}
+b_i&=\Phi_i(\bar u)-e^{-\Delta t/T}H_i(t,z_t),\\
+D_i&=\left.\frac{\partial\Phi_i(u)}{\partial u}\right|_{\bar u},\qquad b_i+D_i d\le s_i .
+\end{aligned}
 \end{equation}
 \begin{equation}
 G_k(y)=\left\lVert\frac{\partial y_k}{\partial u_0^{\rm raw}}\right\rVert_2,\qquad y_k\in\{\text{tracking reward},\ \text{minimum gap},\ \text{critic value}\}.

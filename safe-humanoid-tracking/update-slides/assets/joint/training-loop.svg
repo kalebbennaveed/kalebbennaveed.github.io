@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 435" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Learning with a differentiable predictive safety layer</title>
+<desc id="desc">The filtered policy drives MuJoCo. Applied commands and transitions train the dynamics model. Starting from replay, the actor and its learned joint costs feed the predictive QP. The model advances with the filtered command for 32 steps. Gradients of the objective pass through the model and solver to the actor.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#355d78"/></marker>
+<marker id="grad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a34c10"/></marker>
+<style>text{font:21px Arial,sans-serif;fill:#163852;text-anchor:middle}.h{font-size:24px;font-weight:bold;fill:#00274c}.f{fill:none;stroke:#355d78;stroke-width:2.4;marker-end:url(#arr)}.b{fill:#edf3fa;stroke:#8ba5b8;stroke-width:1.5}.m{fill:#e5f5f2;stroke:#06766f;stroke-width:1.6}.small{font-size:19px}.g{fill:#994109;font-weight:bold}.back{stroke:#a34c10;stroke-width:2.6;fill:none;stroke-dasharray:9 6;marker-end:url(#grad)}</style>
+</defs>
+<path d="M8 16H1232" stroke="#c5d4dd" stroke-width="2"/>
+<rect width="351" height="32" fill="#fff"/><text x="172" y="23" class="h">Collection and model fitting</text>
+<rect x="10" y="45" width="310" height="84" class="b"/>
+<text x="165" y="78" class="h">Actor and safety layer</text><text x="165" y="108">Apply corrected action</text>
+<path d="M320 87H397" class="f"/>
+<rect x="403" y="45" width="390" height="84" class="b"/>
+<text x="598" y="78" class="h">MuJoCo and replay</text><text x="598" y="108">State, applied action, next state</text>
+<path d="M793 87H876" class="f"/>
+<rect x="882" y="45" width="348" height="84" class="m"/>
+<text x="1056" y="78" class="h">World model</text><text x="1056" y="108">Fit to replay sequences</text>
+<path d="M10 187H1230" stroke="#c5d4dd" stroke-width="2"/>
+<rect x="0" y="168" width="359" height="32" fill="#fff"/><text x="176" y="194" class="h">Policy update over 32 steps</text>
+<path d="M455 129V155H389V216H137V247" class="f"/>
+<text x="559" y="164" class="small">Sample initial states</text>
+<path d="M1056 129V188H758V247" class="f"/>
+<text x="889" y="162" class="small">Freeze weights</text>
+<rect x="10" y="252" width="254" height="91" class="b"/>
+<text x="137" y="287" class="h">Actor</text><text x="137" y="319">Command and costs</text>
+<path d="M264 298H314" class="f"/>
+<rect x="320" y="252" width="263" height="91" fill="#fdf0e5" stroke="#be8048" stroke-width="1.5"/>
+<text x="451" y="287" class="h">Predictive QP</text><text x="451" y="319">Correct one action</text>
+<path d="M583 298H635" class="f"/>
+<rect x="641" y="252" width="247" height="91" class="m"/>
+<text x="764" y="287" class="h">World model</text><text x="764" y="319">Predict next state</text>
+<path d="M888 298H941" class="f"/>
+<rect x="947" y="252" width="283" height="91" class="b"/>
+<text x="1088" y="287" class="h">Actor objective</text><text x="1088" y="319">Return and penalties</text>
+<path d="M658 252V227H451V247" class="f"/><text x="547" y="218" class="small">Same model</text>
+<path d="M764 343V370H137V348" class="f"/>
+<rect x="280" y="355" width="345" height="28" fill="white"/><text x="451" y="377" class="small">Update state and history, repeat</text>
+<path d="M1088 343V414H56V348" class="back"/>
+<rect x="299" y="398" width="630" height="32" fill="white"/><text x="614" y="421" class="g">Backpropagate through the model and QP to both actor outputs</text>
+</svg>
